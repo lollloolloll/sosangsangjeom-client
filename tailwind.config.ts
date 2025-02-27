@@ -10,31 +10,46 @@ const config: Config = {
     theme: {
         extend: {
             colors: {
-                'green': {
-                    primary: '#64C27E',
-                    secondary: '#D0EDD8',
+                pink: {
+                    100: '#900B09',
+                    75: '#D86E79',
+                    50: '#FF8EA5',
+                    25: '#FCB3AD',
+                    10: '#FFDDE4',
                 },
-                'pink': {
-                    primary: '#FF8EA5',
-                    secondary: '#FFDDE4',
+                green: {
+                    100: '#02542D',
+                    75: '#3B8B5C',
+                    50: '#64C27E',
+                    25: '#A6E0B5', 
+                    10: '#F0FFF4',
                 },
-                'deep-green': {
-                    primary: '#3295A4',
-                    secondary: '#C1DFE4',
+                blue: {
+                    100: '#3295A4',
+                    75: '#4D9FB1', 
+                    50: '#5EA3C4',
+                    25: '#A5CDE0',
+                    10: '#C1DFE4',
                 },
-                'skyblue': {
-                    primary: '#82BFF0'
+                'sky-blue': {
+                    100: '#82BFF0',
                 },
-                'yellow': {
-                    primary: '#FFE578'
+                yellow: {
+                    100: '#FFE578',
                 },
-                'beige': {
-                    primary: '#EBDDD0'
+                beige: {
+                    100: '#EBDDD0',
                 },
                 gray: {
-                    333: '#333333',
-                    777: '#777777',
-                }
+                    900: '#000000',
+                    800: '#333333', 
+                    600: '#777777',
+                    500: '#9B9B9B',
+                    400: '#C4C4C4',
+                    300: '#E7E7E7',
+                    200: '#F4F5F6',
+                    100: '#FFFFFF', 
+                },
             },
             fontFamily: {
                 pretendard: ['var(--font-pretendard)'],
