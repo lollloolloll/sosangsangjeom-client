@@ -19,7 +19,7 @@ export default function Tag({children, variant, color}: ITagProps) {
 
   return (
     <div
-      className={`inline-flex h-[1.25rem] px-[0.75rem] justify-center items-center gap-[0.125rem] flex-shrink-0 rounded-full text-subheadline ${
+      className={`inline-flex h-5 px-3 justify-center items-center gap-[0.125rem] flex-shrink-0 rounded-full text-subheadline ${
         variant === "emphasized" ? emphasizedStyles[color] : colorStyles[color]
       }`}
     >

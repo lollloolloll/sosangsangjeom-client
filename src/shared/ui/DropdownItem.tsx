@@ -1,4 +1,4 @@
-export interface IDropdownItemProps {
+interface IDropdownItemProps {
   children: string;
   isSelected: boolean;
   onClick: React.MouseEventHandler<HTMLButtonElement>;
@@ -11,7 +11,8 @@ export default function DropdownItem({ children ,isSelected, onClick }: IDropdow
 
   return (
     <button
-      className={`p-2 w-full flex items-center rounded-[0.25rem] text-callout cursor-pointer ${colorStyles}`}
+      className={`p-2 w-full flex items-center rounded text-callout cursor-pointer 
+        ${colorStyles}`}
       onClick={onClick}
     >
       {children}
