@@ -3,7 +3,7 @@ import Map from "@icons/gnb/map.svg"
 import Txt from "@icons/gnb/txt.svg"
 import Alert from "@icons/gnb/alert.svg"
 import Profile from "@icons/gnb/profile.svg"
-import IconButton from "./IconButton"
+import IconButton from "./button/IconButton"
 
 interface INavItemProps {
   label: "홈" | "지도" | "텍스트" | "알림" | "MY";

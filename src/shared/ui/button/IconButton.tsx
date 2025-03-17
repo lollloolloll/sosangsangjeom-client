@@ -1,4 +1,5 @@
-import Badge from "./Badge";
+import Badge from "../Badge";
+
 
 interface IIconButtonProps {
   icon: React.ElementType;

@@ -1,6 +1,6 @@
 import { fn } from '@storybook/test';
 import { Meta, StoryObj } from "@storybook/react";
-import IconButton from "@/shared/ui/IconButton";
+import IconButton from "@/shared/ui/button/IconButton";
 
 import Home from "@icons/gnb/home.svg"
 
