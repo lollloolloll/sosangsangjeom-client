@@ -10,6 +10,32 @@ const config: Config = {
     theme: {
         extend: {
             colors: {
+                "Wild-Watermelon": {
+                    50:  '#FEF2F3',
+                    100: '#FEE5E7',
+                    200: '#FCCFD5',
+                    300: '#F9A8B2',
+                    400: '#F35E74',
+                    500: '#EC4763',
+                    600: '#D8264D',
+                    700: '#B61A40',
+                    800: '#99183C',
+                    900: '#831839',
+                    950: '#49081A',
+                },
+                "Chateau-Green": {
+                    50:  '#EEFBF3',
+                    100: '#D6F5DF',
+                    200: '#B0EAC4',
+                    300: '#7CD9A2',
+                    400: '#3CB371',
+                    500: '#23A662',
+                    600: '#15864E',
+                    700: '#116B40',
+                    800: '#105535',
+                    900: '#0E462C',
+                    950: '#07271A',
+                },
                 pink: {
                     100: '#900B09',
                     75: '#D86E79',
@@ -64,6 +90,9 @@ const config: Config = {
                 'subheadline': ['12px', { lineHeight: '18px', fontWeight: '700' }],
                 'footnote': ['12px', { lineHeight: '16px', fontWeight: '300' }],
                 'caption-1': ['10px', { lineHeight: '13px', fontWeight: '300' }],
+                'button-s': ['0.75rem', { lineHeight: '1.125rem', letterSpacing: '-0.01875rem', fontWeight: '500' }],
+                'button-m': ['0.875rem', { lineHeight: '1.1875rem', letterSpacing: '-0.01875rem', fontWeight: '500' }],
+                'button-l': ['1.125rem', { lineHeight: '1.35rem', letterSpacing: '-0.01875rem', fontWeight: '500' }],
             },
         },
     },
