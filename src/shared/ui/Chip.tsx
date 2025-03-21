@@ -1,4 +1,4 @@
-import DownArrow from "@icons/chip_down_arrow.svg"
+import DownArrow from "@icons/20/arrow_right.svg"
 import { ReactNode } from "react";
 
 interface IChipProps {
@@ -19,7 +19,7 @@ export default function Chip({children, isSelected, dropdown, onClick}: IChipPro
     >
       {children}
     {dropdown && (
-      <DownArrow />
+      <DownArrow className="rotate-90"/>
     )}
     </button>
   );
