@@ -1,4 +1,4 @@
-import Check from "@icons/checkbox_check.svg"
+import Check from "@icons/checkbox_check.svg";
 import clsx from "clsx";
 
 interface ICheckboxProps {
@@ -8,33 +8,42 @@ interface ICheckboxProps {
 }
 
 export default function Checkbox({ isChecked, isDisabled, onChange }: ICheckboxProps) {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (isDisabled) return;
+    onChange?.(e.target.checked);
+  };
+
   const iconStyles = clsx({
     "text-gray-500": isDisabled,
     "text-gray-100": !isDisabled,
   });
-  
-  const colorStyles = clsx({
-    "p-[0.125rem] bg-gray-300 border-gray-400": isDisabled && isChecked,
-    "p-[0.125rem] bg-Chateau-Green-400 border-Chateau-Green-400": !isDisabled && isChecked,
-    "bg-gray-300 border-gray-400": isDisabled && !isChecked,
-    "bg-gray-100 border-gray-400": !isDisabled && !isChecked,
-  });
 
-  const handleClick = () => {
-    if (isDisabled) return;
-    onChange?.(!isChecked);
-  };
+  const colorStyles = clsx(
+    "min-w-[1.125rem] min-h-[1.125rem] flex items-center justify-center rounded-[0.25rem] border",
+    {
+      "p-[0.125rem] bg-gray-300 border-gray-400": isDisabled && isChecked,
+      "p-[0.125rem] bg-Chateau-Green-400 border-Chateau-Green-400": !isDisabled && isChecked,
+      "bg-gray-300 border-gray-400": isDisabled && !isChecked,
+      "bg-gray-100 border-gray-400": !isDisabled && !isChecked,
+      "cursor-not-allowed": isDisabled,
+      "cursor-pointer": !isDisabled,
+    }
+  );
 
   return (
-    <button
-      className={`w-[1.125rem] h-[1.125rem] flex items-center justify-center rounded-[0.25rem] border
-        ${colorStyles}`}
-      onClick={handleClick}
-      disabled={isDisabled}
-      role="checkbox"
-      aria-checked={isChecked}
-    >
-      {isChecked && <Check className={iconStyles}/>}
-    </button>
+    <label className="inline-flex items-center">
+      <input
+        type="checkbox"
+        checked={isChecked}
+        disabled={isDisabled}
+        onChange={handleChange}
+        className="sr-only"
+        role="checkbox"
+        aria-checked={isChecked}
+      />
+      <div className={colorStyles}>
+        {isChecked && <Check className={iconStyles} />}
+      </div>
+    </label>
   );
 }
