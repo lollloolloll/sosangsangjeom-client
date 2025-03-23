@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import Checkbox from "../Checkbox";
 import { cva } from "class-variance-authority";
 
@@ -6,6 +7,7 @@ interface IButtonProps {
   variant: "primary" | "secondary" | "icon" | "check";
   onClick: React.MouseEventHandler<HTMLButtonElement>;
 
+  className?: string;
   isDisabled?: boolean;
   size?: "sm" | "md" | "lg"; // primary, secondary variant에서만 사용
   icon?: React.ElementType; // icon variant에서만 사용
@@ -74,6 +76,7 @@ export default function Button({
   children,
   variant,
   onClick,
+  className,
   isDisabled = false,
   size,
   icon: Icon,
@@ -82,12 +85,15 @@ export default function Button({
   isChecked = false,
 }: IButtonProps) {
   return (
-    <button className={buttonStyles({
-      variant,
-      size,
-      isDisabled,
-      isSelected,
-    })} onClick={onClick} disabled={isDisabled}>
+    <button className={clsx(
+      buttonStyles({
+        variant,
+        size,
+        isDisabled,
+        isSelected,
+      }),
+      className
+    )} onClick={onClick} disabled={isDisabled}>
       {variant === "check" && <Checkbox isChecked={isChecked} isDisabled={isDisabled}/>}
       {variant === "icon" && iconPosition === "left" && Icon && <Icon />}
       {children}
