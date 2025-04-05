@@ -22,6 +22,8 @@
       "@/*": ["./src/*"],
       "@api": ["./src/api/*"],
       "@shared": ["./src/shared/*"],
+      "@views": ["./src/views/*"],
+      "@entities": ["./src/entities/*"],
       "@widgets": ["./src/widgets/*"],
       "@icons/*": ["./public/icons/*"],
     }
