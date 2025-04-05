@@ -25,7 +25,7 @@ export default function Navbar<T extends (typeof navItems)[number]>({
   );
 
   return (
-    <div className="flex items-center justify-center w-full">
+    <div className="flex items-center justify-center w-full border-t border-gray-300">
       {
         navItems.map((item) => (
           <NavItem

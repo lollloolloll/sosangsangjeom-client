@@ -24,7 +24,8 @@ export default function Checkbox({ isChecked, isDisabled, onChange }: ICheckboxP
       "p-[0.125rem] bg-gray-300 border-gray-400": isDisabled && isChecked,
       "p-[0.125rem] bg-Chateau-Green-400 border-Chateau-Green-400": !isDisabled && isChecked,
       "bg-gray-300 border-gray-400": isDisabled && !isChecked,
-      "bg-gray-100 border-gray-400": !isDisabled && !isChecked,
+      "bg-gray-100 border-gray-500": !isDisabled && !isChecked,
+
       "cursor-not-allowed": isDisabled,
       "cursor-pointer": !isDisabled,
     }

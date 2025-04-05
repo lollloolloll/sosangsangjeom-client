@@ -8,7 +8,7 @@ export default function FabButton({onClick}: IFabButtonProps) {
 
   return (
     <button
-      className="flex items-center justify-center bg-Chateau-Green-400 text-gray-100 p-4 gap-1 rounded-full text-button-l"
+      className="flex items-center justify-center bg-Chateau-Green-500 text-gray-100 p-4 rounded-full"
       onClick={onClick}
     >
       <Plus />
