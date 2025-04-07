@@ -1,3 +1,5 @@
+import clsx from "clsx";
+
 interface ITagProps {
   children: string;
   variant: "default" | "emphasized";
@@ -5,23 +7,31 @@ interface ITagProps {
 }
 
 export default function Tag({children, variant, color}: ITagProps) {
-  const colorStyles: Record<string, string> = {
+  const baseColorMap = {
     gray: "bg-gray-200 text-gray-800",
-    green: "bg-green-25 text-green-100",
-    red: "bg-pink-10 text-pink-100",
+    green: "bg-Chateau-Green-50 text-Chateau-Green-400",
+    red: "bg-Wild-Watermelon-100 text-Wild-Watermelon-500",
+  };
+  
+  const emphasizedColorMap = {
+    gray: "bg-gray-400 text-gray-800",
+    green: "bg-Chateau-Green-300 text-Chateau-Green-700",
+    red: "bg-Wild-Watermelon-300 text-Wild-Watermelon-800",
   };
 
-  const emphasizedStyles: Record<string, string> = {
-    gray: "bg-gray-400 text-gray-800",
-    green: "bg-green-50 text-green-100",
-    red: "bg-pink-25 text-pink-100",
-  };
+  const colorStyles = clsx(
+    variant === "emphasized"
+      ? emphasizedColorMap[color]
+      : baseColorMap[color],
+    variant === "emphasized" && "font-bold"
+  );
 
   return (
     <div
-      className={`inline-flex h-5 px-3 justify-center items-center gap-[0.125rem] flex-shrink-0 rounded-full text-subheadline ${
-        variant === "emphasized" ? emphasizedStyles[color] : colorStyles[color]
-      }`}
+      className={clsx(
+      "inline-flex h-5 px-3 justify-center items-center flex-shrink-0 rounded-full text-footnote",
+      colorStyles
+    )}
     >
       {children}
     </div>

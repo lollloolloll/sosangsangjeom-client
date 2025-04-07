@@ -3,8 +3,8 @@ import Badge from "../Badge";
 
 interface IIconButtonProps {
   icon: React.ElementType;
-  onClick?: () => void;
-  isSelected: boolean;
+  onClick?: React.MouseEventHandler<HTMLButtonElement> | (() => void);
+  isSelected?: boolean;
   badgeType?: "dot" | "number";
   badgeCount?: number;
 }
