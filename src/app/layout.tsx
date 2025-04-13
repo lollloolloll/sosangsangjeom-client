@@ -2,16 +2,18 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "../globals.css";
 
-const pretendard = localFont({
+export const pretendard = localFont({
   src: "../../public/fonts/PretendardVariable.woff2",
   variable: "--font-pretendard",
-  weight: "300 400 500 700",
+  display: "swap",
 });
 
-const suit = localFont({
-  src: "../../public/fonts/SUIT-Variable.woff2",
-  variable: "--font-suit",
-  weight: "300 400 500 700",
+export const nps = localFont({
+  src: "../../public/fonts/NPSfont_bold.ttf",
+  weight: "700",
+  style: "normal",
+  variable: "--font-nps",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -25,10 +27,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${pretendard.variable} ${suit.variable}`}>
-        {children}
-      </body>
+    <html lang="ko" className={`${pretendard.variable} ${nps.variable}`}>
+      <body className="font-pretendard">{children}</body>
     </html>
   );
 }
