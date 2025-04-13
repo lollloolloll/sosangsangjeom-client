@@ -1,6 +1,6 @@
 import { useState } from "react";
-import Delete from "@icons/20/delete.svg"
 import clsx from "clsx";
+import Delete from "@icons/20/delete.svg";
 
 interface InputFieldProps {
   label: string;
@@ -13,7 +13,9 @@ interface InputFieldProps {
   inputRef?: React.Ref<HTMLInputElement>;
   isError?: boolean;
   errorMessage?: string;
+  readOnly?: boolean;
   onBlur?: () => void;
+  onClick?: () => void;
 }
 
 export default function InputField({
@@ -26,7 +28,9 @@ export default function InputField({
   inputRef,
   isError,
   errorMessage,
+  readOnly,
   onBlur,
+  onClick,
 }: InputFieldProps) {
   const [isFocused, setIsFocused] = useState(false);
 
@@ -53,7 +57,6 @@ export default function InputField({
       : "top-0 opacity-100"
   );
 
-
   const inputStyles = clsx(
     "w-full min-h-12 px-1 pt-4 bg-transparent text-title border-b focus:outline-none",
     {
@@ -64,9 +67,7 @@ export default function InputField({
 
   return (
     <div className="relative w-full">
-      <label className={labelStyles}>
-        {label}
-      </label>
+      <label className={labelStyles}>{label}</label>
 
       <div className="relative">
         <input
@@ -82,6 +83,8 @@ export default function InputField({
               e.preventDefault();
             }
           }}
+          onClick={onClick}
+          readOnly={readOnly}
           className={inputStyles}
         />
         {String(value).length > 0 && isFocused && (
@@ -92,8 +95,10 @@ export default function InputField({
         )}
       </div>
       {isError && errorMessage && (
-        <p className="mt-1 px-1 text-footnote text-[#BD2C0F] ">{errorMessage}</p>
+        <p className="mt-1 px-1 text-footnote text-[#BD2C0F] ">
+          {errorMessage}
+        </p>
       )}
     </div>
   );
-};
+}

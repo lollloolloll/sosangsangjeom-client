@@ -1,18 +1,34 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { StepField, getErrorMessage, useSignupStore, validateField  } from "@/entities/auth";
-import InputField from "@/shared/ui/InputField";
+import {
+  StepStoreField,
+  StepOwnerField,
+  getOwnerErrorMessage,
+  getStoreErrorMessage,
+  useSignupStore,
+  validateOwnerField,
+  validateStoreField,
+} from "@/entities/auth";
+import { InputField } from "@/shared";
 
 interface Props {
-  field: StepField;
-  value: string | number;
+  field: StepStoreField | StepOwnerField;
+  value: string;
   isCurrent: boolean;
   touched: boolean;
   onTouched: () => void;
   onBlur?: () => void;
+  onClick?: () => void;
+  readOnly?: boolean;
   inputRef?: React.Ref<HTMLInputElement>;
 }
+
+const isOwnerField = (
+  field: StepStoreField | StepOwnerField
+): field is StepOwnerField => {
+  return field.key === "name" || field.key === "phone" || field.key === "code";
+};
 
 export default function SignupInputField({
   field,
@@ -21,10 +37,21 @@ export default function SignupInputField({
   touched,
   onTouched,
   onBlur,
+  onClick,
+  readOnly,
   inputRef,
 }: Props) {
-  const hasError = touched && !validateField(field.key, value);
-  const errorMessage = touched ? getErrorMessage(field.key, value) : "";
+  const hasError =
+    touched &&
+    (isOwnerField(field)
+      ? !validateOwnerField(field.key, value)
+      : !validateStoreField(field.key, value));
+
+  const errorMessage = touched
+    ? isOwnerField(field)
+      ? getOwnerErrorMessage(field.key, value)
+      : getStoreErrorMessage(field.key, value)
+    : "";
 
   const { updateField } = useSignupStore();
 
@@ -41,11 +68,11 @@ export default function SignupInputField({
         type={field.type}
         label={field.label}
         placeholder={field.placeholder}
-        value={typeof value === "number" ? value.toString() : value ?? ""}
+        value={typeof value === "number" ? value : value ?? ""}
         onChange={(val) => {
           updateField(field.key, val);
         }}
-        
+        onClick={onClick}
         onBlur={
           isCurrent
             ? () => {
@@ -54,6 +81,7 @@ export default function SignupInputField({
               }
             : undefined
         }
+        readOnly={readOnly}
         inputRef={inputRef}
         isError={hasError}
         errorMessage={errorMessage}
