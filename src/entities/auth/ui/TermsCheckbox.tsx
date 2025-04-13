@@ -1,5 +1,5 @@
+import Arrow from "@icons/20/arrow_right.svg";
 import Checkbox from "@/shared/ui/Checkbox";
-import Arrow from "@icons/20/arrow_right.svg"
 
 interface TermsCheckboxProps {
   children: string;
@@ -7,14 +7,18 @@ interface TermsCheckboxProps {
   onChange: () => void;
 }
 
-export default function TermsCheckbox({ children, isChecked, onChange }: TermsCheckboxProps){
+export default function TermsCheckbox({
+  children,
+  isChecked,
+  onChange,
+}: TermsCheckboxProps) {
   return (
     <div className="w-full flex items-center justify-between">
       <label className="max-w-[15.375rem] flex items-center gap-3 text-gray-700 text-callout">
         <Checkbox isChecked={isChecked} onChange={onChange} />
         {children}
       </label>
-      <Arrow/>
+      <Arrow />
     </div>
   );
-};
+}

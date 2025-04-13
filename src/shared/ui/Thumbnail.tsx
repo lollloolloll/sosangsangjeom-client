@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from "next/image";
 
 interface IThumbnailProps {
   src?: string;
@@ -7,7 +7,12 @@ interface IThumbnailProps {
   height?: number;
 }
 
-export default function Thumbnail({ src, alt, width = 72, height = 72 }: IThumbnailProps) {
+export default function Thumbnail({
+  src,
+  alt,
+  width = 72,
+  height = 72,
+}: IThumbnailProps) {
   const sizeStyle = {
     width,
     height,
@@ -25,7 +30,7 @@ export default function Thumbnail({ src, alt, width = 72, height = 72 }: IThumbn
     <div
       className="rounded-[0.25rem] bg-gray-200 flex items-center justify-center text-sm text-gray-500"
       style={sizeStyle}
-      >
+    >
       No Image
     </div>
   );

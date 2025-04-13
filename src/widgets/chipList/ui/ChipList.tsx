@@ -1,6 +1,5 @@
 import { useCallback, useState } from "react";
-import Chip from "@/shared/ui/Chip";
-import Dropdown from "@/shared/ui/Dropdown";
+import { Chip, Dropdown } from "@/shared";
 
 interface IChipListProps<T extends string> {
   dropdown?: T[];
@@ -9,19 +8,21 @@ interface IChipListProps<T extends string> {
   onDropdownItemClick?: (dropdownItem: T) => void;
 }
 
-export default function ChipList<T extends string>({ 
-  dropdown, 
-  chipList, 
-  onChipClick, 
-  onDropdownItemClick 
-}:IChipListProps<T>) {
+export default function ChipList<T extends string>({
+  dropdown,
+  chipList,
+  onChipClick,
+  onDropdownItemClick,
+}: IChipListProps<T>) {
   const [selectedChip, setSelectedChip] = useState<T | undefined>(undefined); // 선택된 Chip
   const [isDropdownOpen, setDropdownOpen] = useState<boolean>(false); // Dropdown 열림 여부
-  const [selectedDropdownItem, setSelectedDropdownItem] = useState<T | undefined>(dropdown ? dropdown[0] : undefined); // 선택된 DropdownItem
+  const [selectedDropdownItem, setSelectedDropdownItem] = useState<
+    T | undefined
+  >(dropdown ? dropdown[0] : undefined); // 선택된 DropdownItem
 
   const handleChipClick = useCallback(
     (chip: T) => {
-      setSelectedChip((prevSelectedChip) => 
+      setSelectedChip((prevSelectedChip) =>
         prevSelectedChip === chip ? undefined : chip
       );
       onChipClick(selectedChip === chip ? undefined : chip);
@@ -43,19 +44,19 @@ export default function ChipList<T extends string>({
       {/* 드롭다운이 있는 경우 */}
       {dropdown && (
         <div className="flex flex-col">
-          <Chip 
-            isSelected={false} 
-            dropdown={true} 
+          <Chip
+            isSelected={false}
+            dropdown={true}
             onClick={() => setDropdownOpen((prev) => !prev)}
           >
             {selectedDropdownItem}
           </Chip>
           {isDropdownOpen && (
-            <Dropdown 
-              dropdownList={dropdown} 
+            <Dropdown
+              dropdownList={dropdown}
               onDropdownItemClick={handleDropdownItemClick}
               selectedItem={selectedDropdownItem}
-              isOpen={isDropdownOpen} 
+              isOpen={isDropdownOpen}
               onClose={() => setDropdownOpen(false)}
             />
           )}
@@ -63,11 +64,11 @@ export default function ChipList<T extends string>({
       )}
       {/* 일반 Chip 리스트 */}
       <div className="flex items-center gap-2">
-        {chipList.map((chip) => (       
-          <Chip 
-            key={chip} 
-            isSelected={chip === selectedChip} 
-            dropdown={false} 
+        {chipList.map((chip) => (
+          <Chip
+            key={chip}
+            isSelected={chip === selectedChip}
+            dropdown={false}
             onClick={() => handleChipClick(chip)}
           >
             {chip}
