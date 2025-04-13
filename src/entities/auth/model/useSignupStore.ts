@@ -1,7 +1,7 @@
 import { create } from "zustand";
 
 // 회원가입 단계 배열
-const steps = ["agreement", "userType", "business", "consumer", "summary"] as const;
+const steps = ["agreement", "userType", "ownerInfo", "storeInfo"] as const;
 
 type Step = (typeof steps)[number];
 
@@ -12,24 +12,28 @@ interface Terms {
 }
 
 interface SignupState {
-  step: Step;               // 전체 회원가입 단계
-  businessStep: number;     // 사장님 회원가입 단계
-  consumerStep: number;     // 소비자 회원가입 단계
-  terms: Terms;             // 개별 약관 동의 상태 관리
-  userType: string;         // 사용자의 유형
-  name: string;             // 이름
-  phone: string;            // 휴대폰 번호
-  code: string;      // 휴대폰 인증 번호
-  business: string;         // 상점 이름
-  address: string;          // 주소
-  isNextDisabled: boolean;  // 다음 단계로 진행할 수 있는지 여부
+  step: Step; // 전체 회원가입 단계
+  ownerInfoStep: number; // 사장님 회원정보 입력 단계
+  storeInfoStep: number; // 사장님 가게정보 입력 단계
+  // consumerStep: number;     // 소비자 회원가입 단계
+  terms: Terms; // 개별 약관 동의 상태 관리
+  userType: string; // 사용자의 유형
+  name: string; // 이름
+  phone: string; // 휴대폰 번호
+  code: string; // 휴대폰 인증 번호
+  storeName: string; // 가게 이름
+  address: string; // 가게 주소
+  detailAddress: string; // 가게 상세 주소
+  isNextDisabled: boolean; // 다음 단계로 진행할 수 있는지 여부
 
+  // 특정 필드 값을 업데이트하는 함수
   updateField: <K extends keyof SignupState>(
     field: K,
     value: SignupState[K]
-  ) => void; // 특정 필드 값을 업데이트하는 함수
-  setBusinessStep: (step: number) => void;
-  setConsumerStep: (step: number) => void;
+  ) => void;
+  setOwnerInfoStep: (step: number) => void;
+  setStoreInfoStep: (step: number) => void;
+  // setConsumerStep: (step: number) => void;
   updateTerms: (terms: Partial<Terms>) => void; // 약관 동의 상태를 업데이트하는 함수
   checkAllTerms: () => void; // 모든 약관 동의 여부를 한 번에 변경하는 함수
   nextStep: () => void; // 다음 단계로 진행하는 함수
@@ -37,15 +41,16 @@ interface SignupState {
 }
 
 export const useSignupStore = create<SignupState>((set) => ({
-  step: "agreement",
-  businessStep: 0,
-  consumerStep: 0,
+  step: "storeInfo",
+  ownerInfoStep: 0,
+  storeInfoStep: 0,
   userType: "",
   name: "",
   phone: "",
   code: "",
-  business: "",
+  storeName: "",
   address: "",
+  detailAddress: "",
   terms: { service: false, privacy: false, location: false },
   isNextDisabled: true,
 
@@ -57,10 +62,11 @@ export const useSignupStore = create<SignupState>((set) => ({
     }),
 
   // 사장님 회원가입 단계 설정
-  setBusinessStep: (businessStep) => set({ businessStep }),
+  setOwnerInfoStep: (ownerInfoStep) => set({ ownerInfoStep }),
+  setStoreInfoStep: (storeInfoStep) => set({ storeInfoStep }),
 
   // 소비자 회원가입 단계 설정
-  setConsumerStep: (consumerStep) => set({ consumerStep }),
+  // setConsumerStep: (consumerStep) => set({ consumerStep }),
 
   // 약관 동의 상태 업데이트
   updateTerms: (terms) => {
@@ -117,5 +123,5 @@ export const useSignupStore = create<SignupState>((set) => ({
       }
       return state;
     });
-  }
+  },
 }));
