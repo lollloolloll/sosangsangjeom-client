@@ -1,0 +1,43 @@
+// shared/ui/bottom-sheet/FixedBottomSheet.tsx
+"use client";
+
+import { ReactNode } from "react";
+import Button from "./button/Button";
+
+interface IFixedBottomSheetProps {
+  title: string;
+  children: ReactNode;
+  leftButtonLabel: string;
+  rightButtonLabel: string;
+  onLeftClick: () => void;
+  onRightClick: () => void;
+}
+
+export default function FixedBottomSheet({
+  title,
+  children,
+  leftButtonLabel,
+  rightButtonLabel,
+  onLeftClick,
+  onRightClick,
+}: IFixedBottomSheetProps) {
+  return (
+    <div className="fixed bottom-0 left-0 w-full h-1/3 bg-white rounded-t-[1.75rem] flex flex-col z-50">
+      {/* 타이틀 */}
+      <h2 className="mt-5 px-4 py-2 text-title">{title}</h2>
+
+      {/* 본문 영역 */}
+      <div className="flex-1 overflow-y-auto px-4">{children}</div>
+
+      {/* 버튼 영역 */}
+      <div className="w-full flex px-4 py-2 gap-2">
+        <Button variant="secondary" size="lg" onClick={onLeftClick}>
+          {leftButtonLabel}
+        </Button>
+        <Button variant="primary" size="lg" onClick={onRightClick}>
+          {rightButtonLabel}
+        </Button>
+      </div>
+    </div>
+  );
+}
