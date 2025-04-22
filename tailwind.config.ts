@@ -36,39 +36,10 @@ const config: Config = {
           900: "#0E462C",
           950: "#07271A",
         },
-        pink: {
-          100: "#900B09",
-          75: "#D86E79",
-          50: "#FF8EA5",
-          25: "#FCB3AD",
-          10: "#FFDDE4",
-        },
-        green: {
-          100: "#02542D",
-          75: "#3B8B5C",
-          50: "#64C27E",
-          25: "#A6E0B5",
-          10: "#F0FFF4",
-        },
-        blue: {
-          100: "#3295A4",
-          75: "#4D9FB1",
-          50: "#5EA3C4",
-          25: "#A5CDE0",
-          10: "#C1DFE4",
-        },
-        "sky-blue": {
-          100: "#82BFF0",
-        },
-        yellow: {
-          100: "#FFE578",
-        },
-        beige: {
-          100: "#EBDDD0",
-        },
         gray: {
           900: "#000000",
           800: "#333333",
+          700: "#595959",
           600: "#777777",
           500: "#9B9B9B",
           400: "#C4C4C4",
@@ -82,41 +53,65 @@ const config: Config = {
         nps: ["var(--font-nps)", "sans-serif"],
       },
       fontSize: {
-        "title-l": ["24px", { lineHeight: "28px", fontWeight: "500" }],
-        title: ["20px", { lineHeight: "24px", fontWeight: "500" }],
-        headline: ["18px", { lineHeight: "22px", fontWeight: "500" }],
-        body: ["16px", { lineHeight: "24px", fontWeight: "400" }],
-        callout: ["14px", { lineHeight: "19px", fontWeight: "400" }],
-        subheadline: ["12px", { lineHeight: "18px", fontWeight: "400" }],
-        footnote: ["12px", { lineHeight: "16px", fontWeight: "500" }],
-        "caption-1": ["10px", { lineHeight: "13px", fontWeight: "500" }],
+        "title-l": [
+          "28px",
+          { lineHeight: "32px", fontWeight: "500", letterSpacing: "-0.3px" },
+        ],
+        title: [
+          "20px",
+          { lineHeight: "24px", fontWeight: "500", letterSpacing: "-0.3px" },
+        ],
+        headline: [
+          "18px",
+          { lineHeight: "24px", fontWeight: "500", letterSpacing: "-0.3px" },
+        ],
+        body: [
+          "16px",
+          { lineHeight: "24px", fontWeight: "400", letterSpacing: "-0.3px" },
+        ],
+        callout: [
+          "14px",
+          { lineHeight: "19px", fontWeight: "400", letterSpacing: "-0.3px" },
+        ],
+        subheadline: [
+          "12px",
+          { lineHeight: "18px", fontWeight: "400", letterSpacing: "-0.3px" },
+        ],
+        footnote: [
+          "12px",
+          { lineHeight: "16px", fontWeight: "500", letterSpacing: "-0.3px" },
+        ],
+        "caption-1": [
+          "10px",
+          { lineHeight: "13px", fontWeight: "500", letterSpacing: "-0.3px" },
+        ],
         "button-s": [
-          "0.75rem",
+          "12px",
           {
-            lineHeight: "1.125rem",
-            letterSpacing: "-0.01875rem",
+            lineHeight: "18px",
             fontWeight: "500",
+            letterSpacing: "-0.3px",
           },
         ],
         "button-m": [
-          "0.875rem",
+          "14px",
           {
-            lineHeight: "1.1875rem",
-            letterSpacing: "-0.01875rem",
+            lineHeight: "19px",
             fontWeight: "500",
+            letterSpacing: "-0.3px",
           },
         ],
         "button-l": [
-          "1.125rem",
+          "18px",
           {
-            lineHeight: "1.35rem",
-            letterSpacing: "-0.01875rem",
+            lineHeight: "21.6px",
             fontWeight: "500",
+            letterSpacing: "-0.3px",
           },
         ],
       },
     },
   },
-  plugins: [],
+  plugins: [require("@tailwindcss/line-clamp")],
 };
 export default config;
