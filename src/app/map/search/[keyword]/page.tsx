@@ -39,7 +39,6 @@ export default function SearchResultPage() {
         {topItems.map((item) => (
           <DetailedStoreListItem
             key={item.id}
-            storeId={item.storeId}
             thumbnailUrl={item.thumbnail}
             name={item.name}
             description={item.content}
@@ -47,6 +46,9 @@ export default function SearchResultPage() {
             distance="1.2km"
             liked={false}
             onLikeToggle={() => {}}
+            onClick={() => {
+              router.push(`/store/${item.storeId}`);
+            }}
           />
         ))}
       </div>
@@ -56,9 +58,9 @@ export default function SearchResultPage() {
         <p className="py-1 text-title text-gray-900">기획전</p>
         <BannerList
           banners={[
-            { imageUrl: "https://placehold.co/600x400/png" },
-            { imageUrl: "https://placehold.co/600x400/png" },
-            { imageUrl: "https://placehold.co/600x400/png" },
+            { imageUrl: "https://placehold.co/600x400/png", onClick: () => {} },
+            { imageUrl: "https://placehold.co/600x400/png", onClick: () => {} },
+            { imageUrl: "https://placehold.co/600x400/png", onClick: () => {} },
           ]}
         />
       </div>
@@ -68,7 +70,6 @@ export default function SearchResultPage() {
         {restItems.map((item) => (
           <DetailedStoreListItem
             key={item.id}
-            storeId={item.storeId}
             thumbnailUrl={item.thumbnail}
             name={item.name}
             description={item.content}
@@ -76,6 +77,9 @@ export default function SearchResultPage() {
             distance="1.2km"
             liked={false}
             onLikeToggle={() => {}}
+            onClick={() => {
+              router.push(`/store/${item.storeId}`);
+            }}
           />
         ))}
         <div ref={triggerRef} className="h-32" />

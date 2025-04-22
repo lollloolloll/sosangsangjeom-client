@@ -1,6 +1,6 @@
-import DetailedStoreListItem from "@/entities/store/ui/DetailedStoreListItem";
 import type { Meta, StoryObj } from "@storybook/react";
 import { fn } from "@storybook/test";
+import { DetailedStoreListItem } from "@/entities/store";
 
 const meta = {
   title: "Store/DetailedStoreListItem",
@@ -19,7 +19,6 @@ const meta = {
 
 \`\`\`tsx
 <DetailedStoreListItem
-  storeId={101}
   thumbnailUrl="/images/sample.jpg"
   name="테스트 상점"
   description="방학동 감성카페와 꽃집 콜라보"
@@ -28,6 +27,7 @@ const meta = {
   coupon="음료 1+1 쿠폰"
   liked={true}
   onLikeToggle={handleLike}
+  onClick={onClick}
 />
 \`\`\`
         `.trim(),
@@ -42,10 +42,6 @@ const meta = {
     ),
   ],
   argTypes: {
-    storeId: {
-      control: "number",
-      description: "상점 고유 ID (페이지 이동 시 사용)",
-    },
     thumbnailUrl: {
       control: "text",
       description: "대표 이미지 URL",
@@ -78,6 +74,10 @@ const meta = {
       action: "찜 클릭",
       description: "하트 버튼 클릭 핸들러",
     },
+    onClick: {
+      action: "상점 상세페이지 이동",
+      description: "스토어 아이템 클릭 핸들러",
+    },
   },
 } satisfies Meta<typeof DetailedStoreListItem>;
 
@@ -86,7 +86,6 @@ type Story = StoryObj<typeof DetailedStoreListItem>;
 
 export const Default: Story = {
   args: {
-    storeId: 101,
     thumbnailUrl: "https://placehold.co/600x400/png",
     name: "살롱 드 송파: 아트 앤 크래프트 마켓",
     description: "감성 로컬 아트 작품을 만나는 전시 팝업관",
@@ -95,5 +94,6 @@ export const Default: Story = {
     coupon: "선착순 50명 엽서 증정",
     liked: true,
     onLikeToggle: fn(),
+    onClick: fn(),
   },
 };

@@ -32,48 +32,11 @@ export const TypoBox = ({className, name}) =>
 				<ColorBox className={'bg-gray-200'}/>
 				<ColorBox className={'bg-gray-100'}/>
 			</div>
-			<div className={'flex gap-12'}>
-				<ColorBox className={'bg-pink-100'}/>
-				<ColorBox className={'bg-pink-75'}/>
-				<ColorBox className={'bg-pink-50'}/>
-				<ColorBox className={'bg-pink-25'}/>
-				<ColorBox className={'bg-pink-10'}/>
-			</div>
-			<div className={'flex gap-12'}>
-				<ColorBox className={'bg-green-100'}/>
-				<ColorBox className={'bg-green-75'}/>
-				<ColorBox className={'bg-green-50'}/>
-				<ColorBox className={'bg-green-25'}/>
-				<ColorBox className={'bg-green-10'}/>
-			</div>
-			<div className={'flex gap-12'}>
-				<ColorBox className={'bg-blue-100'}/>
-				<ColorBox className={'bg-blue-75'}/>
-				<ColorBox className={'bg-blue-50'}/>
-				<ColorBox className={'bg-blue-25'}/>
-				<ColorBox className={'bg-blue-10'}/>
-			</div>
-			<div className={'flex gap-12'}>
-				<ColorBox className={'bg-sky-blue-100'}/>
-				<ColorBox className={'bg-yellow-100'}/>
-				<ColorBox className={'bg-beige-100'}/>
-			</div>
 		</div>
 
     	<h2 className={' text-3xl w-full mt-10 mb-3'}>Typo System</h2>
     	<h3 className={'font-pretendard text-xl my-4'}>Pretendard</h3>
     		<div className={'font-pretendard flex flex-col gap-4'}>
-    			<TypoBox className={'text-title-l'} name={'Title Large'}/>
-    			<TypoBox className={'text-title'} name={'Title'}/>
-    			<TypoBox className={'text-headline'} name={'Headline'}/>
-    			<TypoBox className={'text-body'} name={'Body'}/>
-    			<TypoBox className={'text-callout'} name={'Callout'}/>
-    			<TypoBox className={'text-subheadline'} name={'SubHeadLine'}/>
-    			<TypoBox className={'text-footnote'} name={'Footnote'}/>
-    			<TypoBox className={'text-caption-1'} name={'Caption 1'}/>
-    		</div>
-    	<h3 className={'font-suit text-xl my-4'}>Suit</h3>
-    		<div className={'font-suit flex flex-col gap-4'}>
     			<TypoBox className={'text-title-l'} name={'Title Large'}/>
     			<TypoBox className={'text-title'} name={'Title'}/>
     			<TypoBox className={'text-headline'} name={'Headline'}/>
@@ -92,16 +55,8 @@ export const TypoBox = ({className, name}) =>
     			    font-weight: 300 700;
     			    font-display: swap;
     			}
-
-    			@font-face {
-    			    font-family: "Suit";
-    			    src: url("./fonts/SUIT-Variable.woff2") format('woff2');
-    			    font-weight: 300 700;
-    			    font-display: swap;
-    			}
         :root {
       		--font-pretendard: Pretendard, sans-serif;
-      		--font-suit: Suit, sans-serif;
         }
 
 `}</style>

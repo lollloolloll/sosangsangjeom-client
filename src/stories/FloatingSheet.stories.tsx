@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
-import FloatingSheet from "@/widgets/floatingSheet/ui/FloatingSheet";
 import { fn } from "@storybook/test";
+import FloatingSheet from "@/widgets/floatingSheet/ui/FloatingSheet";
 import DetailedStoreListItem from "@/entities/store/ui/DetailedStoreListItem";
 
 const meta = {
@@ -78,7 +78,6 @@ export const Default: Story = {
           {items.map((item, index) => (
             <DetailedStoreListItem
               key={item.storeId}
-              storeId={item.storeId}
               thumbnailUrl={item.thumbnailUrl}
               name={item.name}
               description={item.description}
@@ -93,6 +92,7 @@ export const Default: Story = {
                   )
                 )
               }
+              onClick={() => {}}
             />
           ))}
         </div>

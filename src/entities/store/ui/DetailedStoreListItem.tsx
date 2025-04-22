@@ -1,9 +1,7 @@
-import { useRouter } from "next/navigation";
 import { Thumbnail, FavoriteButton } from "@/shared";
 
 interface IDetailedStoreListItem {
   thumbnailUrl?: string;
-  storeId: number;
   name: string;
   description: string;
   category: string;
@@ -11,11 +9,11 @@ interface IDetailedStoreListItem {
   coupon?: string;
   liked: boolean;
   onLikeToggle: () => void;
+  onClick: () => void;
 }
 
 export default function DetailedStoreListItem({
   thumbnailUrl,
-  storeId,
   name,
   description,
   category,
@@ -23,15 +21,12 @@ export default function DetailedStoreListItem({
   coupon,
   liked,
   onLikeToggle,
+  onClick,
 }: IDetailedStoreListItem) {
-  const router = useRouter();
-
   return (
     <div
       className="w-full flex items-center gap-4 py-4 border-b border-gray-300 bg-white cursor-pointer"
-      onClick={() => {
-        router.push(`/store/${storeId}`);
-      }}
+      onClick={onClick}
     >
       <Thumbnail src={thumbnailUrl} alt={name} aspectRatio="1/1" />
 

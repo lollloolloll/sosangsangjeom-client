@@ -55,7 +55,6 @@ export default function MapPage() {
         {data.map((item) => (
           <DetailedStoreListItem
             key={item.id}
-            storeId={item.storeId}
             thumbnailUrl={item.thumbnail}
             name={item.name}
             description={item.content}
@@ -63,6 +62,9 @@ export default function MapPage() {
             distance="1.2km"
             liked={false}
             onLikeToggle={() => {}}
+            onClick={() => {
+              router.push(`/store/${item.storeId}`);
+            }}
           />
         ))}
         <div ref={triggerRef} className="h-32" />
