@@ -1,11 +1,11 @@
-import { Avatar, Thumbnail } from "@/shared";
+import { Thumbnail } from "@/shared";
 
-interface IStoreCardProps {
+interface IStoreCardItemProps {
   thumbnail?: string;
   name: string;
   category: string;
   address: string;
-  onClick?: () => void;
+  onClick: React.MouseEventHandler<HTMLButtonElement>;
 }
 
 export default function StoreCard({
@@ -14,23 +14,25 @@ export default function StoreCard({
   category,
   address,
   onClick,
-}: IStoreCardProps) {
+}: IStoreCardItemProps) {
   return (
     <button
-      className="w-full flex items-start gap-3 py-5 px-4 border-b-[0.5px] border-gray-300"
+      className="min-w-40 flex flex-col items-start gap-1 py-2"
       onClick={onClick}
     >
-      {thumbnail ? (
-        <Thumbnail src={thumbnail} alt={`${name}`} width={48} height={48} />
-      ) : (
-        <Avatar type="store" size="md" isSelected={false} />
-      )}
-      <div className="flex flex-col items-start gap-1">
-        <div className="flex flex-row items-center gap-2">
-          <p className="text-body">{name}</p>
-          <p className="text-subheadline text-gray-500">{category}</p>
-        </div>
-        <p className="text-body text-gray-700">{address}</p>
+      <Thumbnail
+        src={thumbnail || undefined}
+        alt={`${name}`}
+        fullWidth
+        aspectRatio="16/9"
+      />
+      <div className="flex flex-col justify-start items-start gap-[0.125rem]">
+        <p className="w-full text-left text-body font-bold text-gray-900">
+          {name}
+        </p>
+        <p className="w-full text-left text-callout text-gray-500">
+          {category} · {address}
+        </p>
       </div>
     </button>
   );
