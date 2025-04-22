@@ -9,7 +9,7 @@ const meta: Meta<typeof Avatar> = {
     docs: {
       description: {
         component: `
-**Avatar 컴포넌트**는 유저 또는 상점(Shop)을 구분하는 대표 아이콘 컴포넌트입니다.
+**Avatar 컴포넌트**는 유저 또는 상점(Store)을 구분하는 대표 아이콘 컴포넌트입니다.
 
 - \`type\`에 따라 사용자 또는 상점 아이콘을 표시합니다.
 - \`size\`에 따라 sm, md, lg 크기를 설정할 수 있습니다.
@@ -17,7 +17,7 @@ const meta: Meta<typeof Avatar> = {
 
 \`\`\`tsx
 <Avatar type="user" size="md" isSelected />
-<Avatar type="shop" size="lg" />
+<Avatar type="store" size="lg" />
 \`\`\`
         `.trim(),
       },
@@ -27,8 +27,8 @@ const meta: Meta<typeof Avatar> = {
   argTypes: {
     type: {
       control: { type: "radio" },
-      options: ["shop", "user"],
-      description: "아바타 유형 ('shop' 또는 'user')",
+      options: ["store", "user"],
+      description: "아바타 유형 ('store' 또는 'user')",
     },
     size: {
       control: "radio",
@@ -69,25 +69,25 @@ export const UserSmall: Story = {
   },
 };
 
-export const ShopLarge: Story = {
+export const StoreLarge: Story = {
   args: {
-    type: "shop",
+    type: "store",
     size: "lg",
     isSelected: true,
   },
 };
 
-export const ShopMedium: Story = {
+export const StoreMedium: Story = {
   args: {
-    type: "shop",
+    type: "store",
     size: "md",
     isSelected: false,
   },
 };
 
-export const ShopSmall: Story = {
+export const StoreSmall: Story = {
   args: {
-    type: "shop",
+    type: "store",
     size: "sm",
     isSelected: false,
   },

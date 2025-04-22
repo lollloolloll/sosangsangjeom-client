@@ -1,38 +1,43 @@
 "use client";
 
+import {
+  StepAgreement,
+  StepUserType,
+  StepOwnerInfo,
+  StepStoreInfo,
+} from "@/views/signup";
+import Header from "@/widgets/header/ui/Header";
 import { useSignupStore } from "@/entities/auth";
-import { StepAgreement, StepUserType, StepBusiness, StepConsumer } from "@/views/signup";
-import Back from "@icons/20/back.svg"
 
 export default function SignupPage() {
-  const { step, businessStep, consumerStep,  prevStep, setBusinessStep, setConsumerStep } = useSignupStore();
+  const step = useSignupStore((state) => state.step);
+  const ownerInfoStep = useSignupStore((state) => state.ownerInfoStep);
+  const storeInfoStep = useSignupStore((state) => state.storeInfoStep);
+  const prevStep = useSignupStore((state) => state.prevStep);
+  const setOwnerInfoStep = useSignupStore((state) => state.setOwnerInfoStep);
+  const setStoreInfoStep = useSignupStore((state) => state.setStoreInfoStep);
 
   const handleBack = () => {
-    if (step === "business" && businessStep > 0) {
-      setBusinessStep(businessStep - 1);
-    } 
-    else if (step === "consumer" && consumerStep > 0) {
-      setConsumerStep(consumerStep - 1);
-    } 
-    else {
+    if (step === "ownerInfo" && ownerInfoStep > 0) {
+      setOwnerInfoStep(ownerInfoStep - 1);
+    } else if (step === "storeInfo" && storeInfoStep > 0) {
+      setStoreInfoStep(storeInfoStep - 1);
+    } else {
       prevStep();
     }
   };
 
+  const headerDisabled = step === "storeInfo" && storeInfoStep === 1;
+
   return (
-    <div className="h-screen overflow-hidden flex flex-col">
-      {/* Header 컴포넌트로 교체 예정 */}
-      <div className="flex items-center w-full min-h-[3.25rem]">
-        <button type="button" onClick={handleBack}>
-          <Back/>
-        </button>
-      </div>
-      
-      <form onSubmit={(e) => e.preventDefault()}>
+    <div className="h-screen overflow-hidden flex flex-col px-2">
+      {!headerDisabled && <Header variant="back" onBackClick={handleBack} />}
+
+      <form className="px-2" onSubmit={(e) => e.preventDefault()}>
         {step === "agreement" && <StepAgreement />}
         {step === "userType" && <StepUserType />}
-        {step === "business" && <StepBusiness />}
-        {step === "consumer" && <StepConsumer />}
+        {step === "ownerInfo" && <StepOwnerInfo />}
+        {step === "storeInfo" && <StepStoreInfo />}
       </form>
     </div>
   );
