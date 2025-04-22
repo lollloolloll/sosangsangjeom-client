@@ -1,14 +1,13 @@
-import { useRouter } from "next/router";
+"use client";
+
+import { useRouter } from "next/navigation";
 
 export interface IBannerItemProps {
   imageUrl?: string;
   link?: string;
 }
 
-export default function BannerItem({
-  imageUrl,
-  link,
-}: IBannerItemProps) {
+export default function BannerItem({ imageUrl, link }: IBannerItemProps) {
   const router = useRouter();
 
   const backgroundStyle = imageUrl
@@ -19,9 +18,9 @@ export default function BannerItem({
       }
     : {};
 
-    const handleClick = () => {
-      if (link) router.push(link);
-    };
+  const handleClick = () => {
+    if (link) router.push(link);
+  };
 
   return (
     <div

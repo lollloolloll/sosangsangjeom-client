@@ -10,6 +10,7 @@ interface IButtonProps {
   className?: string;
   isDisabled?: boolean;
   size?: "sm" | "md" | "lg"; // primary, secondary variant에서만 사용
+  isRounded?: boolean; // primary, secondary variant에서만 사용
   icon?: React.ElementType; // icon variant에서만 사용
   iconPosition?: "left" | "right"; // icon variant에서만 사용
   isSelected?: boolean; // icon variant에서만 사용
@@ -20,12 +21,22 @@ const buttonStyles = cva("flex items-center whitespace-nowrap", {
   variants: {
     variant: {
       primary:
-        "w-full justify-center rounded-full font-bold bg-Chateau-Green-400 text-gray-100 hover:bg-Chateau-Green-500",
+        "w-full justify-center rounded-lg font-bold bg-Chateau-Green-400 text-gray-100 hover:bg-Chateau-Green-500",
       secondary:
-        "w-full justify-center bg-gray-100 rounded-full border border-gray-500 text-gray-700 hover:bg-gray-200",
+        "w-full justify-center bg-gray-100 rounded-lg border border-Chateau-Green-400 text-Chateau-Green-400 hover:bg-gray-200",
       icon: "h-12 justify-center gap-2 px-3 py-2 rounded-lg text-button-m bg-gray-300 text-gray-900",
       check:
         "w-full h-12  gap-3 px-3 py-2 rounded-lg text-button-m bg-gray-100 text-gray-900",
+    },
+    size: {
+      sm: "text-button-s h-[2.125rem] px-4 py-2",
+      md: "text-button-m h-[2.6875rem] px-6 py-3",
+      lg: "text-button-l h-[3.375rem] px-8 py-4",
+    },
+
+    isRounded: {
+      true: "",
+      false: "",
     },
     isDisabled: {
       true: "",
@@ -35,24 +46,23 @@ const buttonStyles = cva("flex items-center whitespace-nowrap", {
       true: "",
       false: "",
     },
-
-    size: {
-      sm: "text-button-s h-[2.125rem] px-4 py-2",
-      md: "text-button-m h-[2.6875rem] px-6 py-3",
-      lg: "text-button-l h-[3.375rem] px-8 py-4",
-    },
   },
 
   compoundVariants: [
     {
       variant: "primary",
       isDisabled: true,
-      className: "!bg-gray-300 !text-gray-600",
+      className: "!bg-gray-300 !text-gray-500",
+    },
+    {
+      variant: "primary",
+      isRounded: true,
+      className: "!rounded-full",
     },
     {
       variant: "secondary",
-      isDisabled: true,
-      className: "!border-gray-400 !text-gray-500",
+      isRounded: true,
+      className: "!rounded-full",
     },
     {
       variant: "icon",
@@ -79,6 +89,7 @@ export default function Button({
   className,
   isDisabled = false,
   size,
+  isRounded = false,
   icon: Icon,
   iconPosition,
   isSelected = false,
@@ -90,6 +101,7 @@ export default function Button({
         buttonStyles({
           variant,
           size,
+          isRounded,
           isDisabled,
           isSelected,
         }),

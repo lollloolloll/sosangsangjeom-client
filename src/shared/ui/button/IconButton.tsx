@@ -1,21 +1,32 @@
 import Badge from "../Badge";
 
-
 interface IIconButtonProps {
   icon: React.ElementType;
   onClick?: React.MouseEventHandler<HTMLButtonElement> | (() => void);
+  iconColor?: string;
   isSelected?: boolean;
   badgeType?: "dot" | "number";
   badgeCount?: number;
 }
 
-export default function IconButton({ icon: Icon, onClick, isSelected, badgeType, badgeCount }: IIconButtonProps) {
-  const badgePosition = badgeType === "dot"
-  ? "top-1 right-1"
-  : ( (badgeCount ?? 0) < 100 ? "top-0 right-0" : "top-0 -right-2" );
+export default function IconButton({
+  icon: Icon,
+  onClick,
+  iconColor,
+  isSelected,
+  badgeType,
+  badgeCount,
+}: IIconButtonProps) {
+  const badgePosition =
+    badgeType === "dot"
+      ? "top-1 right-1"
+      : (badgeCount ?? 0) < 100
+      ? "top-0 right-0"
+      : "top-0 -right-2";
 
-
-  const iconStyles = isSelected
+  const iconStyles = iconColor
+    ? iconColor
+    : isSelected
     ? "text-gray-800"
     : "text-gray-400";
 
@@ -26,7 +37,7 @@ export default function IconButton({ icon: Icon, onClick, isSelected, badgeType,
     >
       <Icon className={iconStyles} />
       {badgeType && (
-        <Badge type={badgeType} count={badgeCount} position={badgePosition}/>
+        <Badge type={badgeType} count={badgeCount} position={badgePosition} />
       )}
     </button>
   );
