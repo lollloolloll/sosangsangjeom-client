@@ -40,7 +40,7 @@ export default function ChipList<T extends string>({
   );
 
   return (
-    <div className="w-full flex items-center gap-2 px-4">
+    <div className="w-full flex items-center gap-2 overflow-y-scroll scrollbar-hidden">
       {/* 드롭다운이 있는 경우 */}
       {dropdown && (
         <div className="flex flex-col">
@@ -63,7 +63,7 @@ export default function ChipList<T extends string>({
         </div>
       )}
       {/* 일반 Chip 리스트 */}
-      <div className="flex items-center gap-2">
+      <div className="w-full flex items-center gap-2">
         {chipList.map((chip) => (
           <Chip
             key={chip}
