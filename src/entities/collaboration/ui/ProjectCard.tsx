@@ -1,7 +1,7 @@
 import Thumbnail from "@/shared/ui/Thumbnail";
 import Tag from "@/shared/ui/Tag";
 import FavoriteButton from "@/shared/ui/button/FavoriteButton";
-
+import  Button  from "@/shared/ui/button/Button";
 interface ProjectCardProps {
   store_thumbnailUrl?: string;
   participant_thumbnailUrl?: string;
@@ -42,7 +42,7 @@ export default function ProjectCard({
       {/* 컨텐츠 영역 */}
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between">
-          <h3 className="text-xl font-medium text-gray-900">{storename}</h3>
+          <h3 className="text-xl font-medium text-gray-900 font-bold">{storename}</h3>
           <FavoriteButton isSelected={liked} onToggle={onLikeToggle} />
         </div>
         <p className="text-base text-gray-900">{title}</p>
@@ -53,9 +53,17 @@ export default function ProjectCard({
       </div>
 
       {/* 신청하기 버튼 */}
-      <button className="w-full py-4 text-lg font-medium text-center bg-green-50 text-white rounded-lg">
+     
+      <Button
+        variant="primary" // 기본 버튼 스타일을 primary로 설정
+        size="lg" // lg 크기로 설정
+        onClick={() => { /* 버튼 클릭 시 동작 */ }}
+        className="w-full py-4 text-lg font-medium text-center bg-green-50 text-white rounded-lg"
+      >
         신청하기
-      </button>
+      </Button>
+
+      
     </div>
   );
 }
