@@ -53,7 +53,7 @@ export default function ProjectCard({
       </div>
 
       {/* 신청하기 버튼 */}
-      <button className="w-full py-4 text-lg font-medium text-center">
+      <button className="w-full py-4 text-lg font-medium text-center bg-green-50 text-white rounded-lg">
         신청하기
       </button>
     </div>
