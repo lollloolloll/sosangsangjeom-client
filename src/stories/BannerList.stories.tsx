@@ -18,9 +18,9 @@ const meta: Meta<typeof BannerList> = {
 \`\`\`tsx
 <BannerList
   banners={[
-    { imageUrl: "https://images.unsplash.com/photo-1" },
-    { imageUrl: "https://images.unsplash.com/photo-2" },
-    { imageUrl: "https://images.unsplash.com/photo-3" },
+    { imageUrl: "https://images.unsplash.com/photo-1", onClick: () => {} },
+    { imageUrl: "https://images.unsplash.com/photo-2", onClick: () => {} },
+    { imageUrl: "https://images.unsplash.com/photo-3", onClick: () => {} },
   ]}
 />
 \`\`\`
@@ -31,7 +31,7 @@ const meta: Meta<typeof BannerList> = {
   argTypes: {
     banners: {
       control: "object",
-      description: "배너 이미지 URL 배열",
+      description: "배너 이미지 URL 배열과 클릭 시 이동할 url주소",
     },
   },
 };
@@ -43,13 +43,19 @@ export const Default: Story = {
   args: {
     banners: [
       {
-        imageUrl: "https://images.unsplash.com/photo-1509042239860-f550ce710b93",
+        imageUrl:
+          "https://images.unsplash.com/photo-1509042239860-f550ce710b93",
+        onClick: () => {},
       },
       {
-        imageUrl: "https://images.unsplash.com/photo-1542038784456-1ea8e935640e",
+        imageUrl:
+          "https://images.unsplash.com/photo-1542038784456-1ea8e935640e",
+        onClick: () => {},
       },
       {
-        imageUrl: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe",
+        imageUrl:
+          "https://images.unsplash.com/photo-1506784983877-45594efa4cbe",
+        onClick: () => {},
       },
     ],
   },

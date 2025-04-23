@@ -1,33 +1,17 @@
-import { getStoresMock } from "@/mocks/storeMock";
-import { UserInitialRequest, putUserInitialMock } from "@/mocks/userMock";
-// import axios from "axios";
+import axios from "axios";
+import { PutInitialUserRequest } from "../types";
+import { mockPutInitialUser } from "@/mocks/userMock";
+import { BasicResponse } from "@/shared";
 
-// 회원 생성
-export const createUser = async (user: UserInitialRequest) => {
-  // const res = await axios.put("/users/initial", user);
-  // return res.data.message;
-  const res = await putUserInitialMock(user);
-  return res.message;
-};
+/**
+ * (소셜 게스트 전용)초기 정보 업데이트
+ * PUT: /users/initial
+ */
+export const putInitialUser = async (
+  payload: PutInitialUserRequest
+): Promise<BasicResponse> => {
+  // const response = await axios.put<BasicResponse>("/users/initial", payload);
+  // return response.data;
 
-// 상점 조회
-export const getStore = async (
-  storeName: string,
-  page: number,
-  take: number
-) => {
-  // const res = await axios.get("/stores", {
-  //   params: {
-  //     name: storeName,
-  //     page,
-  //     take,
-  //   },
-  // });
-  // return res.data;
-  const res = await getStoresMock({
-    name: storeName,
-    page,
-    take,
-  });
-  return res.data;
+  return mockPutInitialUser(payload);
 };

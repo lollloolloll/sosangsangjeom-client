@@ -1,3 +1,4 @@
+"use client";
 import { useEffect, useRef, useState } from "react";
 import { BannerItem, Pagination } from "@/shared";
 import { IBannerItemProps } from "@/shared/ui/BannerItem";
@@ -60,7 +61,7 @@ export default function BannerList({ banners }: IBannerListProps) {
       <div
         ref={containerRef}
         onScroll={handleScroll}
-        className="flex overflow-x-auto px-4 gap-[0.63rem] scroll-snap-x snap-mandatory no-scrollbar"
+        className="flex overflow-x-auto px-4 gap-[0.63rem] scroll-snap-x snap-mandatory no-scrollbar scrollbar-hidden"
       >
         {banners.map((banner, idx) => (
           <div key={idx} className="shrink-0" style={{ width: "100%" }}>
