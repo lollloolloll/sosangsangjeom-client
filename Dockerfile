@@ -22,8 +22,8 @@ FROM base AS builder
 WORKDIR /app
 
 # 변수 선언(--build-arg BUILD_STAGE=xxx)
-ARG BUILD_STAGE=
-RUN echo BUILD_STAGE is $BUILD_STAGE
+ARG BUILD_STAGE=prod
+# RUN echo BUILD_STAGE is $BUILD_STAGE
 
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
