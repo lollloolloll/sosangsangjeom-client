@@ -18,12 +18,20 @@ const meta = {
 
 \`\`\`tsx
 <ProjectCard
-  store_thumbnailUrl="/images/store.jpg"
-  participant_thumbnailUrl="/images/partner.jpg"
+  store_thumbnailUrls={[
+    "/images/store1.jpg",
+    "/images/store2.jpg"
+  ]}
+  participant_thumbnailUrls={[
+    "/images/partner1.jpg",
+    "/images/partner2.jpg",
+    "/images/partner3.jpg",
+  ]}
+  tag={["인기", "할인"]}
   storename="감성카페"
   title="방학동 감성카페 × 꽃집 콜라보"
-  description="커피 주문 시 드라이플라워 무료 제공"
-  category="카페"
+  description="커피 주문 시 드라이플라워 무료 제공! 특별한 날을 만들어보세요."
+  category={["카페", "꽃집", "이벤트"]}
   liked={true}
   participant={12}
   onLikeToggle={handleLike}
@@ -41,14 +49,28 @@ const meta = {
     ),
   ],
   argTypes: {
+    // --- 배열 타입 Props ---
     store_thumbnailUrls: {
-      control: "text",
-      description: "상점 썸네일 이미지 URL",
+      control: "object", // 배열/객체 편집에 용이한 컨트롤
+      description: "상점 썸네일 이미지 URL 배열",
+      defaultValue: [], // 기본값 명시
     },
     participant_thumbnailUrls: {
-      control: "text",
-      description: "참여 상점 썸네일 이미지 URL",
+      control: "object",
+      description: "참여 상점 썸네일 이미지 URL 배열",
+      defaultValue: [],
     },
+    tag: {
+      control: "object",
+      description: "표시할 태그 문자열 배열",
+      defaultValue: [],
+    },
+    category: {
+      control: "object",
+      description: "협업 카테고리 문자열 배열",
+      defaultValue: [],
+    },
+    // --- 단일 값 Props ---
     storename: {
       control: "text",
       description: "상점 이름",
@@ -61,20 +83,16 @@ const meta = {
       control: "text",
       description: "협업 상세 설명",
     },
-    category: {
-      control: "text",
-      description: "협업 카테고리",
-    },
     liked: {
       control: "boolean",
       description: "찜 상태 여부 (true일 때 강조 표시)",
     },
     participant: {
-      control: { type: "number" },
+      control: { type: "number", min: 0 }, // 최소값 설정
       description: "참여한 소상공인 수",
     },
     onLikeToggle: {
-      action: "clicked",
+      action: "clicked", // 'clicked' 대신 'toggled'가 의미상 더 적합할 수 있음
       description: "찜 버튼 클릭 시 호출되는 핸들러 함수",
     },
   },
@@ -84,12 +102,13 @@ export default meta;
 
 export const Default: StoryObj<typeof ProjectCard> = {
   args: {
-    store_thumbnailUrls: [""],
-    participant_thumbnailUrls: [""],
+    store_thumbnailUrls: ["","",""],
+    participant_thumbnailUrls: ["","",""],
+    tag:["모집중","공동할인","테스트트"],
     storename: "감성카페",
     title: "방학동 감성카페 × 꽃집 콜라보",
     description: "커피 주문 시 드라이플라워 무료 제공",
-    category: "카페",
+    category: ["카페","꽃집","이벤트트"],
     liked: true,
     participant: 12,
     onLikeToggle: fn(),
