@@ -15,7 +15,7 @@ WORKDIR /app
 COPY package*.json ./
 
 RUN npm config set registry https://registry.npmjs.org/
-RUN npm ci --platform=linuxmusl --arch=x64
+RUN npm ci --platform=linuxmusl --arch=x64 --legacy-peer-deps
 
 # Rebuild the source code only when needed
 FROM base AS builder
