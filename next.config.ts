@@ -1,10 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  output: 'standalone',
   images: {
     domains: ["placehold.co"],
   },
-
   eslint: {
     // 임시: 빌드 중 lint 오류를 무시하도록 설정
     ignoreDuringBuilds: true,
