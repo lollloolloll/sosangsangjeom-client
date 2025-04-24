@@ -1,0 +1,121 @@
+import clsx from "clsx";
+import { cva } from "class-variance-authority";
+import Checkbox from "../Checkbox";
+
+interface IButtonProps {
+  children: string;
+  variant: "primary" | "secondary" | "icon" | "check";
+  onClick: React.MouseEventHandler<HTMLButtonElement>;
+
+  className?: string;
+  isDisabled?: boolean;
+  size?: "sm" | "md" | "lg"; // primary, secondary variant에서만 사용
+  isRounded?: boolean; // primary, secondary variant에서만 사용
+  icon?: React.ElementType; // icon variant에서만 사용
+  iconPosition?: "left" | "right"; // icon variant에서만 사용
+  isSelected?: boolean; // icon variant에서만 사용
+  isChecked?: boolean; // check variant에서만 사용
+}
+
+const buttonStyles = cva("flex items-center whitespace-nowrap", {
+  variants: {
+    variant: {
+      primary:
+        "w-full justify-center rounded-lg font-bold bg-Chateau-Green-400 text-gray-100 hover:bg-Chateau-Green-500",
+      secondary:
+        "w-full justify-center bg-gray-100 rounded-lg border border-Chateau-Green-400 text-Chateau-Green-400 hover:bg-gray-200",
+      icon: "h-12 justify-center gap-2 px-3 py-2 rounded-lg text-button-m bg-gray-300 text-gray-900",
+      check:
+        "w-full h-12  gap-3 px-3 py-2 rounded-lg text-button-m bg-gray-100 text-gray-900",
+    },
+    size: {
+      sm: "text-button-s h-[2.125rem] px-4 py-2",
+      md: "text-button-m h-[2.6875rem] px-6 py-3",
+      lg: "text-button-l h-[3.375rem] px-8 py-4",
+    },
+
+    isRounded: {
+      true: "",
+      false: "",
+    },
+    isDisabled: {
+      true: "",
+      false: "",
+    },
+    isSelected: {
+      true: "",
+      false: "",
+    },
+  },
+
+  compoundVariants: [
+    {
+      variant: "primary",
+      isDisabled: true,
+      className: "!bg-gray-300 !text-gray-500",
+    },
+    {
+      variant: "primary",
+      isRounded: true,
+      className: "!rounded-full",
+    },
+    {
+      variant: "secondary",
+      isRounded: true,
+      className: "!rounded-full",
+    },
+    {
+      variant: "icon",
+      isDisabled: true,
+      className: "!bg-gray-200 !text-gray-500",
+    },
+    {
+      variant: "icon",
+      isSelected: true,
+      className: "!bg-green-10 !text-Chateau-Green-400",
+    },
+    {
+      variant: "check",
+      isDisabled: true,
+      className: "!bg-gray-200 !text-gray-500",
+    },
+  ],
+});
+
+export default function Button({
+  children,
+  variant,
+  onClick,
+  className,
+  isDisabled = false,
+  size,
+  isRounded = false,
+  icon: Icon,
+  iconPosition,
+  isSelected = false,
+  isChecked = false,
+}: IButtonProps) {
+  return (
+    <button
+      className={clsx(
+        buttonStyles({
+          variant,
+          size,
+          isRounded,
+          isDisabled,
+          isSelected,
+        }),
+        className
+      )}
+      onClick={onClick}
+      disabled={isDisabled}
+    >
+      {variant === "check" && (
+        <Checkbox isChecked={isChecked} isDisabled={isDisabled} />
+      )}
+      {variant === "icon" && iconPosition === "left" && Icon && <Icon />}
+      {children}
+      {variant === "icon" && iconPosition === "right" && Icon && <Icon />}
+    </button>
+  );
+}

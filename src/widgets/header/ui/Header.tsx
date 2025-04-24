@@ -1,0 +1,165 @@
+import SearchIcon from "@icons/24/search.svg";
+import ChatIcon from "@icons/24/chat.svg";
+import MenuIcon from "@icons/24/menu.svg";
+import BackIcon from "@icons/24/back.svg";
+import ShareIcon from "@icons/24/share.svg";
+import HeartIcon from "@icons/24/heart.svg";
+import { IconButton, Chip, SearchInput } from "@/shared";
+
+interface BaseHeaderProps {
+  variant: "default" | "floating" | "back" | "search" | "storeDetail";
+}
+
+interface DefaultHeaderProps extends BaseHeaderProps {
+  variant: "default";
+  title: string;
+  className?: string;
+  onSearchClick: () => void;
+  onChatClick: () => void;
+  onMenuClick: () => void;
+}
+
+interface FloatingHeaderProps extends BaseHeaderProps {
+  variant: "floating";
+  location: string;
+  className?: string;
+  onSortClick: React.MouseEventHandler<HTMLButtonElement>;
+}
+
+interface BackHeaderProps extends BaseHeaderProps {
+  variant: "back";
+  className?: string;
+  onBackClick: () => void;
+}
+
+interface SearchHeaderProps extends BaseHeaderProps {
+  variant: "search";
+  searchValue: string;
+  placeholder?: string;
+  isGray?: boolean;
+  className?: string;
+  onChangeSearch: (value: string) => void;
+  onCloseClick: () => void;
+  onKeyDown?: React.KeyboardEventHandler<HTMLInputElement>;
+}
+
+interface StoreDetailHeaderProps extends BaseHeaderProps {
+  variant: "storeDetail";
+  className?: string;
+  storeName?: string;
+  onBackClick: () => void;
+  onHeartClick: () => void;
+  onShareClick: () => void;
+}
+
+type IHeaderProps =
+  | DefaultHeaderProps
+  | FloatingHeaderProps
+  | BackHeaderProps
+  | SearchHeaderProps
+  | StoreDetailHeaderProps;
+
+export default function Header(props: IHeaderProps) {
+  switch (props.variant) {
+    case "default":
+      return (
+        <div
+          className={`w-full min-h-14 flex justify-between items-center ${props.className}`}
+        >
+          <p className="font-nps text-title text-Chateau-Green-400">
+            {props.title}
+          </p>
+          <div className="flex items-center">
+            <IconButton icon={SearchIcon} onClick={props.onSearchClick} />
+            <IconButton icon={ChatIcon} onClick={props.onChatClick} />
+            <IconButton icon={MenuIcon} onClick={props.onMenuClick} />
+          </div>
+        </div>
+      );
+
+    case "floating":
+      return (
+        <div
+          className={`w-full min-h-14 flex justify-between items-center ${props.className}`}
+        >
+          <p className="font-nps text-title text-Chateau-Green-400">
+            {props.location}
+          </p>
+          <Chip onClick={props.onSortClick} dropdown isSelected>
+            추천순
+          </Chip>
+        </div>
+      );
+
+    case "back":
+      return (
+        <div className={`w-full min-h-14 flex items-center ${props.className}`}>
+          <IconButton icon={BackIcon} onClick={props.onBackClick} />
+        </div>
+      );
+
+    case "search":
+      return (
+        <div
+          className={`w-full min-h-14 flex justify-between items-center py-2 ${props.className}`}
+        >
+          <SearchInput
+            value={props.searchValue}
+            onChange={(value: string) => props.onChangeSearch(value)}
+            placeholder={props.placeholder || "검색"}
+            isGray={props.isGray}
+            onKeyDown={props.onKeyDown}
+          />
+          <button
+            className="min-w-[48px] min-h-[48px] px-3 py-2 text-body text-gray-700 whitespace-nowrap"
+            onClick={props.onCloseClick}
+          >
+            닫기
+          </button>
+        </div>
+      );
+
+    case "storeDetail":
+      return (
+        <div
+          className={`grid grid-cols-3 items-center w-full min-h-14 ${props.className}`}
+          style={
+            !props.storeName
+              ? {
+                  background:
+                    "linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.00) 100%)",
+                }
+              : undefined
+          }
+        >
+          <div className="flex justify-start">
+            <IconButton
+              icon={BackIcon}
+              onClick={props.onBackClick}
+              iconColor={props.storeName ? "text-gray-500" : "text-gray-100"}
+            />
+          </div>
+
+          <p className="text-center text-headline text-gray-700 ">
+            {props.storeName}
+          </p>
+
+          <div className="flex justify-end gap-2">
+            <IconButton
+              icon={HeartIcon}
+              onClick={props.onHeartClick}
+              iconColor={props.storeName ? "text-gray-500" : "text-gray-100"}
+            />
+            <IconButton
+              icon={ShareIcon}
+              onClick={props.onShareClick}
+              iconColor={props.storeName ? "text-gray-500" : "text-gray-100"}
+            />
+          </div>
+        </div>
+      );
+
+    default:
+      return null;
+  }
+}
