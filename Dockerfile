@@ -44,7 +44,6 @@ RUN echo BUILD_STAGE is prod
 RUN addgroup --system --gid 1001 nodejs
 RUN adduser --system --uid 1001 nextjs
 
-COPY --from=builder --chown=nextjs:nodejs /app/env/.env ./.env
 COPY --from=builder --chown=nextjs:nodejs /app/env/.env.production ./.env.production
 COPY --from=builder --chown=nextjs:nodejs /app/public ./public
 
