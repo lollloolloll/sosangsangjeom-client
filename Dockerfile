@@ -57,8 +57,8 @@ RUN chown nextjs:nodejs .next
 # https://nextjs.org/docs/advanced-features/output-file-tracing
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
-COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone/.next ./.next
-COPY --from=builder --chown=nextjs:nodejs /app/./node_modules/@img ./node_modules/@img
+# COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone/.next ./.next
+# COPY --from=builder --chown=nextjs:nodejs /app/./node_modules/@img ./node_modules/@img
 
 USER nextjs
 
