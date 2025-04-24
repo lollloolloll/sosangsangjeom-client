@@ -2,6 +2,14 @@ import Thumbnail from "@/shared/ui/Thumbnail";
 import Tag from "@/shared/ui/Tag";
 import FavoriteButton from "@/shared/ui/button/FavoriteButton";
 import  Button  from "@/shared/ui/button/Button";
+
+type TagColor="gray"|"green"|"red";
+
+const tagColorMap:{[key:string]:TagColor}={
+  "모집중":"green",
+  "공동할인":"red",
+  "신규":"green",
+};
 interface IProjectCardProps {
   store_thumbnailUrls?: string[];
   participant_thumbnailUrls?: string[];
@@ -46,15 +54,20 @@ export default function ProjectCard({
 
       {/* 태그 영역 */}
       <div className="flex gap-1 flex-wrap">
-        {tag.map((tagName,index)=>(
-          <Tag 
-          key={index}
-          variant="default"
-          color="green" 
-          >{tagName}</Tag>
-        
-        ))}
+        {tag.map((tagName, index) => {
+          // 매핑 객체에서 색상 조회, 없으면 기본값 'gray' 사용
+          const color = tagColorMap[tagName] || "gray";
 
+          return (
+            <Tag
+              key={index} // 태그 이름 포함하여 좀 더 고유하게 (선택적)
+              variant="default" // variant도 동적으로 바꿀 수 있음
+              color={color} // 동적으로 색상 설정
+            >
+              {tagName}
+            </Tag>
+          );
+        })}
       </div>
 
       {/* 컨텐츠 영역 */}
