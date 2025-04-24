@@ -41,11 +41,11 @@ const meta = {
     ),
   ],
   argTypes: {
-    store_thumbnailUrl: {
+    store_thumbnailUrls: {
       control: "text",
       description: "상점 썸네일 이미지 URL",
     },
-    participant_thumbnailUrl: {
+    participant_thumbnailUrls: {
       control: "text",
       description: "참여 상점 썸네일 이미지 URL",
     },
@@ -84,8 +84,8 @@ export default meta;
 
 export const Default: StoryObj<typeof ProjectCard> = {
   args: {
-    store_thumbnailUrl: "",
-    participant_thumbnailUrl: "",
+    store_thumbnailUrls: [""],
+    participant_thumbnailUrls: [""],
     storename: "감성카페",
     title: "방학동 감성카페 × 꽃집 콜라보",
     description: "커피 주문 시 드라이플라워 무료 제공",
