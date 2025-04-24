@@ -2,6 +2,7 @@ import Thumbnail from "@/shared/ui/Thumbnail";
 import Tag from "@/shared/ui/Tag";
 import FavoriteButton from "@/shared/ui/button/FavoriteButton";
 import  Button  from "@/shared/ui/button/Button";
+import Image from "next/image";
 
 type TagColor="gray"|"green"|"red";
 
@@ -90,7 +91,7 @@ export default function ProjectCard({
             <div className="flex -space-x-2 mr-1">
               {participant_thumbnailUrls.slice(0, 3).map((url, index) => (
                 // --- Tailwind CSS를 직접 사용하여 img 태그 스타일링 ---
-                <img
+                <Image
                   key={`participant-thumb-${index}`}
                   src={url}
                   alt={`참여자 ${index + 1}`}
