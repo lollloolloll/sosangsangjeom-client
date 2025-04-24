@@ -6,6 +6,7 @@
     "dev": "next dev",
     "dev-prod": "next dev --prod",
     "build": "next build",
+    "build:prod": "cross-env STAGING_ENV=prod next build",
     "start": "next start",
     "lint": "next lint",
     "storybook": "storybook dev -p 6006",
