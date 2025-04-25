@@ -1,7 +1,6 @@
 "use client";
 
 import { AnimatePresence } from "framer-motion";
-import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import LocationIcon from "@icons/20/location.svg";
 import Header from "@/widgets/header/ui/Header";
@@ -29,8 +28,6 @@ import {
 } from "@/shared";
 
 export default function StepStoreInfo() {
-  const router = useRouter();
-
   const [searchValue, setSearchValue] = useState(""); // 상점 검색어
   const [showLastChecked, setShowLastChecked] = useState(false); // 마지막 확인 바텀시트 표시 여부
 

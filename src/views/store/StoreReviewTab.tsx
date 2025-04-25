@@ -1,12 +1,12 @@
 "use client";
 
 import Star from "@icons/review_star.svg";
-import { StoreCard, StoreItem } from "@/entities/store";
+import { StoreCard, GetStoreData } from "@/entities/store";
 import { ReviewCard, ReviewKeywordBar } from "@/entities/review";
 import { Chip } from "@/shared";
 
 type StoreReviewTabProps = {
-  store: StoreItem | null;
+  store: GetStoreData | null;
 };
 
 const keywords = [
