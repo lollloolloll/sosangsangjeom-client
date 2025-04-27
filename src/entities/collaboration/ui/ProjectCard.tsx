@@ -80,7 +80,7 @@ export default function ProjectCard({
         </div>
         <p className="text-sm text-gray-600">{description}</p>
       {/* 카테고리 영역 - category */}
-        <div className="flex gap-1 flex-wrap text-sm text-gray-600">
+        <div className="flex gap-1 flex-wrap text-sm text-gray-800">
         {category.map((catName,index)=>(
           <span key={index}>{catName}{index<category.length-1?'·':''} </span>
         ))}
