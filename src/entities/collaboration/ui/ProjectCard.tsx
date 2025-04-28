@@ -101,7 +101,7 @@ export default function ProjectCard({
         variant="primary" // 기본 버튼 스타일을 primary로 설정
         size="lg" // lg 크기로 설정
         onClick={() => { /* 버튼 클릭 시 동작 */ }}
-        className="w-full py-4 text-lg font-medium text-center bg-green-50 text-white rounded-lg"
+         className="mt-4"
       >
         신청하기
       </Button>
