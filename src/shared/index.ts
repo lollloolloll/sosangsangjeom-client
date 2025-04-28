@@ -1,4 +1,4 @@
-export * from "./api/UploadApi";
+export * from "./api/uploadApi";
 
 export * from "./lib/daumPostcode/useDaumPostcode";
 export * from "./lib/daumPostcode/openDaumPostcode";
