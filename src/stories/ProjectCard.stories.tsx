@@ -7,7 +7,7 @@ const meta = {
   component: ProjectCard,
   tags: ["autodocs"],
   parameters: {
-    layout: "centered",
+    layout: "fullscreen",
     docs: {
       description: {
         component: `
@@ -43,7 +43,7 @@ const meta = {
   },
   decorators: [
     (Story) => (
-      <div className="px-4 bg-white">
+      <div className="px-4 bg-white max-w-md mx-auto">
         <Story />
       </div>
     ),

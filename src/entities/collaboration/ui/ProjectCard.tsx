@@ -39,15 +39,16 @@ export default function ProjectCard({
   return (
     <div className="w-full flex flex-col gap-5 p-4 pb-6">
       {/* 썸네일 이미지 영역 */}
-      <div className="flex gap-2 overflow-x-auto scrollbar-hide">
+      <div className="flex h-[160px] items-start gap-2 overflow-x-auto scrollbar-hide w-full min-w-0">
        {store_thumbnailUrls.map((url, index)=>(
-        <Thumbnail
-        key={index}
-        src={url}
-        alt={storename}
-        width={160}
-        height={160}
-        />
+          <div key={`${url}-${index}`} className="flex-shrink-0">
+          <Thumbnail
+            src={url}
+            alt={storename || `Store Thumbnail ${index + 1}`}
+            width={160}
+            height={160}
+          />
+        </div>
        ))
       }
        
