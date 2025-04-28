@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import ProjectCard from "@/entities/collaboration/ui/ProjectCard";
+import ProjectCard from "@/entities/collaboration/ui/CollaborationCard";
 import { fn } from "@storybook/test";
 
 const meta = {

@@ -1,3 +1,4 @@
+import { ParticipantAvatars } from '@/shared/ui/ParticipantAvatars';
 export * from "./api/uploadApi";
 
 export * from "./lib/daumPostcode/useDaumPostcode";
@@ -32,5 +33,5 @@ export { default as SelectBox } from "./ui/SelectBox";
 export { default as TabList } from "./ui/TabList";
 export { default as Tag } from "./ui/Tag";
 export { default as Thumbnail } from "./ui/Thumbnail";
-
+export { default as ParticipantAvatars} from "./ui/ParticipantAvatars";
 export * from "./types";

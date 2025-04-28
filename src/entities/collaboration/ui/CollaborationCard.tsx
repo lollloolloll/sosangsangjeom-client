@@ -1,8 +1,4 @@
-import Thumbnail from "@/shared/ui/Thumbnail";
-import Tag from "@/shared/ui/Tag";
-import FavoriteButton from "@/shared/ui/button/FavoriteButton";
-import  Button  from "@/shared/ui/button/Button";
-import { ParticipantAvatars } from "@/shared/ui/ParticipantAvatars";
+import {Thumbnail,Tag,FavoriteButton,Button,ParticipantAvatars} from "@/shared";
 
 type TagColor="gray"|"green"|"red";
 
@@ -12,8 +8,8 @@ const tagColorMap:{[key:string]:TagColor}={
   "신규":"green",
 };
 interface IProjectCardProps {
-  store_thumbnailUrls?: string[];
-  participant_thumbnailUrls?: string[];
+  storeThumbnailUrls?: string[];
+  participantThumbnailUrls?: string[];
   tag?:string[];
   category?: string[];
   storename?: string;
@@ -25,8 +21,8 @@ interface IProjectCardProps {
 }
 
 export default function ProjectCard({
-  store_thumbnailUrls=[],
-  participant_thumbnailUrls=[],
+  storeThumbnailUrls=[],
+  participantThumbnailUrls=[],
   tag=[],
   category=[],
   storename,
@@ -39,12 +35,12 @@ export default function ProjectCard({
   return (
     <div className="w-full flex flex-col gap-5 p-4 pb-6">
      {/* 썸네일 이미지 영역 */}
-     <div className="flex h-[160px] items-start gap-2 overflow-x-auto scrollbar-hide w-full min-w-0">
-        {store_thumbnailUrls.map((url, index) => (
+     <div className="flex h-[40] items-start gap-2 overflow-x-auto scrollbar-hide w-full min-w-0">
+        {storeThumbnailUrls.map((url, index) => (
           // 각 썸네일 래퍼: 크기 지정, 둥근 모서리, overflow-hidden 추가
           <div
             key={`${url}-${index}`}
-            className="flex-shrink-0 w-[160px] h-[160px] rounded-md overflow-hidden" // 크기 및 스타일 지정
+            className="flex-shrink-0 w-[40] h-[40] rounded-md overflow-hidden" // 크기 및 스타일 지정
           >
             <Thumbnail
               src={url}
@@ -77,20 +73,20 @@ export default function ProjectCard({
       {/* 컨텐츠 영역 */}
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between">
-        <h2 className="text-2xl font-bold text-gray-900 tracking-tight">{title}</h2>
+        <h2 className="title-1 font-bold text-gray-900 tracking-tight">{title}</h2>
 
           <FavoriteButton isSelected={liked} onToggle={onLikeToggle} />
         </div>
-        <p className="text-sm text-gray-600">{description}</p>
+        <p className="callout text-gray-600">{description}</p>
       {/* 카테고리 영역 - category */}
-        <div className="flex gap-1 flex-wrap text-sm text-gray-800">
+        <div className="flex gap-1 flex-wrap callout text-gray-800">
         {category.map((catName,index)=>(
           <span key={index}>{catName}{index<category.length-1?'·':''} </span>
         ))}
         </div>
      {/* 참여자 정보 영역 - participant_thumbnailUrls (Tailwind 직접 사용) */}
      <ParticipantAvatars
-  thumbnailUrls={participant_thumbnailUrls}
+  thumbnailUrls={participantThumbnailUrls}
   totalCount={participant}
 />
       </div>
@@ -101,7 +97,6 @@ export default function ProjectCard({
         variant="primary" // 기본 버튼 스타일을 primary로 설정
         size="lg" // lg 크기로 설정
         onClick={() => { /* 버튼 클릭 시 동작 */ }}
-         className="mt-4"
       >
         신청하기
       </Button>
