@@ -38,20 +38,22 @@ export default function ProjectCard({
 }: IProjectCardProps) {
   return (
     <div className="w-full flex flex-col gap-5 p-4 pb-6">
-      {/* 썸네일 이미지 영역 */}
-      <div className="flex h-[160px] items-start gap-2 overflow-x-auto scrollbar-hide w-full min-w-0">
-       {store_thumbnailUrls.map((url, index)=>(
-          <div key={`${url}-${index}`} className="flex-shrink-0">
-          <Thumbnail
-            src={url}
-            alt={storename || `Store Thumbnail ${index + 1}`}
-            width={160}
-            height={160}
-          />
-        </div>
-       ))
-      }
-       
+     {/* 썸네일 이미지 영역 */}
+     <div className="flex h-[160px] items-start gap-2 overflow-x-auto scrollbar-hide w-full min-w-0">
+        {store_thumbnailUrls.map((url, index) => (
+          // 각 썸네일 래퍼: 크기 지정, 둥근 모서리, overflow-hidden 추가
+          <div
+            key={`${url}-${index}`}
+            className="flex-shrink-0 w-[160px] h-[160px] rounded-md overflow-hidden" // 크기 및 스타일 지정
+          >
+            <Thumbnail
+              src={url}
+              alt={storename || `Store Thumbnail ${index + 1}`}
+              fullWidth={true} // fullWidth 사용
+              aspectRatio="1/1" // 1:1 비율 지정
+            />
+          </div>
+        ))}
       </div>
 
       {/* 태그 영역 */}
