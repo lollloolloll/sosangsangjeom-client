@@ -12,29 +12,21 @@ const meta: Meta<typeof Button> = {
     docs: {
       description: {
         component: `
-Button 컴포넌트는 variant에 따라 다양한 스타일과 기능을 제공하는 공통 버튼입니다.
+공통 Button 컴포넌트입니다. variant, 아이콘 여부, 상태 값에 따라 다양한 스타일을 지원합니다.
 
-### ✅ 지원되는 variant
-- \`primary\`: 강조 버튼 (주요 CTA)
-- \`secondary\`: 보조 버튼
-- \`check\`: 좌측 체크박스와 함께 쓰이는 버튼
-- \`icon\`: 텍스트와 아이콘 조합 버튼
+### variant 종류
+- \`primary\`: 기본 CTA
+- \`secondary\`: 서브 CTA
+- \`check\`: 체크박스 포함 버튼
+- \`icon\`: 아이콘 포함 버튼
 
-### ✨ 사용 예시
+### 예시
 \`\`\`tsx
-<Button variant="primary" onClick={handleClick}>
-  등록하기
-</Button>
-
-<Button variant="icon" icon={MyIcon} iconPosition="left">
-  아이콘 버튼
-</Button>
-
-<Button variant="check" isChecked>
-  약관 동의
-</Button>
+<Button variant="primary">등록</Button>
+<Button variant="icon" icon={Home} iconPosition="left">홈</Button>
+<Button variant="check" isChecked>동의</Button>
 \`\`\`
-        `.trim(),
+        `,
       },
     },
   },
@@ -45,32 +37,33 @@ Button 컴포넌트는 variant에 따라 다양한 스타일과 기능을 제공
       options: ["primary", "secondary", "icon", "check"],
       description: "버튼 스타일 종류",
     },
-    onClick: { action: "clicked", description: "버튼 클릭 이벤트" },
-    isDisabled: {
-      control: "boolean",
-      description: "비활성화 여부",
-    },
+    onClick: { action: "clicked", description: "버튼 클릭 핸들러" },
+    isDisabled: { control: "boolean", description: "비활성화 여부" },
     size: {
       control: "radio",
       options: ["sm", "md", "lg"],
       description: "버튼 크기 (primary, secondary 전용)",
     },
+    isRounded: {
+      control: "boolean",
+      description: "모서리 둥글게 (primary, secondary 전용)",
+    },
     icon: {
       control: false,
-      description: "아이콘 컴포넌트 (icon variant 전용)",
+      description: "아이콘 컴포넌트 (icon 전용)",
     },
     iconPosition: {
       control: "radio",
       options: ["left", "right"],
-      description: "아이콘 위치 (icon variant 전용)",
+      description: "아이콘 위치 (icon 전용)",
     },
     isSelected: {
       control: "boolean",
-      description: "선택 상태 (icon variant 전용)",
+      description: "선택 상태 (icon 전용)",
     },
     isChecked: {
       control: "boolean",
-      description: "체크 여부 (check variant 전용)",
+      description: "체크 여부 (check 전용)",
     },
   },
 };
@@ -86,12 +79,31 @@ export const Primary: Story = {
     onClick: fn(),
     isDisabled: false,
     size: "lg",
+    isRounded: false,
   },
 };
 
 export const PrimaryIsDisabled: Story = {
   args: {
     ...Primary.args,
+    size: "lg",
+    isDisabled: true,
+  },
+};
+
+export const PrimaryRounded: Story = {
+  args: {
+    ...Primary.args,
+    size: "lg",
+    isRounded: true,
+  },
+};
+
+export const PrimaryRoundedIsDisabled: Story = {
+  args: {
+    ...Primary.args,
+    size: "lg",
+    isRounded: true,
     isDisabled: true,
   },
 };
@@ -99,25 +111,27 @@ export const PrimaryIsDisabled: Story = {
 // ────────────────────── Secondary
 export const Secondary: Story = {
   args: {
-    children: "다시 입력하기",
+    children: "이전 단계",
     variant: "secondary",
     onClick: fn(),
     isDisabled: false,
     size: "lg",
+    isRounded: false,
   },
 };
 
-export const SecondaryIsDisabled: Story = {
+export const SecondaryRounded: Story = {
   args: {
     ...Secondary.args,
-    isDisabled: true,
+    size: "lg",
+    isRounded: true,
   },
 };
 
 // ────────────────────── Check
 export const Check: Story = {
   args: {
-    children: "필수 약관 모두 동의",
+    children: "필수 약관 동의",
     variant: "check",
     onClick: fn(),
     isDisabled: false,
@@ -125,14 +139,14 @@ export const Check: Story = {
   },
 };
 
-export const CheckIsChecked: Story = {
+export const CheckChecked: Story = {
   args: {
     ...Check.args,
     isChecked: true,
   },
 };
 
-export const CheckIsDisabled: Story = {
+export const CheckDisabled: Story = {
   args: {
     ...Check.args,
     isDisabled: true,
@@ -162,14 +176,14 @@ export const IconRight: Story = {
   },
 };
 
-export const IconIsSelected: Story = {
+export const IconSelected: Story = {
   args: {
     ...IconRight.args,
     isSelected: true,
   },
 };
 
-export const IconIsDisabled: Story = {
+export const IconDisabled: Story = {
   args: {
     ...IconRight.args,
     isDisabled: true,

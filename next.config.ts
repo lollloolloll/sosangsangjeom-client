@@ -1,6 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  output: "standalone",
+  images: {
+    domains: ["placehold.co"],
+  },
+  eslint: {},
+
   webpack(config) {
     config.module.rules.push({
       test: /\.svg$/,

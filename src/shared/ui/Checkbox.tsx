@@ -7,7 +7,11 @@ interface ICheckboxProps {
   onChange?: (checked: boolean) => void;
 }
 
-export default function Checkbox({ isChecked, isDisabled, onChange }: ICheckboxProps) {
+export default function Checkbox({
+  isChecked,
+  isDisabled,
+  onChange,
+}: ICheckboxProps) {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (isDisabled) return;
     onChange?.(e.target.checked);
@@ -21,9 +25,10 @@ export default function Checkbox({ isChecked, isDisabled, onChange }: ICheckboxP
   const colorStyles = clsx(
     "min-w-[1.125rem] min-h-[1.125rem] flex items-center justify-center rounded-[0.25rem] border",
     {
-      "p-[0.125rem] bg-gray-300 border-gray-400": isDisabled && isChecked,
-      "p-[0.125rem] bg-Chateau-Green-400 border-Chateau-Green-400": !isDisabled && isChecked,
-      "bg-gray-300 border-gray-400": isDisabled && !isChecked,
+      "p-[0.125rem] bg-gray-200 border-gray-300": isDisabled && isChecked,
+      "p-[0.125rem] bg-Chateau-Green-400 border-Chateau-Green-400":
+        !isDisabled && isChecked,
+      "bg-gray-200 border-gray-300": isDisabled && !isChecked,
       "bg-gray-100 border-gray-500": !isDisabled && !isChecked,
 
       "cursor-not-allowed": isDisabled,

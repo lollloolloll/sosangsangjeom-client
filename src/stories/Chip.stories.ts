@@ -1,4 +1,4 @@
-import { fn } from '@storybook/test';
+import { fn } from "@storybook/test";
 import { Meta, StoryObj } from "@storybook/react";
 import Chip from "@/shared/ui/Chip";
 
@@ -15,6 +15,7 @@ Chip 컴포넌트는 필터나 정렬 조건 등 간단한 태그형 버튼을 �
 
 - \`children\`에는 텍스트 콘텐츠를 전달합니다.
 - \`isSelected\`가 true일 경우 강조된 색상과 테두리로 표현됩니다.
+- \`close\`이 true일 경우 엑스 아이콘이 우측에 표시되어 삭제할 수 있는 chip UI로 활용됩니다.
 - \`dropdown\`이 true일 경우 화살표 아이콘이 우측에 표시되어 드롭다운 메뉴 유도 UI로 활용됩니다.
 - \`onClick\`은 클릭 시 호출되는 콜백입니다.
 
@@ -35,6 +36,10 @@ Chip 컴포넌트는 필터나 정렬 조건 등 간단한 태그형 버튼을 �
     isSelected: {
       control: "boolean",
       description: "선택된 상태 여부 (배경 강조)",
+    },
+    close: {
+      control: "boolean",
+      description: "우측 엑스 표시 여부",
     },
     dropdown: {
       control: "boolean",
@@ -64,6 +69,15 @@ export const IsSelected: Story = {
     children: "인기상점",
     isSelected: true,
     dropdown: false,
+    onClick: fn(),
+  },
+};
+
+export const Close: Story = {
+  args: {
+    children: "정렬",
+    isSelected: false,
+    close: true,
     onClick: fn(),
   },
 };

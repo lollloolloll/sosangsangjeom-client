@@ -1,0 +1,29 @@
+name: (운영) 서버 수동 배포
+
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: "대상 브랜치를 선택해주세요"
+        required: true
+        type: choice
+        options:
+          - main
+      is-push-image:
+        description: "도커 이미지 빌드만 할경우 false로 전달해주세요"
+        type: boolean
+        default: true
+      is-deploy-server:
+        description: "서버 반영하지 않을 경우 false로 전달해주세요"
+        type: boolean
+        default: true
+
+jobs:
+  prod-server:
+    uses: sosangsangjeom-official/common-workflows/.github/workflows/deploy-server-prod.yml@main
+    with:
+      branch: ${{ github.event.inputs.branch }}
+      container-name: ${{ vars.PROD_CONTAINER_NAME }}
+      is-push-image: ${{ inputs.is-push-image }}
+      is-deploy-server: ${{ inputs.is-deploy-server }}
+    secrets: inherit

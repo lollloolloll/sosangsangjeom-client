@@ -6,18 +6,22 @@
     "dev": "next dev",
     "dev-prod": "next dev --prod",
     "build": "next build",
+    "build:prod": "cross-env STAGING_ENV=prod next build",
     "start": "next start",
     "lint": "next lint",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build"
   },
   "dependencies": {
+    "@tailwindcss/line-clamp": "^0.4.4",
     "axios": "^1.7.9",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "cross-env": "^7.0.3",
     "framer-motion": "^12.5.0",
     "next": "15.0.3",
     "react": "19.0.0-rc-66855b96-20241106",
+    "react-day-picker": "^9.6.7",
     "react-dom": "19.0.0-rc-66855b96-20241106",
     "zod": "^3.24.2",
     "zustand": "^5.0.3"

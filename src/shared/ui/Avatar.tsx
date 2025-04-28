@@ -11,9 +11,9 @@ interface AvatarProps {
 
 export default function Avatar({ type, size, isSelected }: AvatarProps) {
   const avatarStyles = clsx("flex items-center justify-center", {
-    "w-20 h-20 rounded-2xl p-3": size === "lg",
-    "w-12 h-12 rounded-lg p-2": size === "md",
-    "w-8 h-8 rounded-lg p-[0.4rem]": size === "sm",
+    "max-w-20 max-h-20 rounded-2xl p-3": size === "lg",
+    "max-w-12 max-h-12 rounded-full p-2": size === "md",
+    "max-w-8 max-h-8 rounded-full p-[0.4rem]": size === "sm",
 
     "bg-gray-400": !isSelected,
     "bg-Chateau-Green-400": isSelected,

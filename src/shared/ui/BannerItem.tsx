@@ -1,16 +1,11 @@
-import { useRouter } from "next/router";
+"use client";
 
 export interface IBannerItemProps {
   imageUrl?: string;
-  link?: string;
+  onClick: React.MouseEventHandler<HTMLDivElement>;
 }
 
-export default function BannerItem({
-  imageUrl,
-  link,
-}: IBannerItemProps) {
-  const router = useRouter();
-
+export default function BannerItem({ imageUrl, onClick }: IBannerItemProps) {
   const backgroundStyle = imageUrl
     ? {
         backgroundImage: `url(${imageUrl})`,
@@ -19,15 +14,11 @@ export default function BannerItem({
       }
     : {};
 
-    const handleClick = () => {
-      if (link) router.push(link);
-    };
-
   return (
     <div
       className="flex flex-col justify-center min-w-full h-[9.75rem] rounded-lg p-4 relative overflow-hidden"
       style={backgroundStyle}
-      onClick={handleClick}
+      onClick={onClick}
       role="button"
       tabIndex={0}
     />

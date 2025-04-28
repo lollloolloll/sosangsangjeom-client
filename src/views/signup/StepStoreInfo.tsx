@@ -1,10 +1,8 @@
 "use client";
 
 import { AnimatePresence } from "framer-motion";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import LocationIcon from "@icons/20/location.svg";
-import { UserInitialRequest } from "@/mocks/userMock";
 import Header from "@/widgets/header/ui/Header";
 import {
   StoreFieldValues,
@@ -13,9 +11,14 @@ import {
   stepStoreFields,
   useStoreStepForm,
   useSignupStore,
-  createUser,
+  putInitialUser,
+  PutInitialUserRequest,
 } from "@/entities/auth";
-import { ResultStoreItem, StoreCard, useStoreSearch } from "@/entities/store";
+import {
+  GetStoreData,
+  StoreListItem,
+  useInfiniteStoreRequests,
+} from "@/entities/store";
 import {
   Button,
   SearchInput,
@@ -25,8 +28,6 @@ import {
 } from "@/shared";
 
 export default function StepStoreInfo() {
-  const router = useRouter();
-
   const [searchValue, setSearchValue] = useState(""); // 상점 검색어
   const [showLastChecked, setShowLastChecked] = useState(false); // 마지막 확인 바텀시트 표시 여부
 
@@ -44,7 +45,7 @@ export default function StepStoreInfo() {
 
   const values: StoreFieldValues = { storeName, address, detailAddress };
 
-  const { results: storeResults, loading } = useStoreSearch(searchValue); // 상점 검색
+  const { data, isLoading } = useInfiniteStoreRequests(searchValue); // 상점 검색
 
   const {
     current,
@@ -57,6 +58,19 @@ export default function StepStoreInfo() {
     isCurrentValid,
   } = useStoreStepForm(values, nextStep);
 
+  useEffect(() => {
+    // 검색어, 검색 결과 초기화
+    if (storeInfoStep !== 1) {
+      setSearchValue("");
+    }
+    // 필드 초기화
+    if (storeInfoStep === 2) {
+      updateField("storeName", "");
+      updateField("address", "");
+      updateField("detailAddress", "");
+    }
+  }, [storeInfoStep]);
+
   // 하단 버튼 클릭 핸들러
   const handleNextClick = () => {
     if (stepStoreFields[currentFieldIndex].key === "detailAddress")
@@ -64,16 +78,19 @@ export default function StepStoreInfo() {
     handleNext();
   };
 
-  // 상점 카드 선택 핸들러
-  const handleStoreCardClick = (store: ResultStoreItem) => {
+  // 상점 리스트 아이템 선택 핸들러
+  const handleStoreListItemClick = (store: GetStoreData) => {
     updateField("storeName", store.name);
     updateField("address", store.address);
     setShowLastChecked(true);
   };
 
-  // 회원가입 완료 버튼 클릭 핸들러
-  const handleCompleteClick = async () => {
-    const user: UserInitialRequest = {
+  /**
+   * 회원가입 완료 버튼 클릭 핸들러
+   * 임시 함수입니다. 추후 수정 필요
+   */
+  const handleSubmit = async () => {
+    const payload: PutInitialUserRequest = {
       name: name,
       email: "hong@example.com",
       phoneNumber: phone,
@@ -81,15 +98,19 @@ export default function StepStoreInfo() {
       isAgreedTermsOfService: true,
       store: {
         id: 0,
-        businessType: "BUSINESS",
+        businessType: "CAFE",
         name: storeName,
-        address: address + " " + detailAddress,
-        merchantNumber: "1234567899",
+        address: address + detailAddress,
+        merchantNumber: "123-45-67890",
       },
     };
-    const res = await createUser(user);
-    console.log(res);
-    router.push("signup/complete?type=business");
+
+    try {
+      const response = await putInitialUser(payload);
+      console.log(response.message);
+    } catch (err) {
+      console.error("초기 정보 업데이트 실패", err);
+    }
   };
 
   // 주소 검색 핸들러
@@ -137,7 +158,7 @@ export default function StepStoreInfo() {
               onCloseClick={() => setStoreInfoStep(0)}
             />
 
-            {storeResults.length > 0 ? (
+            {data.length > 0 ? (
               <div className="flex flex-col">
                 {showLastChecked && (
                   <FixedBottomSheetWithBackdrop
@@ -145,7 +166,7 @@ export default function StepStoreInfo() {
                     leftButtonLabel="다시 검색하기"
                     rightButtonLabel="등록하기"
                     onLeftClick={() => setShowLastChecked(false)}
-                    onRightClick={handleCompleteClick}
+                    onRightClick={handleSubmit}
                   >
                     <div className="h-full flex flex-col justify-center gap-2">
                       <p className="text-title">{storeName}</p>
@@ -158,19 +179,19 @@ export default function StepStoreInfo() {
                     </div>
                   </FixedBottomSheetWithBackdrop>
                 )}
-                {storeResults.map((store) => (
-                  <StoreCard
+                {data.map((store) => (
+                  <StoreListItem
                     key={store.storeId}
                     thumbnail={store.thumbnail}
                     name={store.name}
                     category={store.businessType}
                     address={store.address}
-                    onClick={() => handleStoreCardClick(store)}
+                    onClick={() => handleStoreListItemClick(store)}
                   />
                 ))}
               </div>
             ) : (
-              !loading &&
+              !isLoading &&
               searchValue.trim() && (
                 <div className="w-full flex flex-col items-center justify-center gap-6 pt-20">
                   <p className="text-headline text-gray-900">
@@ -186,7 +207,7 @@ export default function StepStoreInfo() {
                 </div>
               )
             )}
-            {loading && (
+            {isLoading && (
               <div className="text-center text-sm text-gray-400 mt-8">
                 검색 중...
               </div>
@@ -203,7 +224,7 @@ export default function StepStoreInfo() {
               leftButtonLabel="다시 입력하기"
               rightButtonLabel="등록하기"
               onLeftClick={() => setShowLastChecked(false)}
-              onRightClick={handleCompleteClick}
+              onRightClick={handleSubmit}
             >
               <div className="h-full flex flex-col justify-center gap-2">
                 <p className="text-title">{storeName}</p>
