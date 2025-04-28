@@ -1,6 +1,8 @@
+export * from "./api/searchApi";
+
+export * from "./model/searchStore";
 export * from "./model/useRecentSearches";
 export * from "./model/useRecentViewedStores";
-export * from "./model/useSearchStore";
 export * from "./model/useSearchSuggestions";
 
 export { default as PopularSearches } from "./ui/PopularSearches";

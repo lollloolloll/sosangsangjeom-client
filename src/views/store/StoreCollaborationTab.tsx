@@ -1,9 +1,9 @@
 "use client";
 
-import { StoreCard, StoreItem } from "@/entities/store";
+import { StoreCard, GetStoreData } from "@/entities/store";
 
 type StoreCollaborationTabProps = {
-  store: StoreItem | null;
+  store: GetStoreData | null;
 };
 
 export default function StoreCollaborationTab({

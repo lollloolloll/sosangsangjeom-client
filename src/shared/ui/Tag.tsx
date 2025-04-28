@@ -27,7 +27,7 @@ export default function Tag({ children, variant, color }: ITagProps) {
   return (
     <div
       className={clsx(
-        "inline-flex h-5 px-2 justify-center items-center flex-shrink-0 rounded-[0.25rem] text-footnote",
+        "max-w-fit inline-flex h-5 px-2 justify-center items-center flex-shrink-0 rounded-[0.25rem] text-footnote",
         colorStyles
       )}
     >

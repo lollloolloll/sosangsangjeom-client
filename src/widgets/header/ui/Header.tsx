@@ -85,7 +85,7 @@ export default function Header(props: IHeaderProps) {
           <p className="font-nps text-title text-Chateau-Green-400">
             {props.location}
           </p>
-          <Chip onClick={props.onSortClick} dropdown isSelected>
+          <Chip onClick={props.onSortClick} dropdown>
             추천순
           </Chip>
         </div>

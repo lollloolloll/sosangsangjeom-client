@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import InputField from "@/shared/ui/InputField";
 import { fn } from "@storybook/test";
+import { InputField } from "@/shared";
 
 const meta = {
   title: "Input/InputField",

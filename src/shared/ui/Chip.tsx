@@ -20,7 +20,7 @@ export default function Chip({
   onCloseClick,
 }: IChipProps) {
   const colorStyles = isSelected
-    ? "bg-Chateau-Green-50 border-Chateau-Green-300 text-green-100"
+    ? "bg-Chateau-Green-50 border-Chateau-Green-300 text-Chateau-Green-400"
     : "bg-gray-100 border-gray-300 text-gray-800";
 
   const chipStyles = dropdown || close ? "pl-4 pr-2" : "px-3";

@@ -9,7 +9,7 @@ interface INavbarProps<T extends (typeof navItems)[number]> {
   selectedItem?: T;
 }
 
-const navItems = ["홈", "지도", "텍스트", "알림", "MY"] as const;
+const navItems = ["홈", "지도", "협업", "알림", "MY"] as const;
 
 export default function Navbar<T extends (typeof navItems)[number]>({
   onNavItemClick,
