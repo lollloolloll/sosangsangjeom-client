@@ -1,21 +1,6 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
 import "../globals.css";
-
-// ERROR: build 오류(Layout과 관련된 필드로 인식되지 않음)
-const pretendard = localFont({
-  src: "../../public/fonts/PretendardVariable.woff2",
-  variable: "--font-pretendard",
-  display: "swap",
-});
-
-const nps = localFont({
-  src: "../../public/fonts/NPSfont_bold.ttf",
-  weight: "700",
-  style: "normal",
-  variable: "--font-nps",
-  display: "swap",
-});
+import { nps, pretendard } from "@/shared/font";
 
 // 메타데이터
 export const metadata: Metadata = {
@@ -31,7 +16,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ko" className={`${pretendard.variable} ${nps.variable}`}>
-      <body className="font-pretendard">{children}</body>
+      <body className="font-pretendard h-screen overflow-hidden bg-gray-100">
+        {children}
+      </body>
     </html>
   );
 }
