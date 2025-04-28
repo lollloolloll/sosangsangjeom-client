@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import ProjectCard from "@/entities/collaboration/ui/CollaborationCard";
+import CollaborationCard from "@/entities/collaboration/ui/CollaborationCard";
 import { fn } from "@storybook/test";
 
 const meta = {
-  title: "Collaboration/ProjectCard",
-  component: ProjectCard,
+  title: "Collaboration/CollaborationCard",
+  component: CollaborationCard,
   tags: ["autodocs"],
   parameters: {
     layout: "fullscreen",
@@ -17,12 +17,12 @@ const meta = {
 - \`onLikeToggle\` 함수로 찜 상태를 변경할 수 있습니다.
 
 \`\`\`tsx
-<ProjectCard
-  store_thumbnailUrls={[
+<CollaborationCard
+  storeThumbnailUrls={[
     "/images/store1.jpg",
     "/images/store2.jpg"
   ]}
-  participant_thumbnailUrls={[
+  participantThumbnailUrls={[
     "/images/partner1.jpg",
     "/images/partner2.jpg",
     "/images/partner3.jpg",
@@ -96,11 +96,11 @@ const meta = {
       description: "찜 버튼 클릭 시 호출되는 핸들러 함수",
     },
   },
-} satisfies Meta<typeof ProjectCard>;
+} satisfies Meta<typeof CollaborationCard>;
 
 export default meta;
 
-export const Default: StoryObj<typeof ProjectCard> = {
+export const Default: StoryObj<typeof CollaborationCard> = {
   args: {
     storeThumbnailUrls: ["","",""],
     participantThumbnailUrls: ["","",""],

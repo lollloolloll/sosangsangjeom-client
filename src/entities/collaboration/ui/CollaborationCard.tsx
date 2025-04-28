@@ -35,12 +35,12 @@ export default function ProjectCard({
   return (
     <div className="w-full flex flex-col gap-5 p-4 pb-6">
      {/* 썸네일 이미지 영역 */}
-     <div className="flex h-[40] items-start gap-2 overflow-x-auto scrollbar-hide w-full min-w-0">
+     <div className="flex h-40 items-start gap-2 overflow-x-auto scrollbar-hide w-full min-w-0">
         {storeThumbnailUrls.map((url, index) => (
           // 각 썸네일 래퍼: 크기 지정, 둥근 모서리, overflow-hidden 추가
           <div
             key={`${url}-${index}`}
-            className="flex-shrink-0 w-[40] h-[40] rounded-md overflow-hidden" // 크기 및 스타일 지정
+            className="flex-shrink-0 w-40 h-40 rounded-md overflow-hidden" // 크기 및 스타일 지정
           >
             <Thumbnail
               src={url}
