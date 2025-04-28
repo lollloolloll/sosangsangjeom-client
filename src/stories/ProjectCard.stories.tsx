@@ -50,12 +50,12 @@ const meta = {
   ],
   argTypes: {
     // --- 배열 타입 Props ---
-    store_thumbnailUrls: {
+    storeThumbnailUrls: {
       control: "object", // 배열/객체 편집에 용이한 컨트롤
       description: "상점 썸네일 이미지 URL 배열",
       defaultValue: [], // 기본값 명시
     },
-    participant_thumbnailUrls: {
+    participantThumbnailUrls: {
       control: "object",
       description: "참여 상점 썸네일 이미지 URL 배열",
       defaultValue: [],
@@ -102,8 +102,8 @@ export default meta;
 
 export const Default: StoryObj<typeof ProjectCard> = {
   args: {
-    store_thumbnailUrls: ["","",""],
-    participant_thumbnailUrls: ["","",""],
+    storeThumbnailUrls: ["","",""],
+    participantThumbnailUrls: ["","",""],
     tag:["모집중","공동할인","테스트트"],
     storename: "감성카페",
     title: "방학동 감성카페 × 꽃집 콜라보",

@@ -1,7 +1,4 @@
-
-
 import Image from 'next/image';
-import React from 'react';
 
 export interface ParticipantAvatarsProps {
   thumbnailUrls: string[];
@@ -9,11 +6,11 @@ export interface ParticipantAvatarsProps {
   maxVisible?: number;
 }
 
-export const ParticipantAvatars = ({
+export default function ParticipantAvatars({
   thumbnailUrls,
   totalCount,
   maxVisible = 3,
-}: ParticipantAvatarsProps) => {
+}: ParticipantAvatarsProps) {
   const visibleThumbnails = thumbnailUrls.slice(0, maxVisible);
 
   return (
@@ -43,4 +40,4 @@ export const ParticipantAvatars = ({
       <span>+{totalCount}명</span>
     </div>
   );
-};
+}
