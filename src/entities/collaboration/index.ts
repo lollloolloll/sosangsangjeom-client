@@ -1,4 +1,4 @@
-export * from "./api/collaboration";
+export * from "./api/collaborationApi";
 
 export * from "./model/useInfiniteCollaborationRequests";
 

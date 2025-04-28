@@ -1,12 +1,12 @@
 "use client";
 
+import { useParams, useRouter } from "next/navigation";
+import BannerList from "@/widgets/banner/ui/BannerList";
 import {
   DetailedStoreListItem,
   useInfiniteStoreRequests,
 } from "@/entities/store";
 import { Button, Chip } from "@/shared";
-import BannerList from "@/widgets/banner/ui/BannerList";
-import { useParams, useRouter } from "next/navigation";
 
 export default function SearchResultPage() {
   const { keyword } = useParams() as { keyword: string };

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getSearchSuggestions } from "../api/search";
+import { getSearchSuggestions } from "../api/searchApi";
 
 export const useSearchSuggestions = (keyword: string) => {
   const [suggestions, setSuggestions] = useState<string[]>([]);

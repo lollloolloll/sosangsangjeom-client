@@ -1,10 +1,10 @@
-export * from "./api/auth";
+export * from "./api/authApi";
 
 export * from "./config/stepFields";
 
 export * from "./lib/validation";
 
-export * from "./model/useSignupStore";
+export * from "./model/signupStore";
 export * from "./model/useOwnerStepForm";
 export * from "./model/useStoreStepForm";
 

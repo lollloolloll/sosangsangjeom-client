@@ -1,4 +1,4 @@
-export * from "./api/store";
+export * from "./api/storeApi";
 
 export * from "./model/useInfiniteStoreRequests";
 
