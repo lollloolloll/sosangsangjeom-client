@@ -2,7 +2,7 @@ import Thumbnail from "@/shared/ui/Thumbnail";
 import Tag from "@/shared/ui/Tag";
 import FavoriteButton from "@/shared/ui/button/FavoriteButton";
 import  Button  from "@/shared/ui/button/Button";
-import Image from "next/image";
+import { ParticipantAvatars } from "@/shared/ui/ParticipantAvatars";
 
 type TagColor="gray"|"green"|"red";
 
@@ -86,39 +86,10 @@ export default function ProjectCard({
         ))}
         </div>
      {/* 참여자 정보 영역 - participant_thumbnailUrls (Tailwind 직접 사용) */}
-     <div className="flex items-center gap-1 text-sm text-gray-600">
-          {participant_thumbnailUrls.length > 0 && (
-            <div className="flex -space-x-2 mr-1">
-              {participant_thumbnailUrls.slice(0, 3).map((url, index) => (
-                // --- Tailwind CSS를 직접 사용하여 img 태그 스타일링 ---
-                <Image
-                  key={`participant-thumb-${index}`}
-                  src={url}
-                  alt={`참여자 ${index + 1}`}
-                  // Tailwind 클래스로 크기, 모양, 테두리 등 스타일 지정
-                  className="w-6 h-6 rounded-full object-cover border-2 border-white"
-                  // 이미지 로딩 실패 시 대체 스타일 (간단 예시: 배경색 + 숨김)
-                  onError={(e) => {
-                    const target = e.target as HTMLImageElement;
-                    target.classList.add('bg-gray-300'); // 배경색 추가
-                    target.src = ''; // 빈 src로 두거나 대체 이미지 경로 설정
-                    // 혹은 완전히 숨기려면 target.style.display = 'none';
-                  }}
-                />
-              ))}
-              {/* 참여자가 3명 초과일 경우 +N 표시 (선택사항) */}
-              {participant_thumbnailUrls.length > 3 && (
-                <div
-                  // Tailwind 클래스로 스타일 지정
-                  className="w-6 h-6 rounded-full bg-gray-200 border-2 border-white flex items-center justify-center text-xs font-semibold text-gray-600 z-10"
-                >
-                  +{participant_thumbnailUrls.length - 3}
-                </div>
-              )}
-            </div>
-          )}
-          <span>+{participant}명</span>
-        </div>
+     <ParticipantAvatars
+  thumbnailUrls={participant_thumbnailUrls}
+  totalCount={participant}
+/>
       </div>
 
       {/* 신청하기 버튼 */}
