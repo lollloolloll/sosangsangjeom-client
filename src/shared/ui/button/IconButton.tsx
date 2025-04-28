@@ -5,6 +5,7 @@ interface IIconButtonProps {
   onClick?: React.MouseEventHandler<HTMLButtonElement> | (() => void);
   iconColor?: string;
   isSelected?: boolean;
+  isDisabled?: boolean;
   badgeType?: "dot" | "number";
   badgeCount?: number;
 }
@@ -14,6 +15,7 @@ export default function IconButton({
   onClick,
   iconColor,
   isSelected,
+  isDisabled,
   badgeType,
   badgeCount,
 }: IIconButtonProps) {
@@ -34,6 +36,7 @@ export default function IconButton({
     <button
       className="relative flex items-center justify-center w-9 h-9 hover:bg-gray-200"
       onClick={onClick}
+      disabled={isDisabled}
     >
       <Icon className={iconStyles} />
       {badgeType && (

@@ -1,13 +1,13 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import SearchInput from "@/shared/ui/SearchInput";
 import { fn } from "@storybook/test";
+import { SearchInput } from "@/shared";
 
 const meta = {
   title: "Input/SearchInput",
   component: SearchInput,
   tags: ["autodocs"],
   parameters: {
-    layout: "fullscreen",
+    layout: "centered",
     docs: {
       description: {
         component: `
