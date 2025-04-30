@@ -1,6 +1,5 @@
 import SearchIcon from "@icons/24/search.svg";
 import ChatIcon from "@icons/24/chat.svg";
-import MenuIcon from "@icons/24/menu.svg";
 import BackIcon from "@icons/24/back.svg";
 import ShareIcon from "@icons/24/share.svg";
 import HeartIcon from "@icons/24/heart.svg";
@@ -16,7 +15,6 @@ interface DefaultHeaderProps extends BaseHeaderProps {
   className?: string;
   onSearchClick: () => void;
   onChatClick: () => void;
-  onMenuClick: () => void;
 }
 
 interface FloatingHeaderProps extends BaseHeaderProps {
@@ -72,7 +70,6 @@ export default function Header(props: IHeaderProps) {
           <div className="flex items-center">
             <IconButton icon={SearchIcon} onClick={props.onSearchClick} />
             <IconButton icon={ChatIcon} onClick={props.onChatClick} />
-            <IconButton icon={MenuIcon} onClick={props.onMenuClick} />
           </div>
         </div>
       );
