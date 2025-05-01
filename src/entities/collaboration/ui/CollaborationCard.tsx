@@ -73,13 +73,13 @@ export default function ProjectCard({
       {/* 컨텐츠 영역 */}
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between">
-        <h2 className="title-1 font-bold text-gray-900 tracking-tight">{title}</h2>
+        <h2 className="text-title-1 font-bold text-gray-900 tracking-tight">{title}</h2>
 
           <FavoriteButton isSelected={liked} onToggle={onLikeToggle} />
         </div>
-        <p className="callout text-gray-600">{description}</p>
+        <p className="text-callout text-gray-500">{description}</p>
       {/* 카테고리 영역 - category */}
-        <div className="flex gap-1 flex-wrap callout text-gray-800">
+        <div className="flex gap-1 flex-wrap callout text-gray-700">
         {category.map((catName,index)=>(
           <span key={index}>{catName}{index<category.length-1?'·':''} </span>
         ))}
