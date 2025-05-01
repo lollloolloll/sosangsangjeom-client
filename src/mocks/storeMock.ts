@@ -123,6 +123,12 @@ export const mockGetStoreResponse = ({
 
   return {
     data: paginated,
+    meta: {
+      currentPage: page,
+      currentTake: take,
+      totalPage: Math.ceil(filtered.length / take),
+      totalCount: filtered.length,
+    },
     resultCode: 999999,
     message: `상점 ${filtered.length}개 중 ${paginated.length}개 조회 성공`,
   };
