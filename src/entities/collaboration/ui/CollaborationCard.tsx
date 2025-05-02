@@ -13,6 +13,7 @@ interface IProjectCardProps {
   tag?:string[];
   category?: string[];
   storename?: string;
+  region:string;
   title: string;
   description: string;
   liked: boolean;
@@ -25,7 +26,8 @@ export default function ProjectCard({
   participantThumbnailUrls=[],
   tag=[],
   category=[],
-  storename,
+  region,
+  storename="",
   title,
   description,
   liked,
@@ -54,6 +56,7 @@ export default function ProjectCard({
 
       {/* 태그 영역 */}
       <div className="flex gap-1 flex-wrap">
+        
         {tag.map((tagName, index) => {
           // 매핑 객체에서 색상 조회, 없으면 기본값 'gray' 사용
           const color = tagColorMap[tagName] || "gray";
@@ -80,6 +83,7 @@ export default function ProjectCard({
         <p className="text-callout text-gray-500">{description}</p>
       {/* 카테고리 영역 - category */}
         <div className="flex gap-1 flex-wrap callout text-gray-700">
+          <span>{region+'·'}</span>
         {category.map((catName,index)=>(
           <span key={index}>{catName}{index<category.length-1?'·':''} </span>
         ))}
