@@ -7,16 +7,17 @@ const allData = Array.from({ length: 100 }, (_, i) => ({
   id: i + 1,
   title: `협업 프로젝트 ${i + 1}`, //CollaborationCard: title
   content: `소상공인 협업 설명 ${i + 1}`, //CollaborationCard:description
-  serviceType: ["AI", "EVENT", "PROMOTION"][i % 3], //CollaborationCard:category
-  state: ["PENDING", "WATCHING", "STARTING", "END", "ACTIVE", "DISABLED"][
-    i % 6
-  ], //CollaborationCard: tag
+  serviceType: ["모집중", "공동할인", "신규"][i % 3], //CollaborationCard:category
+ 
   thumbnail: "https://placehold.co/600x400/png", //단일 썸네일일
   images: Array.from( //CollaborationCard: storeThumbnailUrls
     {length:Math.max(1,Math.floor(Math.random()*4))},
     ()=> `https://placehold.co/600x400/png`
   ),
   participantCount: Math.floor(Math.random() * 100), //CollaborationCard: participant
+  state: ["PENDING", "WATCHING", "STARTING", "END", "ACTIVE", "DISABLED"][
+    i % 6
+  ],
   contentHtml: `<p>소상공인 협업 설명 ${i + 1}</p>`,
   startDate: `2025-05-${(i % 28) + 1}T09:00:00.000Z`,
   endDate: `2025-06-${(i % 28) + 1}T18:00:00.000Z`,
@@ -27,6 +28,7 @@ const allData = Array.from({ length: 100 }, (_, i) => ({
   updatedAt: new Date().toISOString(),
   deletedAt: null,
   // ---CollaborationCard 에 의해 추가된 필드--
+  tag: ["할인", "태그2", "태그3"][i % 3], //CollaborationCard: tag
   region: ["서울 강남구", "부산 해운대구", "경기 성남시", "인천 연수구", "대구 중구"][i % 5], // ProjectCard: region (필수)
   liked: Math.random()>0.7, //CollaborationCard: liked 
   storename:`참여 스토어 ${i+1}`, //CollaborationCard: storename (선택)
