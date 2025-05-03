@@ -1,72 +1,72 @@
-import {Thumbnail,Tag,FavoriteButton,Button,ParticipantAvatars} from "@/shared";
+import {
+  Thumbnail,
+  Tag,
+  FavoriteButton,
+  Button,
+  ParticipantAvatars,
+} from "@/shared";
 
-type TagColor="gray"|"green"|"red";
+type TagColor = "gray" | "green" | "red";
 
-const tagColorMap:{[key:string]:TagColor}={
-  "모집중":"green",
-  "공동할인":"red",
-  "신규":"green",
+const tagColorMap: { [key: string]: TagColor } = {
+  모집중: "green",
+  공동할인: "red",
+  신규: "green",
 };
+
 interface IProjectCardProps {
   storeThumbnailUrls?: string[];
   participantThumbnailUrls?: string[];
-  tag?:string[];
+  tag?: string[];
   category?: string[];
   storename?: string;
-  region:string;
+  region: string;
   title: string;
   description: string;
   liked: boolean;
   participant: number;
   onLikeToggle: () => void;
+  onButtonClick: () => void;
 }
 
 export default function ProjectCard({
-  storeThumbnailUrls=[],
-  participantThumbnailUrls=[],
-  tag=[],
-  category=[],
-  storename="",
+  storeThumbnailUrls = [],
+  participantThumbnailUrls = [],
+  tag = [],
+  category = [],
+  storename = "",
   region,
   title,
   description,
   liked,
   participant,
-  onLikeToggle
+  onLikeToggle,
+  onButtonClick,
 }: IProjectCardProps) {
   return (
-    <div className="w-full flex flex-col gap-5 p-4 pb-6">
-     {/* 썸네일 이미지 영역 */}
-     <div className="flex h-40 items-start gap-2 overflow-x-auto scrollbar-hide w-full min-w-0">
+    <div className="w-full flex flex-col p-4 pb-6 bg-white">
+      {/* 썸네일 이미지 영역 */}
+      <div className="flex items-start gap-2 overflow-x-auto scrollbar-hide w-full min-w-0 mb-5">
         {storeThumbnailUrls.map((url, index) => (
-          // 각 썸네일 래퍼: 크기 지정, 둥근 모서리, overflow-hidden 추가
-          <div
-            key={`${url}-${index}`}
-            className="flex-shrink-0 w-40 h-40 rounded-md overflow-hidden" // 크기 및 스타일 지정
-          >
+          <div key={`${url}-${index}`} className="flex-shrink-0 w-40 h-40">
             <Thumbnail
               src={url}
               alt={storename || `Store Thumbnail ${index + 1}`}
-              fullWidth={true} // fullWidth 사용
-              aspectRatio="1/1" // 1:1 비율 지정
+              fullWidth={true}
+              aspectRatio="1/1"
             />
           </div>
         ))}
       </div>
 
       {/* 태그 영역 */}
-      <div className="flex gap-1 flex-wrap">
-        
+      <div className="flex gap-1 flex-wrap mb-2">
         {tag.map((tagName, index) => {
           // 매핑 객체에서 색상 조회, 없으면 기본값 'gray' 사용
           const color = tagColorMap[tagName] || "gray";
 
           return (
-            <Tag
-              key={index} // 태그 이름 포함하여 좀 더 고유하게 (선택적)
-              variant="default" // variant도 동적으로 바꿀 수 있음
-              color={color} // 동적으로 색상 설정
-            >
+            <Tag key={index} variant="default" color={color}>
               {tagName}
             </Tag>
           );
@@ -74,39 +74,37 @@ export default function ProjectCard({
       </div>
 
       {/* 컨텐츠 영역 */}
-      <div className="flex flex-col gap-2">
-        <div className="flex items-center justify-between">
-        <h2 className="text-title-1 font-bold text-gray-900 tracking-tight">{title}</h2>
-
+      <div className="flex flex-col mb-5">
+        <div className="flex items-center justify-between mb-[0.125rem]">
+          <h2 className="text-title-1 font-bold text-gray-900 tracking-tight">
+            {title}
+          </h2>
           <FavoriteButton isSelected={liked} onToggle={onLikeToggle} />
         </div>
-        <p className="text-callout text-gray-500">{description}</p>
-      {/* 카테고리 영역 - category */}
-        <div className="flex gap-1 flex-wrap callout text-gray-700">
-          <span>{region+'·'}</span>
-        {category.map((catName,index)=>(
-          <span key={index}>{catName}{index<category.length-1?'·':''} </span>
-        ))}
+        <p className="text-callout text-gray-500 mb-3">{description}</p>
+
+        {/* 카테고리 영역 - category */}
+        <div className="flex gap-1 flex-wrap text-callout text-gray-700 mb-1">
+          <span>{region + " ·"}</span>
+          {category.map((catName, index) => (
+            <span key={index}>
+              {catName}
+              {index < category.length - 1 ? " ·" : ""}{" "}
+            </span>
+          ))}
         </div>
-     {/* 참여자 정보 영역 - participant_thumbnailUrls (Tailwind 직접 사용) */}
-     <ParticipantAvatars
-  thumbnailUrls={participantThumbnailUrls}
-  totalCount={participant}
-/>
+
+        {/* 참여자 정보 영역 */}
+        <ParticipantAvatars
+          thumbnailUrls={participantThumbnailUrls}
+          totalCount={participant}
+        />
       </div>
 
       {/* 신청하기 버튼 */}
-     
-      <Button
-        variant="primary" // 기본 버튼 스타일을 primary로 설정
-        size="lg" // lg 크기로 설정
-        onClick={() => { /* 버튼 클릭 시 동작 */ }}
-      >
+      <Button variant="primary" size="lg" onClick={onButtonClick}>
         신청하기
       </Button>
-
-      
     </div>
   );
 }
-
