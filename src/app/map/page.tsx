@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import ChipList from "@/widgets/chipList/ui/ChipList";
 import FloatingSheet from "@/widgets/floatingSheet/ui/FloatingSheet";
-import { useSearchStore } from "@/entities/search";
+import { searchStore, useRecentViewedStores } from "@/entities/search";
 import {
   DetailedStoreListItem,
   useInfiniteStoreRequests,
@@ -12,14 +12,15 @@ import { Button, SearchInput } from "@/shared";
 
 export default function MapPage() {
   const router = useRouter();
-  const keyword = useSearchStore((s) => s.keyword);
+  const searchTerm = searchStore((s) => s.searchTerm);
+  const { addStore } = useRecentViewedStores();
   const { data, isLoading, triggerRef, scrollContainerRef } =
     useInfiniteStoreRequests();
 
   return (
     <div>
-      <div className="flex flex-col px-4 pt-2 gap-[0.625rem] z-10">
-        <div className="relative">
+      <div className="flex flex-col pt-2 gap-[0.625rem] z-10">
+        <div className="relative px-4">
           <SearchInput
             value=""
             onChange={() => {}}
@@ -33,16 +34,18 @@ export default function MapPage() {
             className="absolute inset-0 z-10"
           />
         </div>
-        <ChipList
-          chipList={[
-            "협업 중인 매장만",
-            "음식점",
-            "카페",
-            "베이커리",
-            "사진관",
-          ]}
-          onChipClick={(chip) => console.log(chip)}
-        />
+        <div className="pl-4">
+          <ChipList
+            chipList={[
+              "협업 중인 매장만",
+              "음식점",
+              "카페",
+              "베이커리",
+              "사진관",
+            ]}
+            onChipClick={(chip) => console.log(chip)}
+          />
+        </div>
       </div>
 
       {/* 지도 */}
@@ -64,6 +67,7 @@ export default function MapPage() {
             onLikeToggle={() => {}}
             onClick={() => {
               router.push(`/store/${item.storeId}`);
+              addStore(item);
             }}
           />
         ))}
@@ -73,13 +77,14 @@ export default function MapPage() {
       </FloatingSheet>
 
       {/* 하단 고정 목록보기 버튼 */}
-      {keyword && (
+      {searchTerm && (
         <div className="fixed bottom-24 left-1/2 -translate-x-1/2 z-30">
           <Button
             variant="primary"
             size="md"
+            isRounded
             onClick={() => {
-              router.push(`/map/search/${encodeURIComponent(keyword)}`);
+              router.push(`/map/search/${encodeURIComponent(searchTerm)}`);
             }}
             className="!max-w-fit"
           >

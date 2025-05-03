@@ -4,7 +4,7 @@ interface Props {
   onSelect: (value: string) => void;
 }
 
-export default function SearchingKeywordList({
+export default function SearchSuggestionsView({
   keyword,
   suggestions,
   onSelect,

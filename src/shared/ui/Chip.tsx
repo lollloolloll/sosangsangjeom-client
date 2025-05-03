@@ -25,6 +25,11 @@ export default function Chip({
 
   const chipStyles = dropdown || close ? "pl-4 pr-2" : "px-3";
 
+  const handleCloseClick: React.MouseEventHandler<HTMLSpanElement> = (e) => {
+    e.stopPropagation(); // 이벤트 버블링 막기
+    onCloseClick?.(e); // onCloseClick 호출
+  };
+
   return (
     <button
       className={`inline-flex items-center justify-center h-8 py-[0.38rem] rounded-[1.875rem] gap-1 border text-callout whitespace-nowrap ${colorStyles} ${chipStyles}`}
@@ -33,7 +38,7 @@ export default function Chip({
       {children}
       {dropdown && <DownArrow />}
       {close && (
-        <span className="p-1" onClick={onCloseClick}>
+        <span className="p-1" onClick={handleCloseClick}>
           <Close />
         </span>
       )}
