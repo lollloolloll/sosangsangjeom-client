@@ -28,6 +28,7 @@ export interface GetCollaborationResponseData {
   liked: boolean; 
   storename: string;
   participantThumbnailUrls: string[];
+  tag:string[];
 }
 
 // GET: /agreements-requests
