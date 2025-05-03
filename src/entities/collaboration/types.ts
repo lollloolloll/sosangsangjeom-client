@@ -23,6 +23,11 @@ export interface GetCollaborationResponseData {
   createdAt: string;
   updatedAt: string;
   deletedAt: string | null;
+  // --- ProjectCard 및 mock 데이터 기준으로 추가된 필드 ---
+  region: string;
+  liked: boolean; 
+  storename: string;
+  participantThumbnailUrls: string[];
 }
 
 // GET: /agreements-requests
