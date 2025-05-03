@@ -1,4 +1,3 @@
-import { ParticipantAvatars } from '@/shared/ui/ParticipantAvatars';
 export * from "./api/uploadApi";
 
 export * from "./lib/daumPostcode/useDaumPostcode";

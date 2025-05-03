@@ -14,15 +14,16 @@ export default function ParticipantAvatars({
   const visibleThumbnails = thumbnailUrls.slice(0, maxVisible);
 
   return (
-    <div className="flex items-center gap-1 text-sm text-gray-600">
+    <div className="flex items-center gap-1 ">
       {thumbnailUrls.length > 0 && (
         <div className="flex -space-x-2 mr-1">
           {visibleThumbnails.map((url, index) => (
             <Image
               key={`participant-thumb-${index}`}
               src={url}
-              alt={`참여자 ${index + 1}`}
-              className="w-6 h-6 rounded-full object-cover border-2 border-white"
+              alt=""
+              className="min-w-6 h-6 rounded-full object-cover border-2 border-white"
+              style={{ zIndex: visibleThumbnails.length - index }} // 첫 번째 이미지의 z-index가 가장 높게 설정
               onError={(e) => {
                 const target = e.target as HTMLImageElement;
                 target.classList.add('bg-gray-300');
@@ -30,14 +31,14 @@ export default function ParticipantAvatars({
               }}
             />
           ))}
-          {thumbnailUrls.length > maxVisible && (
-            <div className="w-6 h-6 rounded-full bg-gray-200 border-2 border-white flex items-center justify-center text-xs font-semibold text-gray-600 z-10">
-              +{thumbnailUrls.length - maxVisible}
-            </div>
+          {thumbnailUrls.length > 0 && (
+            <p className="w-6 h-6 flex items-center justify-center text-callout text-gray-700 pl-6">
+               +{totalCount - maxVisible}
+               <span>명</span>
+            </p>
           )}
         </div>
       )}
-      <span>+{totalCount}명</span>
     </div>
   );
 }

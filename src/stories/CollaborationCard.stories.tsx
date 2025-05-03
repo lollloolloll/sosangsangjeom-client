@@ -32,6 +32,7 @@ const meta = {
   title="방학동 감성카페 × 꽃집 콜라보"
   description="커피 주문 시 드라이플라워 무료 제공! 특별한 날을 만들어보세요."
   category={["카페", "꽃집", "이벤트"]}
+  region="서울"
   liked={true}
   participant={12}
   onLikeToggle={handleLike}
@@ -71,6 +72,10 @@ const meta = {
       defaultValue: [],
     },
     // --- 단일 값 Props ---
+    region:{
+      control:"text",
+      description:"지역 이름",
+    },
     storename: {
       control: "text",
       description: "상점 이름",
@@ -108,6 +113,7 @@ export const Default: StoryObj<typeof CollaborationCard> = {
     storename: "감성카페",
     title: "방학동 감성카페 × 꽃집 콜라보",
     description: "커피 주문 시 드라이플라워 무료 제공",
+    region:"서울",
     category: ["카페","꽃집","이벤트트"],
     liked: true,
     participant: 12,
