@@ -5,6 +5,7 @@ import Alert from "@icons/gnb/alert.svg";
 import Profile from "@icons/gnb/profile.svg";
 import { useInfiniteCollaborationRequests } from "@/entities/collaboration";
 import ProjectCard from "@/entities/collaboration/ui/CollaborationCard";
+import React from "react";
 export default function CollaborationPage() {
   const{data,isLoading,triggerRef,scrollContainerRef}=
   useInfiniteCollaborationRequests();
@@ -40,37 +41,36 @@ export default function CollaborationPage() {
         className="flex-grow overflow-y-auto p-4" // 남은 공간 채우고 스크롤 적용
       >
         {/* 프로젝트 카드 목록 */}
-        <div className="grid grid-cols-1 gap-6"> {/* 카드 사이 간격 */}
-          {data.map((item) => ( 
-            <ProjectCard // ProjectCard 컴포넌트 사용 (주석에서 CollaborationCard라고 하셨지만, 실제 컴포넌트 이름 사용)
-              key={item.id} // React 리스트 렌더링 시 필수적인 고유 key
-
-              // 이미지 관련
-              storeThumbnailUrls={item.images} // 목데이터의 images 배열 사용
-              participantThumbnailUrls={item.participantThumbnailUrls} // 목데이터의 participantThumbnailUrls 사용
-
-              // 태그 및 카테고리
-              tag={item.tag} 
-              category={[item.serviceType]} 
-
-              // 텍스트 정보
-              storename={item.storename} 
-              region={item.region}       
-              title={item.title}         
-              description={item.content} 
-
-              // 상태 및 상호작용
-              liked={false} 
-              participant={item.participantCount} // 목데이터의 participantCount 사용
-              onLikeToggle={() => {}} // 페이지의 핸들러 함수와 연결 (id 전달)
-            />
-          ))}
+        <div className="grid grid-cols-1"> {/* gap-6 제거 또는 조절 고려 */}
+          {data.map((item, index) => ( // .map 콜백 시작 (괄호 열림)
+            // 1. React.Fragment 로 <ProjectCard>와 조건부 <hr>를 "하나로" 묶어줍니다.
+            // 2. key prop은 가장 바깥쪽 요소인 Fragment 에 적용합니다.
+            <React.Fragment key={item.id}>
+              <ProjectCard
+                // key prop은 여기서 제거!
+                storeThumbnailUrls={item.images}
+                participantThumbnailUrls={item.participantThumbnailUrls}
+                tag={item.tag}
+                category={[item.serviceType]}
+                storename={item.storename}
+                region={item.region}
+                title={item.title}
+                description={item.content}
+                liked={false}
+                participant={item.participantCount}
+                onLikeToggle={() => {}}
+              />
+              {/* 조건부 렌더링: 마지막 아이템이 아닐 때만 hr 렌더링 */}
+              {index < data.length - 1 && (
+                <hr className="my-6 border-t border-[#9B9B9B]" />
+              )}
+            </React.Fragment> // <--- Fragment가 여기서 끝나면서 하나의 단위가 됨
+          ))} {/* .map 콜백 끝 (괄호 닫힘) */}
         </div>
-
-        {/* 무한 스크롤 트리거 & 로딩 표시 */}
         <div ref={triggerRef} className="h-10 flex justify-center items-center">
           {isLoading && <p>불러오는 중...</p>}
         </div>
+        <hr/>
     </div>
     </div>
   );
