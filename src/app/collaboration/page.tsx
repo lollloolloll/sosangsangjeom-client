@@ -9,7 +9,7 @@ export default function CollaborationPage() {
   const{data,isLoading,triggerRef,scrollContainerRef}=
   useInfiniteCollaborationRequests();
   return (
-    <>
+    <div className="flex flex-col h-screen"> {/* div 사용 및 높이 지정 */}
     <nav className="flex w-full h-[3.5rem] pl-4 pr-2 justify-between items-center shrink-0">
       <div className="left-content flex items-center">
         <Collaboration className="text-green-600 mr-1" />
@@ -72,6 +72,6 @@ export default function CollaborationPage() {
           {isLoading && <p>불러오는 중...</p>}
         </div>
     </div>
-    </>
+    </div>
   );
 }
