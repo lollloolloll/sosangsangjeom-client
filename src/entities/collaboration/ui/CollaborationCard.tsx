@@ -40,17 +40,18 @@ export default function CollaborationCard({
   liked,
   participant,
   onLikeToggle,
+  onButtonClick,
 }: ICollaborationCardProps) {
   return (
     <div className="w-full flex flex-col p-4 pb-6 bg-white">
       {/* 썸네일 이미지 영역 */}
-      <div className="flex items-start gap-2 overflow-x-auto scrollbar-hide w-full min-w-0 mb-5">
+      <div className="flex items-start gap-2 overflow-y-scroll scrollbar-hidden w-full min-w-0 mb-5">
         {storeThumbnailUrls.map((url, index) => (
-          <div key={`${url}-${index}`} className="flex-shrink-0 w-40 h-40">
+          <div key={`${url}-${index}`} className="flex-shrink-0 w-32 max-h-28">
             <Thumbnail
               src={url}
               alt={storename || `Store Thumbnail ${index + 1}`}
-              fullWidth={true}
+              fullWidth
               aspectRatio="1/1"
             />
           </div>
