@@ -7,7 +7,7 @@ const allData = Array.from({ length: 100 }, (_, i) => ({
   id: i + 1,
   title: `협업 프로젝트 ${i + 1}`, //CollaborationCard: title
   content: `소상공인 협업 설명 ${i + 1}`, //CollaborationCard:description
-  serviceType: ["모집중", "공동할인", "신규"][i % 3], //CollaborationCard:category
+  serviceType: ["플라워샵", "카페", "피시방"][i % 3], //CollaborationCard:category
  
   thumbnail: "https://placehold.co/600x400/png", //단일 썸네일일
   images: Array.from( //CollaborationCard: storeThumbnailUrls
