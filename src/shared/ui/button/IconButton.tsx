@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import Badge from "../Badge";
 
 interface IIconButtonProps {
@@ -26,11 +27,15 @@ export default function IconButton({
       ? "top-0 right-0"
       : "top-0 -right-2";
 
-  const iconStyles = iconColor
-    ? iconColor
-    : isSelected
-    ? "text-gray-800"
-    : "text-gray-400";
+  const iconStyles = clsx(
+    iconColor,
+    !iconColor &&
+      (isDisabled
+        ? "text-gray-300"
+        : isSelected
+        ? "text-gray-800"
+        : "text-gray-400")
+  );
 
   return (
     <button

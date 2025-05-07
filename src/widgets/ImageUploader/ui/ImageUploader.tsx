@@ -44,7 +44,7 @@ export default function ImageUploader() {
 
   return (
     <div>
-      <div className="w-full overflow-x-auto scrollbar-hidden">
+      <div className="w-full overflow-x-visible scrollbar-hidden">
         <div className="flex gap-2 w-max">
           {images.length < 10 && (
             <button
