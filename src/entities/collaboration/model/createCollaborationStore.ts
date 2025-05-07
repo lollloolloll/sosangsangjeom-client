@@ -1,0 +1,113 @@
+import { create } from "zustand";
+
+// 협업 생성 단계 배열
+export const steps = [
+  { key: "method", label: "협업 방식" },
+  { key: "people", label: "협업 인원" },
+  { key: "content", label: "협업 내용" },
+  { key: "agreeTerms", label: "주의사항" },
+] as const;
+
+export const stepTitles: Record<Step, string> = {
+  method: "원하시는 협업 방식을 선택해주세요",
+  people: "희망하는 참여 인원을 선택해주세요",
+  content: "상세 내용을 작성해주세요",
+  agreeTerms: "",
+};
+
+export type Step = (typeof steps)[number]["key"];
+
+interface CreateCollaborationState {
+  step: Step; // 전체 단계
+  method: number; // 협업 방식
+  participantCount: number; // 참여 인원
+  title: string; // 협업 제목
+  goals: string[]; // 협업 목적 (여러 개)
+  description: string; // 상세 내용
+  startDate: Date | undefined; // 시작일
+  endDate: Date | undefined; // 종료일
+  imageUrl: string[]; // 이미지 URL
+  terms: boolean; // 약관 동의 여부
+
+  isNextDisabled: boolean; // 다음 단계로 진행할 수 있는지 여부
+
+  // 특정 필드 값을 업데이트하는 함수
+  updateField: <K extends keyof CreateCollaborationState>(
+    field: K,
+    value: CreateCollaborationState[K]
+  ) => void;
+  increaseParticipant: () => void; // 참여 인원 증가 함수
+  decreaseParticipant: () => void; // 참여 인원 감소 함수
+  nextStep: () => void; // 다음 단계로 진행하는 함수
+  prevStep: () => void; // 이전 단계로 돌아가는 함수
+}
+
+export const createCollaborationStore = create<CreateCollaborationState>(
+  (set, get) => ({
+    step: "method",
+    method: 0,
+    participantCount: 2,
+    title: "",
+    goals: [],
+    description: "",
+    startDate: undefined,
+    endDate: undefined,
+    imageUrl: [],
+    terms: false,
+
+    isNextDisabled: true,
+
+    // 필드 업데이트
+    updateField: (field, value) =>
+      set((state) => {
+        const prev = state[field];
+
+        const isPrimitive =
+          typeof prev !== "object" || prev === null || Array.isArray(prev);
+
+        const isSame = isPrimitive && prev === value;
+
+        if (isSame) return state;
+
+        return { ...state, [field]: value };
+      }),
+
+    // 참여 인원 증가
+    increaseParticipant: () => {
+      const state = get();
+      const next = state.participantCount + 1;
+      set({ participantCount: next });
+    },
+
+    // 참여 인원 감소
+    decreaseParticipant: () => {
+      const state = get();
+      if (state.participantCount > 2) {
+        const next = state.participantCount - 1;
+        set({ participantCount: next });
+      }
+    },
+
+    // 다음 단계 진행
+    nextStep: () => {
+      set((state) => {
+        const currentIndex = steps.findIndex((s) => s.key === state.step);
+        if (!state.isNextDisabled && currentIndex < steps.length - 1) {
+          return { step: steps[currentIndex + 1].key, isNextDisabled: true };
+        }
+        return state;
+      });
+    },
+
+    // 이전 단계
+    prevStep: () => {
+      set((state) => {
+        const currentIndex = steps.findIndex((s) => s.key === state.step);
+        if (currentIndex > 0) {
+          return { step: steps[currentIndex - 1].key, isNextDisabled: false };
+        }
+        return state;
+      });
+    },
+  })
+);
