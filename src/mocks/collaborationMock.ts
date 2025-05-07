@@ -33,13 +33,12 @@ const allData = Array.from({ length: 100 }, (_, i) => {
     region: ["서울 강남구", "부산 해운대구", "경기 성남시", "인천 연수구", "대구 중구"][i % 5], // ProjectCard: region (필수)
     liked: Math.random() > 0.7, //CollaborationCard: liked 
     storename: `참여 스토어 ${i+1}`, //CollaborationCard: storename (선택)
-    participantThumbnailUrls: Array.from(
+    participantThumbnailUrls: Array.from(//CollaborationCard: participantThumbnailUrls(선택)
       { length: Math.floor(Math.random() * (Math.min(participantCount, 3) + 1)) },
       () => `https://i.pravatar.cc/40?u=${Math.random().toString(36).substring(7)}`
     )
   };
 });
-//CollaborationCard: participantThumbnailUrls(선택)
 export const mockGetCollaboration = ({
   page,
   take,
