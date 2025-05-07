@@ -7,7 +7,7 @@ import { useRouter, usePathname } from "next/navigation";
 const navItems = [
   { label: "홈", href: "/home" },
   { label: "지도", href: "/map" },
-  { label: "협업", href: "/collaboration" },
+  { label: "협업", href: "/collaborations" },
   { label: "알림", href: "/notifications" },
   { label: "MY", href: "/profile" },
 ] as const;

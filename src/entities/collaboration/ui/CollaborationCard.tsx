@@ -7,7 +7,7 @@ const tagColorMap:{[key:string]:TagColor}={
   "공동할인":"red",
   "신규":"green",
 };
-interface IProjectCardProps {
+interface ICollaborationCardProps {
   storeThumbnailUrls?: string[];
   participantThumbnailUrls?: string[];
   tag?:string[];
@@ -21,7 +21,7 @@ interface IProjectCardProps {
   onLikeToggle: () => void;
 }
 
-export default function ProjectCard({
+export default function CollaborationCard({
   storeThumbnailUrls=[],
   participantThumbnailUrls=[],
   tag=[],
@@ -33,7 +33,7 @@ export default function ProjectCard({
   liked,
   participant,
   onLikeToggle
-}: IProjectCardProps) {
+}: ICollaborationCardProps) {
   return (
     <div className="w-full flex flex-col gap-5 p-4 pb-6">
      {/* 썸네일 이미지 영역 */}
