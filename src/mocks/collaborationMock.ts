@@ -10,7 +10,7 @@ const allData = Array.from({ length: 100 }, (_, i) => {
     id: i + 1,
     title: `협업 프로젝트 ${i + 1}`, //CollaborationCard: title
     content: `소상공인 협업 설명 ${i + 1}`, //CollaborationCard:description
-    serviceType: ["모집중", "공동할인", "신규"][i % 3], //CollaborationCard:category
+    serviceType: ["플라워샵", "카페", "피시방방"][i % 3], //CollaborationCard:category
     
     thumbnail: "https://placehold.co/600x400/png", //단일 썸네일일
     images: Array.from( //CollaborationCard: storeThumbnailUrls
@@ -80,3 +80,32 @@ export const mockGetCollaboration = ({
     message: "성공적으로 조회되었습니다.",
   };
 };
+
+export const mockCollaborationMethods = [
+  {
+    method: "공동 할인",
+    description: "여러 매장이 함께 할인 행사를 열어 고객을 유치해요.",
+    tag: "방문자 수 230% 증가",
+  },
+  {
+    method: "공동 제작",
+    description: "매장 간 협업으로 새로운 상품과 콘텐츠를 만들어요.",
+    tag: "매출 150% 증가",
+  },
+  {
+    method: "공동 체험",
+    description: "고객이 직접 참여할 수 있는 체험형 이벤트를 운영해요.",
+    tag: "구매 전환율 21% 증가",
+  },
+  {
+    method: "공동 홍보",
+    description: "매장이 함께 온라인에서 홍보 활동을 진행해요.",
+    tag: "SNS 언급량 400% 증가",
+  },
+];
+
+export const mockCollaborationGoals = [
+  "지역 내 브랜드 인지도를 높여요",
+  "매출 증가를 기대할 수 있어요",
+  "새로운 고객층을 확보해요",
+];
