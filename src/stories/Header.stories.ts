@@ -59,10 +59,6 @@ Header는 페이지 상단에서 다양한 역할을 수행하는 복합 헤더 
       action: "clicked",
       description: "[default] 채팅 아이콘 클릭 이벤트",
     },
-    onMenuClick: {
-      action: "clicked",
-      description: "[default] 메뉴 아이콘 클릭 이벤트",
-    },
     onSortClick: {
       action: "clicked",
       description: "[floating] 정렬 Chip 클릭 이벤트",
@@ -91,7 +87,6 @@ export const Default: Story = {
     title: "소상상점",
     onSearchClick: fn(),
     onChatClick: fn(),
-    onMenuClick: fn(),
   },
 };
 
