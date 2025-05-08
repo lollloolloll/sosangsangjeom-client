@@ -27,6 +27,7 @@ interface FloatingHeaderProps extends BaseHeaderProps {
 interface BackHeaderProps extends BaseHeaderProps {
   variant: "back";
   className?: string;
+  currentStep?: string;
   onBackClick: () => void;
 }
 
@@ -91,7 +92,13 @@ export default function Header(props: IHeaderProps) {
     case "back":
       return (
         <div className={`w-full min-h-14 flex items-center ${props.className}`}>
-          <IconButton icon={BackIcon} onClick={props.onBackClick} />
+          <div className="flex-1">
+            <IconButton icon={BackIcon} onClick={props.onBackClick} />
+          </div>
+          <div className="flex-1 text-center">
+            <p className="text-headline text-gray-700">{props.currentStep}</p>
+          </div>
+          <div className="flex-1" />
         </div>
       );
 
