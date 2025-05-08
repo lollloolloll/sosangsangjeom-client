@@ -97,10 +97,10 @@ export default function StorePage() {
       {selectedTab === 0 && <StoreOverviewTab store={store} />}
 
       {/* 탭 - 홈 */}
-      {selectedTab === 1 && <StoreCollaborationTab store={store} />}
+      {selectedTab === 1 && <StoreCollaborationTab />}
 
       {/* 탭 - 홈 */}
-      {selectedTab === 2 && <StoreReviewTab store={store} />}
+      {selectedTab === 2 && <StoreReviewTab />}
 
       {/* 하단 고정 버튼 */}
       <div className="fixed bottom-4 left-1/2 -translate-x-1/2 px-4 w-full bg-gray-100">
