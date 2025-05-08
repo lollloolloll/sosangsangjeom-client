@@ -33,7 +33,7 @@ export default function StepContent() {
       endDate !== undefined;
 
     updateField("isNextDisabled", !allFilled);
-  }, [title, description, startDate, endDate, updateField]);
+  }, [title, description, startDate, endDate, updateField, goals.length]);
 
   return (
     <div className="h-screen overflow-hidden relative">
