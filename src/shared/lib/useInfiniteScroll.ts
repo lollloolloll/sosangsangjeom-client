@@ -59,7 +59,7 @@ export const useInfiniteScroll = <T>({
     } finally {
       setIsLoading(false);
     }
-  }, [page, take, fetchFn, isLoading, hasMore]);
+  }, [page, take, fetchFn, isLoading, hasMore, isFetched]);
 
   /**
    * IntersectionObserver 설정
