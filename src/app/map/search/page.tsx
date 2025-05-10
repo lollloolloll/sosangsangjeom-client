@@ -28,7 +28,7 @@ export default function MapSearchPage() {
     router.push(`/map/search/${encodeURIComponent(searchTerm)}`);
   };
 
-  useEffect(() => setSearchTerm(""), []);
+  useEffect(() => setSearchTerm(""), [setSearchTerm]);
 
   const handleKeyDown: React.KeyboardEventHandler<HTMLInputElement> = (e) => {
     if (e.key === "Enter") {

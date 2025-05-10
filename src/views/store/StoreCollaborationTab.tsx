@@ -1,14 +1,8 @@
 "use client";
 
-import { StoreCard, GetStoreData } from "@/entities/store";
+import { StoreCard } from "@/entities/store";
 
-type StoreCollaborationTabProps = {
-  store: GetStoreData | null;
-};
-
-export default function StoreCollaborationTab({
-  store,
-}: StoreCollaborationTabProps) {
+export default function StoreCollaborationTab() {
   return (
     <div className="w-full bg-gray-100">
       {/* 진행중인 협업 목록 */}
