@@ -32,7 +32,7 @@ export default function SearchResultPage() {
 
   useEffect(() => {
     setSearchTerm(decodedKeyword);
-  }, []);
+  }, [decodedKeyword, setSearchTerm]);
 
   // 상단 3개, 나머지 분리
   const topItems = data.slice(0, 3);
