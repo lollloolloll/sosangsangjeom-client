@@ -13,6 +13,8 @@ const tagColorMap: { [key: string]: TagColor } = {
   공동할인: "red",
   신규: "green",
 };
+type CollaborationState = "PENDING" | "WATCHING" | "STARTING" | "END" | "ACTIVE" | "DISABLED";
+
 interface ICollaborationCardProps {
   storeThumbnailUrls?: string[];
   participantThumbnailUrls?: string[];
@@ -24,6 +26,7 @@ interface ICollaborationCardProps {
   description: string;
   liked: boolean;
   participant: number;
+  state:CollaborationState;
   onLikeToggle: () => void;
   onButtonClick: () => void;
 }
@@ -32,6 +35,7 @@ export default function CollaborationCard({
   storeThumbnailUrls = [],
   participantThumbnailUrls = [],
   tag = [],
+  state,
   category = [],
   storename = "",
   region,
@@ -42,6 +46,32 @@ export default function CollaborationCard({
   onLikeToggle,
   onButtonClick,
 }: ICollaborationCardProps) {
+  let buttonVariant: "primary" | "secondary" | "outline"="primary";
+
+  let buttonText="신청하기";
+
+  switch(state){
+    case "PENDING":
+    case "ACTIVE":
+      buttonVariant="primary";
+      buttonText="신청하기";
+    break;
+    case "STARTING":
+    case "WATCHING":
+      buttonVariant="secondary";
+      buttonText="이미 진행중인 협업이에요";
+      break;
+    case "END":
+    case "DISABLED":
+      buttonVariant="secondary";
+      buttonText="다시 오픈하길 원해요";
+      break;
+    default:
+      buttonVariant="secondary";
+      buttonText="상태 확인 불가";
+      break;
+  }
+
   return (
     <div className="w-full flex flex-col p-4 pb-6 bg-white">
       {/* 썸네일 이미지 영역 */}
@@ -101,8 +131,12 @@ export default function CollaborationCard({
       </div>
 
       {/* 신청하기 버튼 */}
-      <Button variant="primary" size="lg" onClick={onButtonClick}>
-        신청하기
+      <Button 
+        variant={buttonVariant} 
+        size="lg"
+        onClick={onButtonClick}
+        >
+        {buttonText}
       </Button>
     </div>
   );

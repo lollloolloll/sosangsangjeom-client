@@ -13,9 +13,17 @@ import CollaborationIcon from "@icons/gnb/collaboration.svg";
 
 export default function CollaborationPage() {
   const router = useRouter();
-  const { data, isLoading, triggerRef, scrollContainerRef } =
-    useInfiniteCollaborationRequests();
+  const { data, isLoading, triggerRef, scrollContainerRef } = useInfiniteCollaborationRequests();
+
     const[selectedTab,setSelectedTab]=useState("전체");
+
+    // const stateToTabMap: { [key: string]: string[] } = {
+    //   "전체": ["PENDING", "WATCHING", "STARTING", "END", "ACTIVE", "DISABLED"], // 모든 상태
+    //   "모집중": ["PENDING", "ACTIVE"], // "PENDING" 또는 "ACTIVE"를 모집중으로 간주 (예시)
+    //   "진행중": ["WATCHING", "STARTING"],    // 예시
+    //   "완료": ["END","DISABLED"],                   
+    // };
+    type CollaborationState = "PENDING" | "WATCHING" | "STARTING" | "END" | "ACTIVE" | "DISABLED";
 
   return (
     
@@ -79,6 +87,7 @@ export default function CollaborationPage() {
                   storeThumbnailUrls={item.images}
                   participantThumbnailUrls={item.participantThumbnailUrls}
                   tag={item.tag}
+                  state={item.state as CollaborationState}
                   category={[item.serviceType]}
                   storename={item.storename}
                   region={item.region}
