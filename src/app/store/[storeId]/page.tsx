@@ -8,14 +8,14 @@ import {
   StoreReviewTab,
 } from "@/views/store";
 import Header from "@/widgets/header/ui/Header";
-import { getStoreUnique, StoreItem } from "@/entities/store";
+import { getStoreUnique, GetStoreData } from "@/entities/store";
 import { Button, FavoriteButton, Thumbnail, TabList } from "@/shared";
 
 export default function StorePage() {
   const { storeId } = useParams() as { storeId: string };
   const router = useRouter();
 
-  const [store, setStore] = useState<StoreItem | null>(null); // 상점 정보
+  const [store, setStore] = useState<GetStoreData | null>(null); // 상점 정보
   const [selectedTab, setSelectedTab] = useState(0); // 탭 인덱스
   const [isScrolled, setIsScrolled] = useState(false); // 스크롤 여부 - 헤더 변경을 위함
   const nameRef = useRef<HTMLDivElement>(null);
@@ -97,10 +97,10 @@ export default function StorePage() {
       {selectedTab === 0 && <StoreOverviewTab store={store} />}
 
       {/* 탭 - 홈 */}
-      {selectedTab === 1 && <StoreCollaborationTab store={store} />}
+      {selectedTab === 1 && <StoreCollaborationTab />}
 
       {/* 탭 - 홈 */}
-      {selectedTab === 2 && <StoreReviewTab store={store} />}
+      {selectedTab === 2 && <StoreReviewTab />}
 
       {/* 하단 고정 버튼 */}
       <div className="fixed bottom-4 left-1/2 -translate-x-1/2 px-4 w-full bg-gray-100">

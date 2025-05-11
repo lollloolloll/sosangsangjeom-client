@@ -1,4 +1,4 @@
-import axios from "axios";
+// import axios from "axios";
 import { PutInitialUserRequest } from "../types";
 import { mockPutInitialUser } from "@/mocks/userMock";
 import { BasicResponse } from "@/shared";

@@ -1,24 +1,21 @@
-import { StoreCard } from "@/entities/store";
-
-interface StoreCard {
-  id: number;
-  name: string;
-  address: string;
-  thumbnail: string;
-  category: string;
-}
+import { useRouter } from "next/navigation";
+import { GetStoreData, StoreCard } from "@/entities/store";
 
 interface RecentViewedStoresProps {
-  stores: StoreCard[];
-  onClick: React.MouseEventHandler<HTMLButtonElement>;
+  stores: GetStoreData[];
   onClearAll: React.MouseEventHandler<HTMLButtonElement>;
 }
 
 export default function RecentViewedStores({
   stores,
-  onClick,
   onClearAll,
 }: RecentViewedStoresProps) {
+  const router = useRouter();
+
+  const handleStoreClick = (storeId: number) => {
+    router.push(`/store/${storeId}`);
+  };
+
   return (
     <div className="w-full flex flex-col py-2 gap-3 px-4 bg-gray-100">
       <div className="flex justify-between items-center py-3">
@@ -28,15 +25,15 @@ export default function RecentViewedStores({
         </button>
       </div>
 
-      <div className="flex gap-2 overflow-x-scroll scrollbar-hidden">
+      <div className="flex gap-2 overflow-y-scroll scrollbar-hidden">
         {stores.map((store) => (
           <StoreCard
             key={store.id}
             thumbnail={store.thumbnail}
             name={store.name}
-            category={store.category}
+            category={store.infoStoreCategory[0].value}
             address={store.address}
-            onClick={onClick}
+            onClick={() => handleStoreClick(store.storeId)}
           />
         ))}
       </div>
