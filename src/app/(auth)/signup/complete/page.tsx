@@ -1,19 +1,17 @@
 "use client";
 
-// ERROR: build 오류(SSR 설정)
-// useSearchParams
 import { useRouter } from "next/navigation";
 import { Button } from "@/shared";
+import { useSignupStore } from "@/entities/auth";
 
 export default function SignupCompletePage() {
   const router = useRouter();
-  // const searchParams = useSearchParams();
-  // const type = searchParams.get("type");
+  const userType = useSignupStore((state) => state.userType);
 
   return (
     <div className="flex flex-col h-screen pt-14 px-4 !bg-white">
       <div className="flex flex-col py-6 gap-1 text-gray-900 text-title-l font-bold">
-        {/* {type === "consumer" ? <p>@@님!</p> : <p>사장님,</p>} */}
+        {userType === "consumer" ? <p>@@님!</p> : <p>사장님,</p>}
         <p>가입을 축하합니다!</p>
       </div>
       <div className="flex flex-col py-4 gap-1 text-gray-700 text-headline">

@@ -17,7 +17,7 @@ export default function StoreCard({
 }: IStoreCardItemProps) {
   return (
     <button
-      className="min-w-40 flex flex-col items-start gap-1 py-2"
+      className="min-w-40 max-w-40 flex flex-col items-start gap-1 py-2"
       onClick={onClick}
     >
       <Thumbnail

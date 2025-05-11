@@ -1,6 +1,5 @@
 import SearchIcon from "@icons/24/search.svg";
 import ChatIcon from "@icons/24/chat.svg";
-import MenuIcon from "@icons/24/menu.svg";
 import BackIcon from "@icons/24/back.svg";
 import ShareIcon from "@icons/24/share.svg";
 import HeartIcon from "@icons/24/heart.svg";
@@ -16,7 +15,6 @@ interface DefaultHeaderProps extends BaseHeaderProps {
   className?: string;
   onSearchClick: () => void;
   onChatClick: () => void;
-  onMenuClick: () => void;
 }
 
 interface FloatingHeaderProps extends BaseHeaderProps {
@@ -29,6 +27,7 @@ interface FloatingHeaderProps extends BaseHeaderProps {
 interface BackHeaderProps extends BaseHeaderProps {
   variant: "back";
   className?: string;
+  currentStep?: string;
   onBackClick: () => void;
 }
 
@@ -72,7 +71,6 @@ export default function Header(props: IHeaderProps) {
           <div className="flex items-center">
             <IconButton icon={SearchIcon} onClick={props.onSearchClick} />
             <IconButton icon={ChatIcon} onClick={props.onChatClick} />
-            <IconButton icon={MenuIcon} onClick={props.onMenuClick} />
           </div>
         </div>
       );
@@ -85,7 +83,7 @@ export default function Header(props: IHeaderProps) {
           <p className="font-nps text-title text-Chateau-Green-400">
             {props.location}
           </p>
-          <Chip onClick={props.onSortClick} dropdown isSelected>
+          <Chip onClick={props.onSortClick} dropdown>
             추천순
           </Chip>
         </div>
@@ -94,7 +92,13 @@ export default function Header(props: IHeaderProps) {
     case "back":
       return (
         <div className={`w-full min-h-14 flex items-center ${props.className}`}>
-          <IconButton icon={BackIcon} onClick={props.onBackClick} />
+          <div className="flex-1">
+            <IconButton icon={BackIcon} onClick={props.onBackClick} />
+          </div>
+          <div className="flex-1 text-center">
+            <p className="text-headline text-gray-700">{props.currentStep}</p>
+          </div>
+          <div className="flex-1" />
         </div>
       );
 

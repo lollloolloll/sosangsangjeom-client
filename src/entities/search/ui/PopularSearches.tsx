@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import PopularSearchItem from "./PopularSearchItem";
-import { getPopularKeywords } from "../api/search";
+import { getPopularKeywords } from "../api/searchApi";
 
 interface PopularKeywordItem {
   rank: number;
@@ -11,13 +11,9 @@ interface PopularKeywordItem {
 
 interface PopularSearchesProps {
   username: string;
-  onClick: () => void;
 }
 
-export default function PopularSearches({
-  username,
-  onClick,
-}: PopularSearchesProps) {
+export default function PopularSearches({ username }: PopularSearchesProps) {
   const [items, setItems] = useState<PopularKeywordItem[]>([]);
 
   useEffect(() => {
@@ -43,7 +39,6 @@ export default function PopularSearches({
             keyword={item.keyword}
             diff={item?.diff}
             isNew={item?.isNew}
-            onClick={onClick}
           />
         ))}
       </ul>

@@ -21,7 +21,7 @@ export default function StepUserType() {
   // 다음 버튼 클릭 핸들러
   const handleNextClick = () => {
     if (userType === "consumer") {
-      router.push("/signup/complete?type=consumer");
+      router.push("/signup/complete");
     } else nextStep();
   };
 

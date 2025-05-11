@@ -26,6 +26,7 @@ export const useInfiniteScroll = <T>({
   const [page, setPage] = useState(initialPage); // 현재 페이지 번호
   const [isLoading, setIsLoading] = useState(false); // 로딩 중 여부
   const [hasMore, setHasMore] = useState(true); // 더 불러올 페이지가 있는지 여부
+  const [isFetched, setIsFetched] = useState(false); // 최소 한 번 fetch가 성공적으로 끝났는지 여부
 
   const observerRef = useRef<IntersectionObserver | null>(null); // observer 인스턴스 저장
   const triggerRef = useRef<HTMLDivElement | null>(null); // 하단 감지용 요소 (마지막 div)
@@ -51,12 +52,14 @@ export const useInfiniteScroll = <T>({
 
       // 현재 페이지가 마지막이면 hasMore = false로 설정
       setHasMore(page < totalPage);
+
+      if (!isFetched) setIsFetched(true);
     } catch (err) {
       console.error("무한스크롤 데이터 불러오기 실패", err);
     } finally {
       setIsLoading(false);
     }
-  }, [page, take, fetchFn, isLoading, hasMore]);
+  }, [page, take, fetchFn, isLoading, hasMore, isFetched]);
 
   /**
    * IntersectionObserver 설정
@@ -96,6 +99,7 @@ export const useInfiniteScroll = <T>({
   return {
     data,
     isLoading,
+    isFetched,
     triggerRef,
     scrollContainerRef,
   };

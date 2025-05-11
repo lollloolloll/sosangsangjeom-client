@@ -60,6 +60,12 @@ export interface GetStoreData {
 
 export interface GetStoreResponse {
   data: GetStoreData[];
+  meta: {
+    currentPage: number;
+    currentTake: number;
+    totalPage: number;
+    totalCount: number;
+  };
   resultCode: number;
   message: string;
 }

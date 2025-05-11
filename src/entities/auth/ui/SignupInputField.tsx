@@ -1,6 +1,10 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
+import clsx from "clsx";
+import Delete from "@icons/20/delete.svg";
+
 import {
   StepStoreField,
   StepOwnerField,
@@ -10,7 +14,6 @@ import {
   validateOwnerField,
   validateStoreField,
 } from "@/entities/auth";
-import { InputField } from "@/shared";
 
 interface Props {
   field: StepStoreField | StepOwnerField;
@@ -26,9 +29,8 @@ interface Props {
 
 const isOwnerField = (
   field: StepStoreField | StepOwnerField
-): field is StepOwnerField => {
-  return field.key === "name" || field.key === "phone" || field.key === "code";
-};
+): field is StepOwnerField =>
+  field.key === "name" || field.key === "phone" || field.key === "code";
 
 export default function SignupInputField({
   field,
@@ -41,6 +43,9 @@ export default function SignupInputField({
   readOnly,
   inputRef,
 }: Props) {
+  const [isFocused, setIsFocused] = useState(false);
+  const { updateField } = useSignupStore();
+
   const hasError =
     touched &&
     (isOwnerField(field)
@@ -53,7 +58,38 @@ export default function SignupInputField({
       : getStoreErrorMessage(field.key, value)
     : "";
 
-  const { updateField } = useSignupStore();
+  const showFloatingLabel =
+    (typeof value === "string" && value.trim().length > 0) ||
+    (typeof value === "number" && !Number.isNaN(value));
+
+  const handleBlur = () => {
+    setIsFocused(false);
+    if (isCurrent) {
+      onTouched();
+      onBlur?.();
+    }
+  };
+
+  const labelStyles = clsx(
+    "absolute left-1 transition-all duration-200 text-body",
+    {
+      "text-[#BD2C0F]": hasError,
+      "text-gray-500": !hasError,
+    },
+    {
+      "top-[-0.75rem] opacity-100": showFloatingLabel,
+      "top-3 opacity-0": !showFloatingLabel,
+    }
+  );
+
+  const inputStyles = clsx(
+    "w-full min-h-12 px-1 pt-4 bg-transparent text-title border-b focus:outline-none",
+    {
+      "border-[#BD2C0F] focus:border-red-500": hasError,
+      "border-gray-400 focus:border-b-[1.5px] focus:border-green-500":
+        !hasError,
+    }
+  );
 
   return (
     <motion.div
@@ -63,29 +99,37 @@ export default function SignupInputField({
       exit={{ opacity: 0 }}
       transition={{ duration: 0.3 }}
     >
-      <InputField
-        floatingLabel={true}
-        type={field.type}
-        label={field.label}
-        placeholder={field.placeholder}
-        value={typeof value === "number" ? value : value ?? ""}
-        onChange={(val) => {
-          updateField(field.key, val);
-        }}
-        onClick={onClick}
-        onBlur={
-          isCurrent
-            ? () => {
-                onTouched();
-                onBlur?.();
-              }
-            : undefined
-        }
-        readOnly={readOnly}
-        inputRef={inputRef}
-        isError={hasError}
-        errorMessage={errorMessage}
-      />
+      <div className="relative w-full">
+        <label className={labelStyles}>{field.label}</label>
+        <div className="relative">
+          <input
+            ref={inputRef}
+            type={field.type}
+            value={value ?? ""}
+            placeholder={field.placeholder}
+            onFocus={() => setIsFocused(true)}
+            onBlur={handleBlur}
+            onChange={(e) => updateField(field.key, e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") e.preventDefault();
+            }}
+            onClick={onClick}
+            readOnly={readOnly}
+            className={inputStyles}
+          />
+          {String(value).length > 0 && isFocused && (
+            <Delete
+              className="w-6 h-6 absolute right-1 top-1/2 cursor-pointer -translate-y-1/2"
+              onClick={() => updateField(field.key, "")}
+            />
+          )}
+        </div>
+        {hasError && errorMessage && (
+          <p className="mt-1 px-1 text-footnote text-[#BD2C0F]">
+            {errorMessage}
+          </p>
+        )}
+      </div>
     </motion.div>
   );
 }

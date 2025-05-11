@@ -15,7 +15,7 @@ export default function FavoriteButton({
 }: IFavoriteButtonProps) {
   const displayCount = (count ?? 0) > 99 ? "99+" : count;
 
-  const colorStyles = isSelected ? "text-Wild-Watermelon-500" : "text-gray-500";
+  const colorStyles = isSelected ? "text-Wild-Watermelon-500" : "text-gray-300";
 
   return (
     <button

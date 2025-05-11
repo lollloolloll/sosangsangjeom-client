@@ -1,12 +1,12 @@
 import Home from "@icons/gnb/home.svg";
 import Map from "@icons/gnb/map.svg";
-import Txt from "@icons/gnb/txt.svg";
+import Collaboration from "@icons/gnb/collaboration.svg";
 import Alert from "@icons/gnb/alert.svg";
 import Profile from "@icons/gnb/profile.svg";
 import IconButton from "./button/IconButton";
 
 interface INavItemProps {
-  label: "홈" | "지도" | "텍스트" | "알림" | "MY";
+  label: "홈" | "지도" | "협업" | "알림" | "MY";
   onClick: React.MouseEventHandler<HTMLDivElement>;
   isSelected: boolean;
   badgeType?: "dot" | "number";
@@ -16,7 +16,7 @@ interface INavItemProps {
 const textToIcon: Record<INavItemProps["label"], React.ElementType> = {
   홈: Home,
   지도: Map,
-  텍스트: Txt,
+  협업: Collaboration,
   알림: Alert,
   MY: Profile,
 };

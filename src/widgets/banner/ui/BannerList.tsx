@@ -40,7 +40,7 @@ export default function BannerList({ banners }: IBannerListProps) {
     }, 4000);
 
     return () => clearInterval(interval);
-  }, [currentIndex]);
+  }, [currentIndex, banners.length]);
 
   const handleScroll = () => {
     if (!containerRef.current) return;

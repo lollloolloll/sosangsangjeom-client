@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import InputField from "@/shared/ui/InputField";
 import { fn } from "@storybook/test";
+import { InputField } from "@/shared";
 
 const meta = {
   title: "Input/InputField",
@@ -50,10 +50,6 @@ InputField는 텍스트 입력을 위한 공통 컴포넌트입니다.
       options: ["text", "number", "email", "password"],
       description: "input 요소의 타입",
     },
-    floatingLabel: {
-      control: "boolean",
-      description: "플로팅 라벨 사용 여부",
-    },
     isError: {
       control: "boolean",
       description: "에러 상태 여부",
@@ -65,10 +61,6 @@ InputField는 텍스트 입력을 위한 공통 컴포넌트입니다.
     onChange: {
       action: "changed",
       description: "입력 값 변경 시 호출되는 콜백",
-    },
-    onBlur: {
-      action: "blurred",
-      description: "blur 이벤트 발생 시 호출",
     },
   },
 } satisfies Meta<typeof InputField>;
@@ -83,7 +75,6 @@ export const Default: Story = {
     placeholder: "이메일을 입력해주세요",
     type: "text",
     onChange: fn(),
-    floatingLabel: true,
   },
 };
 
@@ -94,7 +85,6 @@ export const WithError: Story = {
     placeholder: "이메일을 입력해주세요",
     type: "text",
     onChange: fn(),
-    floatingLabel: true,
     isError: true,
     errorMessage: "유효한 이메일을 입력해주세요",
   },
@@ -107,6 +97,5 @@ export const PasswordField: Story = {
     placeholder: "비밀번호를 입력해주세요",
     type: "password",
     onChange: fn(),
-    floatingLabel: true,
   },
 };
