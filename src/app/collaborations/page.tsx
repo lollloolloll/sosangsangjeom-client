@@ -34,22 +34,17 @@ export default function CollaborationPage() {
         tabs={["전체","모집중","진행중","완료"]}
         onChange={(index)=>setSelectedTab(["전체","모집중","진행중","완료"][index])}
       />
-      <div className="flex justify-between items-center my-4 px-4">
-      <p className="text-title-1 font-bold text-gray-900">
-        {selectedTab}
-        <span> 협업</span>
-      </p>
-      <ChipList
-            chipList={[
-              "협업 중인 매장만",
-              "음식점",
-              "카페",
-              "베이커리",
-              "사진관",
-            ]}
-            onChipClick={(chip) => console.log(chip)}
-          />
-    </div>
+      <div className="flex flex-col gap-4 p-4">
+  <p className="text-title-1 font-bold text-gray-900">
+    {selectedTab}
+    <span> 협업</span>
+  </p>
+  <ChipList
+    chipList={["공동 할인", "공동 매장", "공동 체험", "최신순"]}
+    onChipClick={(chip) => console.log(chip)}
+  />
+</div>
+
       {/* 메인 컨텐츠 영역 (스크롤 가능) */}
       <div
         ref={scrollContainerRef} // 스크롤 컨테이너 ref 연결
