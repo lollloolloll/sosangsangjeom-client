@@ -7,6 +7,8 @@ import {
   useInfiniteCollaborationRequests,
 } from "@/entities/collaboration";
 import { FabButton } from "@/shared";
+import Header from "@/widgets/header/ui/Header";
+import Collaboration from "@icons/gnb/collaboration.svg";
 
 export default function CollaborationPage() {
   const router = useRouter();
@@ -14,7 +16,18 @@ export default function CollaborationPage() {
     useInfiniteCollaborationRequests();
 
   return (
+    
     <div className="flex flex-col h-screen">
+      <nav className="px-4 flex items-center space-x-2">
+        <Collaboration
+        className="text-green-600 mr-1"/>
+        <Header
+        variant="default"
+        title="우리동네 협업"
+        onSearchClick={()=>{}}
+        onChatClick={()=>{}}
+        />
+      </nav>
       {/* div 사용 및 높이 지정 */}
       {/* 메인 컨텐츠 영역 (스크롤 가능) */}
       <div
