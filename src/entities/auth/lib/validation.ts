@@ -48,8 +48,8 @@ export const getOwnerErrorMessage = <K extends keyof OwnerFieldValues>(
       true
     >).parse({ [key]: value });
     return "";
-  } catch (e: any) {
-    return e.errors?.[0]?.message || "유효하지 않은 입력입니다.";
+  } catch {
+    return "유효하지 않은 입력입니다.";
   }
 };
 
@@ -94,7 +94,7 @@ export const getStoreErrorMessage = <K extends keyof StoreFieldValues>(
       true
     >).parse({ [key]: value });
     return "";
-  } catch (e: any) {
-    return e.errors?.[0]?.message || "유효하지 않은 입력입니다.";
+  } catch {
+    return "유효하지 않은 입력입니다.";
   }
 };

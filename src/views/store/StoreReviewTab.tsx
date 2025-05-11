@@ -1,13 +1,9 @@
 "use client";
 
 import Star from "@icons/review_star.svg";
-import { StoreCard, GetStoreData } from "@/entities/store";
+import { StoreCard } from "@/entities/store";
 import { ReviewCard, ReviewKeywordBar } from "@/entities/review";
 import { Chip } from "@/shared";
-
-type StoreReviewTabProps = {
-  store: GetStoreData | null;
-};
 
 const keywords = [
   { label: "친절해요", value: 70 },
@@ -16,7 +12,7 @@ const keywords = [
   { label: "퀄리티가 높아요", value: 20 },
 ];
 
-export default function StoreReviewTab({ store }: StoreReviewTabProps) {
+export default function StoreReviewTab() {
   return (
     <div className="w-full bg-gray-100">
       <p className="px-4 mt-6 mb-1 text-title font-bold text-gray-900">후기</p>
