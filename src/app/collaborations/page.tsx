@@ -19,7 +19,7 @@ export default function CollaborationPage() {
 
   return (
     
-    <div className="flex flex-col h-screen">
+<div className="flex flex-col h-screen">
       <nav className="px-4 flex items-center space-x-2">
         <CollaborationIcon
         className="text-green-600 mr-1"/>
@@ -47,7 +47,7 @@ export default function CollaborationPage() {
             />
           </div>
           <div className="ml-auto flex-shrink-0"> 
-            <ChipList
+            <ChipList  //chiplist 드롭다운 레이아웃 개선 필요(클릭 이벤트 정상 작동 css수정 필요요) 
               dropdown={["최신순", "인기순"]}
               chipList={[]}
               onChipClick={() => {}}
@@ -106,6 +106,6 @@ export default function CollaborationPage() {
       <div className="absolute bottom-24 right-4 z-30">
         <FabButton onClick={() => router.push("/collaborations/new")} />
       </div>
-    </div>
+</div>
   );
 }
