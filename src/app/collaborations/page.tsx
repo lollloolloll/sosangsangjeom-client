@@ -1,19 +1,21 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   CollaborationCard,
   useInfiniteCollaborationRequests,
 } from "@/entities/collaboration";
 import { FabButton, TabList } from "@/shared";
-import Header from "@/widgets/header/ui/Header";
+import Header from "@/widgets/header/ui/Header";//widgets폴더는 index.ts폴더가 없음
+import ChipList from "@/widgets/chipList/ui/ChipList";//widgets폴더는 index.ts폴더가 없음
 import CollaborationIcon from "@icons/gnb/collaboration.svg";
 
 export default function CollaborationPage() {
   const router = useRouter();
   const { data, isLoading, triggerRef, scrollContainerRef } =
     useInfiniteCollaborationRequests();
+    const[selectedTab,setSelectedTab]=useState("전체");
 
   return (
     
@@ -30,8 +32,24 @@ export default function CollaborationPage() {
       </nav>
       <TabList
         tabs={["전체","모집중","진행중","완료"]}
+        onChange={(index)=>setSelectedTab(["전체","모집중","진행중","완료"][index])}
       />
-      {/* div 사용 및 높이 지정 */}
+      <div className="flex justify-between items-center my-4 px-4">
+      <p className="text-title-1 font-bold text-gray-900">
+        {selectedTab}
+        <span> 협업</span>
+      </p>
+      <ChipList
+            chipList={[
+              "협업 중인 매장만",
+              "음식점",
+              "카페",
+              "베이커리",
+              "사진관",
+            ]}
+            onChipClick={(chip) => console.log(chip)}
+          />
+    </div>
       {/* 메인 컨텐츠 영역 (스크롤 가능) */}
       <div
         ref={scrollContainerRef} // 스크롤 컨테이너 ref 연결
