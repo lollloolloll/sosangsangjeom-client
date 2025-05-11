@@ -6,7 +6,7 @@ import {
   CollaborationCard,
   useInfiniteCollaborationRequests,
 } from "@/entities/collaboration";
-import { FabButton } from "@/shared";
+import { FabButton, TabList } from "@/shared";
 import Header from "@/widgets/header/ui/Header";
 import CollaborationIcon from "@icons/gnb/collaboration.svg";
 
@@ -28,6 +28,9 @@ export default function CollaborationPage() {
         onChatClick={()=>{}}
         />
       </nav>
+      <TabList
+        tabs={["전체","모집중","진행중","완료"]}
+      />
       {/* div 사용 및 높이 지정 */}
       {/* 메인 컨텐츠 영역 (스크롤 가능) */}
       <div
