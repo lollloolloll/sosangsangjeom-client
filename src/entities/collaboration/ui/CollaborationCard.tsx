@@ -50,6 +50,8 @@ export default function CollaborationCard({
 
   let buttonText="신청하기";
 
+  let isButtonDisabled: boolean = false;
+
   switch(state){
     case "PENDING":
     case "ACTIVE":
@@ -58,8 +60,10 @@ export default function CollaborationCard({
     break;
     case "STARTING":
     case "WATCHING":
-      buttonVariant="secondary";
+      buttonVariant="primary";
       buttonText="이미 진행중인 협업이에요";
+      isButtonDisabled=true;
+
       break;
     case "END":
     case "DISABLED":
@@ -135,6 +139,7 @@ export default function CollaborationCard({
         variant={buttonVariant} 
         size="lg"
         onClick={onButtonClick}
+        isDisabled={isButtonDisabled}
         >
         {buttonText}
       </Button>
