@@ -69,7 +69,7 @@ export default function StepStoreInfo() {
       updateField("address", "");
       updateField("detailAddress", "");
     }
-  }, [storeInfoStep]);
+  }, [storeInfoStep, updateField]);
 
   // 하단 버튼 클릭 핸들러
   const handleNextClick = () => {

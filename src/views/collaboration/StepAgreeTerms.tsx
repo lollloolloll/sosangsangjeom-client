@@ -35,7 +35,8 @@ export default function StepAgreeTerms() {
         가이드라인을 이해하고, 이행하겠습니다.
       </Button>
 
-      <div className="w-full fixed bottom-5 left-0 px-4 z-10">
+      {/* 하단 고정 버튼 */}
+      <div className="fixed w-full bottom-0 left-0 px-4 py-2 z-10">
         <Button
           variant="primary"
           size="lg"
