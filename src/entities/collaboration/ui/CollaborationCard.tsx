@@ -52,6 +52,8 @@ export default function CollaborationCard({
 
   let isButtonDisabled: boolean = false;
 
+  let showReviewSection: boolean = false;
+
   switch(state){
     case "PENDING":
     case "ACTIVE":
@@ -69,6 +71,7 @@ export default function CollaborationCard({
     case "DISABLED":
       buttonVariant="secondary";
       buttonText="다시 오픈하길 원해요";
+      showReviewSection=true;
       break;
     default:
       buttonVariant="secondary";
@@ -134,6 +137,17 @@ export default function CollaborationCard({
         />
       </div>
 
+      {/* --- 리뷰 섹션 추가 --- */}
+      {showReviewSection && (
+        <div className="my-4 p-4 border border-gray-200 rounded-lg bg-gray-50">
+          <h3 className="text-lg font-semibold text-gray-800 mb-2">협업 리뷰</h3>
+          <p className="text-sm text-gray-600 text-callout">
+            아직 작성된 리뷰가 없습니다. 이 협업에 대한 경험을 공유해주세요!
+          </p>
+         
+        </div>
+      )}
+      {/* -------------------- */}
       {/* 신청하기 버튼 */}
       <Button 
         variant={buttonVariant} 
