@@ -34,15 +34,27 @@ export default function CollaborationPage() {
         tabs={["전체","모집중","진행중","완료"]}
         onChange={(index)=>setSelectedTab(["전체","모집중","진행중","완료"][index])}
       />
-      <div className="flex flex-col gap-4 p-4">
+<div className="flex flex-col gap-4 p-4">
   <p className="text-title-1 font-bold text-gray-900">
     {selectedTab}
     <span> 협업</span>
   </p>
-  <ChipList
-    chipList={["공동 할인", "공동 매장", "공동 체험", "최신순"]}
-    onChipClick={(chip) => console.log(chip)}
-  />
+  <div className="flex items-center gap-2"> 
+          <div className="flex-1 min-w-0"> 
+            <ChipList
+              chipList={["공동 할인", "공동 매장", "공동 체험"]}
+              onChipClick={(chip) => console.log(chip)}
+            />
+          </div>
+          <div className="ml-auto flex-shrink-0"> 
+            <ChipList
+              dropdown={["최신순", "인기순"]}
+              chipList={[]}
+              onChipClick={() => {}}
+              onDropdownItemClick={(dropdownItem) => console.log(dropdownItem)}
+            />
+          </div>
+        </div>
 </div>
 
       {/* 메인 컨텐츠 영역 (스크롤 가능) */}
