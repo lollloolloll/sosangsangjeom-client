@@ -1,4 +1,6 @@
-import { useState } from "react";
+"use client";
+
+import { useRouter } from "next/navigation";
 import {
   CollaborationNoticeItem,
   createCollaborationStore,
@@ -6,14 +8,19 @@ import {
 import { Button } from "@/shared";
 
 export default function StepAgreeTerms() {
-  const [isChecked, setIsChecked] = useState(false);
-
-  const nextStep = createCollaborationStore((s) => s.nextStep);
+  const router = useRouter();
   const isNextDisabled = createCollaborationStore((s) => s.isNextDisabled);
+  const updateField = createCollaborationStore((s) => s.updateField);
+  const terms = createCollaborationStore((s) => s.terms);
+
+  const handleCheckButtonClick = () => {
+    updateField("terms", !terms);
+    updateField("isNextDisabled", terms);
+  };
 
   return (
     <div>
-      <div className="flex flex-col gap-8 py-5">
+      <div className="flex flex-col gap-8 pt-5 pb-9">
         <CollaborationNoticeItem
           number={1}
           message="협업 시작 전 팀원들과 충분한 소통을 하고 역할을 명확히 분담하세요."
@@ -29,8 +36,8 @@ export default function StepAgreeTerms() {
       </div>
       <Button
         variant="check"
-        onClick={() => setIsChecked((prev) => !prev)}
-        isChecked={isChecked}
+        onClick={() => handleCheckButtonClick()}
+        isChecked={terms}
       >
         가이드라인을 이해하고, 이행하겠습니다.
       </Button>
@@ -42,7 +49,7 @@ export default function StepAgreeTerms() {
           size="lg"
           isRounded
           className="w-full"
-          onClick={nextStep}
+          onClick={() => router.push("/collaborations")}
           isDisabled={isNextDisabled}
         >
           업로드
