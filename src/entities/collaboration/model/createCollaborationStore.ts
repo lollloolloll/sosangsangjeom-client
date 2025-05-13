@@ -20,7 +20,7 @@ export type Step = (typeof steps)[number]["key"];
 interface CreateCollaborationState {
   step: Step; // 전체 단계
   method: number | null; // 협업 방식
-  participantCount: number; // 참여 인원
+  participantCount: number | null; // 참여 인원
   title: string; // 협업 제목
   goals: string[]; // 협업 목적 (여러 개)
   description: string; // 상세 내용
@@ -46,7 +46,7 @@ export const createCollaborationStore = create<CreateCollaborationState>(
   (set, get) => ({
     step: "method",
     method: null,
-    participantCount: 2,
+    participantCount: null,
     title: "",
     goals: [],
     description: "",
@@ -75,15 +75,15 @@ export const createCollaborationStore = create<CreateCollaborationState>(
     // 참여 인원 증가
     increaseParticipant: () => {
       const state = get();
-      const next = state.participantCount + 1;
+      const next = (state.participantCount ?? 0) + 1;
       set({ participantCount: next });
     },
 
     // 참여 인원 감소
     decreaseParticipant: () => {
       const state = get();
-      if (state.participantCount > 2) {
-        const next = state.participantCount - 1;
+      if ((state.participantCount ?? 0) > 2) {
+        const next = (state.participantCount ?? 0) - 1;
         set({ participantCount: next });
       }
     },

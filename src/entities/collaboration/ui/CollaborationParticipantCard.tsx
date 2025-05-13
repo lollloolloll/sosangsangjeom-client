@@ -7,10 +7,11 @@ interface CollaborationParticipantCardProps {
   title: string;
   description: string;
   thumbnailUrl: string;
+  isSelected: boolean;
   onClick: () => void;
 
   isCount?: boolean;
-  count?: number;
+  count?: number | null;
   max?: number;
   onIncrease?: () => void;
   onDecrease?: () => void;
@@ -20,6 +21,7 @@ export default function CollaborationParticipantCard({
   title,
   description,
   thumbnailUrl,
+  isSelected,
   onClick,
   isCount,
   count,
@@ -29,15 +31,20 @@ export default function CollaborationParticipantCard({
 }: CollaborationParticipantCardProps) {
   const canDecrease =
     isCount && typeof count === "number" && typeof max === "number"
-      ? count > 2
+      ? count > 3
       : false;
   const canIncrease =
     isCount && typeof count === "number" && typeof max === "number"
       ? count < max
       : false;
 
+  const borderStyles = isSelected ? "border-Chateau-Green-400" : "";
+
   return (
-    <div className="w-full rounded-lg bg-white" onClick={onClick}>
+    <div
+      className={`w-full rounded-lg bg-white border-[3px] ${borderStyles}`}
+      onClick={onClick}
+    >
       <div className="max-h-[8.56rem] overflow-hidden">
         <Thumbnail
           src={thumbnailUrl}
