@@ -38,11 +38,11 @@ export default function StepContent() {
   return (
     <div className="h-screen overflow-hidden relative">
       {/* 스크롤 가능한 영역 */}
-      <div className="flex flex-col overflow-y-auto h-full gap-5 pb-52">
+      <div className="flex flex-col overflow-y-auto scrollbar-hidden h-full gap-5 pb-52 pt-3">
         <InputField
           label="제목"
           value={title}
-          placeholder=""
+          placeholder="협업 제목"
           type="text"
           onChange={(value) => updateField("title", value)}
         />
@@ -117,7 +117,7 @@ export default function StepContent() {
           onClick={nextStep}
           isDisabled={isNextDisabled}
         >
-          다음
+          작성 완료
         </Button>
       </div>
     </div>
