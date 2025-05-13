@@ -33,7 +33,9 @@ export default function DateInputField({
     return date ? format(date, "yyyy-MM-dd") : "";
   }, [value, type]);
 
-  const borderColor = isError ? "!border-[#BD2C0F]" : "border-gray-400";
+  const borderColor = isError
+    ? "!border-Wild-Watermelon-500"
+    : "border-gray-400";
 
   return (
     <div>
@@ -52,7 +54,7 @@ export default function DateInputField({
         <CalendarIcon />
       </div>
       {isError && errorMessage && (
-        <p className="mt-1 px-1 text-footnote text-[#BD2C0F] ">
+        <p className="mt-1 px-1 text-footnote text-Wild-Watermelon-500">
           {errorMessage}
         </p>
       )}
