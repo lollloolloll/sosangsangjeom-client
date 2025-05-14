@@ -29,8 +29,9 @@ export default function InputField({
   const [isFocused, setIsFocused] = useState(false);
 
   const borderStyles = clsx("border-b", {
-    "border-[#BD2C0F] focus-within-:border-red-500": isError,
-    "border-gray-400 focus-within:border-b-[1.5px] focus-within:border-green-500":
+    "border-Wild-Watermelon-500 focus-within-:border-Wild-Watermelon-600":
+      isError,
+    "border-gray-400 focus-within:border-b-[1.5px] focus-within:border-Chateau-Green-400":
       !isError,
   });
 
@@ -41,7 +42,7 @@ export default function InputField({
         className={`w-full flex justify-between items-center ${borderStyles}`}
       >
         <input
-          className="bg-transparent py-2 pl-1 text-body focus:outline-none"
+          className="bg-transparent py-2 pl-1 text-body focus:outline-none placeholder:text-gray-700"
           type={type}
           value={value !== null && value !== undefined ? String(value) : ""}
           placeholder={placeholder}
@@ -63,7 +64,7 @@ export default function InputField({
         )}
       </div>
       {isError && errorMessage && (
-        <p className="mt-1 px-1 text-footnote text-[#BD2C0F] ">
+        <p className="mt-1 px-1 text-footnote text-Wild-Watermelon-500 ">
           {errorMessage}
         </p>
       )}
