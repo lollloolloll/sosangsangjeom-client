@@ -1,15 +1,15 @@
 "use client";
-
-import React, { useState } from "react";
 import { useRouter } from "next/navigation";
+import React, { useState } from "react";
+import CollaborationIcon from "@icons/gnb/collaboration.svg";
+import Header from "@/widgets/header/ui/Header";//widgets폴더는 index.ts폴더가 없음
+import ChipList from "@/widgets/chipList/ui/ChipList";//widgets폴더는 index.ts폴더가 없음
 import {
   CollaborationCard,
   useInfiniteCollaborationRequests,
 } from "@/entities/collaboration";
 import { FabButton, TabList } from "@/shared";
-import Header from "@/widgets/header/ui/Header";//widgets폴더는 index.ts폴더가 없음
-import ChipList from "@/widgets/chipList/ui/ChipList";//widgets폴더는 index.ts폴더가 없음
-import CollaborationIcon from "@icons/gnb/collaboration.svg";
+
 
 export default function CollaborationPage() {
   const router = useRouter();
