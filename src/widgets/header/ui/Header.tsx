@@ -3,6 +3,7 @@ import ChatIcon from "@icons/24/chat.svg";
 import BackIcon from "@icons/24/back.svg";
 import ShareIcon from "@icons/24/share.svg";
 import HeartIcon from "@icons/24/heart.svg";
+import Logo from "@icons/gnb/collaboration_color.svg";
 import { IconButton, Chip, SearchInput } from "@/shared";
 
 interface BaseHeaderProps {
@@ -65,9 +66,12 @@ export default function Header(props: IHeaderProps) {
         <div
           className={`w-full min-h-14 flex justify-between items-center ${props.className}`}
         >
-          <p className="font-nps text-title text-Chateau-Green-400">
-            {props.title}
-          </p>
+          <div className="flex flex-row gap-1">
+            <Logo />
+            <p className="font-nps text-title text-Chateau-Green-400">
+              {props.title}
+            </p>
+          </div>
           <div className="flex items-center">
             <IconButton icon={SearchIcon} onClick={props.onSearchClick} />
             <IconButton icon={ChatIcon} onClick={props.onChatClick} />
@@ -80,9 +84,12 @@ export default function Header(props: IHeaderProps) {
         <div
           className={`w-full min-h-14 flex justify-between items-center ${props.className}`}
         >
-          <p className="font-nps text-title text-Chateau-Green-400">
-            {props.location}
-          </p>
+          <div className="flex flex-row gap-1">
+            <Logo />
+            <p className="font-nps text-title text-Chateau-Green-400">
+              {props.location}
+            </p>
+          </div>
           <Chip onClick={props.onSortClick} dropdown>
             추천순
           </Chip>
