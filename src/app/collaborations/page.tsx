@@ -1,7 +1,6 @@
 "use client";
 import { useRouter } from "next/navigation";
 import React, { useState } from "react";
-import CollaborationIcon from "@icons/gnb/collaboration.svg";
 import Header from "@/widgets/header/ui/Header";//widgets폴더는 index.ts폴더가 없음
 import ChipList from "@/widgets/chipList/ui/ChipList";//widgets폴더는 index.ts폴더가 없음
 import {
@@ -29,8 +28,6 @@ export default function CollaborationPage() {
     
 <div className="flex flex-col h-screen">
       <nav className="px-4 flex items-center space-x-2">
-        <CollaborationIcon
-        className="text-green-600 mr-1"/>
         <Header
         variant="default"
         title="우리동네 협업"
