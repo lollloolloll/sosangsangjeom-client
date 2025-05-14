@@ -43,7 +43,7 @@ export default function CollaborationPage() {
         onChange={(index)=>setSelectedTab(["전체","모집중","진행중","완료"][index])}
       />
 <div className="flex flex-col gap-4 p-4">
-  <p className="text-title-1 font-bold text-gray-900">
+  <p className="text-title-l font-bold text-gray-900">
     {selectedTab}
     <span> 협업</span>
   </p>
