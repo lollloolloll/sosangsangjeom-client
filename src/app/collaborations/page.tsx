@@ -1,21 +1,67 @@
 "use client";
-
-import React from "react";
 import { useRouter } from "next/navigation";
+import React, { useState } from "react";
+import Header from "@/widgets/header/ui/Header";//widgets폴더는 index.ts폴더가 없음
+import ChipList from "@/widgets/chipList/ui/ChipList";//widgets폴더는 index.ts폴더가 없음
 import {
   CollaborationCard,
   useInfiniteCollaborationRequests,
 } from "@/entities/collaboration";
-import { FabButton } from "@/shared";
+import { FabButton, TabList } from "@/shared";
+
 
 export default function CollaborationPage() {
   const router = useRouter();
-  const { data, isLoading, triggerRef, scrollContainerRef } =
-    useInfiniteCollaborationRequests();
+  const { data, isLoading, triggerRef, scrollContainerRef } = useInfiniteCollaborationRequests();
+
+    const[selectedTab,setSelectedTab]=useState("전체");
+
+    // const stateToTabMap: { [key: string]: string[] } = {
+    //   "전체": ["PENDING", "WATCHING", "STARTING", "END", "ACTIVE", "DISABLED"], // 모든 상태
+    //   "모집중": ["PENDING", "ACTIVE"], // "PENDING" 또는 "ACTIVE"를 모집중으로 간주 (예시)
+    //   "진행중": ["WATCHING", "STARTING"],    // 예시
+    //   "완료": ["END","DISABLED"],                   
+    // };
+    type CollaborationState = "PENDING" | "WATCHING" | "STARTING" | "END" | "ACTIVE" | "DISABLED";
 
   return (
-    <div className="flex flex-col h-screen">
-      {/* div 사용 및 높이 지정 */}
+    
+<div className="flex flex-col h-screen">
+      <nav className="px-4 flex items-center space-x-2">
+        <Header
+        variant="default"
+        title="우리동네 협업"
+        onSearchClick={()=>{}}
+        onChatClick={()=>{}}
+        />
+      </nav>
+      <TabList
+        tabs={["전체","모집중","진행중","완료"]}
+        onChange={(index)=>setSelectedTab(["전체","모집중","진행중","완료"][index])}
+      />
+<div className="flex flex-col gap-4 p-4">
+  <p className="text-title-l font-bold text-gray-900">
+    {selectedTab}
+    <span> 협업</span>
+  </p>
+  <div className="flex items-center gap-2"> 
+          <div className="flex-1 min-w-0"> 
+            <ChipList
+              chipList={["공동 할인", "공동 매장", "공동 체험"]}
+              onChipClick={(chip) => console.log(chip)}
+            />
+          </div>
+          <div className="ml-auto flex-shrink-0"> 
+            <ChipList  //chiplist 드롭다운 레이아웃 개선 필요(클릭 이벤트 정상 작동 css수정 필요요) 
+              dropdown={["최신순", "인기순"]}
+              chipList={[]}
+              onChipClick={() => {}}
+              onDropdownItemClick={(dropdownItem) => console.log(dropdownItem)}
+            />
+          </div>
+        </div>
+</div>
+
       {/* 메인 컨텐츠 영역 (스크롤 가능) */}
       <div
         ref={scrollContainerRef} // 스크롤 컨테이너 ref 연결
@@ -38,6 +84,7 @@ export default function CollaborationPage() {
                   storeThumbnailUrls={item.images}
                   participantThumbnailUrls={item.participantThumbnailUrls}
                   tag={item.tag}
+                  state={item.state as CollaborationState}
                   category={[item.serviceType]}
                   storename={item.storename}
                   region={item.region}
@@ -65,6 +112,6 @@ export default function CollaborationPage() {
       <div className="absolute bottom-24 right-4 z-30">
         <FabButton onClick={() => router.push("/collaborations/new")} />
       </div>
-    </div>
+</div>
   );
 }

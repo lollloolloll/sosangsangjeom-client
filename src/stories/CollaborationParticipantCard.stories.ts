@@ -38,6 +38,10 @@ CollaborationParticipantCard 컴포넌트는 협업 참여자를 선택하거나
     title: { control: "text", description: "카드 제목 (협업 타입)" },
     description: { control: "text", description: "카드 설명 텍스트" },
     thumbnailUrl: { control: "text", description: "썸네일 이미지 URL" },
+    isSelected: {
+      control: "boolean",
+      description: "선택된 상태 여부 ",
+    },
     onClick: {
       action: "clicked",
       description: "카드 클릭 핸들러",
@@ -71,6 +75,7 @@ export const Default: Story = {
     description:
       "두 명이 함께하는 협업입니다. 서로의 경험을 나누고 협력할 수 있어요.",
     thumbnailUrl: "https://placehold.co/600x400",
+    isSelected: false,
     onClick: fn(),
     isCount: false,
   },
@@ -81,6 +86,7 @@ export const WithCounter: Story = {
     title: "단체 협업",
     description: "최대 5명까지 함께하는 단체 협업입니다.",
     thumbnailUrl: "https://placehold.co/600x400",
+    isSelected: true,
     onClick: fn(),
     isCount: true,
     count: 2,

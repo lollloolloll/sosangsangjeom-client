@@ -43,6 +43,10 @@ CollaborationMethodItem 컴포넌트는 협업 방식 선택 화면에서 각 �
       control: "text",
       description: "협업 방식에 대한 태그 텍스트",
     },
+    isSelected: {
+      control: "boolean",
+      description: "선택된 상태 여부 ",
+    },
     onClick: {
       action: "clicked",
       description: "아이템 클릭 시 호출되는 핸들러",
@@ -58,6 +62,7 @@ export const Default: Story = {
     method: "공동 할인",
     description: "여러 매장이 함께 할인 행사를 열어 고객을 유치해요.",
     tag: "방문자 수 230% 증가",
+    isSelected: false,
     onClick: fn(),
   },
 };
