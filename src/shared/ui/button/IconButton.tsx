@@ -34,7 +34,7 @@ export default function IconButton({
         ? "text-gray-300"
         : isSelected
         ? "text-gray-800"
-        : "text-gray-400")
+        : "text-gray-500")
   );
 
   return (
