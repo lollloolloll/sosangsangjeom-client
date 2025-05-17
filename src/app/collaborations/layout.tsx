@@ -11,11 +11,13 @@ export default function CollaborationLayout({
 }) {
   const pathname = usePathname();
   const isNewPage = pathname.startsWith("/collaborations/new");
+  const isApplyPage =
+    pathname.includes("/collaborations/") && pathname.includes("/apply");
 
   return (
     <div className="flex flex-col min-h-screen bg-gray-100">
       <div className="flex-1 overflow-auto pb-16">{children}</div>
-      {!isNewPage && (
+      {!isNewPage && !isApplyPage && (
         <div className="fixed bottom-0 left-0 right-0 z-40">
           <Navbar />
         </div>
