@@ -3,7 +3,7 @@
 import React from "react";
 import { createCollaborationStore } from "@/entities/collaboration";
 
-export default function SignupLayout({
+export default function CollaborationNewLayout({
   children,
 }: {
   children: React.ReactNode;
