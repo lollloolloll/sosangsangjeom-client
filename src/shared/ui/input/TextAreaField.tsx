@@ -17,7 +17,9 @@ export default function TextAreaField({
   isError = false,
   errorMessage,
 }: ITextAreaFieldProps) {
-  const borderColor = isError ? "border-[#BD2C0F]" : "border-gray-400";
+  const borderColor = isError
+    ? "border-Wild-Watermelon-500 focus-within-:border-Wild-Watermelon-600"
+    : "border-gray-400 focus-within:focus-within:border-Chateau-Green-400";
 
   return (
     <div>
@@ -30,11 +32,15 @@ export default function TextAreaField({
           maxLength={maxLength}
           className={`w-full h-36 p-4 resize-none rounded-[0.375rem] border ${borderColor} bg-white outline-none font-pretendard text-body placeholder:text-gray-700`}
         />
-        <div className="flex flex-row justify-between items-center text-footnote mt-1 text-gray-500">
-          {isError && errorMessage && (
-            <p className="px-1 text-[#BD2C0F] ">{errorMessage}</p>
+        <div className="flex justify-between items-center text-footnote">
+          {isError && errorMessage ? (
+            <p className="text-Wild-Watermelon-500">{errorMessage}</p>
+          ) : (
+            <div />
           )}
-          {value.length}/{maxLength}
+          <span className="text-gray-500">
+            {value.length}/{maxLength}
+          </span>
         </div>
       </div>
     </div>

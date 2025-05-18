@@ -13,6 +13,8 @@ const tagColorMap: { [key: string]: TagColor } = {
   공동할인: "red",
   신규: "green",
 };
+type CollaborationState = "PENDING" | "WATCHING" | "STARTING" | "END" | "ACTIVE" | "DISABLED";
+
 interface ICollaborationCardProps {
   storeThumbnailUrls?: string[];
   participantThumbnailUrls?: string[];
@@ -24,6 +26,7 @@ interface ICollaborationCardProps {
   description: string;
   liked: boolean;
   participant: number;
+  state:CollaborationState;
   onLikeToggle: () => void;
   onButtonClick: () => void;
 }
@@ -32,6 +35,7 @@ export default function CollaborationCard({
   storeThumbnailUrls = [],
   participantThumbnailUrls = [],
   tag = [],
+  state,
   category = [],
   storename = "",
   region,
@@ -42,6 +46,39 @@ export default function CollaborationCard({
   onLikeToggle,
   onButtonClick,
 }: ICollaborationCardProps) {
+  let buttonVariant: "primary" | "secondary" | "outline"="primary";
+
+  let buttonText="신청하기";
+
+  let isButtonDisabled: boolean = false;
+
+  let showReviewSection: boolean = false;
+
+  switch(state){
+    case "PENDING":
+    case "ACTIVE":
+      buttonVariant="primary";
+      buttonText="신청하기";
+    break;
+    case "STARTING":
+    case "WATCHING":
+      buttonVariant="primary";
+      buttonText="이미 진행중인 협업이에요";
+      isButtonDisabled=true;
+
+      break;
+    case "END":
+    case "DISABLED":
+      buttonVariant="secondary";
+      buttonText="다시 오픈하길 원해요";
+      showReviewSection=true;
+      break;
+    default:
+      buttonVariant="secondary";
+      buttonText="상태 확인 불가";
+      break;
+  }
+
   return (
     <div className="w-full flex flex-col p-4 pb-6 bg-white">
       {/* 썸네일 이미지 영역 */}
@@ -75,7 +112,7 @@ export default function CollaborationCard({
       {/* 컨텐츠 영역 */}
       <div className="flex flex-col mb-5">
         <div className="flex items-center justify-between mb-[0.125rem]">
-          <h2 className="text-title-1 font-bold text-gray-900 tracking-tight">
+          <h2 className="text-title-l font-bold text-gray-900 tracking-tight">
             {title}
           </h2>
           <FavoriteButton isSelected={liked} onToggle={onLikeToggle} />
@@ -100,9 +137,25 @@ export default function CollaborationCard({
         />
       </div>
 
+      {/* --- 리뷰 섹션 추가 --- */}
+      {showReviewSection && (
+        <div className="my-4 p-4 border border-gray-200 rounded-lg bg-gray-50">
+          <h3 className="text-lg font-semibold text-gray-800 mb-2">협업 리뷰</h3>
+          <p className="text-sm text-gray-600 text-callout">
+            아직 작성된 리뷰가 없습니다. 이 협업에 대한 경험을 공유해주세요!
+          </p>
+         
+        </div>
+      )}
+      {/* -------------------- */}
       {/* 신청하기 버튼 */}
-      <Button variant="primary" size="lg" onClick={onButtonClick}>
-        신청하기
+      <Button 
+        variant={buttonVariant} 
+        size="lg"
+        onClick={onButtonClick}
+        isDisabled={isButtonDisabled}
+        >
+        {buttonText}
       </Button>
     </div>
   );

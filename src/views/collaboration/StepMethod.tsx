@@ -10,6 +10,7 @@ export default function StepMethod() {
   const nextStep = createCollaborationStore((s) => s.nextStep);
   const isNextDisabled = createCollaborationStore((s) => s.isNextDisabled);
   const updateField = createCollaborationStore((s) => s.updateField);
+  const method = createCollaborationStore((s) => s.method);
 
   const handleMethodItemClick = (index: number) => {
     updateField("method", index);
@@ -19,14 +20,15 @@ export default function StepMethod() {
   return (
     <div className="h-screen overflow-hidden relative">
       {/* 스크롤 가능한 영역 */}
-      <div className="overflow-y-auto h-full pb-44">
-        <div className="flex flex-col gap-2 py-2">
+      <div className="overflow-y-auto scrollbar-hidden h-full pb-44">
+        <div className="flex flex-col gap-2 py-3">
           {mockCollaborationMethods.map((item, index) => (
             <CollaborationMethodItem
               key={item.method}
               method={item.method}
               description={item.description}
               tag={item.tag}
+              isSelected={method === index}
               onClick={() => handleMethodItemClick(index)}
             />
           ))}
@@ -38,7 +40,7 @@ export default function StepMethod() {
       </div>
 
       {/* 하단 고정 버튼 */}
-      <div className="fixed w-full bottom-0 left-0 px-4 py-2 z-10">
+      <div className="fixed w-full bottom-0 left-0 px-4 py-2 z-10 bg-gray-100">
         <Button
           variant="primary"
           size="lg"
