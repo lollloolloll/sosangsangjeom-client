@@ -80,9 +80,11 @@ export default function CollaborationCard({
   }
 
   return (
-    <div className="w-full flex flex-col p-4 pb-6 bg-white">
+<div className="w-full flex flex-col p-4 pb-6 bg-white">
+
+  <div className="flex flex-col items-start gap-3 self-stretch">
       {/* 썸네일 이미지 영역 */}
-      <div className="flex items-start gap-2 overflow-y-scroll scrollbar-hidden w-full min-w-0 mb-5">
+      <div className="flex items-start gap-2 overflow-y-scroll scrollbar-hidden w-full min-w-0 ">
         {storeThumbnailUrls.map((url, index) => (
           <div key={`${url}-${index}`} className="flex-shrink-0 w-32 max-h-28">
             <Thumbnail
@@ -95,7 +97,9 @@ export default function CollaborationCard({
         ))}
       </div>
 
+    <div className="flex flex-col items-start gap-2 self-stretch">
       {/* 태그 영역 */}
+      <div className="flex items-center gap-2.5 self-stretch">
       <div className="flex gap-1 flex-wrap mb-2">
         {tag.map((tagName, index) => {
           // 매핑 객체에서 색상 조회, 없으면 기본값 'gray' 사용
@@ -108,6 +112,8 @@ export default function CollaborationCard({
           );
         })}
       </div>
+      </div>
+
 
       {/* 컨텐츠 영역 */}
       <div className="flex flex-col mb-5">
@@ -136,6 +142,9 @@ export default function CollaborationCard({
           totalCount={participant}
         />
       </div>
+     </div>
+    </div>
+    
 
       {/* --- 리뷰 섹션 추가 --- */}
       {showReviewSection && (
