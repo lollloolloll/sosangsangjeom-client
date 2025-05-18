@@ -1,5 +1,6 @@
 export * from "./api/collaborationApi";
 
+export * from "./model/applyCollaborationStore";
 export * from "./model/createCollaborationStore";
 export * from "./model/useInfiniteCollaborationRequests";
 
