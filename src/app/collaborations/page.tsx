@@ -27,14 +27,14 @@ export default function CollaborationPage() {
   return (
     
 <div className="flex flex-col h-screen">
-      <nav className="px-4 flex items-center space-x-2">
+      <div className="px-4 flex items-center space-x-2">
         <Header
         variant="default"
         title="우리동네 협업"
         onSearchClick={()=>{}}
         onChatClick={()=>{}}
         />
-      </nav>
+      </div>
       <TabList
         tabs={["전체","모집중","진행중","완료"]}
         onChange={(index)=>setSelectedTab(["전체","모집중","진행중","완료"][index])}
@@ -47,7 +47,7 @@ export default function CollaborationPage() {
   <div className="flex items-center gap-2"> 
           <div className="flex-1 min-w-0"> 
             <ChipList
-              chipList={["공동 할인", "공동 매장", "공동 체험"]}
+              chipList={["공동할인", "공동매장", "공동체험"]}
               onChipClick={(chip) => console.log(chip)}
             />
           </div>
