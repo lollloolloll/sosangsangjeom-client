@@ -33,6 +33,10 @@ const meta = {
       control: "text",
       description: "선택적인 서브 타이틀 텍스트 (위쪽에 표시됨)",
     },
+    description: {
+      control: "text",
+      description: "선택적인 서ㄹ명 텍트 (제일 하단에 표시됨)",
+    },
   },
 } satisfies Meta<typeof SignupTitle>;
 
