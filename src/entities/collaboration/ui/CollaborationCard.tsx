@@ -127,10 +127,13 @@ export default function CollaborationCard({
         </div>
 
         {/* 카테고리 영역 - category */}
-        <div className="flex gap-1 flex-wrap text-callout text-gray-700 mb-1">
-          <span>{region + " ·"}</span>
+      <div className="flex flex-col items-start gap-1 self-stretch">
+        <div className="flex gap-0.5 flex-wrap  mb-1">
+          <span className="text-callout text-gray-700">{region + " ·"}</span>
           {category.map((catName, index) => (
-            <span key={index}>
+            <span  
+            className="text-callout text-gray-700"
+            key={index}>
               {catName}
               {index < category.length - 1 ? " ·" : ""}{" "}
             </span>
@@ -142,6 +145,7 @@ export default function CollaborationCard({
           thumbnailUrls={participantThumbnailUrls}
           totalCount={participant}
         />
+      </div>
       </div>
      </div>
     </div>
