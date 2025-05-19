@@ -80,7 +80,7 @@ export default function CollaborationCard({
   }
 
   return (
-<div className="w-[360px] h-[384px] flex flex-col border-b bg-white gap-5 pt-4 pr-4 pb-6 pl-4">
+<div className="w-[360px] min-h-[384px] flex flex-col border-b bg-white gap-5 pt-4 pr-4 pb-6 pl-4">
   <div className="flex flex-col items-start gap-3 self-stretch">
       {/* 썸네일 이미지 영역 */}
       <div className="flex items-start gap-2 overflow-y-scroll scrollbar-hidden w-full min-w-0 ">
