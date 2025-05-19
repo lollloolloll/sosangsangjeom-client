@@ -4,7 +4,7 @@ import { AnimatePresence } from "framer-motion";
 import {
   OwnerFieldValues,
   stepOwnerFields,
-  useSignupStore,
+  signupStore,
   SignupInputField,
   SignupTitle,
   useOwnerStepForm,
@@ -12,13 +12,13 @@ import {
 import { Button } from "@/shared";
 
 export default function StepOwnerInfo() {
-  const name = useSignupStore((state) => state.name);
-  const phone = useSignupStore((state) => state.phone);
-  const code = useSignupStore((state) => state.code);
-  const ownerInfoStep = useSignupStore((state) => state.ownerInfoStep);
-  const setOwnerInfoStep = useSignupStore((state) => state.setOwnerInfoStep);
-  const nextStep = useSignupStore((state) => state.nextStep);
-  const updateField = useSignupStore((state) => state.updateField);
+  const name = signupStore((state) => state.name);
+  const phone = signupStore((state) => state.phone);
+  const code = signupStore((state) => state.code);
+  const ownerInfoStep = signupStore((state) => state.ownerInfoStep);
+  const setOwnerInfoStep = signupStore((state) => state.setOwnerInfoStep);
+  const nextStep = signupStore((state) => state.nextStep);
+  const updateField = signupStore((state) => state.updateField);
 
   const values: OwnerFieldValues = { name, phone, code };
 
