@@ -10,7 +10,7 @@ import {
   StepOwnerField,
   getOwnerErrorMessage,
   getStoreErrorMessage,
-  useSignupStore,
+  signupStore,
   validateOwnerField,
   validateStoreField,
 } from "@/entities/auth";
@@ -44,7 +44,7 @@ export default function SignupInputField({
   inputRef,
 }: Props) {
   const [isFocused, setIsFocused] = useState(false);
-  const { updateField } = useSignupStore();
+  const { updateField } = signupStore();
 
   const hasError =
     touched &&
