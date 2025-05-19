@@ -116,13 +116,15 @@ export default function CollaborationCard({
 
       {/* 컨텐츠 영역 */}
       <div className="flex flex-col mb-5">
-        <div className="flex items-center justify-between mb-[0.125rem]">
+        <div className="flex flex-col gap-0.5 self-stretch">
+          <div className="flex items-center justify-between mb-[0.125rem]">
           <h2 className="text-title-l font-bold text-gray-900 tracking-tight">
             {title}
           </h2>
           <FavoriteButton isSelected={liked} onToggle={onLikeToggle} />
-        </div>
+          </div>
         <p className="text-callout text-gray-500 mb-3">{description}</p>
+        </div>
 
         {/* 카테고리 영역 - category */}
         <div className="flex gap-1 flex-wrap text-callout text-gray-700 mb-1">
