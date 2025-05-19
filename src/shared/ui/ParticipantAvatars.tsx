@@ -23,8 +23,8 @@ export default function ParticipantAvatars({
                 key={`participant-thumb-${index}`}
                 src={url}
                 alt=""
-                height={24}
-                width={24}
+                height={18}
+                width={18}
                 className="min-w-6 h-6 rounded-full object-cover border-2 border-white"
                 style={{ zIndex: visibleThumbnails.length - index }} // 첫 번째 이미지의 z-index가 가장 높게 설정
                 onError={(e) => {
