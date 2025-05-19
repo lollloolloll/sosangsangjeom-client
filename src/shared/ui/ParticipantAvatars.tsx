@@ -25,7 +25,7 @@ export default function ParticipantAvatars({
                 alt=""
                 height={index===0 ? 20 : 18}
                 width={index===0 ? 20 : 18}
-                className={`rounded-full object-cover ${index === 0 ? 'w-[20] h-[20]' : 'w-[18] h-[18]'}`}
+                className={`rounded-full object-cover border-[0.5px] border-white ${index === 0 ? 'w-[20] h-[20]' : 'w-[18] h-[18]'}`}
                 style={{ 
                   zIndex: visibleThumbnails.length - index,
                   boxShadow:'1px 0px 2px rgba(0,0,0,0.15)',
