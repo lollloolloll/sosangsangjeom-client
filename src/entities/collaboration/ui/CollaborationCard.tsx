@@ -96,7 +96,7 @@ export default function CollaborationCard({
         ))}
       </div>
 
-    <div className="flex flex-col items-start gap-2 self-stretch">
+    <div className="flex flex-col items-start gap-2 self-stretch w-full">
       {/* 태그 영역 */}
       <div className="flex items-center gap-2.5 self-stretch">
       <div className="flex gap-1 flex-wrap mb-2">
@@ -115,9 +115,9 @@ export default function CollaborationCard({
 
 
       {/* 컨텐츠 영역 */}
-      <div className="flex flex-col mb-5">
-        <div className="flex flex-col gap-0.5 self-stretch">
-          <div className="flex items-center justify-between mb-[0.125rem]">
+      <div className="flex flex-col mb-5 w-full">
+        <div className="flex flex-col gap-0.5 self-stretch w-full">
+          <div className="flex items-center justify-between mb-[0.125rem] w-full">
           <h2 className="text-title-l font-bold text-gray-900 tracking-tight">
             {title}
           </h2>
