@@ -115,7 +115,7 @@ export default function CollaborationCard({
 
 
       {/* 컨텐츠 영역 */}
-      <div className="flex flex-col mb-5 w-full">
+      <div className="flex flex-col  w-full">
         <div className="flex flex-col gap-0.5 self-stretch w-full">
           <div className="flex items-center justify-between mb-[0.125rem] w-full">
           <h2 className="text-title-l font-bold text-gray-900 tracking-tight">
@@ -153,10 +153,9 @@ export default function CollaborationCard({
 
       {/* --- 리뷰 섹션 추가 --- */}
       {showReviewSection && (
-        <div className="my-4 p-4 border border-gray-200 rounded-lg bg-gray-50">
-          <h3 className="text-lg font-semibold text-gray-800 mb-2">협업 리뷰</h3>
-          <p className="text-sm text-gray-600 text-callout">
-            아직 작성된 리뷰가 없습니다. 이 협업에 대한 경험을 공유해주세요!
+        <div className="flex justify-center items-center gap-2.5 self-stretch my-4 p-4 border border-gray-200 rounded-lg bg-gray-50">
+          <p className=" text-gray-500 text-callout">
+          와인과 디저트의 환상적인 저화를 경험할 수 있는 특별한 기회였습니다. 많은 고객분들이 만족하셨고, 다음 협업도 기대됩니다
           </p>
          
         </div>
