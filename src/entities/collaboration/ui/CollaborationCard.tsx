@@ -80,7 +80,7 @@ export default function CollaborationCard({
   }
 
   return (
-<div className="w-[360px] min-h-[384px] flex flex-col border-b bg-white gap-5 pt-4 pr-4 pb-6 pl-4">
+<div className="w-[360px] min-h-[384px] flex flex-col  bg-white gap-5 pt-4 pr-4 pb-6 pl-4">  {/* 속성이 fix로 되어있기 때문에 px로 주었습니다 */}
   <div className="flex flex-col items-start gap-3 self-stretch">
       {/* 썸네일 이미지 영역 */}
       <div className="flex items-start gap-2 overflow-y-scroll scrollbar-hidden w-full min-w-0 ">
@@ -88,7 +88,7 @@ export default function CollaborationCard({
           <div key={`${url}-${index}`} className="flex-shrink-0 w-32 max-h-28">
             <Thumbnail
               src={url}
-              alt={storename || `Store Thumbnail ${index + 1}`}
+              alt={storename || `Store Thumbnail ${index + 1}`} 
               fullWidth
               aspectRatio="1/1"
             />
