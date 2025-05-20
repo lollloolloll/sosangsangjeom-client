@@ -97,7 +97,17 @@ export default function CollaborationPage() {
                 />
                 {/* 조건부 렌더링: 마지막 아이템이 아닐 때만 hr 렌더링 */}
                 {index < data.length - 1 && (
-                  <hr className="my-6 border-t border-gray-300" />
+                    <div className="my-6 flex h-auto flex-col items-start justify-center self-stretch px-4"> {/* px-4는 16px 패딩 */}
+                   
+                    {/* "line" 요소 역할의 div */}
+                    <div
+                      className="h-px w-[328.164px] flex-shrink-0 bg-[#E7E7E7]"
+                    >
+                      {/* 내용 없음. 이 div 자체가 선.
+                          전체 레이아웃 fix에 따라 px로 지정함함
+                       */}
+                    </div>
+                  </div>
                 )}
               </React.Fragment> // <--- Fragment가 여기서 끝나면서 하나의 단위가 됨
             )
