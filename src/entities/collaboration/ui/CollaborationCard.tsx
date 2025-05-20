@@ -123,7 +123,7 @@ export default function CollaborationCard({
           </h2>
           <FavoriteButton isSelected={liked} onToggle={onLikeToggle} />
           </div>
-        <p className="text-callout text-gray-500 mb-3">{description}</p>
+        <p className="text-callout text-gray-500 ">{description}</p>
         </div>
 
         {/* 카테고리 영역 - category */}

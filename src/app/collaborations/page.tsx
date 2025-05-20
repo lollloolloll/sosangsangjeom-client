@@ -97,7 +97,7 @@ export default function CollaborationPage() {
                 />
                 {/* 조건부 렌더링: 마지막 아이템이 아닐 때만 hr 렌더링 */}
                 {index < data.length - 1 && (
-                    <div className="my-6 flex h-auto flex-col items-start justify-center self-stretch px-4"> {/* px-4는 16px 패딩 */}
+                    <div className="flex h-auto flex-col items-start justify-center self-stretch px-4"> {/* px-4는 16px 패딩 */}
                    
                     {/* "line" 요소 역할의 div */}
                     <div
