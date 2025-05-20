@@ -44,14 +44,14 @@ export default function CollaborationPage() {
     {selectedTab}
     <span> 협업</span>
   </p>
-  <div className="flex justify-between items-start gap-2"> 
+  <div className="flex justify-between items-start gap-2 self-stretch"> 
           <div className="flex-1 min-w-0"> 
             <ChipList
               chipList={["공동할인", "공동매장", "공동체험"]}
               onChipClick={(chip) => console.log(chip)}
             />
           </div>
-          <div className="ml-auto flex-shrink-0"> 
+          <div className=" flex-shrink-0"> 
             <ChipList  //chiplist 드롭다운 레이아웃 개선 필요(클릭 이벤트 정상 작동 css수정 필요요) 
               dropdown={["최신순", "인기순"]}
               chipList={[]}
@@ -103,9 +103,7 @@ export default function CollaborationPage() {
                     <div
                       className="h-px w-[328.164px] flex-shrink-0 bg-[#E7E7E7]"
                     >
-                      {/* 내용 없음. 이 div 자체가 선.
-                          전체 레이아웃 fix에 따라 px로 지정함함
-                       */}
+                      {/* 내용 없음. 이 div 자체가 선.*/}
                     </div>
                   </div>
                 )}
