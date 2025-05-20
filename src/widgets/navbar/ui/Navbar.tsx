@@ -26,7 +26,7 @@ export default function Navbar() {
   );
 
   return (
-    <div className="flex items-center justify-center w-full border-t border-gray-300 bg-gray-100">
+    <div className="fixed bottom-0 left-0 right-0 z-40 flex items-center justify-center w-full border-t border-gray-300 bg-gray-100">
       {navItems.map((item) => {
         const isSelected = pathname.startsWith(item.href);
 
