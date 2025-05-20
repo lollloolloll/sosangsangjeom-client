@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import { signupStore } from "@/entities/auth";
 
 export default function SignupLayout({

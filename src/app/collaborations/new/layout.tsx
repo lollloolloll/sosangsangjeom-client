@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import { createCollaborationStore } from "@/entities/collaboration";
 
 export default function CollaborationNewLayout({
