@@ -39,7 +39,7 @@ export default function CollaborationPage() {
         tabs={["전체","모집중","진행중","완료"]}
         onChange={(index)=>setSelectedTab(["전체","모집중","진행중","완료"][index])}
       />
-<div className="flex flex-col gap-4 p-4">
+<div className="flex flex-col gap-4 px-4 py-3">
   <p className="text-title-l font-bold text-gray-900">
     {selectedTab}
     <span> 협업</span>
@@ -65,7 +65,7 @@ export default function CollaborationPage() {
       {/* 메인 컨텐츠 영역 (스크롤 가능) */}
       <div
         ref={scrollContainerRef} // 스크롤 컨테이너 ref 연결
-        className="relative flex-grow overflow-y-auto p-4" // 남은 공간 채우고 스크롤 적용
+        className="relative flex-grow overflow-y-auto " // 남은 공간 채우고 스크롤 적용
       >
         {/* 프로젝트 카드 목록 */}
         <div className="grid grid-cols-1">
