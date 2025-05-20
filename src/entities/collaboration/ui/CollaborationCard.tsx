@@ -80,8 +80,8 @@ export default function CollaborationCard({
   }
 
   return (
-<div className="w-[360px] min-h-[384px] flex flex-col  bg-white gap-5 pt-4 pr-4 pb-6 pl-4">  {/* 속성이 fix로 되어있기 때문에 px로 주었습니다 */}
-  <div className="flex flex-col items-start gap-3 self-stretch">
+<div className="w-[360px] min-h-[384px] flex flex-col  bg-white gap-5 pt-4 px-4 pb-6">  {/* 속성이 fix로 되어있기 때문에 px로 주었습니다 */}
+  <div className="flex flex-col items-start gap-3 self-stretch flex-grow">
       {/* 썸네일 이미지 영역 */}
       <div className="flex items-start gap-2 overflow-y-scroll scrollbar-hidden w-full min-w-0 ">
         {storeThumbnailUrls.map((url, index) => (
@@ -153,7 +153,7 @@ export default function CollaborationCard({
 
       {/* --- 리뷰 섹션 추가 --- */}
       {showReviewSection && (
-        <div className="flex justify-center items-center gap-2.5 self-stretch my-4 p-4 border border-gray-200 rounded-lg bg-gray-50">
+        <div className="flex justify-center items-center gap-2.5 self-stretch  p-4 border border-gray-200 rounded-lg bg-gray-50">
           <p className=" text-gray-500 text-callout">
           와인과 디저트의 환상적인 저화를 경험할 수 있는 특별한 기회였습니다. 많은 고객분들이 만족하셨고, 다음 협업도 기대됩니다
           </p>
