@@ -44,8 +44,8 @@ export default function CollaborationPage() {
     {selectedTab}
     <span> 협업</span>
   </p>
-  <div className="flex justify-between items-start gap-2 self-stretch"> 
-          <div className="flex-1 min-w-0"> 
+  <div className="flex items-center items-start gap-2 self-stretch"> 
+          <div className="flex min-w-0"> 
             <ChipList
               chipList={["공동할인", "공동매장", "공동체험"]}
               onChipClick={(chip) => console.log(chip)}
