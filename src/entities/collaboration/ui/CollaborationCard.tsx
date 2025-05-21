@@ -85,7 +85,7 @@ export default function CollaborationCard({
       {/* 썸네일 이미지 영역 */}
       <div className="flex items-start gap-2 overflow-y-scroll scrollbar-hidden w-full min-w-0 ">
         {storeThumbnailUrls.map((url, index) => (
-          <div key={`${url}-${index}`} className="flex-shrink-0 w-32 max-h-28">
+          <div key={`${url}-${index}`} className="flex-shrink-0 w-32 h-32 ">
             <Thumbnail
               src={url}
               alt={storename || `Store Thumbnail ${index + 1}`} 
@@ -118,7 +118,7 @@ export default function CollaborationCard({
       <div className="flex flex-col  w-full">
         <div className="flex flex-col gap-0.5 self-stretch w-full">
           <div className="flex items-center justify-between mb-[0.125rem] w-full">
-          <h2 className="text-title-l font-bold text-gray-900 tracking-tight">
+          <h2 className="text-title text-gray-900 tracking-tight">
             {title}
           </h2>
           <FavoriteButton isSelected={liked} onToggle={onLikeToggle} />
@@ -127,7 +127,7 @@ export default function CollaborationCard({
         </div>
 
         {/* 카테고리 영역 - category */}
-      <div className="flex flex-col items-start gap-1 self-stretch">
+      <div className="flex flex-col items-start gap-1 self-stretch mt-[0.75rem]">
         <div className="flex gap-0.5 flex-wrap  mb-1">
           <span className="text-callout text-gray-700">{region + " ·"}</span>
           {category.map((catName, index) => (
@@ -147,6 +147,7 @@ export default function CollaborationCard({
         />
       </div>
       </div>
+
      </div>
     </div>
     
