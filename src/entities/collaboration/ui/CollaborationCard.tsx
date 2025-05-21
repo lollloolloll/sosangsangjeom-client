@@ -80,14 +80,15 @@ export default function CollaborationCard({
   }
 
   return (
-    <div className="w-full flex flex-col p-4 pb-6 bg-white">
+<div className="w-[22.5rem] min-h-[24rem] flex flex-col  bg-white gap-5 pt-4 px-4 pb-6">  
+  <div className="flex flex-col items-start gap-3 self-stretch flex-grow">
       {/* 썸네일 이미지 영역 */}
-      <div className="flex items-start gap-2 overflow-y-scroll scrollbar-hidden w-full min-w-0 mb-5">
+      <div className="flex items-start gap-2 overflow-y-scroll scrollbar-hidden w-full min-w-0 ">
         {storeThumbnailUrls.map((url, index) => (
-          <div key={`${url}-${index}`} className="flex-shrink-0 w-32 max-h-28">
+          <div key={`${url}-${index}`} className="flex-shrink-0 w-32 h-32 ">
             <Thumbnail
               src={url}
-              alt={storename || `Store Thumbnail ${index + 1}`}
+              alt={storename || `Store Thumbnail ${index + 1}`} 
               fullWidth
               aspectRatio="1/1"
             />
@@ -95,7 +96,9 @@ export default function CollaborationCard({
         ))}
       </div>
 
+    <div className="flex flex-col items-start gap-2 self-stretch w-full">
       {/* 태그 영역 */}
+      <div className="flex items-center gap-2.5 self-stretch">
       <div className="flex gap-1 flex-wrap mb-2">
         {tag.map((tagName, index) => {
           // 매핑 객체에서 색상 조회, 없으면 기본값 'gray' 사용
@@ -108,22 +111,29 @@ export default function CollaborationCard({
           );
         })}
       </div>
+      </div>
+
 
       {/* 컨텐츠 영역 */}
-      <div className="flex flex-col mb-5">
-        <div className="flex items-center justify-between mb-[0.125rem]">
-          <h2 className="text-title-l font-bold text-gray-900 tracking-tight">
+      <div className="flex flex-col  w-full">
+        <div className="flex flex-col gap-0.5 self-stretch w-full">
+          <div className="flex items-center justify-between mb-[0.125rem] w-full">
+          <h2 className="text-title text-gray-900 tracking-tight">
             {title}
           </h2>
           <FavoriteButton isSelected={liked} onToggle={onLikeToggle} />
+          </div>
+        <p className="text-callout text-gray-500">{description}</p>
         </div>
-        <p className="text-callout text-gray-500 mb-3">{description}</p>
 
         {/* 카테고리 영역 - category */}
-        <div className="flex gap-1 flex-wrap text-callout text-gray-700 mb-1">
-          <span>{region + " ·"}</span>
+      <div className="flex flex-col items-start gap-1 self-stretch mt-[0.75rem]">
+        <div className="flex gap-0.5 flex-wrap  mb-1">
+          <span className="text-callout text-gray-700">{region + " ·"}</span>
           {category.map((catName, index) => (
-            <span key={index}>
+            <span  
+            className="text-callout text-gray-700"
+            key={index}>
               {catName}
               {index < category.length - 1 ? " ·" : ""}{" "}
             </span>
@@ -136,13 +146,17 @@ export default function CollaborationCard({
           totalCount={participant}
         />
       </div>
+      </div>
+
+     </div>
+    </div>
+    
 
       {/* --- 리뷰 섹션 추가 --- */}
       {showReviewSection && (
-        <div className="my-4 p-4 border border-gray-200 rounded-lg bg-gray-50">
-          <h3 className="text-lg font-semibold text-gray-800 mb-2">협업 리뷰</h3>
-          <p className="text-sm text-gray-600 text-callout">
-            아직 작성된 리뷰가 없습니다. 이 협업에 대한 경험을 공유해주세요!
+        <div className="flex justify-center items-center gap-2.5 self-stretch  p-4 border border-gray-200 rounded-lg bg-gray-50">
+          <p className=" text-gray-500 text-callout">
+          와인과 디저트의 환상적인 저화를 경험할 수 있는 특별한 기회였습니다. 많은 고객분들이 만족하셨고, 다음 협업도 기대됩니다
           </p>
          
         </div>

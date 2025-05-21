@@ -27,31 +27,31 @@ export default function CollaborationPage() {
   return (
     
 <div className="flex flex-col h-screen">
-      <nav className="px-4 flex items-center space-x-2">
+      <div className="pl-4 pr-2 flex items-center space-x-2">
         <Header
         variant="default"
         title="우리동네 협업"
         onSearchClick={()=>{}}
         onChatClick={()=>{}}
         />
-      </nav>
+      </div>
       <TabList
         tabs={["전체","모집중","진행중","완료"]}
         onChange={(index)=>setSelectedTab(["전체","모집중","진행중","완료"][index])}
       />
-<div className="flex flex-col gap-4 p-4">
-  <p className="text-title-l font-bold text-gray-900">
+<div className="flex flex-col gap-4 px-4 py-4">
+  <p className="text-title text-gray-900">
     {selectedTab}
     <span> 협업</span>
   </p>
-  <div className="flex items-center gap-2"> 
-          <div className="flex-1 min-w-0"> 
+  <div className="flex items-start gap-2 self-stretch"> 
+          <div className="flex min-w-0"> 
             <ChipList
-              chipList={["공동 할인", "공동 매장", "공동 체험"]}
+              chipList={["공동할인", "공동매장", "공동체험"]}
               onChipClick={(chip) => console.log(chip)}
             />
           </div>
-          <div className="ml-auto flex-shrink-0"> 
+          <div className=" flex-shrink-0"> 
             <ChipList  //chiplist 드롭다운 레이아웃 개선 필요(클릭 이벤트 정상 작동 css수정 필요요) 
               dropdown={["최신순", "인기순"]}
               chipList={[]}
@@ -65,7 +65,7 @@ export default function CollaborationPage() {
       {/* 메인 컨텐츠 영역 (스크롤 가능) */}
       <div
         ref={scrollContainerRef} // 스크롤 컨테이너 ref 연결
-        className="relative flex-grow overflow-y-auto p-4" // 남은 공간 채우고 스크롤 적용
+        className="relative flex-grow overflow-y-auto " // 남은 공간 채우고 스크롤 적용
       >
         {/* 프로젝트 카드 목록 */}
         <div className="grid grid-cols-1">
@@ -97,7 +97,15 @@ export default function CollaborationPage() {
                 />
                 {/* 조건부 렌더링: 마지막 아이템이 아닐 때만 hr 렌더링 */}
                 {index < data.length - 1 && (
-                  <hr className="my-6 border-t border-gray-300" />
+                    <div className="flex h-auto flex-col items-start justify-center self-stretch px-4"> {/* px-4는 16px 패딩 */}
+                   
+                    {/* "line" 요소 역할의 div */}
+                    <div
+                      className="h-px w-[328.164px] flex-shrink-0 bg-[#E7E7E7]"
+                    >
+                      {/* 내용 없음. 이 div 자체가 선.*/}
+                    </div>
+                  </div>
                 )}
               </React.Fragment> // <--- Fragment가 여기서 끝나면서 하나의 단위가 됨
             )
