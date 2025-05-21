@@ -27,7 +27,7 @@ export default function CollaborationPage() {
   return (
     
 <div className="flex flex-col h-screen">
-      <div className="px-4 flex items-center space-x-2">
+      <div className="pl-4 pr-2 flex items-center space-x-2">
         <Header
         variant="default"
         title="우리동네 협업"
@@ -39,8 +39,8 @@ export default function CollaborationPage() {
         tabs={["전체","모집중","진행중","완료"]}
         onChange={(index)=>setSelectedTab(["전체","모집중","진행중","완료"][index])}
       />
-<div className="flex flex-col gap-4 px-4 py-3">
-  <p className="text-title-l font-bold text-gray-900">
+<div className="flex flex-col gap-4 px-4 py-4">
+  <p className="text-title text-gray-900">
     {selectedTab}
     <span> 협업</span>
   </p>
