@@ -6,6 +6,9 @@ const HIDE_NAV_PATHS = [
   "/collaborations/new",
   /^\/collaborations\/\d+\/apply$/,
   "/store",
+  "/onboarding",
+  "/signup",
+  "/login",
 ];
 
 export default function LayoutWithNav({
