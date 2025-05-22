@@ -3,6 +3,7 @@ import { usePathname } from "next/navigation";
 import Navbar from "@/widgets/navbar/ui/Navbar";
 
 const HIDE_NAV_PATHS = [
+  "/",
   "/collaborations/new",
   /^\/collaborations\/\d+\/apply$/,
   "/store",

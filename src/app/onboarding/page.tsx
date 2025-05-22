@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button, useTouchSwipe } from "@/shared";
 import CarouselDots from "@/shared/ui/CarouselDots";
@@ -59,6 +59,18 @@ export default function OnBoardingPage() {
       setStep((prev) => prev - 1);
     }
   };
+
+  useEffect(() => {
+    fetch("/api/onboarding", {
+      method: "POST",
+    })
+      .then(() => {
+        console.log("쿠키 저장 완료");
+      })
+      .catch((err) => {
+        console.error("쿠키 저장 실패:", err);
+      });
+  }, []);
 
   const swipeHandlers = useTouchSwipe(goNext, goPrev);
 

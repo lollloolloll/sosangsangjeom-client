@@ -4,7 +4,6 @@ export * from "./lib/daumPostcode/useDaumPostcode";
 export * from "./lib/daumPostcode/openDaumPostcode";
 export * from "./lib/daumPostcode/types";
 export * from "./lib/useInfiniteScroll";
-export * from "./lib/usePersistentState";
 export * from "./lib/useTouchSwipe";
 
 export * from "./store/imageUploaderStore";
