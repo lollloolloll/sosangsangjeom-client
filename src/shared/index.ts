@@ -4,6 +4,8 @@ export * from "./lib/daumPostcode/useDaumPostcode";
 export * from "./lib/daumPostcode/openDaumPostcode";
 export * from "./lib/daumPostcode/types";
 export * from "./lib/useInfiniteScroll";
+export * from "./lib/usePersistentState";
+export * from "./lib/useTouchSwipe";
 
 export * from "./store/imageUploaderStore";
 
@@ -32,5 +34,5 @@ export { default as SelectBox } from "./ui/SelectBox";
 export { default as TabList } from "./ui/TabList";
 export { default as Tag } from "./ui/Tag";
 export { default as Thumbnail } from "./ui/Thumbnail";
-export { default as ParticipantAvatars} from "./ui/ParticipantAvatars";
+export { default as ParticipantAvatars } from "./ui/ParticipantAvatars";
 export * from "./types";
