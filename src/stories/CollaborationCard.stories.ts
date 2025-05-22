@@ -106,6 +106,7 @@ export const Default: Story = {
     storeThumbnailUrls: ["", "", ""],
     participantThumbnailUrls: ["", "", ""],
     tag: ["모집중", "공동할인", "테스트"],
+    state:"ACTIVE",
     storename: "감성카페",
     title: "방학동 감성카페 × 꽃집 콜라보",
     description: "커피 주문 시 드라이플라워 무료 제공",
