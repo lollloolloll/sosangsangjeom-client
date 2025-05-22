@@ -57,6 +57,10 @@ const config: Config = {
           "28px",
           { lineHeight: "32px", fontWeight: "500", letterSpacing: "-0.3px" },
         ],
+        "title-l-2": [
+          "24px",
+          { lineHeight: "32px", fontWeight: "500", letterSpacing: "-0.3px" },
+        ],
         title: [
           "20px",
           { lineHeight: "24px", fontWeight: "500", letterSpacing: "-0.3px" },
