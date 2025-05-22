@@ -1,12 +1,10 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { createCollaborationStore } from "@/entities/collaboration";
 import { Button } from "@/shared";
 
 export default function ApplyStepComplete() {
   const router = useRouter();
-  const updateField = createCollaborationStore((s) => s.updateField);
 
   return (
     <div className="h-screen overflow-hidden relative">
