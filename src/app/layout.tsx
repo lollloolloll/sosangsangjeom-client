@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 
 import { nps, pretendard } from "@/shared/font";
 import LayoutWithNav from "@/widgets/navbar";
+import SplashProvider from "@/widgets/splashScreen/SplashProvider";
 
 // 메타데이터
 export const metadata: Metadata = {
@@ -18,7 +19,9 @@ export default function RootLayout({
   return (
     <html lang="ko" className={`${pretendard.variable} ${nps.variable}`}>
       <body className="font-pretendard h-screen overflow-hidden bg-gray-100">
-        <LayoutWithNav>{children}</LayoutWithNav>
+        <SplashProvider>
+          <LayoutWithNav>{children}</LayoutWithNav>
+        </SplashProvider>
       </body>
     </html>
   );
