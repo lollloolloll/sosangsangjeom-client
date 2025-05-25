@@ -29,7 +29,7 @@ export default function ReviewKeywordBar({
   const backgroundClass = colorMap[rank];
 
   return (
-    <div className="w-full bg-gray-100 rounded-lg overflow-hidden min-h-12">
+    <div className="w-full bg-gray-200 rounded-lg overflow-hidden min-h-12">
       <div className="relative z-0 h-full">
         {/* 색상 바 */}
         <div
