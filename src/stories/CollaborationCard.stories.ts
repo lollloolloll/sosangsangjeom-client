@@ -1,3 +1,4 @@
+import { AGREEMENTS_PROGRESS_STATE } from "@/entities/collaboration/types";
 import type { Meta, StoryObj } from "@storybook/react";
 import CollaborationCard from "@/entities/collaboration/ui/CollaborationCard";
 import { fn } from "@storybook/test";
@@ -27,7 +28,6 @@ const meta = {
     "/images/partner2.jpg",
     "/images/partner3.jpg",
   ]}
-  tag={["인기", "할인"]}
   storename="감성카페"
   title="방학동 감성카페 × 꽃집 콜라보"
   description="커피 주문 시 드라이플라워 무료 제공! 특별한 날을 만들어보세요."
@@ -51,11 +51,6 @@ const meta = {
     participantThumbnailUrls: {
       control: "object",
       description: "참여 상점 썸네일 이미지 URL 배열",
-      defaultValue: [],
-    },
-    tag: {
-      control: "object",
-      description: "표시할 태그 문자열 배열",
       defaultValue: [],
     },
     category: {
@@ -95,6 +90,10 @@ const meta = {
       action: "clicked",
       description: "버튼 클릭 시 호출되는 핸들러 함수",
     },
+    onCardClick: {
+      action: "clicked",
+      description: "카드 클릭 시 호출되는 핸들러 함수",
+    },
   },
 } satisfies Meta<typeof CollaborationCard>;
 
@@ -105,8 +104,7 @@ export const Default: Story = {
   args: {
     storeThumbnailUrls: ["", "", ""],
     participantThumbnailUrls: ["", "", ""],
-    tag: ["모집중", "공동할인", "테스트"],
-    state:"ACTIVE",
+    state: AGREEMENTS_PROGRESS_STATE.RECRUITING,
     storename: "감성카페",
     title: "방학동 감성카페 × 꽃집 콜라보",
     description: "커피 주문 시 드라이플라워 무료 제공",
@@ -116,5 +114,6 @@ export const Default: Story = {
     participant: 12,
     onLikeToggle: fn(),
     onButtonClick: fn(),
+    onCardClick: fn(),
   },
 };
