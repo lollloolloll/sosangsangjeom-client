@@ -3,6 +3,7 @@ export * from "./api/uploadApi";
 export * from "./lib/daumPostcode/useDaumPostcode";
 export * from "./lib/daumPostcode/openDaumPostcode";
 export * from "./lib/daumPostcode/types";
+export * from "./lib/copyToClipboard";
 export * from "./lib/useInfiniteScroll";
 export * from "./lib/useTouchSwipe";
 
