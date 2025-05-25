@@ -1,3 +1,21 @@
+export enum AGREEMENTS_PARTICIPANT_TYPE {
+  PERSONAL, // 개인
+  GROUP, // 그룹
+}
+
+export enum AGREEMENTS_PROGRESS_STATE {
+  PENDING = "PENDING", // 대기
+  RECRUITING = "RECRUITING", // 모집중
+  STARTING = "STARTING", // 진행중
+  COMPLETED = "COMPLETED", // 완료
+  REOPENED = "REOPENED", // 재오픈
+}
+
+export enum AGREEMENTS_STATE {
+  ACTIVE, // 활성화
+  DISABLED, // 비활성화
+}
+
 export interface GetCollaborationRequest {
   keyword?: string;
   sort?: "CREATED_AT:DESC";
@@ -14,7 +32,7 @@ export interface GetCollaborationResponseData {
   endDate: string;
   serviceType: string;
   agreementsType: string;
-  state: string;
+  state: AGREEMENTS_PROGRESS_STATE;
   goals: string[];
   thumbnail: string;
   images: string[];
@@ -23,12 +41,12 @@ export interface GetCollaborationResponseData {
   createdAt: string;
   updatedAt: string;
   deletedAt: string | null;
-  // --- ProjectCard 및 mock 데이터 기준으로 추가된 필드 ---
+
+  // CollaborationCard 추가
   region: string;
-  liked: boolean; 
+  liked: boolean;
   storename: string;
   participantThumbnailUrls: string[];
-  tag:string[];
 }
 
 // GET: /agreements-requests
@@ -40,6 +58,13 @@ export interface GetCollaborationResponse {
     totalPage: number;
     totalCount: number;
   };
+  resultCode: number;
+  message: string;
+}
+
+// GET: /agreements-requests/{id}
+export interface GetCollaborationUniqueResponse {
+  data: GetCollaborationResponseData[];
   resultCode: number;
   message: string;
 }

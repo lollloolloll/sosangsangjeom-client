@@ -21,7 +21,7 @@ const buttonStyles = cva("flex items-center whitespace-nowrap", {
   variants: {
     variant: {
       primary:
-        "w-full justify-center rounded-lg font-bold bg-Chateau-Green-400 text-gray-100 hover:bg-Chateau-Green-500",
+        "w-full justify-center rounded-lg bg-Chateau-Green-400 text-gray-100 hover:bg-Chateau-Green-500",
       secondary:
         "w-full justify-center bg-gray-100 rounded-lg border border-Chateau-Green-400 text-Chateau-Green-400 hover:bg-gray-200",
       icon: "h-12 justify-center gap-2 px-3 py-2 rounded-lg text-button-m bg-gray-300 text-gray-900",

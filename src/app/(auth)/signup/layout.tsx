@@ -1,14 +1,13 @@
 "use client";
 
-import React from "react";
-import { useSignupStore } from "@/entities/auth";
+import { signupStore } from "@/entities/auth";
 
 export default function SignupLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const { step } = useSignupStore();
+  const { step } = signupStore();
 
   const isGrayBackground =
     step === "agreement" || step === "userType" || step === "storeInfo";

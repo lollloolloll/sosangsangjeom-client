@@ -40,8 +40,8 @@ interface SignupState {
   prevStep: () => void; // 이전 단계로 돌아가는 함수
 }
 
-export const useSignupStore = create<SignupState>((set) => ({
-  step: "storeInfo",
+export const signupStore = create<SignupState>((set) => ({
+  step: "agreement",
   ownerInfoStep: 0,
   storeInfoStep: 0,
   userType: "",
