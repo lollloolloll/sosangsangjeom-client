@@ -10,7 +10,7 @@ import {
   SignupTitle,
   stepStoreFields,
   useStoreStepForm,
-  useSignupStore,
+  signupStore,
   putInitialUser,
   PutInitialUserRequest,
 } from "@/entities/auth";
@@ -31,15 +31,15 @@ export default function StepStoreInfo() {
   const [searchValue, setSearchValue] = useState(""); // 상점 검색어
   const [showLastChecked, setShowLastChecked] = useState(false); // 마지막 확인 바텀시트 표시 여부
 
-  const name = useSignupStore((state) => state.name);
-  const phone = useSignupStore((state) => state.phone);
-  const storeName = useSignupStore((state) => state.storeName);
-  const address = useSignupStore((state) => state.address);
-  const detailAddress = useSignupStore((state) => state.detailAddress);
-  const storeInfoStep = useSignupStore((state) => state.storeInfoStep);
-  const setStoreInfoStep = useSignupStore((state) => state.setStoreInfoStep);
-  const nextStep = useSignupStore((state) => state.nextStep);
-  const updateField = useSignupStore((state) => state.updateField);
+  const name = signupStore((state) => state.name);
+  const phone = signupStore((state) => state.phone);
+  const storeName = signupStore((state) => state.storeName);
+  const address = signupStore((state) => state.address);
+  const detailAddress = signupStore((state) => state.detailAddress);
+  const storeInfoStep = signupStore((state) => state.storeInfoStep);
+  const setStoreInfoStep = signupStore((state) => state.setStoreInfoStep);
+  const nextStep = signupStore((state) => state.nextStep);
+  const updateField = signupStore((state) => state.updateField);
 
   useDaumPostcode(); // 다음 주소 검색 API 훅
 

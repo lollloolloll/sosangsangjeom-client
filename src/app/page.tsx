@@ -1,5 +1,1 @@
-import { redirect } from "next/navigation";
-
-export default function AppEntryPage() {
-  redirect("/home");
-}
+export default async function AppEntryPage() {}
