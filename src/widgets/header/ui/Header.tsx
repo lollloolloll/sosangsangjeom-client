@@ -7,7 +7,13 @@ import Logo from "@icons/gnb/collaboration_color.svg";
 import { IconButton, Chip, SearchInput } from "@/shared";
 
 interface BaseHeaderProps {
-  variant: "default" | "floating" | "back" | "search" | "storeDetail";
+  variant:
+    | "default"
+    | "floating"
+    | "back"
+    | "search"
+    | "storeDetail"
+    | "chatting";
 }
 
 interface DefaultHeaderProps extends BaseHeaderProps {
@@ -52,12 +58,20 @@ interface StoreDetailHeaderProps extends BaseHeaderProps {
   onShareClick: () => void;
 }
 
+interface ChattingHeaderProps extends BaseHeaderProps {
+  variant: "chatting";
+  className?: string;
+  onBackClick: () => void;
+  onSearchClick: () => void;
+}
+
 type IHeaderProps =
   | DefaultHeaderProps
   | FloatingHeaderProps
   | BackHeaderProps
   | SearchHeaderProps
-  | StoreDetailHeaderProps;
+  | StoreDetailHeaderProps
+  | ChattingHeaderProps;
 
 export default function Header(props: IHeaderProps) {
   switch (props.variant) {
@@ -166,6 +180,21 @@ export default function Header(props: IHeaderProps) {
               onClick={props.onShareClick}
               iconColor={props.storeName ? "text-gray-500" : "text-gray-100"}
             />
+          </div>
+        </div>
+      );
+
+    case "chatting":
+      return (
+        <div
+          className={`w-full min-h-14 flex justify-between items-center px-2 ${props.className}`}
+        >
+          <div className="flex w-auto h-auto p-2">
+            <IconButton icon={BackIcon} onClick={props.onBackClick} />
+          </div>
+          <p className="text-headline text-gray-700">채팅</p>
+          <div className="flex w-auto h-auto p-2">
+            <IconButton icon={SearchIcon} onClick={props.onSearchClick} />
           </div>
         </div>
       );
