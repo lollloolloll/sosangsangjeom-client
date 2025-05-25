@@ -1,0 +1,24 @@
+import { NextResponse } from "next/server";
+import type { NextRequest } from "next/server";
+
+export function middleware(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+
+  if (pathname === "/") {
+    const onboardingCompleted = request.cookies.get(
+      "onboarding-completed"
+    )?.value;
+
+    if (onboardingCompleted === "true") {
+      return NextResponse.redirect(new URL("/home", request.url));
+    }
+
+    return NextResponse.redirect(new URL("/onboarding", request.url));
+  }
+
+  return NextResponse.next();
+}
+
+export const config = {
+  matcher: ["/", "/onboarding", "/home"],
+};

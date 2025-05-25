@@ -1,0 +1,35 @@
+"use client";
+import { usePathname } from "next/navigation";
+import Navbar from "@/widgets/navbar/ui/Navbar";
+
+const HIDE_NAV_PATHS = [
+  "/",
+  "/collaborations/new",
+  /^\/collaborations\/\d+\/apply$/,
+  "/store",
+  "/onboarding",
+  "/signup",
+  "/login",
+];
+
+export default function LayoutWithNav({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  const pathname = usePathname();
+
+  const shouldHideNav = HIDE_NAV_PATHS.some((rule) => {
+    if (typeof rule === "string") {
+      return pathname === rule;
+    }
+    return rule.test(pathname);
+  });
+
+  return (
+    <div className="flex-1 overflow-auto pb-16">
+      {children}
+      {!shouldHideNav && <Navbar />}
+    </div>
+  );
+}

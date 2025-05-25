@@ -1,14 +1,14 @@
 "use client";
 
-import { useSignupStore, SignupTitle, TermsCheckbox } from "@/entities/auth";
+import { signupStore, SignupTitle, TermsCheckbox } from "@/entities/auth";
 import { Button } from "@/shared";
 
 export default function StepAgreement() {
-  const terms = useSignupStore((state) => state.terms);
-  const updateTerms = useSignupStore((state) => state.updateTerms);
-  const checkAllTerms = useSignupStore((state) => state.checkAllTerms);
-  const nextStep = useSignupStore((state) => state.nextStep);
-  const isNextDisabled = useSignupStore((state) => state.isNextDisabled);
+  const terms = signupStore((state) => state.terms);
+  const updateTerms = signupStore((state) => state.updateTerms);
+  const checkAllTerms = signupStore((state) => state.checkAllTerms);
+  const nextStep = signupStore((state) => state.nextStep);
+  const isNextDisabled = signupStore((state) => state.isNextDisabled);
 
   // 전체 동의 버튼 클릭 시 모든 체크박스 상태 업데이트
   const handleAllAgreeToggle = (e: React.MouseEvent<HTMLButtonElement>) => {
