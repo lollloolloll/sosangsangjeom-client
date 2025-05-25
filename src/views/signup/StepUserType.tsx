@@ -1,16 +1,16 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useSignupStore, SignupTitle } from "@/entities/auth";
+import { signupStore, SignupTitle } from "@/entities/auth";
 import { Avatar, Button } from "@/shared";
 
 export default function StepUserType() {
   const router = useRouter();
 
-  const userType = useSignupStore((state) => state.userType);
-  const updateField = useSignupStore((state) => state.updateField);
-  const nextStep = useSignupStore((state) => state.nextStep);
-  const isNextDisabled = useSignupStore((state) => state.isNextDisabled);
+  const userType = signupStore((state) => state.userType);
+  const updateField = signupStore((state) => state.updateField);
+  const nextStep = signupStore((state) => state.nextStep);
+  const isNextDisabled = signupStore((state) => state.isNextDisabled);
 
   // 사용자 유형 선택 핸들러
   const handleUserTypeSelect = (type: "business" | "consumer") => {

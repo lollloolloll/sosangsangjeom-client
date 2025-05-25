@@ -2,11 +2,11 @@
 
 import { useRouter } from "next/navigation";
 import { Button } from "@/shared";
-import { useSignupStore } from "@/entities/auth";
+import { signupStore } from "@/entities/auth";
 
 export default function SignupCompletePage() {
   const router = useRouter();
-  const userType = useSignupStore((state) => state.userType);
+  const userType = signupStore((state) => state.userType);
 
   return (
     <div className="flex flex-col h-screen pt-14 px-4 !bg-white">
