@@ -1,4 +1,5 @@
-import Thumbnail from "@/shared/ui/Thumbnail";
+import { Thumbnail } from "@/shared";
+
 interface IChatRoomItemProps {
   thumbnailUrl: string;
   title: string;
