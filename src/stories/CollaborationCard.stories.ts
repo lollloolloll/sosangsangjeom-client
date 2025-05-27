@@ -1,6 +1,8 @@
-import { AGREEMENTS_PROGRESS_STATE } from "@/entities/collaboration/types";
+import {
+  AGREEMENTS_PROGRESS_STATE,
+  CollaborationCard,
+} from "@/entities/collaboration";
 import type { Meta, StoryObj } from "@storybook/react";
-import CollaborationCard from "@/entities/collaboration/ui/CollaborationCard";
 import { fn } from "@storybook/test";
 
 const meta = {
