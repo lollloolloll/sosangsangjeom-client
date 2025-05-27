@@ -35,21 +35,24 @@ export default function ChatRoomItem({
               {lastMessageTime}
             </p>
           </div>
-          <div className="flex items-center gap-1 min-h-[1.25rem]">
+          <div className="flex items-center gap-1 min-h-[1.25rem] justify-between">
             <p
               className={`text-xs truncate ${
                 isRead ? "text-gray-500" : "font-bold text-gray-900"
               }`}
+              style={{ maxWidth: "calc(100% - 2.5rem)" }}
             >
               {lastMessage}
             </p>
-            {unreadMessageCount > 0 && (
-              <Badge
-                type="number"
-                count={unreadMessageCount}
-                position="top-0 right-0"
-              />
-            )}
+            <div className="flex items-center min-w-[1.5rem] justify-end relative">
+              {unreadMessageCount > 0 && (
+                <Badge
+                  type="number"
+                  count={unreadMessageCount}
+                  position="top-0 right-0"
+                />
+              )}
+            </div>
           </div>
         </div>
       </div>
