@@ -14,7 +14,6 @@ interface IChatRoomItemProps {
 export default function ChatRoomItem({
   thumbnailUrl,
   title,
-  content,
   lastMessage,
   lastMessageTime,
   unreadMessageCount,
@@ -28,28 +27,22 @@ export default function ChatRoomItem({
 
         {/* 컨텐츠 영역 */}
         <div className="flex-1 min-w-0 flex flex-col gap-0.5">
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-1 justify-between">
             <span className="font-bold text-body text-gray-900 truncate">
               {title}
             </span>
-            {/* 채팅 내역 있으면 */}
-            {content && (
-              <span className="ml-2 text-xs text-gray-500 truncate">
-                {content}
-              </span>
-            )}
+            <p className="text-xs text-gray-400 mb-1 shrink-0">
+              {lastMessageTime}
+            </p>
           </div>
-          <div className="flex items-center gap-1">
-            <span
+          <div className="flex items-center gap-1 min-h-[1.25rem]">
+            <p
               className={`text-xs truncate ${
                 isRead ? "text-gray-500" : "font-bold text-gray-900"
               }`}
             >
               {lastMessage}
-            </span>
-            <span className="text-xs text-gray-400 mb-1">
-              {lastMessageTime}
-            </span>
+            </p>
             {unreadMessageCount > 0 && (
               <Badge
                 type="number"

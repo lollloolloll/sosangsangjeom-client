@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-// import { fn } from "@storybook/test";
-import ChatRoomItem from "@/entities/chatting/ui/ChatRoomItem";
+import { ChatRoomItem } from "@/entities/chatting";
 
 const meta = {
   title: "Chatting/ChatRoomItem",
