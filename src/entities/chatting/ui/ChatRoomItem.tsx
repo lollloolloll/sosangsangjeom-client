@@ -15,25 +15,17 @@ export default function ChatRoomItem({
   lastMessageTime,
   unreadMessageCount,
 }: IChatRoomItemProps) {
-  let lastMessagePaddingRightClass = "pr-0";
+  let lastMessagePaddingRightClass: string;
 
-  if (unreadMessageCount > 0) {
-    // Badge 너비 (rem 단위)
-    // count < 10: 1rem (w-4)
-    // count >= 10 ("99+" 포함): 1.5rem (px-1 + "99+" 텍스트 약 1rem). 이 값은 실제 Badge 컴포넌트의 "99+" 상태 너비를 측정하여 조정해야 합니다.
-    const badgeBaseWidthRem = unreadMessageCount < 10 ? 1.0 : 1.5; // 가정치, 실제 측정 필요
-    const gapRem = 0.75; // 원하는 간격 (0.75rem)
-    const totalPaddingRem = badgeBaseWidthRem + gapRem;
-
-    if (totalPaddingRem <= 0) {
-      lastMessagePaddingRightClass = "pr-0";
-    } else {
-      // totalPaddingRem을 0.25로 나누고 올림 처리하여 Tailwind CSS의 pr-X에서 X 값을 계산합니다.
-      // 예: totalPaddingRem = 1.75rem -> 1.75 / 0.25 = 7 -> pr-7
-      // 예: totalPaddingRem = 2.25rem -> 2.25 / 0.25 = 9 -> pr-9
-      const paddingValue = Math.ceil(totalPaddingRem / 0.25);
-      lastMessagePaddingRightClass = `pr-${paddingValue}`;
-    }
+  if (unreadMessageCount === 0) {
+    // 안 읽은 메시지가 없으면 패딩 불필요 (또는 기본값)
+    lastMessagePaddingRightClass = "pr-0"; // 혹은 "pr-3"을 기본으로 하고 싶다면 여기서도 pr-3
+  } else if (unreadMessageCount >= 100) {
+    // count가 100 이상이면 (Badge가 "99+"로 커짐)
+    lastMessagePaddingRightClass = "pr-6"; // pr-4 (1rem)
+  } else {
+    // count가 1~99 사이이면
+    lastMessagePaddingRightClass = "pr-3"; // pr-3 (0.75rem)
   }
 
   return (
