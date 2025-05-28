@@ -16,6 +16,8 @@ export default function ChatRoomItem({
   lastMessageTime,
   unreadMessageCount,
 }: IChatRoomItemProps) {
+  const isBadgeLarge = (unreadMessageCount ?? 0) >= 100;
+  const badgePositionClass = isBadgeLarge ? "top-1 -right-5" : "top-1 -right-3";
   return (
     <div className="flex flex-col items-start w-[22.5625rem] h-[5.75rem]  py-2 gap-3 hover:bg-gray-100 cursor-pointer">
       <div className="flex py-3 py-4 items-start gap-3 self-stretch">
@@ -46,14 +48,14 @@ export default function ChatRoomItem({
             </p>
           </div>
           <div className="relative flex-1 min-w-0">
-            <p className="text-body text-gray-700 truncate w-full pr-6">
+            <p className="text-body text-gray-700 truncate w-full pr-1">
               {lastMessage}
             </p>
             {unreadMessageCount > 0 && (
               <Badge
                 type="number"
                 count={unreadMessageCount}
-                position="top-1 right-0"
+                position={badgePositionClass} // 동적으로 계산된 position 사용
               />
             )}
           </div>

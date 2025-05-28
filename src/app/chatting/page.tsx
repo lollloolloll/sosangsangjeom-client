@@ -6,24 +6,24 @@ export default function ChattingPage() {
   // 예시 데이터
   const chatRooms = [
     {
-      thumbnailUrl: "/images/user1.png",
+      thumbnailUrl: "https://placehold.co/100x100/png",
       title: "책방 오후",
-      lastMessage: "케이크와 꽃다발 세트 가격 논의 필요가가가가",
+      lastMessage: "케이크와 꽃다발 세트 가격 논의 필요가가가가가a",
       lastMessageTime: "5월 9일",
       unreadMessageCount: 15,
     },
     {
-      thumbnailUrl: "/images/user2.png",
+      thumbnailUrl: "https://placehold.co/100x100/png",
       title: "책방 오후",
-      lastMessage: "케이크와 꽃다발 세트 가격 논의 필요가가가가",
-      lastMessageTime: "5월 9일일",
+      lastMessage: "케이크와 꽃다발 세트 가격 논의 필요가가가가가가",
+      lastMessageTime: "5월 9일",
       unreadMessageCount: 100,
     },
     {
-      thumbnailUrl: "/images/user3.png",
+      thumbnailUrl: "https://placehold.co/100x100/png",
       title: "책방 오후",
       lastMessage: "케이크와 꽃다발 세트 가격 논의 필요가가가가가",
-      lastMessageTime: "5월 9일일",
+      lastMessageTime: "5월 9일",
       unreadMessageCount: 1,
     },
   ];
