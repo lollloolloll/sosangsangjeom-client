@@ -35,7 +35,10 @@ export default function ChatRoomItem({
         {/* 컨텐츠 영역 */}
         <div className="flex-1 min-w-0 flex flex-col gap-0.5">
           <div className="flex items-center gap-1 justify-between">
-            <span className="font-bold text-body text-gray-900 truncate">
+            <span
+              className="text-headline text-gray-900 truncate"
+              style={{ fontWeight: 700 }}
+            >
               {title}
             </span>
             <p className="text-xs text-gray-400 mb-1 shrink-0">
