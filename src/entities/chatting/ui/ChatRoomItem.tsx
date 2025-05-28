@@ -8,7 +8,6 @@ interface IChatRoomItemProps {
   lastMessageTime: string;
   unreadMessageCount: number;
 }
-
 export default function ChatRoomItem({
   thumbnailUrl,
   title,
@@ -16,12 +15,30 @@ export default function ChatRoomItem({
   lastMessageTime,
   unreadMessageCount,
 }: IChatRoomItemProps) {
-  const isBadgeLarge = (unreadMessageCount ?? 0) >= 100;
-  const badgePositionClass = isBadgeLarge ? "top-1 -right-5" : "top-1 -right-3";
+  let lastMessagePaddingRightClass = "pr-0";
+
+  if (unreadMessageCount > 0) {
+    // Badge 너비 (rem 단위)
+    // count < 10: 1rem (w-4)
+    // count >= 10 ("99+" 포함): 1.5rem (px-1 + "99+" 텍스트 약 1rem). 이 값은 실제 Badge 컴포넌트의 "99+" 상태 너비를 측정하여 조정해야 합니다.
+    const badgeBaseWidthRem = unreadMessageCount < 10 ? 1.0 : 1.5; // 가정치, 실제 측정 필요
+    const gapRem = 0.75; // 원하는 간격 (0.75rem)
+    const totalPaddingRem = badgeBaseWidthRem + gapRem;
+
+    if (totalPaddingRem <= 0) {
+      lastMessagePaddingRightClass = "pr-0";
+    } else {
+      // totalPaddingRem을 0.25로 나누고 올림 처리하여 Tailwind CSS의 pr-X에서 X 값을 계산합니다.
+      // 예: totalPaddingRem = 1.75rem -> 1.75 / 0.25 = 7 -> pr-7
+      // 예: totalPaddingRem = 2.25rem -> 2.25 / 0.25 = 9 -> pr-9
+      const paddingValue = Math.ceil(totalPaddingRem / 0.25);
+      lastMessagePaddingRightClass = `pr-${paddingValue}`;
+    }
+  }
+
   return (
-    <div className="flex flex-col items-start w-[22.5625rem] h-[5.75rem]  py-2 gap-3 hover:bg-gray-100 cursor-pointer">
-      <div className="flex py-3 py-4 items-start gap-3 self-stretch">
-        {/* 썸네일 */}
+    <div className="flex flex-col items-start w-[22.5625rem] h-[5.75rem] py-2 gap-3 hover:bg-gray-100 cursor-pointer">
+      <div className="flex py-3 px-4 items-start gap-3 self-stretch">
         {thumbnailUrl ? (
           <Image
             src={thumbnailUrl}
@@ -47,15 +64,18 @@ export default function ChatRoomItem({
               {lastMessageTime}
             </p>
           </div>
-          <div className="relative flex-1 min-w-0">
-            <p className="text-body text-gray-700 truncate w-full pr-1">
+
+          <div className="flex items-center min-h-[1.25rem] w-full relative">
+            <p
+              className={`text-body text-gray-700 truncate flex-1 min-w-0 ${lastMessagePaddingRightClass}`}
+            >
               {lastMessage}
             </p>
             {unreadMessageCount > 0 && (
               <Badge
                 type="number"
                 count={unreadMessageCount}
-                position={badgePositionClass} // 동적으로 계산된 position 사용
+                position="top-1 right-0"
               />
             )}
           </div>
