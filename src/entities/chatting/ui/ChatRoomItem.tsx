@@ -22,10 +22,10 @@ export default function ChatRoomItem({
     lastMessagePaddingRightClass = "pr-0"; // 혹은 "pr-3"을 기본으로 하고 싶다면 여기서도 pr-3
   } else if (unreadMessageCount >= 100) {
     // count가 100 이상이면 (Badge가 "99+"로 커짐)
-    lastMessagePaddingRightClass = "pr-7"; // pr-6 (1.75rem)
+    lastMessagePaddingRightClass = "pr-7";
   } else {
     // count가 1~99 사이이면
-    lastMessagePaddingRightClass = "pr-5"; // pr-4 (1rem)
+    lastMessagePaddingRightClass = "pr-5";
   }
 
   return (
