@@ -44,7 +44,10 @@ export default function ChatRoomItem({
           </div>
           <div className="flex items-center gap-1 min-h-[1.25rem] justify-between">
             <div className="relative flex-1 min-w-0">
-              <p className="text-xs truncate" style={{ maxWidth: "100%" }}>
+              <p
+                className="text-xs truncate w-full pr-3"
+                style={{ maxWidth: "100%" }}
+              >
                 {lastMessage}
               </p>
               {unreadMessageCount > 0 && (
