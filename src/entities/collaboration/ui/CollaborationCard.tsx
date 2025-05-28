@@ -109,10 +109,7 @@ export default function CollaborationCard({
           <div className="flex flex-col  w-full">
             <div className="flex flex-col gap-0.5 self-stretch w-full">
               <div className="flex items-center justify-between mb-[0.125rem] w-full">
-                <h2
-                  className="text-title text-gray-900 tracking-tight"
-                  style={{ fontWeight: 700 }}
-                >
+                <h2 className="text-title font-bold text-gray-900 tracking-tight">
                   {title}
                 </h2>
                 <FavoriteButton isSelected={liked} onToggle={onLikeToggle} />
