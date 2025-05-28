@@ -32,7 +32,7 @@ export default function ChattingPage() {
       {chatRooms.length > 0 ? (
         chatRooms.map((room, idx) => <ChatRoomItem key={idx} {...room} />)
       ) : (
-        <div className="text-center text-gray-500 mt-10">채팅방이 없습니다</div>
+        <p className="text-center text-gray-500 mt-10">채팅방이 없습니다</p>
       )}
     </div>
   );
