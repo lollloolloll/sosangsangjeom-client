@@ -28,10 +28,12 @@ export default function ChattingPage() {
     },
   ];
   return (
-    <div className="flex flex-col gap-2 p-4">
-      {chatRooms.map((room, idx) => (
-        <ChatRoomItem key={idx} {...room} />
-      ))}
+    <div className="min-h-screen flex flex-col  bg-gray-200">
+      {chatRooms.length > 0 ? (
+        chatRooms.map((room, idx) => <ChatRoomItem key={idx} {...room} />)
+      ) : (
+        <div className="text-center text-gray-500 mt-10">채팅방이 없습니다</div>
+      )}
     </div>
   );
 }
