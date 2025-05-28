@@ -22,14 +22,14 @@ export default function ChatRoomItem({
     lastMessagePaddingRightClass = "pr-0"; // 혹은 "pr-3"을 기본으로 하고 싶다면 여기서도 pr-3
   } else if (unreadMessageCount >= 100) {
     // count가 100 이상이면 (Badge가 "99+"로 커짐)
-    lastMessagePaddingRightClass = "pr-6"; // pr-4 (1rem)
+    lastMessagePaddingRightClass = "pr-6"; // pr-6 (1.5rem)
   } else {
     // count가 1~99 사이이면
-    lastMessagePaddingRightClass = "pr-3"; // pr-3 (0.75rem)
+    lastMessagePaddingRightClass = "pr-4"; // pr-4 (1rem)
   }
 
   return (
-    <div className="flex flex-col items-start w-[22.5625rem] h-[5.75rem] py-2 gap-3 hover:bg-gray-100 cursor-pointer">
+    <div className="flex flex-col items-start w-full h-[5.75rem] py-2 gap-3 hover:bg-gray-100 cursor-pointer">
       <div className="flex py-3 px-4 items-start gap-3 self-stretch">
         {thumbnailUrl ? (
           <Image
