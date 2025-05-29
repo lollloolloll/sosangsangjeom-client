@@ -7,13 +7,7 @@ import Logo from "@icons/gnb/collaboration_color.svg";
 import { IconButton, Chip, SearchInput } from "@/shared";
 
 interface BaseHeaderProps {
-  variant:
-    | "default"
-    | "floating"
-    | "back"
-    | "search"
-    | "storeDetail"
-    | "chatting";
+  variant: "default" | "floating" | "back" | "search" | "storeDetail" | "chat";
 }
 
 interface DefaultHeaderProps extends BaseHeaderProps {
@@ -59,7 +53,7 @@ interface StoreDetailHeaderProps extends BaseHeaderProps {
 }
 
 interface ChattingHeaderProps extends BaseHeaderProps {
-  variant: "chatting";
+  variant: "chat";
   className?: string;
   onBackClick: () => void;
   onSearchClick: () => void;
@@ -184,7 +178,7 @@ export default function Header(props: IHeaderProps) {
         </div>
       );
 
-    case "chatting":
+    case "chat":
       return (
         <div
           className={`w-full min-h-14 flex justify-between items-center px-2 ${props.className}`}
