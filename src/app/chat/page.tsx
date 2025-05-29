@@ -1,6 +1,6 @@
 "use client";
 
-import ChatRoomItem from "@/entities/chatting/ui/ChatRoomItem";
+import ChatRoomItem from "@/entities/chat/ui/ChatRoomItem";
 
 export default function ChattingPage() {
   // 예시 데이터
