@@ -9,7 +9,14 @@ import Logo from "@icons/gnb/collaboration_color.svg";
 import { IconButton, Chip, SearchInput } from "@/shared";
 
 interface BaseHeaderProps {
-  variant: "default" | "floating" | "back" | "search" | "storeDetail" | "chat" | "my";
+  variant:
+    | "default"
+    | "floating"
+    | "back"
+    | "search"
+    | "storeDetail"
+    | "chat"
+    | "my";
 }
 
 interface DefaultHeaderProps extends BaseHeaderProps {
