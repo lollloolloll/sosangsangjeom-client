@@ -5,6 +5,7 @@ interface IThumbnailProps {
   alt?: string;
   fullWidth?: boolean;
   aspectRatio?: string; // e.g., "16/9", "1/1"
+  className?: string;
 }
 
 export default function Thumbnail({
@@ -12,6 +13,7 @@ export default function Thumbnail({
   alt,
   fullWidth = false,
   aspectRatio = "16/9",
+  className,
 }: IThumbnailProps) {
   // aspectRatio = "16/9" → 16 / 9 = 1.777... → 100 / 1.777... ≈ 56.25%
   const paddingTop = (() => {
@@ -24,7 +26,7 @@ export default function Thumbnail({
   if (!src) {
     return fullWidth ? (
       <div
-        className="w-full relative bg-gray-200 flex items-center justify-center text-sm text-gray-500 rounded"
+        className={`w-full relative bg-gray-200 flex items-center justify-center text-sm text-gray-500 rounded ${className}`}
         style={{ paddingTop }}
       >
         <div className="absolute top-0 left-0 w-full h-full flex items-center justify-center">
@@ -32,7 +34,9 @@ export default function Thumbnail({
         </div>
       </div>
     ) : (
-      <div className="w-[72px] h-[72px] bg-gray-200 flex items-center justify-center text-sm text-gray-500 rounded">
+      <div
+        className={`bg-gray-200 flex items-center justify-center text-sm text-gray-500 rounded ${className}`}
+      >
         No Image
       </div>
     );
@@ -41,7 +45,7 @@ export default function Thumbnail({
   if (fullWidth) {
     return (
       <div
-        className="w-full relative rounded overflow-hidden"
+        className={`w-full relative rounded overflow-hidden ${className}`}
         style={{ paddingTop }}
       >
         <Image
@@ -60,7 +64,7 @@ export default function Thumbnail({
       alt={alt || "대표이미지"}
       width={72}
       height={72}
-      className="rounded object-cover"
+      className={`rounded object-cover ${className}`}
     />
   );
 }
