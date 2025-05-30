@@ -117,7 +117,7 @@ export const Search: Story = {
 
 export const Chatting: Story = {
   args: {
-    variant: "chatting",
+    variant: "chat",
     onBackClick: fn(),
     onSearchClick: fn(),
   },
