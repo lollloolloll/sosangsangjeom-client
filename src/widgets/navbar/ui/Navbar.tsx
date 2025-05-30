@@ -9,7 +9,7 @@ const navItems = [
   { label: "지도", href: "/map" },
   { label: "협업", href: "/collaborations" },
   { label: "알림", href: "/notifications" },
-  { label: "MY", href: "/profile" },
+  { label: "MY", href: "/mypage" },
 ] as const;
 
 export default function Navbar() {
