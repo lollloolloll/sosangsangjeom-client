@@ -45,7 +45,7 @@ export const mockGetChatResponse = ({
   chatRoomId,
   sort,
 }: GetChatRequest): GetChatResponse => {
-  let filtered = [...allData];
+  let filtered = allData;
 
   if (chatRoomId !== undefined) {
     filtered = filtered.filter(
