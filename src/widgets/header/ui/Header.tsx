@@ -3,11 +3,20 @@ import ChatIcon from "@icons/24/chat.svg";
 import BackIcon from "@icons/24/back.svg";
 import ShareIcon from "@icons/24/share.svg";
 import HeartIcon from "@icons/24/heart.svg";
+import WriteIcon from "@icons/24/write.svg";
+import SettingIcon from "@icons/24/setting.svg";
 import Logo from "@icons/gnb/collaboration_color.svg";
 import { IconButton, Chip, SearchInput } from "@/shared";
 
 interface BaseHeaderProps {
-  variant: "default" | "floating" | "back" | "search" | "storeDetail";
+  variant:
+    | "default"
+    | "floating"
+    | "back"
+    | "search"
+    | "storeDetail"
+    | "chat"
+    | "my";
 }
 
 interface DefaultHeaderProps extends BaseHeaderProps {
@@ -52,12 +61,29 @@ interface StoreDetailHeaderProps extends BaseHeaderProps {
   onShareClick: () => void;
 }
 
+interface ChattingHeaderProps extends BaseHeaderProps {
+  variant: "chat";
+  className?: string;
+  onBackClick: () => void;
+  onSearchClick: () => void;
+}
+
+interface MyHeaderProps extends BaseHeaderProps {
+  variant: "my";
+  className?: string;
+  onWriteClick: () => void;
+  onSettingClick: () => void;
+}
+
 type IHeaderProps =
   | DefaultHeaderProps
   | FloatingHeaderProps
   | BackHeaderProps
   | SearchHeaderProps
-  | StoreDetailHeaderProps;
+  | StoreDetailHeaderProps
+  | ChattingHeaderProps
+  | StoreDetailHeaderProps
+  | MyHeaderProps;
 
 export default function Header(props: IHeaderProps) {
   switch (props.variant) {
@@ -166,6 +192,39 @@ export default function Header(props: IHeaderProps) {
               onClick={props.onShareClick}
               iconColor={props.storeName ? "text-gray-500" : "text-gray-100"}
             />
+          </div>
+        </div>
+      );
+
+    case "chat":
+      return (
+        <div
+          className={`w-full min-h-14 flex justify-between items-center px-2 ${props.className}`}
+        >
+          <div className="flex w-auto h-auto p-2">
+            <IconButton icon={BackIcon} onClick={props.onBackClick} />
+          </div>
+          <p className="text-headline text-gray-700">채팅</p>
+          <div className="flex w-auto h-auto p-2">
+            <IconButton icon={SearchIcon} onClick={props.onSearchClick} />
+          </div>
+        </div>
+      );
+
+    case "my":
+      return (
+        <div
+          className={`w-full min-h-14 flex justify-between items-center ${props.className}`}
+        >
+          <div className="flex flex-row gap-1">
+            <Logo />
+            <p className="font-nps text-title text-Chateau-Green-400">
+              마이페이지
+            </p>
+          </div>
+          <div className="flex items-center">
+            <IconButton icon={WriteIcon} onClick={props.onWriteClick} />
+            <IconButton icon={SettingIcon} onClick={props.onSettingClick} />
           </div>
         </div>
       );
