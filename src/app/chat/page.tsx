@@ -1,8 +1,9 @@
 "use client";
 
-import ChatRoomItem from "@/entities/chat/ui/ChatRoomItem";
-
-export default function ChattingPage() {
+import Header from "@/widgets/header/ui/Header";
+import { ChatRoomItem } from "@/entities/chat";
+import { TabList } from "@/shared/";
+export default function ChatPage() {
   // 예시 데이터
   const chatRooms = [
     {
@@ -29,6 +30,14 @@ export default function ChattingPage() {
   ];
   return (
     <div className="min-h-screen flex flex-col  bg-gray-200">
+      <div className="bg-white">
+        <Header
+          variant="chat"
+          onBackClick={() => {}}
+          onSearchClick={() => {}}
+        />
+        <TabList tabs={["개인", "협업"]} />
+      </div>
       {chatRooms.length > 0 ? (
         chatRooms.map((room, idx) => <ChatRoomItem key={idx} {...room} />)
       ) : (
