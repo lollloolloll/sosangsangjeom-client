@@ -17,7 +17,7 @@ export default function TabList({ tabs, onChange }: ITabListProps) {
   };
 
   return (
-    <div className="flex min-h-[2.625rem]">
+    <div className="flex min-h-12">
       {tabs.map((tab, index) => {
         const isActive = selectedIndex === index;
 
