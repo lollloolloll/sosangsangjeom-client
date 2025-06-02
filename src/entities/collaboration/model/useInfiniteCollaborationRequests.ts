@@ -1,12 +1,9 @@
-import {
-  getAgreementRequests,
-  GetCollaborationResponseData,
-} from "@/entities/collaboration";
+import { getAgreementRequests, Agreements } from "@/entities/collaboration";
 import { useInfiniteScroll } from "@/shared";
 
 export const useInfiniteCollaborationRequests = (keyword?: string) => {
   const { data, isLoading, triggerRef, scrollContainerRef } =
-    useInfiniteScroll<GetCollaborationResponseData>({
+    useInfiniteScroll<Agreements>({
       fetchFn: async (page, take) => {
         const response = await getAgreementRequests({
           keyword,

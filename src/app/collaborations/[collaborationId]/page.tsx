@@ -10,7 +10,7 @@ import Header from "@/widgets/header/ui/Header";
 import {
   AGREEMENTS_PROGRESS_STATE_META,
   getAgreementUniqueRequests,
-  GetCollaborationResponseData,
+  Agreements,
 } from "@/entities/collaboration";
 import { Button, Thumbnail, TabList, Tag } from "@/shared";
 
@@ -18,8 +18,7 @@ export default function CollaborationDetailPage() {
   const { collaborationId } = useParams() as { collaborationId: string };
   const router = useRouter();
 
-  const [collaboration, setCollaboration] =
-    useState<GetCollaborationResponseData>(); // 협업 정보
+  const [collaboration, setCollaboration] = useState<Agreements>(); // 협업 정보
   const [selectedTab, setSelectedTab] = useState(0); // 탭 인덱스
   const [isScrolled, setIsScrolled] = useState(false); // 스크롤 여부 - 헤더 변경을 위함
   const nameRef = useRef<HTMLDivElement>(null);
