@@ -1,8 +1,8 @@
 import { useRouter } from "next/navigation";
-import { GetStoreData, StoreCard } from "@/entities/store";
+import { Store, StoreCard } from "@/entities/store";
 
 interface RecentViewedStoresProps {
-  stores: GetStoreData[];
+  stores: Store[];
   onClearAll: React.MouseEventHandler<HTMLButtonElement>;
 }
 

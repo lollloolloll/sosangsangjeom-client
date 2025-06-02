@@ -1,4 +1,4 @@
-import { GetStoreData } from "@/entities/store";
+import { Store } from "@/entities/store";
 import { useEffect, useState } from "react";
 
 const STORAGE_KEY = "recentViewedStores";
@@ -12,7 +12,7 @@ const MAX_ITEMS = 10;
  * - 전체 삭제
  */
 export const useRecentViewedStores = () => {
-  const [stores, setStores] = useState<GetStoreData[]>([]);
+  const [stores, setStores] = useState<Store[]>([]);
 
   useEffect(() => {
     try {
@@ -25,7 +25,7 @@ export const useRecentViewedStores = () => {
     }
   }, []);
 
-  const addStore = (store: GetStoreData) => {
+  const addStore = (store: Store) => {
     const updated = [store, ...stores.filter((s) => s.id !== store.id)].slice(
       0,
       MAX_ITEMS
