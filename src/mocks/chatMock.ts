@@ -1,12 +1,12 @@
 import {
-  GetChatData,
+  ChatRoom,
   GetChatRequest,
   GetChatResponse,
   GetChatUniqueResponse,
 } from "@/entities/chat";
 
 // 목 데이터 100개 생성
-const allData: GetChatData[] = Array.from({ length: 100 }, (_, i) => {
+const allData: ChatRoom[] = Array.from({ length: 100 }, (_, i) => {
   const now = new Date();
   const dateString = now.toISOString();
 
