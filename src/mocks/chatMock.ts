@@ -1,92 +1,200 @@
 import {
+  ChatMember,
+  ChatMessage,
   ChatRoom,
-  GetChatRequest,
-  GetChatResponse,
-  GetChatUniqueResponse,
+  ChatType,
+  GetChatRoomsParams,
+  GetChatRoomsResponse,
+  PostChatMessageRequest,
+  PostChatMessageResponse,
+  PostChatRoomRequest,
+  PostChatRoomResponse,
 } from "@/entities/chat";
+import { agreementsMock } from "./collaborationMock";
+import { usersMock } from "./userMock";
 
-// 목 데이터 100개 생성
-const allData: ChatRoom[] = Array.from({ length: 100 }, (_, i) => {
-  const now = new Date();
-  const dateString = now.toISOString();
+const chatTypes = Object.values(ChatType) as ChatType[];
 
-  return {
+// 채팅방 mock
+export const chatRoomsMock: ChatRoom[] = Array.from({ length: 10 }, (_, i) => {
+  const agreement = agreementsMock[i];
+  const createdAt = new Date(Date.now() - i * 1000 * 60 * 60).toISOString();
+
+  const room: ChatRoom = {
     id: i + 1,
-    type: i % 2 === 0 ? "PERSONAL" : "GROUP",
-    agreementRequestId: i + 1000,
-    createdAt: dateString,
-    updatedAt: dateString,
-    chatMember: {
-      id: i + 10,
-      userId: i + 20,
-      chatRoomId: (i % 5) + 1,
-      lastReadAt: dateString,
-      createdAt: dateString,
-      updatedAt: dateString,
-      deletedAt: "",
-    },
-    chatMessage: {
-      id: i + 100,
-      chatRoomId: (i % 5) + 1,
-      senderId: i + 30,
-      content: `Message ${i + 1}`,
-      imageUrl: null,
-      createdAt: dateString,
-      updatedAt: dateString,
-      deletedAt: "",
-    },
+    type: i % 2 === 0 ? chatTypes[0] : chatTypes[1],
+    agreementsId: agreement?.id ?? null,
+    agreements: agreement ?? null,
+    chatMember: [],
+    chatMessage: [],
+    createdAt,
+    updatedAt: createdAt,
+    deletedAt: null,
   };
+
+  return room;
 });
 
-// 채팅 리스트 응답 (페이지네이션 & 필터)
-export const mockGetChatResponse = ({
-  page,
-  take,
-  chatRoomId,
-  sort,
-}: GetChatRequest): GetChatResponse => {
-  let filtered = allData;
+// 채팅 멤버 mock
+export const chatMembersMock: ChatMember[] = [];
 
-  if (chatRoomId !== undefined) {
-    filtered = filtered.filter(
-      (chat) => chat.chatMember.chatRoomId === chatRoomId
-    );
+chatRoomsMock.forEach((room, i) => {
+  const memberCount = room.type === ChatType.GROUP ? 3 : 2;
+  const members = usersMock.slice(i, i + memberCount);
+
+  members.forEach((user) => {
+    const member: ChatMember = {
+      id: chatMembersMock.length + 1,
+      user,
+      userId: user.id,
+      chatRoom: room,
+      chatRoomId: room.id,
+      lastReadAt: new Date().toISOString(),
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+      deletedAt: null,
+    };
+
+    chatMembersMock.push(member);
+    room.chatMember.push(member);
+    user.chatMember.push(member);
+  });
+});
+
+// 채팅 메시지 mock
+export const chatMessagesMock: ChatMessage[] = [];
+
+chatRoomsMock.forEach((room) => {
+  const messagesPerRoom = 5;
+
+  for (let j = 0; j < messagesPerRoom; j++) {
+    const sender = room.chatMember[j % room.chatMember.length].user;
+
+    const message: ChatMessage = {
+      id: chatMessagesMock.length + 1,
+      chatRoomId: room.id,
+      senderId: sender.id,
+      content: `메시지 ${j + 1} (채팅방 ${room.id})`,
+      imageUrl: j % 3 === 0 ? "https://placehold.co/300x200/png" : null,
+      chatRoom: room,
+      user: sender,
+      createdAt: new Date(Date.now() - j * 1000 * 60).toISOString(),
+      updatedAt: new Date().toISOString(),
+      deletedAt: null,
+    };
+
+    chatMessagesMock.push(message);
+    room.chatMessage.push(message);
+    sender.chatMessage.push(message); // 유저에 연결
   }
+});
 
-  if (sort === "CREATED_AT:DESC") {
-    filtered.sort(
-      (a, b) =>
-        new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
-    );
-  }
+/* ============================================================================
+ * MOCK API HANDLER
+ * ============================================================================
+ */
 
-  const totalCount = filtered.length;
-  const totalPage = Math.ceil(totalCount / take);
-  const start = (page - 1) * take;
-  const data = filtered.slice(start, start + take);
+/**
+ * [POST] /chat-rooms
+ * 채팅방 생성
+ */
+export const mockPostChatRooms = (
+  request: PostChatRoomRequest
+): PostChatRoomResponse => {
+  console.log("채팅방 생성 완료", request);
 
   return {
-    data,
-    meta: {
-      currentPage: page,
-      currentTake: take,
-      totalPage,
-      totalCount,
-    },
-    resultCode: 200,
-    message: "Success",
+    data: { id: Math.floor(Math.random() * 10000) },
+    resultCode: 999999,
+    message: "결과 메세지가 반환됩니다.",
   };
 };
 
-// 특정 채팅 ID로 조회
-export const mockChatUniqueResponse = (
-  chatId: number
-): GetChatUniqueResponse => {
-  const found = allData.find((chat) => chat.id === chatId);
+/**
+ * [GET] /chat-rooms
+ * 채팅방 목록 조회
+ */
+export const mockGetChatRooms = ({
+  sort,
+  chatRoomId,
+  page,
+  take,
+}: GetChatRoomsParams): GetChatRoomsResponse => {
+  let filtered = chatRoomsMock;
+
+  // 특정 채팅방 ID 필터링
+  if (chatRoomId !== undefined) {
+    filtered = filtered.filter((room) => room.id === chatRoomId);
+  }
+
+  // 정렬
+  switch (sort) {
+    case "CREATED_AT:DESC":
+      filtered = filtered.sort(
+        (a, b) =>
+          new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+      );
+      break;
+  }
+
+  const start = (page - 1) * take;
+  const end = start + take;
+
+  // GetChatRoomsData 구조에 맞게 매핑
+  const paginated = filtered.slice(start, end).map((room) => ({
+    id: room.id,
+    type: room.type,
+    createdAt: room.createdAt,
+    updatedAt: room.updatedAt,
+    deletedAt: room.deletedAt ?? null,
+    chatMember: room.chatMember.map((member) => ({
+      id: member.id,
+      userId: member.userId,
+      chatRoomId: member.chatRoomId,
+      lastReadAt: member.lastReadAt ?? "",
+      createdAt: member.createdAt,
+      updatedAt: member.updatedAt,
+      deletedAt: member.deletedAt ?? null,
+    })),
+    chatMessage: room.chatMessage.map((msg) => ({
+      id: msg.id,
+      chatRoomId: msg.chatRoomId,
+      senderId: msg.senderId,
+      content: msg.content ?? "",
+      imageUrl: msg.imageUrl ?? "",
+      createdAt: msg.createdAt,
+      updatedAt: msg.updatedAt,
+      deletedAt: msg.deletedAt ?? null,
+    })),
+  }));
 
   return {
-    data: found ? [found] : [],
-    resultCode: found ? 200 : 404,
-    message: found ? "Success" : "Chat not found",
+    data: paginated,
+    meta: {
+      currentPage: page,
+      currentTake: take,
+      totalPage: Math.ceil(filtered.length / take),
+      totalCount: filtered.length,
+    },
+    resultCode: 999999,
+    message: "채팅방 목록 조회 성공",
+  };
+};
+
+/**
+ * [POST] /chat-messages
+ * 채팅 메세지 생성
+ */
+export const mockPostChatMessages = (
+  request: PostChatMessageRequest
+): PostChatMessageResponse => {
+  console.log("채팅 메시지 생성 요청", request);
+
+  return {
+    data: {
+      id: Math.floor(Math.random() * 100000),
+    },
+    resultCode: 999999,
+    message: "채팅 메시지 전송 성공",
   };
 };
