@@ -49,10 +49,16 @@ export const usersMock: User[] = Array.from({ length: 100 }, (_, i) => ({
   agreements: [],
 }));
 
-/* ================================================================== */
-export const mockPutInitialUser = (
-  request: PutInitialUserRequest
-): BasicResponse => {
+/* ============================================================================
+ * MOCK API HANDLER
+ * ============================================================================
+ */
+
+/**
+ * [PUT] /users/initial
+ * (소셜 게스트 전용) 초기 정보 업데이트
+ */
+export const mockPutUsers = (request: PutInitialUserRequest): BasicResponse => {
   console.log("사용자 초기 정보 업데이트 완료", request);
 
   return {
@@ -62,17 +68,18 @@ export const mockPutInitialUser = (
   };
 };
 
-// GET: /users/own
-export const mockGetUserResponse = (): GetUserResponse => {
+/**
+ * [GET] /users/own
+ * 내 정보 조회
+ */
+export const mockGetUsers = (): GetUserResponse => {
   const user = usersMock.find((s) => s.id === 1);
 
   if (!user) {
     throw new Error("Store not found");
   }
   return {
-    data: {
-      ...user,
-    },
+    data: user,
     resultCode: 999999,
     message: "유저 조회 성공",
   };

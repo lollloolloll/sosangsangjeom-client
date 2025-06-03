@@ -1,6 +1,6 @@
 // import axios from "axios";
 
-import { mockGetUserResponse } from "@/mocks/userMock";
+import { mockGetUsers } from "@/mocks/userMock";
 import { GetUserResponse } from "../types";
 
 /**
@@ -13,7 +13,7 @@ export const getUsersOwn = async (): Promise<GetUserResponse> => {
 
   return new Promise((resolve) => {
     setTimeout(() => {
-      resolve(mockGetUserResponse());
+      resolve(mockGetUsers());
     }, 300);
   });
 };
