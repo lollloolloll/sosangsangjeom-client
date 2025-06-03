@@ -68,15 +68,62 @@ export interface ChatMessage {
  * ============================================================================
  */
 
-export interface GetChatRequest {
-  sort?: "CREATED_AT:DESC" | "";
-  chatRoomId?: number;
-  page: number;
-  take: number;
+/**
+ * [POST] /chat-rooms
+ * 채팅방 생성
+ */
+export interface PostChatRoomRequest {
+  type: ChatType; // 채팅방 타입
+  chatMember: {
+    userId: number; // 채팅 유저 아이디
+  }[];
+}
+export interface PostChatRoomResponse {
+  data: {
+    id: number; // 채팅방 아이디
+  };
+  resultCode: number;
+  message: string;
 }
 
-export interface GetChatResponse {
-  data: ChatRoom[];
+/**
+ * [GET] /chat-rooms
+ * 채팅방 목록 조회
+ */
+export interface GetChatRoomsParams {
+  sort?: "CREATED_AT:DESC"; // 정렬 기준
+  chatRoomId?: number; // 채팅방 아이디
+  page: number; // 요청할 페이지 (최소 1)
+  take: number; // 요청할 데이터 수 (최소 1 | 최대 100)
+}
+export interface GetChatRoomsData {
+  id: number; // 채팅방 아이디
+  type: ChatType; // 채팅방 타입
+  createdAt: string; // 생성일
+  updatedAt: string; // 수정일
+  deletedAt: string | null; // 삭제일
+  chatMember: {
+    id: number; // 채팅방 아이디
+    userId: number; // 유저 아이디
+    chatRoomId: number; // 채팅방 아이디
+    lastReadAt: string; // 메세지 읽은 시간
+    createdAt: string; // 생성일
+    updatedAt: string; // 수정일
+    deletedAt: string | null; // 삭제일
+  }[];
+  chatMessage: {
+    id: number; // 채팅방 아이디
+    chatRoomId: number; // 채팅방 아이디
+    senderId: number; // 발신자 유저 아이디
+    content: string; // 텍스트 메세지
+    imageUrl: string; // 이미지 url
+    createdAt: string; // 생성일
+    updatedAt: string; // 수정일
+    deletedAt: string | null; // 삭제일
+  }[];
+}
+export interface GetChatRoomsResponse {
+  data: GetChatRoomsData[];
   meta: {
     currentPage: number;
     currentTake: number;
@@ -86,8 +133,20 @@ export interface GetChatResponse {
   resultCode: number;
   message: string;
 }
-export interface GetChatUniqueResponse {
-  data: ChatRoom[];
+
+/**
+ * [POST] /chat-messages
+ * 채팅 메세지 생성
+ */
+export interface PostChatMessageRequest {
+  chatRoomId: number; // 채팅방 아이디
+  content: string; // 텍스트 메세지
+  imageUrl?: string; // 이미지 url
+}
+export interface PostChatMessageResponse {
+  data: {
+    id: number; // 채팅방 아이디
+  };
   resultCode: number;
   message: string;
 }
