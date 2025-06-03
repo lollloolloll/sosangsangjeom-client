@@ -1,7 +1,7 @@
 import Image from "next/image";
 
 interface IThumbnailProps {
-  src?: string;
+  src?: string | null;
   alt?: string;
   fullWidth?: boolean;
   aspectRatio?: string; // e.g., "16/9", "1/1"
