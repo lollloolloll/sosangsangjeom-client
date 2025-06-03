@@ -1,34 +1,34 @@
 "use client";
 
-import ChatRoomItem from "@/entities/chat/ui/ChatRoomItem";
+import Header from "@/widgets/header/ui/Header";
+import { ChatRoomItem } from "@/entities/chat";
+import { TabList } from "@/shared/";
+export default function ChatPage() {
+  // 예시 데이터 (mockData 참고)
+  const chatRooms = Array.from({ length: 5 }, (_, i) => {
+    const date = new Date();
+    date.setDate(date.getDate() - i); // 최근 날짜처럼 보이게 조정
+    const month = date.getMonth() + 1;
+    const day = date.getDate();
 
-export default function ChattingPage() {
-  // 예시 데이터
-  const chatRooms = [
-    {
-      thumbnailUrl: "https://placehold.co/100x100/png",
-      title: "책방 오후",
-      lastMessage: "케이크와 꽃다발 세트 가격 논의 필요가",
-      lastMessageTime: "5월 9일",
-      unreadMessageCount: 15,
-    },
-    {
-      thumbnailUrl: "https://placehold.co/100x100/png",
-      title: "책방 오후",
-      lastMessage: "케이크와 꽃다발 세트 가격 논의 필요가",
-      lastMessageTime: "5월 9일",
-      unreadMessageCount: 100,
-    },
-    {
-      thumbnailUrl: "https://placehold.co/100x100/png",
-      title: "책방 오후",
-      lastMessage: "케이크와 꽃다발 세트 가격 논의 필요가",
-      lastMessageTime: "5월 9일",
-      unreadMessageCount: 1,
-    },
-  ];
+    return {
+      thumbnailUrl: `https://placehold.co/100x100/png?text=User${i + 1}`,
+      title: `대화방 ${i + 1}`,
+      lastMessage: `이것은 ${i + 1}번째 대화의 마지막 메시지입니다.`, // chatMessage.content 참고
+      lastMessageTime: `${month}월 ${day}일`, // chatMessage.createdAt 참고하여 형식 변경
+      unreadMessageCount: Math.floor(Math.random() * 20), // 예시, chatMock에 없음
+    };
+  });
   return (
     <div className="min-h-screen flex flex-col  bg-gray-200">
+      <div className="bg-white">
+        <Header
+          variant="chat"
+          onBackClick={() => {}}
+          onSearchClick={() => {}}
+        />
+        <TabList tabs={["개인", "협업"]} />
+      </div>
       {chatRooms.length > 0 ? (
         chatRooms.map((room, idx) => <ChatRoomItem key={idx} {...room} />)
       ) : (
