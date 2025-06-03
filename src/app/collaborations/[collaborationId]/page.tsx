@@ -10,7 +10,7 @@ import Header from "@/widgets/header/ui/Header";
 import {
   AGREEMENTS_PROGRESS_STATE_META,
   getAgreementUniqueRequests,
-  Agreements,
+  GetAgreementsUniqueData,
 } from "@/entities/collaboration";
 import { Button, Thumbnail, TabList, Tag } from "@/shared";
 
@@ -18,15 +18,17 @@ export default function CollaborationDetailPage() {
   const { collaborationId } = useParams() as { collaborationId: string };
   const router = useRouter();
 
-  const [collaboration, setCollaboration] = useState<Agreements>(); // 협업 정보
+  const [collaboration, setCollaboration] = useState<GetAgreementsUniqueData>(); // 협업 정보
   const [selectedTab, setSelectedTab] = useState(0); // 탭 인덱스
   const [isScrolled, setIsScrolled] = useState(false); // 스크롤 여부 - 헤더 변경을 위함
   const nameRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const fetch = async () => {
-      const res = await getAgreementUniqueRequests(Number(collaborationId));
-      setCollaboration(res.data?.[0] ?? null);
+      const res = await getAgreementUniqueRequests({
+        id: Number(collaborationId),
+      });
+      setCollaboration(res.data ?? null);
     };
     fetch();
   }, [collaborationId]);
@@ -91,7 +93,7 @@ export default function CollaborationDetailPage() {
         </p>
         <p className="text-body text-gray-700">{collaboration?.content}</p>
         <p className="text-callout text-gray-500 pt-1">
-          <span>{collaboration?.region}</span>
+          {/* <span>{collaboration?.region}</span> */}
           {" · "}
           <span>2/{collaboration?.participantCount}</span>
         </p>
