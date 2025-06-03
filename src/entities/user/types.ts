@@ -79,6 +79,10 @@ export interface User {
  * ============================================================================
  */
 
+/**
+ * [GET] /users/own
+ * 내 정보 조회
+ */
 export interface GetUserResponse {
   data: User;
   resultCode: number;
