@@ -144,13 +144,13 @@ export interface InfoAgreementsGoal {
   createdAt: string; // 생성일
 }
 
-// 신정자 입력 값
+// 신청자 입력 값
 export interface InfoAgreementsParticipantInput {
-  id: number; // 신정자 입력 값 아이디
+  id: number; // 신청자 입력 값 아이디
   value: string; // 입력 값 값
   createdAt: string; // 생성일
 
-  agreements: Agreements[]; // 신정자 입력 값
+  agreements: Agreements[]; // 신청자 입력 값
 }
 
 // 협업 좋아요
