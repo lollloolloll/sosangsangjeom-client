@@ -65,6 +65,15 @@ export interface Store {
   agreementsReview: AgreementsReview[]; // 협업 리뷰
 }
 
+// 상점 타입
+export interface InfoStoreType {
+  id: number; // 상점 카테고리 아이디
+  value: string; // 상점 카테고리 값
+  createdAt: string; // 생성일
+  categories: InfoStoreCategory[]; // 상점 카테고리
+  Store: Store[]; // 상점
+}
+
 // 상점 카테고리
 export interface InfoStoreCategory {
   id: number; // 상점 카테고리 아이디
@@ -75,15 +84,6 @@ export interface InfoStoreCategory {
   stores: Store[]; // 상점
 
   createdAt: string; // 생성일
-}
-
-// 상점 타입
-export interface InfoStoreType {
-  id: number; // 상점 카테고리 아이디
-  value: string; // 상점 카테고리 값
-  createdAt: string; // 생성일
-  categories: InfoStoreCategory[]; // 상점 카테고리
-  Store: Store[]; // 상점
 }
 
 // 상점 요약 타입
@@ -140,16 +140,19 @@ export interface StoreLike {
  * ============================================================================
  */
 
-export interface GetStoreRequest {
-  name?: string;
-  latitude?: number;
-  longitude?: number;
-  searchCategory?: "popular" | "collaboOpen" | "collaboRecommendation";
-  infoStoreCategoryId?: number;
-  page: number;
-  take: number;
+/**
+ * [GET] /stores
+ * 상점 목록 조회
+ */
+export interface GetStoreParams {
+  name?: string; // 상점명
+  latitude?: number; // 위도
+  longitude?: number; // 경도
+  searchCategory?: "popular" | "collaboOpen" | "collaboRecommendation"; // 검색 카테고리
+  infoStoreCategoryId?: number; // 상점 카테고리
+  page: number; // 요청할 페이지 (최소 1)
+  take: number; // 요청할 데이터 수 (최소 1 | 최대 100)
 }
-
 export interface GetStoreResponse {
   data: Store[];
   meta: {
@@ -162,16 +165,15 @@ export interface GetStoreResponse {
   message: string;
 }
 
+/**
+ * [GET] /stores/{id}
+ * 상점 단일 조회
+ */
+export interface GetStoreUniqueParams {
+  id: number;
+}
 export interface GetStoreUniqueResponse {
-  data: Store & {
-    storeOnReview: {
-      id: number;
-      count: number;
-      infoStoreReviewKeyword: {
-        value: string;
-      };
-    }[];
-  };
+  data: Store;
   resultCode: number;
   message: string;
 }

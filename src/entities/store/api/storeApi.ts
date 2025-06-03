@@ -1,11 +1,9 @@
 // import axios from "axios";
+import { mockGetStores, mockGetStoresUnique } from "@/mocks/storeMock";
 import {
-  mockGetStoreResponse,
-  mockGetStoreUniqueResponse,
-} from "@/mocks/storeMock";
-import {
-  GetStoreRequest,
+  GetStoreParams,
   GetStoreResponse,
+  GetStoreUniqueParams,
   GetStoreUniqueResponse,
 } from "../types";
 
@@ -14,14 +12,14 @@ import {
  * /stores
  */
 export const getStores = async (
-  params: GetStoreRequest
+  params: GetStoreParams
 ): Promise<GetStoreResponse> => {
   // const response = await axios.get<GetStoreResponse>("/stores", { params });
   // return response.data;
 
   return new Promise((resolve) => {
     setTimeout(() => {
-      resolve(mockGetStoreResponse(params));
+      resolve(mockGetStores(params));
     }, 300);
   });
 };
@@ -31,14 +29,14 @@ export const getStores = async (
  * /stores/{id}
  */
 export const getStoreUnique = async (
-  storeId: number
+  storeId: GetStoreUniqueParams
 ): Promise<GetStoreUniqueResponse> => {
   // const response = await axios.get<GetStoreUniqueResponse>(`/stores/${storeId}`);
   // return response.data;
 
   return new Promise((resolve) => {
     setTimeout(() => {
-      resolve(mockGetStoreUniqueResponse(storeId));
+      resolve(mockGetStoresUnique(storeId));
     }, 300);
   });
 };

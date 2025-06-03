@@ -12,7 +12,7 @@ export const useInfiniteStoreRequests = (name?: string) => {
         });
 
         return {
-          items: response.data,
+          items: response.data ?? [],
           totalPage: response.meta.totalPage,
         };
       },
