@@ -1,69 +1,155 @@
 import {
-  GetCollaborationRequest,
-  GetCollaborationResponse,
-  GetCollaborationUniqueResponse,
+  GetAgreementsUniqueParams,
+  PostAgreementsRequest,
+  PostAgreementsResponse,
+} from "./../entities/collaboration/types";
+import {
+  GetAgreementsParams,
+  GetAgreementsResponse,
+  GetAgreementsUniqueResponse,
 } from "@/entities/collaboration";
-import { AGREEMENTS_PROGRESS_STATE } from "@/entities/collaboration/types";
+import {
+  Agreements,
+  AGREEMENTS_PARTICIPANT_TYPE,
+  AGREEMENTS_PROGRESS_STATE,
+  AGREEMENTS_STATE,
+  InfoAgreementsCategory,
+  InfoAgreementsGoal,
+  InfoAgreementsParticipantInput,
+  InfoAgreementsType,
+} from "@/entities/collaboration/types";
+import { STORE_BUSINESS_TYPE, STORE_STATE } from "@/entities/store";
 
-const allData = Array.from({ length: 100 }, (_, i) => {
-  const participantCount = Math.floor(Math.random() * 10);
+const participantTypes = Object.values(
+  AGREEMENTS_PARTICIPANT_TYPE
+) as AGREEMENTS_PARTICIPANT_TYPE[];
+const progressStates = Object.values(
+  AGREEMENTS_PROGRESS_STATE
+) as AGREEMENTS_PROGRESS_STATE[];
+const agreementStates = Object.values(AGREEMENTS_STATE) as AGREEMENTS_STATE[];
 
-  const AGREEMENTS_PROGRESS_STATE_VALUES = Object.values(
-    AGREEMENTS_PROGRESS_STATE
-  );
+// 협업 타입 mock
+export const infoAgreementsTypesMock: InfoAgreementsType[] = [
+  {
+    id: 1,
+    value: "공동 프로모션",
+    description: "여러 상점이 함께하는 이벤트",
+    createdAt: new Date().toISOString(),
+    categories: [],
+    agreements: [],
+  },
+];
+
+// 협업 카테고리 mock
+export const infoAgreementsCategoriesMock: InfoAgreementsCategory[] = [
+  {
+    id: 1,
+    value: "SNS 이벤트",
+    agreementsTypeId: 1,
+    agreementsType: infoAgreementsTypesMock[0],
+    createdAt: new Date().toISOString(),
+    agreements: [],
+  },
+];
+
+// 협업 목적 mock
+export const infoAgreementsGoalsMock: InfoAgreementsGoal[] = [
+  {
+    id: 1,
+    value: "브랜드 인지도 향상",
+    agreements: [],
+    createdAt: new Date().toISOString(),
+  },
+];
+
+// 신청자 입력 mock
+export const infoAgreementsParticipantInputsMock: InfoAgreementsParticipantInput[] =
+  [
+    {
+      id: 1,
+      value: "참여 이유를 적어주세요",
+      agreements: [],
+      createdAt: new Date().toISOString(),
+    },
+  ];
+
+// 협업 요청 mock
+export const agreementsMock: Agreements[] = Array.from(
+  { length: 100 },
+  (_, i) => {
+    const now = new Date();
+    const createdAt = new Date(
+      now.getTime() - 1000 * 60 * 60 * 24 * i
+    ).toISOString();
+
+    return {
+      id: i + 1,
+      title: `협업 요청 ${i + 1}`,
+      contentHtml: `<p>이 협업은 ${i + 1}번째 협업입니다.</p>`,
+      startDate: new Date(
+        now.getTime() + 1000 * 60 * 60 * 24 * 2
+      ).toISOString(),
+      endDate: new Date(now.getTime() + 1000 * 60 * 60 * 24 * 30).toISOString(),
+      agreementsParticipantType: participantTypes[i % participantTypes.length],
+      participantCount: 5 + i,
+      images: ["https://placehold.co/300x200/png"],
+      progressState: progressStates[i % progressStates.length],
+      state: agreementStates[i % agreementStates.length],
+      isAgreedService: true,
+      infoAgreementsTypeId: 1,
+      infoAgreementsCategoryId: 1,
+      requestUserId: i + 1,
+
+      infoAgreementsCategory: infoAgreementsCategoriesMock[0],
+      infoAgreementsType: infoAgreementsTypesMock[0],
+      user: null,
+      chatRoom: null,
+
+      infoAgreementsGoal: [...infoAgreementsGoalsMock],
+      infoAgreementsParticipantInput: [...infoAgreementsParticipantInputsMock],
+      agreementsParticipant: [],
+      agreementsLike: [],
+      agreementsReview: [],
+
+      createdAt,
+      updatedAt: createdAt,
+      deletedAt: null,
+    };
+  }
+);
+
+/* ============================================================================
+ * MOCK API HANDLER
+ * ============================================================================
+ */
+
+/**
+ * [POST] /agreements-requests
+ * 협약 요청 생성
+ */
+export const mockPostAgreements = (
+  request: PostAgreementsRequest
+): PostAgreementsResponse => {
+  console.log("협업 요청 생성 완료", request);
 
   return {
-    id: i + 1,
-    title: `협업 프로젝트 ${i + 1}`,
-    content: `소상공인 협업 설명 ${i + 1}`,
-    contentHtml: `<p>소상공인 협업 설명 ${i + 1}</p>`,
-    startDate: `2025-05-${(i % 28) + 1}T09:00:00.000Z`,
-    endDate: `2025-06-${(i % 28) + 1}T18:00:00.000Z`,
-    serviceType: ["함께제작", "함께할인", "공간공유", "공동구매"][i % 4],
-    agreementsType: ["PERSONAL", "GROUP"][i % 2],
-    state:
-      AGREEMENTS_PROGRESS_STATE_VALUES[
-        Math.floor(Math.random() * AGREEMENTS_PROGRESS_STATE_VALUES.length)
-      ],
-    goals: ["브랜드 인지도", "SNS 마케팅"],
-    thumbnail: "https://placehold.co/600x400/png",
-    images: Array.from(
-      { length: Math.max(1, Math.floor(Math.random() * 4)) },
-      () => `https://placehold.co/600x400/png`
-    ),
-    participantCount: participantCount,
-    requestStoreId: i + 100,
-    createdAt: new Date(Date.now() - i * 1000 * 60 * 60).toISOString(),
-    updatedAt: new Date().toISOString(),
-    deletedAt: null,
-
-    // CollaborationCard 추가
-    region: [
-      "서울 강남구",
-      "부산 해운대구",
-      "경기 성남시",
-      "인천 연수구",
-      "대구 중구",
-    ][i % 5],
-    liked: Math.random() > 0.7,
-    storename: `참여 스토어 ${i + 1}`,
-    participantThumbnailUrls: Array.from(
-      {
-        length: Math.floor(Math.random() * (Math.min(participantCount, 3) + 1)),
-      },
-      () =>
-        `https://i.pravatar.cc/40?u=${Math.random().toString(36).substring(7)}`
-    ),
+    data: { id: 200 },
+    resultCode: 999999,
+    message: "결과 메세지가 반환됩니다.",
   };
-});
+};
 
-export const mockGetCollaboration = ({
-  page,
-  take,
+/**
+ * [GET] /agreements-requests
+ * 협약 요청 목록 조회
+ */
+export const mockGetAgreements = ({
   keyword,
   sort,
-}: GetCollaborationRequest): GetCollaborationResponse => {
-  let filtered = allData;
+  page,
+  take,
+}: GetAgreementsParams): GetAgreementsResponse => {
+  let filtered = agreementsMock;
 
   // keyword 필터링
   if (keyword) {
@@ -84,7 +170,25 @@ export const mockGetCollaboration = ({
 
   const start = (page - 1) * take;
   const end = start + take;
-  const paginated = filtered.slice(start, end);
+  const paginated = filtered.slice(start, end).map((item) => ({
+    id: item.id,
+    title: item.title,
+    content: item.contentHtml,
+    contentHtml: item.contentHtml,
+    startDate: item.startDate,
+    endDate: item.endDate,
+    serviceType: null,
+    agreementsType: item.agreementsParticipantType,
+    state: item.progressState,
+    goals: [],
+    thumbnail: "https://placehold.co/300x200/png",
+    images: item.images,
+    participantCount: item.participantCount,
+    requestStoreId: item.requestUserId, // 상점 아이디로 수정해야함
+    createdAt: item.createdAt,
+    updatedAt: item.updatedAt,
+    deletedAt: item.deletedAt ?? null,
+  }));
 
   return {
     data: paginated,
@@ -99,21 +203,90 @@ export const mockGetCollaboration = ({
   };
 };
 
-export const mockGetCollaborationUniqueResponse = (
-  collaborationId: number
-): GetCollaborationUniqueResponse => {
-  const collaboration = allData.find((s) => s.id === collaborationId);
+/**
+ * [GET] /agreements-requests/{id}
+ * 협약 요청 단일 조회
+ */
+export const mockGetAgreementsUnique = ({
+  id,
+}: GetAgreementsUniqueParams): GetAgreementsUniqueResponse => {
+  const agreement = agreementsMock.find((a) => a.id === id);
 
-  if (!collaboration) {
+  if (!agreement) {
     throw new Error("Collaboration not found");
   }
 
   return {
-    data: [
-      {
-        ...collaboration,
+    data: {
+      id: agreement.id,
+      title: agreement.title,
+      content: agreement.contentHtml,
+      contentHtml: agreement.contentHtml,
+      startDate: agreement.startDate,
+      endDate: agreement.endDate,
+      serviceType: null,
+      agreementsType: agreement.agreementsParticipantType,
+      state: agreement.progressState,
+      goals: [],
+      thumbnail: "https://placehold.co/300x200/png",
+      images: agreement.images,
+      participantCount: agreement.participantCount,
+      requestStoreId: 100,
+      createdAt: agreement.createdAt,
+      updatedAt: agreement.updatedAt,
+      deletedAt: agreement.deletedAt ?? null,
+      store: {
+        id: 100,
+        storeId: 100,
+        crawlerUrl: "https://example.com/store/100",
+        name: "행복상점",
+        businessType: STORE_BUSINESS_TYPE.SMALL_BUSINESS,
+        address: "서울특별시 강남구 테헤란로 123",
+        phone: "010-1234-5678",
+        thumbnail: "https://placehold.co/100x100/png",
+        snsLinks: ["https://instagram.com/happy_store"],
+        images: [
+          "https://placehold.co/300x200/png",
+          "https://placehold.co/300x200/png?text=Interior",
+        ],
+        content: "따뜻한 커뮤니티와 함께하는 행복상점입니다.",
+        reviewImages: [
+          "https://placehold.co/100x100/png?text=Review1",
+          "https://placehold.co/100x100/png?text=Review2",
+        ],
+        merchantNumber: "123-45-67890",
+        latitude: 37.5665,
+        longitude: 126.978,
+        state: STORE_STATE.ENABLED,
+        temperature: "36.5",
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+        deletedAt: null,
       },
-    ],
+      storeOnReview: [
+        {
+          id: 1,
+          count: 3,
+          createdAt: new Date().toISOString(),
+          storeReviewId: 10,
+          storeId: 100,
+          infoStoreReviewKeywordId: 101,
+          agreementsRequestId: agreement.id,
+        },
+      ],
+      agreementsRequestParticipant: [
+        {
+          id: 1,
+          content: "좋은 협업 기대합니다.",
+          state: STORE_STATE.ENABLED,
+          agreementsRequestId: agreement.id,
+          participantStoreId: 201,
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString(),
+          deletedAt: new Date().toISOString(),
+        },
+      ],
+    },
     resultCode: 999999,
     message: "협업 상세 조회 성공",
   };
