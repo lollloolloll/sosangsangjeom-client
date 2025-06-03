@@ -8,7 +8,7 @@ interface StoreCompact {
   id: number;
   name: string;
   thumbnail?: string | null;
-  aaddress?: string | null;
+  address?: string | null;
 }
 
 /**
