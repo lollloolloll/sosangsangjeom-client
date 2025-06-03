@@ -22,7 +22,7 @@ export default function StorePage() {
 
   useEffect(() => {
     const fetch = async () => {
-      const res = await getStoreUnique(Number(storeId));
+      const res = await getStoreUnique({ id: Number(storeId) });
       setStore(res.data);
     };
     fetch();
@@ -43,13 +43,13 @@ export default function StorePage() {
   }, []);
 
   return (
-    <div className="w-full bg-gray-100 pb-24">
+    <div className="h-screen overflow-auto w-full bg-gray-100 pb-24">
       {/* 헤더 */}
       <div className="fixed top-0 left-0 right-0 z-20">
         <Header
           variant="storeDetail"
           storeName={isScrolled ? store?.name : ""}
-          className={isScrolled ? "bg-gray-100 px-4" : "px-4"}
+          className={isScrolled ? "bg-gray-100 px-2" : "px-2"}
           onBackClick={() => {
             router.back();
           }}

@@ -4,6 +4,13 @@ import { useEffect, useState } from "react";
 const STORAGE_KEY = "recentViewedStores";
 const MAX_ITEMS = 10;
 
+interface StoreCompact {
+  id: number;
+  name: string;
+  thumbnail?: string | null;
+  aaddress?: string | null;
+}
+
 /**
  * 최근 본 상점 목록을 localStorage에 저장하고 관리하는 커스텀 훅
  *
@@ -12,7 +19,7 @@ const MAX_ITEMS = 10;
  * - 전체 삭제
  */
 export const useRecentViewedStores = () => {
-  const [stores, setStores] = useState<Store[]>([]);
+  const [stores, setStores] = useState<StoreCompact[]>([]);
 
   useEffect(() => {
     try {
@@ -26,10 +33,17 @@ export const useRecentViewedStores = () => {
   }, []);
 
   const addStore = (store: Store) => {
-    const updated = [store, ...stores.filter((s) => s.id !== store.id)].slice(
+    const compact = {
+      id: store.id,
+      name: store.name,
+      thumbnail: store.thumbnail,
+      address: store.address,
+    };
+    const updated = [compact, ...stores.filter((s) => s.id !== store.id)].slice(
       0,
       MAX_ITEMS
     );
+
     setStores(updated);
     localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
   };
