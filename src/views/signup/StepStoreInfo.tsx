@@ -15,7 +15,7 @@ import {
   PutInitialUserRequest,
 } from "@/entities/auth";
 import {
-  GetStoreData,
+  Store,
   StoreListItem,
   useInfiniteStoreRequests,
 } from "@/entities/store";
@@ -79,7 +79,7 @@ export default function StepStoreInfo() {
   };
 
   // 상점 리스트 아이템 선택 핸들러
-  const handleStoreListItemClick = (store: GetStoreData) => {
+  const handleStoreListItemClick = (store: Store) => {
     updateField("storeName", store.name);
     updateField("address", store.address);
     setShowLastChecked(true);
