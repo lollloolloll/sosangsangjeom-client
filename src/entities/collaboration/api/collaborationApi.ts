@@ -1,12 +1,13 @@
 // import axios from "axios";
 import {
-  mockGetCollaboration,
-  mockGetCollaborationUniqueResponse,
+  mockGetAgreements,
+  mockGetAgreementsUnique,
 } from "@/mocks/collaborationMock";
 import {
-  GetCollaborationRequest,
-  GetCollaborationResponse,
-  GetCollaborationUniqueResponse,
+  GetAgreementsParams,
+  GetAgreementsResponse,
+  GetAgreementsUniqueParams,
+  GetAgreementsUniqueResponse,
 } from "../types";
 
 /**
@@ -14,9 +15,9 @@ import {
  * GET: /agreements-requests
  */
 export const getAgreementRequests = async (
-  params: GetCollaborationRequest
-): Promise<GetCollaborationResponse> => {
-  // const response = await axios.get<GetCollaborationResponse>(
+  params: GetAgreementsParams
+): Promise<GetAgreementsResponse> => {
+  // const response = await axios.get<GetAgreementsResponse>(
   //   "/agreements-requests",
   //   {
   //     params,
@@ -26,7 +27,7 @@ export const getAgreementRequests = async (
 
   return new Promise((resolve) => {
     setTimeout(() => {
-      resolve(mockGetCollaboration(params));
+      resolve(mockGetAgreements(params));
     }, 300);
   });
 };
@@ -36,9 +37,9 @@ export const getAgreementRequests = async (
  * GET: /agreements-requests/{id}
  */
 export const getAgreementUniqueRequests = async (
-  collaborationId: number
-): Promise<GetCollaborationUniqueResponse> => {
-  // const response = await axios.get<GetCollaborationUniqueResponse>(
+  collaborationId: GetAgreementsUniqueParams
+): Promise<GetAgreementsUniqueResponse> => {
+  // const response = await axios.get<GetAgreementsUniqueResponse>(
   //   "/agreements-requests",
   //   {
   //     params,
@@ -48,7 +49,7 @@ export const getAgreementUniqueRequests = async (
 
   return new Promise((resolve) => {
     setTimeout(() => {
-      resolve(mockGetCollaborationUniqueResponse(collaborationId));
+      resolve(mockGetAgreementsUnique(collaborationId));
     }, 300);
   });
 };

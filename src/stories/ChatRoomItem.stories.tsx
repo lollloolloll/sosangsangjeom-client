@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { ChatRoomItem } from "@/entities/chat";
 
 const meta = {
-  title: "Chatting/ChatRoomItem",
+  title: "Chat/ChatRoomItem",
   component: ChatRoomItem,
   tags: ["autodocs"],
   parameters: {
