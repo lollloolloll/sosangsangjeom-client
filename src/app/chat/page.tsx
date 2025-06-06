@@ -1,15 +1,14 @@
 "use client";
 
 import Header from "@/widgets/header/ui/Header";
-import { ChatRoomItem } from "@/entities/chat";
+import { ChatRoomItem, useInfiniteChatRooms } from "@/entities/chat";
 import { TabList } from "@/shared/";
 import { useState, useMemo } from "react";
 import { ChatType } from "@/entities/chat/types";
-import { useInfiniteChatRequests } from "@/entities/chat/model/useInfiniteChatRooms";
 
 export default function ChatPage() {
-  const [selectedChatType, setSelectedChatType] = useState<ChatType | "ALL">(
-    "ALL"
+  const [selectedChatType, setSelectedChatType] = useState<ChatType>(
+    ChatType.PERSONAL
   );
 
   const {
@@ -17,13 +16,10 @@ export default function ChatPage() {
     isLoading,
     triggerRef,
     scrollContainerRef,
-  } = useInfiniteChatRequests();
+  } = useInfiniteChatRooms();
 
   const filteredChatRooms = useMemo(() => {
     if (!allChatRooms) return [];
-    if (selectedChatType === "ALL") {
-      return allChatRooms;
-    }
     return allChatRooms.filter((room) => room.type === selectedChatType);
   }, [allChatRooms, selectedChatType]);
 
@@ -77,8 +73,6 @@ export default function ChatPage() {
         <p className="text-center text-gray-500 mt-10">
           {isLoading
             ? "로딩 중..."
-            : selectedChatType === "ALL"
-            ? "채팅방이 없습니다"
             : `${selectedChatType} 타입의 채팅방이 없습니다`}
         </p>
       )}
