@@ -9,7 +9,7 @@ import {
   PostChatRoomRequest,
   PostChatRoomResponse,
 } from "@/entities/chat";
-import { ChatType } from "@/entities/chat/types";
+import { ChatType } from "@/entities/chat/types"; //순환참조 방지
 import { agreementsMock } from "./collaborationMock";
 import { usersMock } from "./userMock";
 
