@@ -2,7 +2,6 @@ import {
   ChatMember,
   ChatMessage,
   ChatRoom,
-  ChatType,
   GetChatRoomsParams,
   GetChatRoomsResponse,
   PostChatMessageRequest,
@@ -10,6 +9,7 @@ import {
   PostChatRoomRequest,
   PostChatRoomResponse,
 } from "@/entities/chat";
+import { ChatType } from "@/entities/chat/types";
 import { agreementsMock } from "./collaborationMock";
 import { usersMock } from "./userMock";
 

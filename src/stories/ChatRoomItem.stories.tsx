@@ -75,13 +75,3 @@ export const Default: Story = {
     unreadMessageCount: 3,
   },
 };
-
-export const Typing: Story = {
-  args: {
-    thumbnailUrl: "https://placehold.co/100x100/png",
-    title: "상점 채팅방",
-    lastMessage: "",
-    lastMessageTime: "5월 9일",
-    unreadMessageCount: 0,
-  },
-};
