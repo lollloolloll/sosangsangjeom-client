@@ -2,9 +2,9 @@
 
 import Header from "@/widgets/header/ui/Header";
 import { ChatRoomItem, useInfiniteChatRooms } from "@/entities/chat";
+import { ChatType } from "@/entities/chat/types"; //순환참조 방지
 import { TabList } from "@/shared/";
 import { useState, useMemo } from "react";
-import { ChatType } from "@/entities/chat/types";
 
 export default function ChatPage() {
   const [selectedChatType, setSelectedChatType] = useState<ChatType>(
