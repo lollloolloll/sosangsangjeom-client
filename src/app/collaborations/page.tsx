@@ -1,3 +1,4 @@
+// Temporary comment to force TypeScript re-evaluation
 "use client";
 import { useRouter } from "next/navigation";
 import React, { useState } from "react";
@@ -73,9 +74,13 @@ export default function CollaborationPage() {
                     "https://placehold.co/300x200/png",
                   ]}
                   state={item.state}
-                  category={[""]}
-                  storename={""}
-                  region={""}
+                  category={
+                    item.infoAgreementsCategory?.value
+                      ? [item.infoAgreementsCategory.value] 
+                      : []
+                  }
+                  storename={item.storename || ""}
+                  region={item.region || ""} //새로 추가된 props
                   title={item.title}
                   description={item.contentHtml}
                   liked={false}
