@@ -78,7 +78,7 @@ export default function CollaborationCard({
     >
       <div className="flex flex-col items-start gap-3 self-stretch flex-grow">
         {/* 썸네일 이미지 영역 */}
-        <div className="flex items-start gap-2 overflow-y-scroll scrollbar-hidden w-full min-w-0 ">
+        <div className="flex items-start gap-2 overflow-x-scroll scrollbar-hidden w-full min-w-0 ">
           {storeThumbnailUrls.map((url, index) => (
             <div key={`${url}-${index}`} className="flex-shrink-0 w-32 h-32 ">
               <Thumbnail
