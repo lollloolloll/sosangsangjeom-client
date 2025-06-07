@@ -195,6 +195,10 @@ export const mockGetAgreements = ({
     infoAgreementsCategory: item.infoAgreementsCategory,
     storename: item.title + "의 상점",
     region: "서울",
+    participantThumbnailUrls: Array.from(
+      { length: Math.min(item.participantCount, 3) },
+      (_, i) => `https://placehold.co/300x200/png?text=P${i + 1}`
+    ),
   }));
 
   return {

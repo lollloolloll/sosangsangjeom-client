@@ -229,6 +229,7 @@ export interface GetAgreementsData {
   infoAgreementsCategory?: InfoAgreementsCategory | null; // 협업 카테고리 추가
   storename?: string; // storename 추가
   region?: string; // region 추가
+  participantThumbnailUrls?: string[]; // 참가자 썸네일 URL 추가
 }
 export interface GetAgreementsResponse {
   data: GetAgreementsData[];
