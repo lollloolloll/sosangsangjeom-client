@@ -199,6 +199,7 @@ export const mockGetAgreements = ({
       { length: Math.min(item.participantCount, 3) },
       (_, i) => `https://placehold.co/300x200/png?text=P${i + 1}`
     ),
+    tag: ["새로 추가될 속성"],
   }));
 
   return {
