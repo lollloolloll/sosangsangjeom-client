@@ -99,11 +99,9 @@ export default function CollaborationCard({
               >
                 {AGREEMENTS_PROGRESS_STATE_META[state].label}
               </Tag>
-              {category.map((cat, index) => (
-                <Tag key={index} variant="default" color="red">
-                  {cat}
-                </Tag>
-              ))}
+              <Tag variant="default" color="red">
+                새로 추가될 태그 속성
+              </Tag>
             </div>
           </div>
 
