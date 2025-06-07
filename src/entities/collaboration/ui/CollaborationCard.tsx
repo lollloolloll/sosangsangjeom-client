@@ -99,9 +99,11 @@ export default function CollaborationCard({
               >
                 {AGREEMENTS_PROGRESS_STATE_META[state].label}
               </Tag>
-              <Tag variant="default" color="red">
-                {category.join(", ")}
-              </Tag>
+              {category.map((cat, index) => (
+                <Tag key={index} variant="default" color="red">
+                  {cat}
+                </Tag>
+              ))}
             </div>
           </div>
 
