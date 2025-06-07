@@ -76,7 +76,7 @@ export default function CollaborationPage() {
                   state={item.state}
                   category={
                     item.infoAgreementsCategory?.value
-                      ? [item.infoAgreementsCategory.value] 
+                      ? [item.infoAgreementsCategory.value]
                       : []
                   }
                   storename={item.storename || ""}
