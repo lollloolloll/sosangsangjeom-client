@@ -14,34 +14,42 @@ export default function ParticipantAvatars({
   const visibleThumbnails = thumbnailUrls.slice(0, maxVisible);
 
   return (
-    <div className="flex items-center gap-1 ">
+    <div className="flex items-center">
       {thumbnailUrls.length > 0 && (
         <div className="flex items-center">
           <div className="flex -space-x-2">
             {visibleThumbnails.map((url, index) => (
-              <Image
+              <div
                 key={`participant-thumb-${index}`}
-                src={url}
-                alt=""
-                height={index === 0 ? 20 : 18}
-                width={index === 0 ? 20 : 18}
-                className={`rounded-full object-cover border-[0.5px] border-white ${
-                  index === 0 ? "w-[20] h-[20]" : "w-[18] h-[18]"
-                }`}
-                style={{
-                  zIndex: visibleThumbnails.length - index,
-                  boxShadow: "1px 0px 2px rgba(0,0,0,0.15)",
-                  background:
-                    index === 0
-                      ? `lightgray -18.778px -6.332px / 300.637% 300.637% no-repeat`
-                      : `url(${url}) lightgray 50% / cover no-repeat, #FFF`,
-                }} // 첫 번째 이미지의 z-index가 가장 높게 설정
-                onError={(e) => {
-                  const target = e.target as HTMLImageElement;
-                  target.classList.add("bg-gray-300");
-                  target.src = "";
-                }}
-              />
+                className={`
+                 relative rounded-full border border-white shadow-sm overflow-hidden
+                 ${
+                   index === 0
+                     ? "w-[1.375rem] h-[1.375rem]"
+                     : "w-[1.25rem] h-[1.25rem]"
+                 }
+               `}
+                //  z-index를 부모에 적용하여 겹치는 순서 제어
+                style={{ zIndex: visibleThumbnails.length - index }}
+              >
+                <Image
+                  src={url}
+                  alt={`Participant ${index + 1}`}
+                  fill
+                  className="object-cover"
+                  // 이미지 최적화를 위해 sizes 명시 (선택사항이지만 권장)
+                  sizes={index === 0 ? "1.375rem" : "1.25rem"}
+                  onError={(e) => {
+                    // 에러 발생 시 부모 배경을 회색으로 처리
+                    const parent = e.currentTarget.parentElement;
+                    if (parent) {
+                      parent.classList.add("bg-gray-200");
+                    }
+                    // 이미지 태그 자체는 숨김
+                    e.currentTarget.style.display = "none";
+                  }}
+                />
+              </div>
             ))}
           </div>
           {thumbnailUrls.length > 0 && totalCount > maxVisible && (
