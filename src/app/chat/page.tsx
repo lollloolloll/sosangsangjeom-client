@@ -50,23 +50,20 @@ export default function ChatPage() {
         filteredChatRooms.map((room) => (
           <ChatRoomItem
             key={room.id}
-            thumbnailUrl={""} // Placeholder for thumbnail
-            title={
-              room.type === ChatType.PERSONAL ? "개인 채팅" : "그룹 채팅" // Simplified title logic
-            }
+            thumbnailUrl={""}
+            title={room.type === ChatType.PERSONAL ? "개인 채팅" : "그룹 채팅"}
             lastMessage={room.chatMessage[0]?.content || ""}
             lastMessageTime={
               room.chatMessage[0]?.createdAt
-                ? new Date(room.chatMessage[0].createdAt).toLocaleTimeString(
-                    [],
-                    {
-                      hour: "2-digit",
-                      minute: "2-digit",
-                    }
-                  )
+                ? (() => {
+                    const date = new Date(room.chatMessage[0].createdAt);
+                    const month = date.getMonth() + 1;
+                    const day = date.getDate();
+                    return `${month}월 ${day}일`;
+                  })()
                 : ""
             }
-            unreadMessageCount={0} // Placeholder for unread count
+            unreadMessageCount={3} // Placeholder for unread count
           />
         ))
       ) : (
