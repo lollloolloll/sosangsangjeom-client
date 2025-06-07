@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from "next/image";
 
 export interface ParticipantAvatarsProps {
   thumbnailUrls: string[];
@@ -23,20 +23,23 @@ export default function ParticipantAvatars({
                 key={`participant-thumb-${index}`}
                 src={url}
                 alt=""
-                height={index===0 ? 20 : 18}
-                width={index===0 ? 20 : 18}
-                className={`rounded-full object-cover border-[0.5px] border-white ${index === 0 ? 'w-[20] h-[20]' : 'w-[18] h-[18]'}`}
-                style={{ 
+                height={index === 0 ? 20 : 18}
+                width={index === 0 ? 20 : 18}
+                className={`rounded-full object-cover border-[0.5px] border-white ${
+                  index === 0 ? "w-[20] h-[20]" : "w-[18] h-[18]"
+                }`}
+                style={{
                   zIndex: visibleThumbnails.length - index,
-                  boxShadow:'1px 0px 2px rgba(0,0,0,0.15)',
-                  background: index===0
-                  ? `lightgray -18.778px -6.332px / 300.637% 300.637% no-repeat`
-                  : `url(${url}) lightgray 50% / cover no-repeat, #FFF`,
-                 }} // 첫 번째 이미지의 z-index가 가장 높게 설정
+                  boxShadow: "1px 0px 2px rgba(0,0,0,0.15)",
+                  background:
+                    index === 0
+                      ? `lightgray -18.778px -6.332px / 300.637% 300.637% no-repeat`
+                      : `url(${url}) lightgray 50% / cover no-repeat, #FFF`,
+                }} // 첫 번째 이미지의 z-index가 가장 높게 설정
                 onError={(e) => {
                   const target = e.target as HTMLImageElement;
-                  target.classList.add('bg-gray-300');
-                  target.src = '';
+                  target.classList.add("bg-gray-300");
+                  target.src = "";
                 }}
               />
             ))}
