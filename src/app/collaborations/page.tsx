@@ -79,6 +79,7 @@ export default function CollaborationPage() {
                   }
                   storename={item.storename || ""}
                   region={item.region || ""} //새로 추가된 props
+                  tag={item.tag}
                   title={item.title}
                   description={item.contentHtml}
                   liked={false}

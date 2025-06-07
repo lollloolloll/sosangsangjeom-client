@@ -14,6 +14,7 @@ interface ICollaborationCardProps {
   category?: string[];
   storename?: string;
   region: string;
+  tag?: string[];
   title: string;
   description: string;
   liked: boolean;
@@ -31,6 +32,7 @@ export default function CollaborationCard({
   category = [],
   storename = "",
   region,
+  tag,
   title,
   description,
   liked,
@@ -99,9 +101,11 @@ export default function CollaborationCard({
               >
                 {AGREEMENTS_PROGRESS_STATE_META[state].label}
               </Tag>
-              <Tag variant="default" color="red">
-                새로 추가될 태그 속성
-              </Tag>
+              {tag?.map((tagItem, index) => (
+                <Tag key={index} variant="default" color="red">
+                  {tagItem}
+                </Tag>
+              ))}
             </div>
           </div>
 
