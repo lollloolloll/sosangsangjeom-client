@@ -226,7 +226,7 @@ export interface GetAgreementsData {
   storename?: string; // storename 추가
   region?: string; // region 추가
   participantThumbnailUrls?: string[]; // 참가자 썸네일 URL 추가
-  tag?: string[];
+  collaborationType?: string[];
 }
 export interface GetAgreementsResponse {
   data: GetAgreementsData[];
