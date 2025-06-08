@@ -78,7 +78,7 @@ export default function CollaborationPage() {
                   }
                   storename={item.storename || undefined}
                   region={item.region || undefined}
-                  tag={item.tag}
+                  collaborationType={item.collaborationType}
                   title={item.title}
                   description={item.contentHtml}
                   liked={false}
