@@ -1,4 +1,3 @@
-// Temporary comment to force TypeScript re-evaluation
 "use client";
 import { useRouter } from "next/navigation";
 import React, { useState } from "react";
@@ -75,10 +74,10 @@ export default function CollaborationPage() {
                   category={
                     item.infoAgreementsCategory?.value
                       ? [item.infoAgreementsCategory.value]
-                      : []
+                      : undefined
                   }
-                  storename={item.storename || ""}
-                  region={item.region || ""} //새로 추가된 props
+                  storename={item.storename || undefined}
+                  region={item.region || undefined}
                   tag={item.tag}
                   title={item.title}
                   description={item.contentHtml}

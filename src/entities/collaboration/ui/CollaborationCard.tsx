@@ -13,7 +13,7 @@ interface ICollaborationCardProps {
   participantThumbnailUrls?: string[];
   category?: string[];
   storename?: string;
-  region: string;
+  region?: string;
   tag?: string[];
   title: string;
   description: string;

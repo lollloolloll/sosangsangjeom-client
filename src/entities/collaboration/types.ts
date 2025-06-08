@@ -222,10 +222,6 @@ export interface GetAgreementsData {
   createdAt: string; // 생성일
   updatedAt: string; // 수정일
   deletedAt: string | null; // 삭제일
-  /* ============================================================================
-   * 새로 추가 된 props (swagger랑 불일치)
-   * ============================================================================
-   */
   infoAgreementsCategory?: InfoAgreementsCategory | null; // 협업 카테고리 추가
   storename?: string; // storename 추가
   region?: string; // region 추가
