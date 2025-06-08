@@ -188,10 +188,6 @@ export const mockGetAgreements = ({
     createdAt: item.createdAt,
     updatedAt: item.updatedAt,
     deletedAt: item.deletedAt ?? null,
-    /* ============================================================================
-     * 새로 추가된 데이터(swagger랑 불일치)
-     * ============================================================================
-     */
     infoAgreementsCategory: item.infoAgreementsCategory,
     storename: item.title + "의 상점",
     region: "서울",
