@@ -1,6 +1,5 @@
 import Avatar from "@/shared/ui/Avatar";
-import Badge from "@/shared/ui/Badge";
-import { formatDistanceToNow, parseISO } from "date-fns";
+import { format, parseISO } from "date-fns";
 import { ko } from "date-fns/locale";
 import Image from "next/image";
 
@@ -10,7 +9,7 @@ import Image from "next/image";
  */
 interface IChatRoomItemProps {
   thumbnailUrl?: string; // 채팅방 썸네일 이미지 URL
-  chatRoomName: string; // 채팅방 이름 (혹은 상대방 이름)
+  senderName: string; // 마지막 메시지 보낸 사람 이름
   lastMessage: string; // 마지막 메시지 내용
   lastMessageTime: string; // 마지막 메시지 시간 (ISO 8601 형식의 문자열)
   unreadMessageCount: number; // 읽지 않은 메시지 수
@@ -19,18 +18,18 @@ interface IChatRoomItemProps {
 
 export default function ChatRoomMemberItem({
   thumbnailUrl,
-  chatRoomName,
+  senderName,
   lastMessage,
   lastMessageTime,
   unreadMessageCount,
   onClick,
 }: IChatRoomItemProps) {
-  // 마지막 메시지 시간을 'n분 전', '어제' 등으로 포맷팅하는 함수
+  // 마지막 메시지 시간을 '오후 10:23' 형식으로 포맷팅하는 함수
   const formatTime = (timeStr: string) => {
     if (!timeStr) return "";
     try {
       const date = parseISO(timeStr);
-      return formatDistanceToNow(date, { addSuffix: true, locale: ko });
+      return format(date, "a h:mm", { locale: ko });
     } catch (error) {
       console.error("Invalid time format or processing error:", timeStr, error);
       return timeStr; // 포맷팅 실패 시 원본 반환
@@ -38,41 +37,59 @@ export default function ChatRoomMemberItem({
   };
 
   return (
-    <div
-      className="flex items-center p-4 space-x-4 bg-white hover:bg-gray-50 cursor-pointer border-b border-gray-200"
-      onClick={onClick}
-    >
-      {/* 썸네일 아바타 */}
-      {thumbnailUrl ? (
-        <Image
-          src={thumbnailUrl}
-          alt={`${chatRoomName} 썸네일`}
-          width={48}
-          height={48}
-          className="rounded-full"
-        />
-      ) : (
-        <Avatar type="user" size="lg" />
-      )}
+    <div className="p-4 " onClick={onClick}>
+      <div className="flex items-start self-stretch bg-gray-200  rounded-lg gap-2">
+        {/* 썸네일 아바타 */}
+        <div className="flex-shrink-0">
+          {thumbnailUrl ? (
+            <Image
+              src={thumbnailUrl}
+              alt={`${senderName} 썸네일`}
+              width={36}
+              height={36}
+              className="w-9 h-9 rounded-full object-cover"
+            />
+          ) : (
+            <Avatar type="user" size="lg" />
+          )}
+        </div>
 
-      {/* 채팅방 정보 (이름, 마지막 메시지) */}
-      <div className="flex-1 min-w-0">
-        <p className="text-md font-semibold text-gray-900 truncate">
-          {chatRoomName}
-        </p>
-        <p className="text-sm text-gray-500 truncate">{lastMessage}</p>
-      </div>
+        {/* 채팅 내용 */}
+        <div className="flex-1 min-w-0 ">
+          {/* 1. 보낸 사람 이름 */}
+          <div className="mb-1">
+            <span className="font-bold text-callout text-gray-700 ">
+              {senderName}
+            </span>
+          </div>
 
-      {/* 시간 및 안 읽은 메시지 수 */}
-      <div className="flex flex-col items-end space-y-1 text-xs text-gray-500">
-        <span>{formatTime(lastMessageTime)}</span>
-        {unreadMessageCount > 0 && (
-          <Badge
-            type="number"
-            count={unreadMessageCount}
-            position="top-1 right-0"
-          ></Badge>
-        )}
+          {/* 2. 메시지 버블과 오른쪽 정보를 감싸는 컨테이너 */}
+          <div className="flex items-end">
+            {/* 2-1. 메시지 버블 */}
+            <div className="rounded-lg bg-white p-2 shadow-sm max-w-xs sm:max-w-sm md:max-w-md">
+              {/* 실제 메시지 내용은 <p> 태그에 담습니다. */}
+              <p className="text-callout text-gray-700 break-words">
+                {lastMessage}
+              </p>
+            </div>
+
+            {/* 2-2. 시간과 읽음 카운트를 세로로 묶는 컨테이너 */}
+            <div className="flex flex-col items-start  flex-shrink-0 ml-2">
+              {/* 읽지 않은 메시지 카운트 */}
+              {unreadMessageCount > 0 && (
+                // 카운트는 하나의 정보 단위이므로 <p> 태그가 적합합니다.
+                <p className=" text-green-400 font-bold text-caption-1 ">
+                  읽음{unreadMessageCount > 99 ? "99+" : unreadMessageCount}
+                </p>
+              )}
+              {/* 마지막 메시지 시간 */}
+              {/* 시간 정보는 짧은 텍스트 조각이므로 <span> 태그가 적합합니다. */}
+              <span className="text-caption-1 text-gray-500 ">
+                {formatTime(lastMessageTime)}
+              </span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );
