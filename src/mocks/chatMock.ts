@@ -149,6 +149,7 @@ export const mockGetChatRooms = ({
     createdAt: room.createdAt,
     updatedAt: room.updatedAt,
     deletedAt: room.deletedAt ?? null,
+    unreadMessageCount: room.unreadMessageCount,
     chatMember: room.chatMember.map((member) => ({
       id: member.id,
       userId: member.userId,
