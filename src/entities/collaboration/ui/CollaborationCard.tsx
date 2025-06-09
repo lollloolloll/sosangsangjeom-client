@@ -13,7 +13,8 @@ interface ICollaborationCardProps {
   participantThumbnailUrls?: string[];
   category?: string[];
   storename?: string;
-  region: string;
+  region?: string;
+  collaborationType?: string[];
   title: string;
   description: string;
   liked: boolean;
@@ -31,6 +32,7 @@ export default function CollaborationCard({
   category = [],
   storename = "",
   region,
+  collaborationType,
   title,
   description,
   liked,
@@ -76,7 +78,7 @@ export default function CollaborationCard({
     >
       <div className="flex flex-col items-start gap-3 self-stretch flex-grow">
         {/* 썸네일 이미지 영역 */}
-        <div className="flex items-start gap-2 overflow-y-scroll scrollbar-hidden w-full min-w-0 ">
+        <div className="flex items-start gap-2 overflow-x-scroll scrollbar-hidden w-full min-w-0 ">
           {storeThumbnailUrls.map((url, index) => (
             <div key={`${url}-${index}`} className="flex-shrink-0 w-32 h-32 ">
               <Thumbnail
@@ -99,9 +101,11 @@ export default function CollaborationCard({
               >
                 {AGREEMENTS_PROGRESS_STATE_META[state].label}
               </Tag>
-              <Tag variant="default" color="red">
-                {category.join(", ")}
-              </Tag>
+              {collaborationType?.map((item, index) => (
+                <Tag key={index} variant="default" color="red">
+                  {item}
+                </Tag>
+              ))}
             </div>
           </div>
 
