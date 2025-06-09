@@ -2,7 +2,7 @@ import { Badge, Avatar } from "@/shared";
 import Image from "next/image";
 
 interface IChatRoomItemProps {
-  thumbnailUrl: string;
+  thumbnailUrl?: string;
   title: string;
   lastMessage: string;
   lastMessageTime: string;
