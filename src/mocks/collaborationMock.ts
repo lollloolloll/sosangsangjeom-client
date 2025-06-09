@@ -85,7 +85,7 @@ export const agreementsMock: Agreements[] = Array.from(
     return {
       id: i + 1,
       title: `협업 요청 ${i + 1}`,
-      contentHtml: `<p>이 협업은 ${i + 1}번째 협업입니다.</p>`,
+      contentHtml: `이 협업은 ${i + 1}번째 협업입니다.`,
       startDate: new Date(
         now.getTime() + 1000 * 60 * 60 * 24 * 2
       ).toISOString(),
@@ -188,6 +188,14 @@ export const mockGetAgreements = ({
     createdAt: item.createdAt,
     updatedAt: item.updatedAt,
     deletedAt: item.deletedAt ?? null,
+    infoAgreementsCategory: item.infoAgreementsCategory,
+    storename: item.title + "의 상점",
+    region: "서울",
+    participantThumbnailUrls: Array.from(
+      { length: Math.min(item.participantCount, 3) },
+      (_, i) => `https://placehold.co/300x200/png?text=P${i + 1}`
+    ),
+    collaborationType: ["새로 추가될 속성"],
   }));
 
   return {

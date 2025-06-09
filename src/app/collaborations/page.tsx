@@ -69,13 +69,16 @@ export default function CollaborationPage() {
               <React.Fragment key={item.id}>
                 <CollaborationCard
                   storeThumbnailUrls={item.images}
-                  participantThumbnailUrls={[
-                    "https://placehold.co/300x200/png",
-                  ]}
+                  participantThumbnailUrls={item.participantThumbnailUrls}
                   state={item.state}
-                  category={[""]}
-                  storename={""}
-                  region={""}
+                  category={
+                    item.infoAgreementsCategory?.value
+                      ? [item.infoAgreementsCategory.value]
+                      : undefined
+                  }
+                  storename={item.storename || undefined}
+                  region={item.region || undefined}
+                  collaborationType={item.collaborationType}
                   title={item.title}
                   description={item.contentHtml}
                   liked={false}
