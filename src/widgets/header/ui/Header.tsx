@@ -247,7 +247,7 @@ export default function Header(props: IHeaderProps) {
           <div className="flex w-auto h-auto p-2">
             <IconButton icon={BackIcon} onClick={props.onBackClick} />
           </div>
-          <p className="text-headline text-gray-700">채팅</p>
+          <p className="text-headline text-gray-700">소상상점</p>
           <div className="flex w-auto h-auto p-2">
             <IconButton icon={Hamburger} onClick={props.onHamburgerClick} />
           </div>
