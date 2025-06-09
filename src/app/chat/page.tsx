@@ -51,7 +51,9 @@ export default function ChatPage() {
           <ChatRoomItem
             key={room.id}
             thumbnailUrl={room.chatMember[0]?.userProfileImage || undefined}
-            title={room.type === ChatType.PERSONAL ? "개인 채팅" : "그룹 채팅"}
+            chatRoomName={
+              room.type === ChatType.PERSONAL ? "개인 채팅" : "그룹 채팅"
+            }
             lastMessage={room.chatMessage[0]?.content || ""}
             lastMessageTime={
               room.chatMessage[0]?.createdAt
