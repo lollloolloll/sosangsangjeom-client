@@ -14,9 +14,9 @@ const meta = {
       control: "text",
       description: "채팅방 썸네일 이미지 URL",
     },
-    chatRoomName: {
+    senderName: {
       control: "text",
-      description: "채팅방 이름 (혹은 상대방 이름)",
+      description: "상대방 이름",
     },
     lastMessage: {
       control: "text",
@@ -42,8 +42,8 @@ type Story = StoryObj<typeof ChatRoomMemberItem>;
 
 export const Default: Story = {
   args: {
-    thumbnailUrl: "https://via.placeholder.com/48",
-    chatRoomName: "소상상점",
+    thumbnailUrl: "https://placehold.co/100x100/png",
+    senderName: "소상상점",
     lastMessage: "안녕하세요! 커피콩 잘 받았습니다. 다음에도 잘 부탁드려요.",
     lastMessageTime: new Date().toISOString(), // 현재 시간으로 설정
     unreadMessageCount: 3,
@@ -61,7 +61,7 @@ export const NoUnreadMessages: Story = {
 export const LongChatRoomName: Story = {
   args: {
     ...Default.args,
-    chatRoomName: "아주아주 긴 채팅방 이름은 이렇게 처리됩니다 길게길게",
+    senderName: "아주아주 긴 채팅방 이름은 이렇게 처리됩니다 길게길게",
   },
 };
 
