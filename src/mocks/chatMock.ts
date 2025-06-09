@@ -46,6 +46,7 @@ chatRoomsMock.forEach((room, i) => {
     const member: ChatMember = {
       id: chatMembersMock.length + 1,
       user,
+      userProfileImage: user.profileImageUrl,
       userId: user.id,
       chatRoom: room,
       chatRoomId: room.id,
@@ -150,6 +151,7 @@ export const mockGetChatRooms = ({
     chatMember: room.chatMember.map((member) => ({
       id: member.id,
       userId: member.userId,
+      userProfileImage: member.userProfileImage,
       chatRoomId: member.chatRoomId,
       lastReadAt: member.lastReadAt ?? "",
       createdAt: member.createdAt,
