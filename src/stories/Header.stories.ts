@@ -28,7 +28,7 @@ Header는 페이지 상단에서 다양한 역할을 수행하는 복합 헤더 
 <Header variant="floating" location="도봉구 방학동 13주변" onSortClick={...} />
 <Header variant="back" onBackClick={...} />
 <Header variant="search" searchValue="커피" onChangeSearch={...} onCloseClick={...} />
-<Header variant="chatting" onBackClick={...} onSearchClick={...} />
+<Header variant="chat" onBackClick={...} onSearchClick={...} />
 \`\`\`
         `.trim(),
       },
@@ -37,7 +37,7 @@ Header는 페이지 상단에서 다양한 역할을 수행하는 복합 헤더 
   argTypes: {
     variant: {
       control: "radio",
-      options: ["default", "floating", "back", "search", "chatting"],
+      options: ["default", "floating", "back", "search", "chat"],
       description: "헤더 타입 선택",
     },
     title: {
@@ -115,7 +115,7 @@ export const Search: Story = {
   },
 };
 
-export const Chatting: Story = {
+export const Chat: Story = {
   args: {
     variant: "chat",
     onBackClick: fn(),
