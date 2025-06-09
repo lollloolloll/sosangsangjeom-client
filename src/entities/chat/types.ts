@@ -30,6 +30,7 @@ export interface ChatRoom {
   createdAt: string; // 생성일
   updatedAt: string; // 수정일
   deletedAt?: string | null; // 삭제일
+  unreadMessageCount: number; //안 읽은 메시지 개수
 }
 
 // 채팅 회원
@@ -103,6 +104,7 @@ export interface GetChatRoomsData {
   createdAt: string; // 생성일
   updatedAt: string; // 수정일
   deletedAt: string | null; // 삭제일
+  unreadMessageCount: number; //안 읽은 메시지 개수
   chatMember: {
     id: number; // 채팅방 아이디
     userId: number; // 유저 아이디
@@ -122,6 +124,7 @@ export interface GetChatRoomsData {
     createdAt: string; // 생성일
     updatedAt: string; // 수정일
     deletedAt: string | null; // 삭제일
+    unreadMessageCount: number; //안 읽은 메시지 개수
   }[];
 }
 export interface GetChatRoomsResponse {

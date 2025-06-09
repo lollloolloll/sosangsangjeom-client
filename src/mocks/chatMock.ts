@@ -30,6 +30,7 @@ export const chatRoomsMock: ChatRoom[] = Array.from({ length: 10 }, (_, i) => {
     createdAt,
     updatedAt: createdAt,
     deletedAt: null,
+    unreadMessageCount: Math.floor(Math.random() * 30) + 1,
   };
 
   return room;
