@@ -1,39 +1,80 @@
 "use client";
 
 import Header from "@/widgets/header/ui/Header";
-import { ChatRoomItem } from "@/entities/chat";
+import { ChatRoomItem, useInfiniteChatRoomRequests } from "@/entities/chat";
+import { ChatType } from "@/entities/chat/types"; //순환참조 방지
 import { TabList } from "@/shared/";
-export default function ChatPage() {
-  // 예시 데이터 (mockData 참고)
-  const chatRooms = Array.from({ length: 5 }, (_, i) => {
-    const date = new Date();
-    date.setDate(date.getDate() - i); // 최근 날짜처럼 보이게 조정
-    const month = date.getMonth() + 1;
-    const day = date.getDate();
+import { useState, useMemo } from "react";
 
-    return {
-      thumbnailUrl: `https://placehold.co/100x100/png?text=User${i + 1}`,
-      title: `대화방 ${i + 1}`,
-      lastMessage: `이것은 ${i + 1}번째 대화의 마지막 메시지입니다.`, // chatMessage.content 참고
-      lastMessageTime: `${month}월 ${day}일`, // chatMessage.createdAt 참고하여 형식 변경
-      unreadMessageCount: Math.floor(Math.random() * 20), // 예시, chatMock에 없음
-    };
-  });
+export default function ChatPage() {
+  const [selectedChatType, setSelectedChatType] = useState<ChatType>(
+    ChatType.PERSONAL
+  );
+
+  const {
+    data: allChatRooms,
+    isLoading,
+    triggerRef,
+    scrollContainerRef,
+  } = useInfiniteChatRoomRequests();
+
+  const filteredChatRooms = useMemo(() => {
+    if (!allChatRooms) return [];
+    return allChatRooms.filter((room) => room.type === selectedChatType);
+  }, [allChatRooms, selectedChatType]);
+
   return (
-    <div className="min-h-screen flex flex-col  bg-gray-200">
+    <div className="h-screen flex flex-col bg-gray-200">
       <div className="bg-white">
         <Header
           variant="chat"
           onBackClick={() => {}}
           onSearchClick={() => {}}
         />
-        <TabList tabs={["개인", "협업"]} />
+        <TabList
+          tabs={["개인", "협업"]}
+          onChange={(index) => {
+            if (index === 0) {
+              setSelectedChatType(ChatType.PERSONAL);
+            } else if (index === 1) {
+              setSelectedChatType(ChatType.GROUP);
+            }
+          }}
+        />
       </div>
-      {chatRooms.length > 0 ? (
-        chatRooms.map((room, idx) => <ChatRoomItem key={idx} {...room} />)
-      ) : (
-        <p className="text-center text-gray-500 mt-10">채팅방이 없습니다</p>
-      )}
+      <div ref={scrollContainerRef} className="flex-1 overflow-y-auto">
+        {filteredChatRooms.length > 0 ? (
+          filteredChatRooms.map((room) => (
+            <ChatRoomItem
+              key={room.id}
+              thumbnailUrl={room.chatMember[0]?.userProfileImage || undefined}
+              chatRoomName={
+                room.type === ChatType.PERSONAL ? "개인 채팅" : "그룹 채팅"
+              }
+              lastMessage={room.chatMessage[0]?.content || ""}
+              lastMessageTime={
+                room.chatMessage[0]?.createdAt
+                  ? (() => {
+                      const date = new Date(room.chatMessage[0].createdAt);
+                      const month = date.getMonth() + 1;
+                      const day = date.getDate();
+                      return `${month}월 ${day}일`;
+                    })()
+                  : ""
+              }
+              unreadMessageCount={room.unreadMessageCount} // Placeholder for unread count
+            />
+          ))
+        ) : (
+          <p className="text-center text-gray-500 mt-10">
+            {isLoading
+              ? "로딩 중..."
+              : `${selectedChatType} 타입의 채팅방이 없습니다`}
+          </p>
+        )}
+        <div ref={triggerRef} className="h-10" />
+        {/* Infinite scroll trigger */}
+      </div>
     </div>
   );
 }
