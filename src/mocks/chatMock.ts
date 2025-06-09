@@ -16,7 +16,7 @@ import { usersMock } from "./userMock";
 const chatTypes = Object.values(ChatType) as ChatType[];
 
 // 채팅방 mock
-export const chatRoomsMock: ChatRoom[] = Array.from({ length: 10 }, (_, i) => {
+export const chatRoomsMock: ChatRoom[] = Array.from({ length: 100 }, (_, i) => {
   const agreement = agreementsMock[i];
   const createdAt = new Date(Date.now() - i * 1000 * 60 * 60).toISOString();
 
