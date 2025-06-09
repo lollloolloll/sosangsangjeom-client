@@ -16,7 +16,7 @@ export default function ChatPage() {
     isLoading,
     triggerRef,
     scrollContainerRef,
-  } = useInfiniteChatRooms();
+  } = useInfiniteChatRooms(2);
 
   const filteredChatRooms = useMemo(() => {
     if (!allChatRooms) return [];
