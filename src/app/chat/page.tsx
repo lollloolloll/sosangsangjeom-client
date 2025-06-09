@@ -16,7 +16,7 @@ export default function ChatPage() {
     isLoading,
     triggerRef,
     scrollContainerRef,
-  } = useInfiniteChatRooms(2);
+  } = useInfiniteChatRooms(1);
 
   const filteredChatRooms = useMemo(() => {
     if (!allChatRooms) return [];
@@ -65,7 +65,7 @@ export default function ChatPage() {
                   })()
                 : ""
             }
-            unreadMessageCount={3} // Placeholder for unread count
+            unreadMessageCount={room.unreadMessageCount} // Placeholder for unread count
           />
         ))
       ) : (
