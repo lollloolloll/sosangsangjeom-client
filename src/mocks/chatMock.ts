@@ -2,7 +2,6 @@ import {
   ChatMember,
   ChatMessage,
   ChatRoom,
-  ChatType,
   GetChatRoomsParams,
   GetChatRoomsResponse,
   PostChatMessageRequest,
@@ -10,13 +9,14 @@ import {
   PostChatRoomRequest,
   PostChatRoomResponse,
 } from "@/entities/chat";
+import { ChatType } from "@/entities/chat/types"; //순환참조 방지
 import { agreementsMock } from "./collaborationMock";
 import { usersMock } from "./userMock";
 
 const chatTypes = Object.values(ChatType) as ChatType[];
 
 // 채팅방 mock
-export const chatRoomsMock: ChatRoom[] = Array.from({ length: 10 }, (_, i) => {
+export const chatRoomsMock: ChatRoom[] = Array.from({ length: 100 }, (_, i) => {
   const agreement = agreementsMock[i];
   const createdAt = new Date(Date.now() - i * 1000 * 60 * 60).toISOString();
 
@@ -30,6 +30,7 @@ export const chatRoomsMock: ChatRoom[] = Array.from({ length: 10 }, (_, i) => {
     createdAt,
     updatedAt: createdAt,
     deletedAt: null,
+    unreadMessageCount: Math.floor(Math.random() * 30) + 1,
   };
 
   return room;
@@ -46,6 +47,7 @@ chatRoomsMock.forEach((room, i) => {
     const member: ChatMember = {
       id: chatMembersMock.length + 1,
       user,
+      userProfileImage: user.profileImageUrl,
       userId: user.id,
       chatRoom: room,
       chatRoomId: room.id,
@@ -147,9 +149,11 @@ export const mockGetChatRooms = ({
     createdAt: room.createdAt,
     updatedAt: room.updatedAt,
     deletedAt: room.deletedAt ?? null,
+    unreadMessageCount: room.unreadMessageCount,
     chatMember: room.chatMember.map((member) => ({
       id: member.id,
       userId: member.userId,
+      userProfileImage: member.userProfileImage,
       chatRoomId: member.chatRoomId,
       lastReadAt: member.lastReadAt ?? "",
       createdAt: member.createdAt,
