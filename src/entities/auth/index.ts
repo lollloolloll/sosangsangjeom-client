@@ -3,6 +3,7 @@ export * from "./api/authApi";
 export * from "./config/stepFields";
 
 export * from "./lib/validation";
+export * from "./lib/socialAuthUrls";
 
 export * from "./model/signupStore";
 export * from "./model/useOwnerStepForm";
