@@ -3,7 +3,7 @@ import ChatRoomMemberItem from "@/entities/chat/ui/ChatRoomMemberItem";
 import { fn } from "@storybook/test";
 
 const meta = {
-  title: "Entities/Chat/ChatRoomMemberItem",
+  title: "Chat/ChatRoomMemberItem",
   component: ChatRoomMemberItem,
   tags: ["autodocs"],
   parameters: {
