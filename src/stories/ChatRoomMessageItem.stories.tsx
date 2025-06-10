@@ -78,7 +78,7 @@ export const LongLastMessage: Story = {
 export const OpponentMessage: Story = {
   name: "상대방 메시지 (기본)",
   args: {
-    thumbnailUrl: "https://placehold.co/100x100/EFEFEF/333333?text=상대",
+    thumbnailUrl: "https://placehold.co/100x100/png",
     senderName: "소상상점",
     lastMessage: "안녕하세요! 커피콩 잘 받았습니다. 다음에도 잘 부탁드려요.",
     lastMessageTime: new Date().toISOString(),
