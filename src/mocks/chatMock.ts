@@ -30,7 +30,6 @@ export const chatRoomsMock: ChatRoom[] = Array.from({ length: 100 }, (_, i) => {
     createdAt,
     updatedAt: createdAt,
     deletedAt: null,
-    unreadMessageCount: Math.floor(Math.random() * 30) + 1,
   };
 
   return room;
@@ -141,7 +140,8 @@ export const mockGetChatRooms = ({
 
   const start = (page - 1) * take;
   const end = start + take;
-
+  const unreadMessageCount = 23;
+  const readMemberCount = 13;
   // GetChatRoomsData 구조에 맞게 매핑
   const paginated = filtered.slice(start, end).map((room) => ({
     id: room.id,
@@ -149,7 +149,7 @@ export const mockGetChatRooms = ({
     createdAt: room.createdAt,
     updatedAt: room.updatedAt,
     deletedAt: room.deletedAt ?? null,
-    unreadMessageCount: room.unreadMessageCount,
+    unreadMessageCount: unreadMessageCount,
     chatMember: room.chatMember.map((member) => ({
       id: member.id,
       userId: member.userId,
@@ -169,6 +169,7 @@ export const mockGetChatRooms = ({
       createdAt: msg.createdAt,
       updatedAt: msg.updatedAt,
       deletedAt: msg.deletedAt ?? null,
+      readMemberCount: readMemberCount,
     })),
   }));
 

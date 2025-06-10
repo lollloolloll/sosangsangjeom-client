@@ -12,7 +12,7 @@ interface IChatRoomItemProps {
   senderName: string; // 마지막 메시지 보낸 사람 이름
   lastMessage: string; // 마지막 메시지 내용
   lastMessageTime: string; // 마지막 메시지 시간 (ISO 8601 형식의 문자열)
-  unreadMessageCount: number; // 읽지 않은 메시지 수
+  readMemberCount: number; // 읽지 않은 메시지 수
   onClick?: () => void; // 항목 클릭 시 실행될 함수
 }
 
@@ -21,7 +21,7 @@ export default function ChatRoomMemberItem({
   senderName,
   lastMessage,
   lastMessageTime,
-  unreadMessageCount,
+  readMemberCount,
   onClick,
 }: IChatRoomItemProps) {
   // 마지막 메시지 시간을 '오후 10:23' 형식으로 포맷팅하는 함수
@@ -76,10 +76,10 @@ export default function ChatRoomMemberItem({
             {/* 2-2. 시간과 읽음 카운트를 세로로 묶는 컨테이너 */}
             <div className="flex flex-col items-start  flex-shrink-0 ml-2">
               {/* 읽지 않은 메시지 카운트 */}
-              {unreadMessageCount > 0 && (
+              {readMemberCount > 0 && (
                 // 카운트는 하나의 정보 단위이므로 <p> 태그가 적합합니다.
                 <p className=" text-green-400 font-bold text-caption-1 ">
-                  읽음{unreadMessageCount > 99 ? "99+" : unreadMessageCount}
+                  읽음{readMemberCount > 99 ? "99+" : readMemberCount}
                 </p>
               )}
               {/* 마지막 메시지 시간 */}
