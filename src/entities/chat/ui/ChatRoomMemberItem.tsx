@@ -13,7 +13,6 @@ interface IChatRoomItemProps {
   lastMessage: string; // 마지막 메시지 내용
   lastMessageTime: string; // 마지막 메시지 시간 (ISO 8601 형식의 문자열)
   readMemberCount: number; // 읽지 않은 메시지 수
-  onClick?: () => void; // 항목 클릭 시 실행될 함수
 }
 
 export default function ChatRoomMemberItem({
@@ -22,7 +21,6 @@ export default function ChatRoomMemberItem({
   lastMessage,
   lastMessageTime,
   readMemberCount,
-  onClick,
 }: IChatRoomItemProps) {
   // 마지막 메시지 시간을 '오후 10:23' 형식으로 포맷팅하는 함수
   const formatTime = (timeStr: string) => {
@@ -37,7 +35,7 @@ export default function ChatRoomMemberItem({
   };
 
   return (
-    <div className="p-4 " onClick={onClick}>
+    <div className="p-4 ">
       <div className="flex items-start self-stretch bg-gray-200  rounded-lg gap-2">
         {/* 썸네일 아바타 */}
         <div className="flex-shrink-0">

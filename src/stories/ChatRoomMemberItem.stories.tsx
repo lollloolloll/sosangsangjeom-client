@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import ChatRoomMemberItem from "@/entities/chat/ui/ChatRoomMemberItem";
-import { fn } from "@storybook/test";
 
 const meta = {
   title: "Chat/ChatRoomMemberItem",
@@ -30,10 +29,6 @@ const meta = {
       control: "number",
       description: "채팅을 읽은 회원 수",
     },
-    onClick: {
-      action: "clicked",
-      description: "항목 클릭 시 실행될 함수",
-    },
   },
 } satisfies Meta<typeof ChatRoomMemberItem>;
 
@@ -47,7 +42,6 @@ export const Default: Story = {
     lastMessage: "안녕하세요! 커피콩 잘 받았습니다. 다음에도 잘 부탁드려요.",
     lastMessageTime: new Date().toISOString(), // 현재 시간으로 설정
     readMemberCount: 3,
-    onClick: fn(),
   },
 };
 
