@@ -46,11 +46,12 @@ export const Default: Story = {
     lastMessage: "안녕하세요! 커피콩 잘 받았습니다. 다음에도 잘 부탁드려요.",
     lastMessageTime: new Date().toISOString(), // 현재 시간으로 설정
     readMemberCount: 3,
-    isMine: false,
+    isMine: true,
   },
 };
 
 export const NoUnreadMessages: Story = {
+  name: "내 메시지 (기본)",
   args: {
     ...Default.args,
     readMemberCount: 0,
@@ -58,6 +59,7 @@ export const NoUnreadMessages: Story = {
 };
 
 export const LongChatRoomName: Story = {
+  name: "내 메시지 (긴 이름름)",
   args: {
     ...Default.args,
     senderName: "아주아주 긴 채팅방 이름은 이렇게 처리됩니다 길게길게",
@@ -65,6 +67,7 @@ export const LongChatRoomName: Story = {
 };
 
 export const LongLastMessage: Story = {
+  name: "내 메시지 (긴 메시지)",
   args: {
     ...Default.args,
     lastMessage:

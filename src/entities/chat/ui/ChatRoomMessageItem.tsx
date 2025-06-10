@@ -13,6 +13,7 @@ interface IChatRoomItemProps {
   lastMessage: string; // 마지막 메시지 내용
   lastMessageTime: string; // 마지막 메시지 시간 (ISO 8601 형식의 문자열)
   readMemberCount: number; // 읽지 않은 메시지 수
+  isMine: boolean; //내 채팅 여부
 }
 
 export default function ChatRoomMessageItem({
@@ -21,6 +22,7 @@ export default function ChatRoomMessageItem({
   lastMessage,
   lastMessageTime,
   readMemberCount,
+  isMine,
 }: IChatRoomItemProps) {
   // 마지막 메시지 시간을 '오후 10:23' 형식으로 포맷팅하는 함수
   const formatTime = (timeStr: string) => {
@@ -33,14 +35,40 @@ export default function ChatRoomMessageItem({
       return timeStr; // 포맷팅 실패 시 원본 반환
     }
   };
-  const isMine = true; //
 
   return isMine ? (
     // ===================================
     //  isMine이 true일 때 (내 메시지)
     // ===================================
     <div className="p-4 flex justify-end">
-      <div className="flex items-start gap-2 max-w-[80%] flex-row-reverse">
+      <div className="flex items-start gap-2 max-w-[80%]">
+        {/* 채팅 내용 */}
+        <div className="flex-1 min-w-0">
+          {/* 보낸 사람 이름 */}
+          <div className="mb-1 text-right">
+            <span className="font-bold text-callout text-gray-700">
+              {senderName}
+            </span>
+          </div>
+          {/* 메시지 버블과 시간 */}
+          <div className="flex items-end justify-end">
+            {/* 시간과 읽음 카운트 */}
+            <div className="flex flex-col items-end mr-2 flex-shrink-0">
+              {readMemberCount > 0 && (
+                <p className="text-green-400 font-bold text-caption-1">
+                  {readMemberCount > 99 ? "99+" : readMemberCount}
+                </p>
+              )}
+              <span className="text-caption-1 text-gray-500">
+                {formatTime(lastMessageTime)}
+              </span>
+            </div>
+            {/* 메시지 버블 (파란 배경, 흰 폰트) */}
+            <div className="rounded-lg p-2 shadow-sm bg-green-400 text-white">
+              <p className="text-callout break-words">{lastMessage}</p>
+            </div>
+          </div>
+        </div>
         {/* 아바타 */}
         <div className="flex-shrink-0">
           {thumbnailUrl ? (
@@ -52,29 +80,8 @@ export default function ChatRoomMessageItem({
               className="w-9 h-9 rounded-full object-cover"
             />
           ) : (
-            <Avatar type="user" size="lg" />
+            <Avatar type="user" size="md" />
           )}
-        </div>
-        {/* 채팅 내용 */}
-        <div className="flex-1 min-w-0 text-right">
-          {/* 메시지 버블과 시간 */}
-          <div className="flex items-end flex-row-reverse">
-            {/* 메시지 버블 (초록 배경, 흰색 폰트) */}
-            <div className="rounded-lg p-2 shadow-sm bg-green-500 text-white">
-              <p className="text-callout break-words">{lastMessage}</p>
-            </div>
-            {/* 시간과 읽음 카운트 */}
-            <div className="flex flex-col items-end mr-2 flex-shrink-0">
-              {readMemberCount > 0 && (
-                <p className="text-green-400 font-bold text-caption-1">
-                  읽음 {readMemberCount > 99 ? "99+" : readMemberCount}
-                </p>
-              )}
-              <span className="text-caption-1 text-gray-500">
-                {formatTime(lastMessageTime)}
-              </span>
-            </div>
-          </div>
         </div>
       </div>
     </div>
@@ -82,9 +89,10 @@ export default function ChatRoomMessageItem({
     // ===================================
     //  isMine이 false일 때 (상대방 메시지)
     // ===================================
-    <div className="p-4 flex justify-start">
+
+    <div className="p-4">
       <div className="flex items-start gap-2 max-w-[80%]">
-        {/* 아바타 */}
+        {/* 썸네일 아바타 */}
         <div className="flex-shrink-0">
           {thumbnailUrl ? (
             <Image
@@ -98,27 +106,37 @@ export default function ChatRoomMessageItem({
             <Avatar type="user" size="lg" />
           )}
         </div>
+
         {/* 채팅 내용 */}
         <div className="flex-1 min-w-0">
-          {/* 보낸 사람 이름 */}
+          {/* 1. 보낸 사람 이름 */}
           <div className="mb-1">
             <span className="font-bold text-callout text-gray-700">
               {senderName}
             </span>
           </div>
-          {/* 메시지 버블과 시간 */}
+
+          {/* 2. 메시지 버블과 오른쪽 정보를 감싸는 컨테이너 */}
           <div className="flex items-end">
-            {/* 메시지 버블 (흰 배경, 검정 폰트) */}
-            <div className="rounded-lg p-2 shadow-sm bg-white text-gray-700">
-              <p className="text-callout break-words">{lastMessage}</p>
+            {/* 2-1. 메시지 버블 */}
+            <div className="rounded-lg bg-white p-2 shadow-sm max-w-xs sm:max-w-sm md:max-w-md">
+              {/* 실제 메시지 내용은 <p> 태그에 담습니다. */}
+              <p className="text-callout text-gray-700 break-words">
+                {lastMessage}
+              </p>
             </div>
-            {/* 시간과 읽음 카운트 */}
-            <div className="flex flex-col items-start ml-2 flex-shrink-0">
+
+            {/* 2-2. 시간과 읽음 카운트를 세로로 묶는 컨테이너 */}
+            <div className="flex flex-col items-start flex-shrink-0 ml-2">
+              {/* 읽지 않은 메시지 카운트 */}
               {readMemberCount > 0 && (
+                // 카운트는 하나의 정보 단위이므로 <p> 태그가 적합합니다.
                 <p className="text-green-400 font-bold text-caption-1">
-                  읽음 {readMemberCount > 99 ? "99+" : readMemberCount}
+                  {readMemberCount > 99 ? "99+" : readMemberCount}
                 </p>
               )}
+              {/* 마지막 메시지 시간 */}
+              {/* 시간 정보는 짧은 텍스트 조각이므로 <span> 태그가 적합합니다. */}
               <span className="text-caption-1 text-gray-500">
                 {formatTime(lastMessageTime)}
               </span>
