@@ -26,9 +26,9 @@ const meta = {
       control: "text",
       description: "마지막 메시지 시간 (ISO 8601 형식의 문자열)",
     },
-    unreadMessageCount: {
+    readMemberCount: {
       control: "number",
-      description: "읽지 않은 메시지 수",
+      description: "채팅을 읽은 회원 수",
     },
     onClick: {
       action: "clicked",
@@ -46,7 +46,7 @@ export const Default: Story = {
     senderName: "소상상점",
     lastMessage: "안녕하세요! 커피콩 잘 받았습니다. 다음에도 잘 부탁드려요.",
     lastMessageTime: new Date().toISOString(), // 현재 시간으로 설정
-    unreadMessageCount: 3,
+    readMemberCount: 3,
     onClick: fn(),
   },
 };
@@ -54,7 +54,7 @@ export const Default: Story = {
 export const NoUnreadMessages: Story = {
   args: {
     ...Default.args,
-    unreadMessageCount: 0,
+    readMemberCount: 0,
   },
 };
 
