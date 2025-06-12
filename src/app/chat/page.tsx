@@ -5,6 +5,7 @@ import { ChatRoomItem, useInfiniteChatRoomRequests } from "@/entities/chat";
 import { ChatType } from "@/entities/chat/types"; //순환참조 방지
 import { TabList } from "@/shared/";
 import { useState, useMemo } from "react";
+import { useRouter } from "next/navigation";
 
 export default function ChatPage() {
   const [selectedChatType, setSelectedChatType] = useState<ChatType>(
@@ -22,6 +23,8 @@ export default function ChatPage() {
     if (!allChatRooms) return [];
     return allChatRooms.filter((room) => room.type === selectedChatType);
   }, [allChatRooms, selectedChatType]);
+
+  const router = useRouter();
 
   return (
     <div className="h-screen flex flex-col bg-gray-200">
@@ -63,6 +66,9 @@ export default function ChatPage() {
                   : ""
               }
               unreadMessageCount={room.unreadMessageCount} // Placeholder for unread count
+              onClick={() => {
+                router.push(`/chat/${room.id}`);
+              }}
             />
           ))
         ) : (
