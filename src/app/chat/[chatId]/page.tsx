@@ -87,17 +87,18 @@ export default function ChatRoom() {
     console.log("뒤로가기 클릭");
   };
 
-  const handleSearchClick = () => {
+  const handleHamburgerClick = () => {
     // Implement search click logic here
     console.log("검색 클릭");
   };
 
   return (
-    <div className="flex flex-col h-screen">
+    <div className="flex flex-col h-screen bg-gray-200">
       <Header
-        variant="chat"
+        variant="chatDetail"
         onBackClick={handleBackClick}
-        onSearchClick={handleSearchClick}
+        onHamburgerClick={handleHamburgerClick}
+        className={"bg-white border-b border-gray-200"}
       />
       <div className="flex-1 overflow-y-auto p-4">
         {messages.map((message) => (
