@@ -2,12 +2,20 @@
 
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
+import Header from "@/widgets/header/ui/Header";
+import ChatRoomMessageItem from "@/entities/chat/ui/ChatRoomMessageItem";
+import { mockPostChatMessages, chatMessagesMock } from "@/mocks/chatMock";
+import { ChatMessage as EntityChatMessage } from "@/entities/chat";
+import { usersMock } from "@/mocks/userMock";
 
 interface ChatMessage {
   id: string;
   content: string;
   sender: string;
-  timestamp: Date;
+  timestamp: string;
+  isMine: boolean;
+  senderName: string;
+  thumbnailUrl?: string; // Add thumbnailUrl for ChatRoomMessageItem
 }
 
 export default function ChatRoom() {
@@ -15,40 +23,92 @@ export default function ChatRoom() {
   const chatId = params.chatId as string;
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [newMessage, setNewMessage] = useState("");
+  const currentUserId = 1; // Assuming current user ID is 1 for mock data
 
   useEffect(() => {
-    // Simulate loading messages
-    setMessages([
-      { id: "1", content: "안녕하세요!", sender: "User1", timestamp: new Date() },
-      { id: "2", content: "반갑습니다!", sender: "User2", timestamp: new Date() },
-    ]);
+    // Fetch messages for the current chat room
+    const roomMessages: EntityChatMessage[] = chatMessagesMock.filter(
+      (msg) => msg.chatRoomId === parseInt(chatId)
+    );
+
+    const formattedMessages: ChatMessage[] = roomMessages.map((msg) => {
+      const senderUser = usersMock.find((user) => user.id === msg.senderId);
+      return {
+        id: msg.id.toString(),
+        content: msg.content || "", // Ensure content is string
+        sender: senderUser?.name || "알 수 없음",
+        timestamp: msg.createdAt,
+        isMine: msg.senderId === currentUserId,
+        senderName: senderUser?.name || "알 수 없음",
+        thumbnailUrl: senderUser?.profileImageUrl || undefined,
+      };
+    });
+
+    setMessages(formattedMessages);
     console.log("채팅방 ID:", chatId);
   }, [chatId]);
 
-  const handleSendMessage = () => {
+  const handleSendMessage = async () => {
     if (!newMessage.trim()) return;
 
-    const newMsg: ChatMessage = {
-      id: Date.now().toString(),
-      content: newMessage,
-      sender: "Me", // Assuming "Me" as the sender for new messages
-      timestamp: new Date(),
-    };
-    setMessages((prevMessages) => [...prevMessages, newMsg]);
+    const newMsgContent = newMessage;
     setNewMessage("");
+
+    // Simulate sending message via mock API
+    const request = {
+      chatRoomId: parseInt(chatId),
+      senderId: currentUserId,
+      content: newMsgContent,
+      imageUrl: undefined, // Change null to undefined
+    };
+
+    const response = mockPostChatMessages(request);
+
+    if (response.resultCode === 999999) {
+      const senderUser = usersMock.find((user) => user.id === currentUserId);
+      const newDisplayMsg: ChatMessage = {
+        id: response.data.id.toString(),
+        content: newMsgContent,
+        sender: senderUser?.name || "나",
+        timestamp: new Date().toISOString(),
+        isMine: true,
+        senderName: senderUser?.name || "나",
+        thumbnailUrl: senderUser?.profileImageUrl || undefined,
+      };
+      setMessages((prevMessages) => [...prevMessages, newDisplayMsg]);
+    } else {
+      console.error("메시지 전송 실패:", response.message);
+      // Optionally, revert newMessage or show an error to the user
+    }
+  };
+
+  const handleBackClick = () => {
+    // Implement back navigation logic here
+    console.log("뒤로가기 클릭");
+  };
+
+  const handleSearchClick = () => {
+    // Implement search click logic here
+    console.log("검색 클릭");
   };
 
   return (
     <div className="flex flex-col h-screen">
+      <Header
+        variant="chat"
+        onBackClick={handleBackClick}
+        onSearchClick={handleSearchClick}
+      />
       <div className="flex-1 overflow-y-auto p-4">
         {messages.map((message) => (
-          <div key={message.id} className="mb-4">
-            <div className="font-bold">{message.sender}</div>
-            <div>{message.content}</div>
-            <div className="text-sm text-gray-500">
-              {message.timestamp.toLocaleString()}
-            </div>
-          </div>
+          <ChatRoomMessageItem
+            key={message.id}
+            senderName={message.senderName}
+            lastMessage={message.content}
+            lastMessageTime={message.timestamp}
+            isMine={message.isMine}
+            readMemberCount={0} // Assuming no unread count for simplicity in this example
+          />
         ))}
       </div>
 
