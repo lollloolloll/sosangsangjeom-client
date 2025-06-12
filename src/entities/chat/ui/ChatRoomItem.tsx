@@ -7,6 +7,7 @@ interface IChatRoomItemProps {
   lastMessage: string;
   lastMessageTime: string;
   unreadMessageCount: number;
+  onClick: () => void;
 }
 export default function ChatRoomItem({
   thumbnailUrl,
@@ -14,6 +15,7 @@ export default function ChatRoomItem({
   lastMessage,
   lastMessageTime,
   unreadMessageCount,
+  onClick,
 }: IChatRoomItemProps) {
   let lastMessagePaddingRightClass: string;
 
@@ -29,7 +31,10 @@ export default function ChatRoomItem({
   }
 
   return (
-    <div className="flex flex-col items-start w-full h-[5.75rem] py-2 gap-3  border-b border-gray-300 bg-white">
+    <div
+      className="flex flex-col items-start w-full h-[5.75rem] py-2 gap-3  border-b border-gray-300 bg-white"
+      onClick={onClick}
+    >
       <div className="flex py-3 px-4 items-start gap-3 self-stretch">
         {thumbnailUrl ? (
           <Image
