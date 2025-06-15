@@ -29,8 +29,7 @@ interface Props {
 
 const isOwnerField = (
   field: StepStoreField | StepOwnerField
-): field is StepOwnerField =>
-  field.key === "name" || field.key === "phone" || field.key === "code";
+): field is StepOwnerField => field.key === "name" || field.key === "phone";
 
 export default function SignupInputField({
   field,
@@ -71,21 +70,21 @@ export default function SignupInputField({
   };
 
   const labelStyles = clsx(
-    "absolute left-1 transition-all duration-200 text-body",
+    "absolute transition-all duration-200 text-body",
     {
-      "text-[#BD2C0F]": hasError,
+      "text-Wild-Watermelon-500": hasError,
       "text-gray-500": !hasError,
     },
     {
-      "top-[-0.75rem] opacity-100": showFloatingLabel,
+      "top-[-1.5rem] opacity-100": showFloatingLabel,
       "top-3 opacity-0": !showFloatingLabel,
     }
   );
 
   const inputStyles = clsx(
-    "w-full min-h-12 px-1 pt-4 bg-transparent text-title border-b focus:outline-none",
+    "w-full min-h-12 py-2 px-1 bg-transparent text-title border-b focus:outline-none",
     {
-      "border-[#BD2C0F] focus:border-red-500": hasError,
+      "border-Wild-Watermelon-500 focus:border-red-500": hasError,
       "border-gray-400 focus:border-b-[1.5px] focus:border-green-500":
         !hasError,
     }
@@ -120,12 +119,19 @@ export default function SignupInputField({
           {String(value).length > 0 && isFocused && (
             <Delete
               className="w-6 h-6 absolute right-1 top-1/2 cursor-pointer -translate-y-1/2"
-              onClick={() => updateField(field.key, "")}
+              onMouseDown={(e: React.MouseEvent) => {
+                e.preventDefault();
+                updateField(field.key, "");
+              }}
+              onTouchStart={(e: React.MouseEvent) => {
+                e.preventDefault();
+                updateField(field.key, "");
+              }}
             />
           )}
         </div>
         {hasError && errorMessage && (
-          <p className="mt-1 px-1 text-footnote text-[#BD2C0F]">
+          <p className="mt-1 px-1 text-footnote text-Wild-Watermelon-500">
             {errorMessage}
           </p>
         )}
