@@ -1,6 +1,9 @@
-import { AGREEMENTS_PROGRESS_STATE } from "@/entities/collaboration";
-import { Tag } from "@/shared";
-import { AGREEMENTS_PROGRESS_STATE_META } from "@/entities/collaboration/constants";
+import {
+  AGREEMENTS_PROGRESS_STATE,
+  AGREEMENTS_PROGRESS_STATE_META,
+} from "@/entities/collaboration";
+import { IconButton, Tag } from "@/shared";
+import ArrowIcon from "@icons/24/arrow.svg";
 
 interface IChatRoomCollaborationProps {
   title: string;
@@ -16,11 +19,11 @@ export default function ChatRoomCollaboration({
   state,
 }: IChatRoomCollaborationProps) {
   return (
-    <div className="w-full min-h-[24rem] flex flex-col bg-white gap-5 pt-4 px-4 pb-6">
-      <div className="flex flex-col items-start gap-2 self-stretch w-full">
-        {/* 태그 영역 */}
-        <div className="flex items-center gap-2.5 self-stretch">
-          <div className="flex gap-1 flex-wrap mb-2">
+    <div className="w-full bg-white p-4">
+      <div className="flex items-center gap-3 w-full">
+        <div className="flex-1 min-w-0 gap-2">
+          {/* 태그 영역 */}
+          <div className="flex items-center gap-1 flex-shrink-0 mb-2">
             <Tag
               variant="default"
               color={AGREEMENTS_PROGRESS_STATE_META[state].color}
@@ -33,18 +36,21 @@ export default function ChatRoomCollaboration({
               </Tag>
             ))}
           </div>
+
+          {/* 제목 및 설명 */}
+          <div>
+            <h2 className="text-title-l font-bold text-gray-900 mb-1">
+              {title}
+            </h2>
+            <p className="text-body text-gray-700">{description}</p>
+          </div>
         </div>
 
-        {/* 컨텐츠 영역 */}
-        <div className="flex flex-col w-full">
-          <div className="flex flex-col gap-0.5 self-stretch w-full">
-            <div className="flex items-center justify-between mb-[0.125rem] w-full">
-              <h2 className="text-title font-bold text-gray-900 tracking-tight">
-                {title}
-              </h2>
-            </div>
-            <p className="text-callout text-gray-500">{description}</p>
-          </div>
+        {/* 
+          화살표 버튼
+        */}
+        <div className="flex-shrink-0">
+          <IconButton icon={ArrowIcon} onClick={() => {}} />
         </div>
       </div>
     </div>
