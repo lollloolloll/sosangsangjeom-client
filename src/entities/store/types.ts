@@ -28,30 +28,30 @@ export enum STORE_BUSINESS_TYPE {
 // 상점
 export interface Store {
   id: number; // 게시물 아이디
-  storeId?: number | null; // 상점 고유 아아디
-  crawlerUrl?: string | null; // 크롤링 URL
+  storeId?: number | undefined; // 상점 고유 아아디
+  crawlerUrl?: string | undefined; // 크롤링 URL
   name: string; // 상점명
   businessType: STORE_BUSINESS_TYPE; // 비지니스 타입
-  address?: string | null; // 주소
-  phone?: string | null; // 전화번호
-  thumbnail?: string | null; // 썸네일 url
-  businessHours?: string | null; // 운영 시간
-  homepageLink?: string | null; // 홈페이지 링크
-  instagramLink?: string | null; // 인스타그램 링크
-  naverBlogLink?: string | null; // 네이버 블로그 링크
-  naverPlaceLink?: string | null; // 네이버 플레이스 링크
+  address: string; // 주소
+  phone?: string | undefined; // 전화번호
+  thumbnail?: string | undefined; // 썸네일 url
+  businessHours?: string | undefined; // 운영 시간
+  homepageLink?: string | undefined; // 홈페이지 링크
+  instagramLink?: string | undefined; // 인스타그램 링크
+  naverBlogLink?: string | undefined; // 네이버 블로그 링크
+  naverPlaceLink?: string | undefined; // 네이버 플레이스 링크
   etcLinks: string[]; // 기타 링크
   images: string[]; // 이미지 url
-  content?: string | null; // 소개
+  content: string; // 소개
   reviewImages: string[]; // 리뷰 이미지
-  merchantNumber?: string | null; // 사업자 번호
-  latitude?: number | null; // 위도
-  longitude?: number | null; // 경도
+  merchantNumber?: string | undefined; // 사업자 번호
+  latitude?: number | undefined; // 위도
+  longitude?: number | undefined; // 경도
   state: STORE_STATE; // 상태 여부
   isBaged: boolean; // 배지 여부
   createdAt: string; // 생성일
   updatedAt: string; // 수정일
-  deletedAt?: string | null; // 삭제일
+  deletedAt?: string | undefined; // 삭제일
 
   user: User[]; // 유저
 

@@ -20,8 +20,8 @@ export enum USER_STATE {
 }
 
 export enum USER_ROLE {
-  SOCIAL_GUEST, // 소셜 게스트
-  USER, // 일반 사용자
+  SOCIAL_GUEST = "SOCIAL_GUEST", // 소셜 게스트
+  OWNER = "OWNER", // 일반 사용자
 }
 
 export enum USER_AUTH_TYPE {
