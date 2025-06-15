@@ -1,13 +1,20 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import Header from "@/widgets/header/ui/Header";
-import ChatRoomMessageItem from "@/entities/chat/ui/ChatRoomMessageItem";
-import { mockPostChatMessages, chatMessagesMock, chatRoomsMock } from "@/mocks/chatMock";
-import { ChatMessage as EntityChatMessage, ChatRoom as EntityChatRoom } from "@/entities/chat";
-import { usersMock } from "@/mocks/userMock";
-import ChatRoomCollaboration from "@/entities/chat/ui/ChatRoomCollaboration";
+import {
+  ChatRoomMessageItem,
+  ChatRoomCollaboration,
+  ChatMessage as EntityChatMessage,
+  ChatRoom as EntityChatRoom,
+} from "@/entities/chat/";
+import {
+  mockPostChatMessages,
+  chatMessagesMock,
+  chatRoomsMock,
+} from "@/mocks/chatMock";
+import { usersMock } from "@/mocks";
 
 interface ChatMessage {
   id: string;
@@ -21,6 +28,7 @@ interface ChatMessage {
 
 export default function ChatRoom() {
   const params = useParams();
+  const router = useRouter();
   const chatId = params.chatId as string;
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [newMessage, setNewMessage] = useState("");
@@ -91,8 +99,7 @@ export default function ChatRoom() {
   };
 
   const handleBackClick = () => {
-    // Implement back navigation logic here
-    console.log("뒤로가기 클릭");
+    router.back();
   };
 
   const handleHamburgerClick = () => {
@@ -113,10 +120,12 @@ export default function ChatRoom() {
           <ChatRoomCollaboration
             title={chatRoomData.agreements.title}
             description={chatRoomData.agreements.contentHtml}
-            collaborationType={[
-              chatRoomData.agreements.infoAgreementsType?.value,
-              chatRoomData.agreements.infoAgreementsCategory?.value,
-            ].filter(Boolean) as string[]}
+            collaborationType={
+              [
+                chatRoomData.agreements.infoAgreementsType?.value,
+                chatRoomData.agreements.infoAgreementsCategory?.value,
+              ].filter(Boolean) as string[]
+            }
             state={chatRoomData.agreements.progressState}
           />
         )}
