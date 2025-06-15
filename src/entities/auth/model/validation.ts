@@ -11,12 +11,12 @@ export const OwnerInfoSchema = z.object({
   phone: z
     .string()
     .regex(/^01[0-9]{8,9}$/, "휴대폰 번호 형식이 올바르지 않습니다."),
-  code: z
-    .string()
-    .min(6, { message: "6자리 숫자를 입력해주세요." })
-    .refine((val) => !Number.isNaN(val), {
-      message: "유효한 인증번호를 입력해주세요.",
-    }),
+  // code: z
+  //   .string()
+  //   .min(6, { message: "6자리 숫자를 입력해주세요." })
+  //   .refine((val) => !Number.isNaN(val), {
+  //     message: "유효한 인증번호를 입력해주세요.",
+  //   }),
 });
 
 export type OwnerFieldValues = z.infer<typeof OwnerInfoSchema>;
