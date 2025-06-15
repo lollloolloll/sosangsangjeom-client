@@ -22,16 +22,17 @@ export default function StepAgreement() {
   };
 
   return (
-    <div className="flex flex-col">
-      <div className="flex-1">
-        <SignupTitle
-          subtitle="소상상점 이용을 위해"
-          title="필수 약관에 동의해주세요."
-        />
+    <div className="flex flex-col px-4">
+      <SignupTitle
+        subtitle="소상상점 이용을 위해"
+        title="필수 약관에 동의해주세요."
+      />
 
+      <div className="flex flex-col gap-8 py-4 mt-1">
         {/* 전체 동의 버튼 */}
         <Button
           variant="check"
+          isSignupStep
           onClick={handleAllAgreeToggle}
           isChecked={Object.values(terms).every(Boolean)}
         >
@@ -39,7 +40,7 @@ export default function StepAgreement() {
         </Button>
 
         {/* 개별 약관 동의 체크박스 */}
-        <div className="flex flex-col pl-3 gap-5 mt-8">
+        <div className="flex flex-col pl-3 gap-5">
           <TermsCheckbox
             isChecked={terms.service}
             onChange={() => handleTermChange("service")}
@@ -66,6 +67,7 @@ export default function StepAgreement() {
           variant="primary"
           size="lg"
           className="w-full"
+          isRounded
           onClick={nextStep}
           isDisabled={isNextDisabled}
         >

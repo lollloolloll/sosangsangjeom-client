@@ -20,8 +20,8 @@ export enum USER_STATE {
 }
 
 export enum USER_ROLE {
-  SOCIAL_GUEST, // 소셜 게스트
-  USER, // 일반 사용자
+  SOCIAL_GUEST = "SOCIAL_GUEST", // 소셜 게스트
+  OWNER = "OWNER", // 일반 사용자
 }
 
 export enum USER_AUTH_TYPE {
@@ -83,8 +83,29 @@ export interface User {
  * [GET] /users/own
  * 내 정보 조회
  */
+export interface GetUserData {
+  id: number; // 유저 아이디
+  oAuthId: string; // 소셜 아이디
+  loginId: string; // 로그인 아이디
+  name: string; // 담당자 명
+  nickname: string; // 닉네임
+  email: string; // 이메일
+  phoneNumber: string; // 전화번호
+  profileImageUrl: string; // 프로필 이미지 url
+  type: USER_AUTH_TYPE; // 로그인 타입
+  role: USER_ROLE; // 유저 권한
+  os: USER_OS_TYPE; // 운영체제
+  isAgreedTermsOfService: boolean; // 개인정보수집 및 이용 동의 유무
+  state: USER_STATE; // 상태 여부
+  joinType: USER_JOIN_TYPE; // 가입 타입
+  storeId: number; // 상점 아이디
+  lastLoginAt: string; // 최근 로그인 일자
+  createdAt: string; // 생성일
+  updatedAt: string; // 수정일
+  deletedAt?: string | null; // 삭제일
+}
 export interface GetUserResponse {
-  data: User;
+  data: GetUserData;
   resultCode: number;
   message: string;
 }

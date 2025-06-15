@@ -20,7 +20,12 @@ export default function SignupCompletePage() {
       </div>
 
       <div className="w-full fixed bottom-5 left-0 px-4 z-10">
-        <Button variant="primary" size="lg" onClick={() => router.push("/")}>
+        <Button
+          variant="primary"
+          size="lg"
+          isRounded
+          onClick={() => router.push("/")}
+        >
           시작하기
         </Button>
       </div>

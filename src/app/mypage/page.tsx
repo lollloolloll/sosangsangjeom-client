@@ -4,13 +4,13 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { MypageCollaborationTab, MypageOverviewTab } from "@/views/mypage";
 import Header from "@/widgets/header/ui/Header";
-import { User, getUsersOwn } from "@/entities/user";
+import { GetUserData, getUsersOwn } from "@/entities/user";
 import { Avatar, TabList, Tag } from "@/shared";
 
 export default function MyPage() {
   const router = useRouter();
 
-  const [user, setUser] = useState<User>(); // 내 정보
+  const [user, setUser] = useState<GetUserData>(); // 내 정보
   const [selectedTab, setSelectedTab] = useState(0); // 탭 인덱스
 
   useEffect(() => {
