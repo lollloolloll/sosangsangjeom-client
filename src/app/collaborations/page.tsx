@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Header from "@/widgets/header/ui/Header";
 import ChipList from "@/widgets/chipList/ui/ChipList";
 import {
+  AGREEMENTS_PROGRESS_STATE,
   CollaborationCard,
   useInfiniteCollaborationRequests,
 } from "@/entities/collaboration";
@@ -64,17 +65,22 @@ export default function CollaborationPage() {
         <div className="grid grid-cols-1">
           {/* gap-6 제거 또는 조절 고려 */}
           {data.map((item, index) =>
-            item.state !== "PENDING" ? (
+            item.state !== AGREEMENTS_PROGRESS_STATE.PENDING ? (
               <React.Fragment key={item.id}>
                 <CollaborationCard
                   storeThumbnailUrls={item.images}
                   participantThumbnailUrls={item.participantThumbnailUrls}
                   state={item.state}
-                  category={[item.serviceType]}
-                  storename={item.storename}
-                  region={item.region}
+                  category={
+                    item.infoAgreementsCategory?.value
+                      ? [item.infoAgreementsCategory.value]
+                      : undefined
+                  }
+                  storename={item.storename || undefined}
+                  region={item.region || undefined}
+                  collaborationType={item.collaborationType}
                   title={item.title}
-                  description={item.content}
+                  description={item.contentHtml}
                   liked={false}
                   participant={item.participantCount}
                   onLikeToggle={() => {}}
