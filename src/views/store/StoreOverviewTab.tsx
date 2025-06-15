@@ -2,11 +2,11 @@
 
 import Arrow from "@icons/16/arrow-right.svg";
 import { ReviewCard } from "@/entities/review";
-import { StoreCard, GetStoreData, StoreInsightCard } from "@/entities/store";
+import { StoreCard, Store, StoreInsightCard } from "@/entities/store";
 import { Chip } from "@/shared";
 
 type StoreOverviewTabProps = {
-  store: GetStoreData | null;
+  store: Store | null;
 };
 
 export default function StoreOverviewTab({ store }: StoreOverviewTabProps) {
@@ -18,7 +18,8 @@ export default function StoreOverviewTab({ store }: StoreOverviewTabProps) {
         <p>{store?.address}</p>
         <p>{store?.phone}</p>
         <div className="flex gap-2 underline">
-          {store?.snsLinks?.map((url, idx) => {
+          {/* 임시로 빌드 에러를 잡기 위해 수정 */}
+          {store?.etcLinks?.map((url, idx) => {
             const label = url.includes("instagram")
               ? "인스타그램"
               : url.includes("naver")

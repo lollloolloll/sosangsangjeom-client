@@ -1,4 +1,4 @@
-export type OwnerFieldKey = "name" | "phone" | "code";
+export type OwnerFieldKey = "name" | "phone";
 
 export interface StepOwnerField {
   key: OwnerFieldKey;
@@ -24,17 +24,17 @@ export const stepOwnerFields: StepOwnerField[] = [
     title: "휴대폰 번호를 입력해주세요.",
     label: "휴대폰 번호",
     placeholder: "휴대폰 번호",
-    buttonText: "인증하기",
+    buttonText: "작성 완료",
     type: "tel",
   },
-  {
-    key: "code",
-    title: "인증번호를 입력해주세요.",
-    label: "인증번호",
-    placeholder: "6자리 숫자",
-    buttonText: "확인",
-    type: "number",
-  },
+  // {
+  //   key: "code",
+  //   title: "인증번호를 입력해주세요.",
+  //   label: "인증번호",
+  //   placeholder: "6자리 숫자",
+  //   buttonText: "확인",
+  //   type: "number",
+  // },
 ];
 
 export type StoreFieldKey = "storeName" | "address" | "detailAddress";
@@ -52,9 +52,9 @@ export interface StepStoreField {
 export const stepStoreFields: StepStoreField[] = [
   {
     key: "storeName",
-    title: "가게이름을 입력해주세요.",
-    label: "가게명",
-    placeholder: "가게명",
+    title: "상점 이름을 입력해주세요.",
+    label: "상점명",
+    placeholder: "상점명",
     buttonText: "다음",
     type: "text",
   },
