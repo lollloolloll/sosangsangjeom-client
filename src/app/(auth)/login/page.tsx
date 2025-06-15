@@ -5,6 +5,13 @@ import { useRouter } from "next/navigation";
 import NaverLoginButton from "@icons/loginButton_naver.svg";
 import KakaoLoginButton from "@icons/loginButton_kakao.svg";
 import GoogleLoginButton from "@icons/loginButton_google.svg";
+import { getSocialAuthUrl } from "@/entities/auth";
+
+const handleSocialLogin = (provider: "GOOGLE" | "KAKAO" | "NAVER") => {
+  sessionStorage.setItem("provider", provider);
+  const url = getSocialAuthUrl(provider);
+  window.location.href = url;
+};
 
 export default function LoginPage() {
   const router = useRouter();
@@ -29,9 +36,9 @@ export default function LoginPage() {
       <div className="flex flex-col items-center gap-8">
         {/* 임시로 이미지만 넣음 */}
         <div className="flex flex-col gap-2">
-          <KakaoLoginButton />
-          <NaverLoginButton />
-          <GoogleLoginButton />
+          <KakaoLoginButton onClick={() => handleSocialLogin("KAKAO")} />
+          <NaverLoginButton onClick={() => handleSocialLogin("NAVER")} />
+          <GoogleLoginButton onClick={() => handleSocialLogin("GOOGLE")} />
         </div>
         <p
           className="text-callout text-gray-500 underline underline-offset-4"

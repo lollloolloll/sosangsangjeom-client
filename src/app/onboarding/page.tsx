@@ -43,7 +43,6 @@ const onboardingSteps = [
 
 export default function OnBoardingPage() {
   const router = useRouter();
-
   const [step, setStep] = useState(0);
 
   const { title, subtitle, icon } = onboardingSteps[step];
@@ -60,6 +59,10 @@ export default function OnBoardingPage() {
     }
   };
 
+  // 모바일 터치 스와이프
+  const swipeHandlers = useTouchSwipe(goNext, goPrev);
+
+  // 온보딩 진입 기록
   useEffect(() => {
     fetch("/api/onboarding", {
       method: "POST",
@@ -72,13 +75,22 @@ export default function OnBoardingPage() {
       });
   }, []);
 
-  const swipeHandlers = useTouchSwipe(goNext, goPrev);
-
   return (
     <div
       {...swipeHandlers}
       className="flex flex-col items-center justify-between h-screen px-4 pt-6"
     >
+      {/* 좌측 클릭 영역 */}
+      <div
+        className="absolute left-0 top-0 w-1/2 h-3/4 cursor-pointer z-10"
+        onClick={goPrev}
+      />
+
+      {/* 우측 클릭 영역 */}
+      <div
+        className="absolute right-0 top-0 w-1/2 h-3/4 cursor-pointer z-10"
+        onClick={goNext}
+      />
       <CarouselDots total={onboardingSteps.length} currentIndex={step} />
 
       <div className="flex flex-col items-center gap-2">

@@ -1,15 +1,12 @@
 "use client";
 
-import {
-  StepAgreement,
-  StepUserType,
-  StepOwnerInfo,
-  StepStoreInfo,
-} from "@/views/signup";
+import { StepAgreement, StepOwnerInfo, StepStoreInfo } from "@/views/signup";
 import Header from "@/widgets/header/ui/Header";
 import { signupStore } from "@/entities/auth";
+import { useRouter } from "next/navigation";
 
 export default function SignupPage() {
+  const router = useRouter();
   const step = signupStore((state) => state.step);
   const ownerInfoStep = signupStore((state) => state.ownerInfoStep);
   const storeInfoStep = signupStore((state) => state.storeInfoStep);
@@ -18,24 +15,27 @@ export default function SignupPage() {
   const setStoreInfoStep = signupStore((state) => state.setStoreInfoStep);
 
   const handleBack = () => {
-    if (step === "ownerInfo" && ownerInfoStep > 0) {
-      setOwnerInfoStep(ownerInfoStep - 1);
-    } else if (step === "storeInfo" && storeInfoStep > 0) {
-      setStoreInfoStep(storeInfoStep - 1);
-    } else {
-      prevStep();
+    if (step === "agreement") router.back();
+    else if (step === "ownerInfo") {
+      if (ownerInfoStep > 0) setOwnerInfoStep(ownerInfoStep - 1);
+      else prevStep();
+    } else if (step === "storeInfo") {
+      if (storeInfoStep > 0) setStoreInfoStep(storeInfoStep - 1);
+      else prevStep();
     }
   };
 
   const headerDisabled = step === "storeInfo" && storeInfoStep === 1;
 
   return (
-    <div className="h-screen overflow-hidden flex flex-col px-2">
-      {!headerDisabled && <Header variant="back" onBackClick={handleBack} />}
+    <div className="h-screen overflow-hidden flex flex-col">
+      {!headerDisabled && (
+        <Header variant="back" onBackClick={handleBack} className="px-2" />
+      )}
 
-      <form className="px-2" onSubmit={(e) => e.preventDefault()}>
+      <form onSubmit={(e) => e.preventDefault()}>
         {step === "agreement" && <StepAgreement />}
-        {step === "userType" && <StepUserType />}
+        {/* {step === "userType" && <StepUserType />} */}
         {step === "ownerInfo" && <StepOwnerInfo />}
         {step === "storeInfo" && <StepStoreInfo />}
       </form>
