@@ -19,7 +19,7 @@ export default function ChatRoomCollaboration({
   state,
 }: IChatRoomCollaborationProps) {
   return (
-    <div className="w-full bg-white p-4">
+    <div className="w-full bg-white p-4 border-t border-t-gray-300">
       <div className="flex items-center gap-3 w-full">
         <div className="flex-1 min-w-0 gap-2">
           {/* 태그 영역 */}

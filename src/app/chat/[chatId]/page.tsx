@@ -4,9 +4,10 @@ import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import Header from "@/widgets/header/ui/Header";
 import ChatRoomMessageItem from "@/entities/chat/ui/ChatRoomMessageItem";
-import { mockPostChatMessages, chatMessagesMock } from "@/mocks/chatMock";
-import { ChatMessage as EntityChatMessage } from "@/entities/chat";
+import { mockPostChatMessages, chatMessagesMock, chatRoomsMock } from "@/mocks/chatMock";
+import { ChatMessage as EntityChatMessage, ChatRoom as EntityChatRoom } from "@/entities/chat";
 import { usersMock } from "@/mocks/userMock";
+import ChatRoomCollaboration from "@/entities/chat/ui/ChatRoomCollaboration";
 
 interface ChatMessage {
   id: string;
@@ -23,9 +24,16 @@ export default function ChatRoom() {
   const chatId = params.chatId as string;
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [newMessage, setNewMessage] = useState("");
+  const [chatRoomData, setChatRoomData] = useState<EntityChatRoom | null>(null);
   const currentUserId = 1; // Assuming current user ID is 1 for mock data
 
   useEffect(() => {
+    // Fetch chat room data
+    const foundChatRoom = chatRoomsMock.find(
+      (room) => room.id === parseInt(chatId)
+    );
+    setChatRoomData(foundChatRoom || null);
+
     // Fetch messages for the current chat room
     const roomMessages: EntityChatMessage[] = chatMessagesMock.filter(
       (msg) => msg.chatRoomId === parseInt(chatId)
@@ -100,6 +108,19 @@ export default function ChatRoom() {
         onHamburgerClick={handleHamburgerClick}
         className={"bg-white border-b border-gray-200"}
       />
+      <div>
+        {chatRoomData?.agreements && (
+          <ChatRoomCollaboration
+            title={chatRoomData.agreements.title}
+            description={chatRoomData.agreements.contentHtml}
+            collaborationType={[
+              chatRoomData.agreements.infoAgreementsType?.value,
+              chatRoomData.agreements.infoAgreementsCategory?.value,
+            ].filter(Boolean) as string[]}
+            state={chatRoomData.agreements.progressState}
+          />
+        )}
+      </div>
       <div className="flex-1 overflow-y-auto p-4">
         {messages.map((message) => (
           <ChatRoomMessageItem
