@@ -8,6 +8,7 @@ import {
   ChatRoomCollaboration,
   ChatMessage as EntityChatMessage,
   ChatRoom as EntityChatRoom,
+  ChatRoomSidebar,
 } from "@/entities/chat/";
 import {
   mockPostChatMessages,
@@ -33,6 +34,7 @@ export default function ChatRoom() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [newMessage, setNewMessage] = useState("");
   const [chatRoomData, setChatRoomData] = useState<EntityChatRoom | null>(null);
+  const [isSideBarOpen, setIsSideBarOpen] = useState(false);
   const currentUserId = 1; // Assuming current user ID is 1 for mock data
 
   useEffect(() => {
@@ -103,8 +105,10 @@ export default function ChatRoom() {
   };
 
   const handleHamburgerClick = () => {
-    // Implement search click logic here
-    console.log("검색 클릭");
+    setIsSideBarOpen(true);
+  };
+  const handleCloseSideBar = () => {
+    setIsSideBarOpen(false);
   };
 
   return (
@@ -160,6 +164,7 @@ export default function ChatRoom() {
           </button>
         </div>
       </div>
+      <ChatRoomSidebar isOpen={isSideBarOpen} onClose={handleCloseSideBar} />
     </div>
   );
 }
