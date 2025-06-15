@@ -115,7 +115,7 @@ export const storesMock: Store[] = Array.from({ length: 100 }, (_, i) => {
     isBaged: i % 2 === 0,
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
-    deletedAt: null,
+    deletedAt: undefined,
 
     user: [],
 

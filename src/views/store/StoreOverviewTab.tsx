@@ -18,7 +18,8 @@ export default function StoreOverviewTab({ store }: StoreOverviewTabProps) {
         <p>{store?.address}</p>
         <p>{store?.phone}</p>
         <div className="flex gap-2 underline">
-          {store?.snsLinks?.map((url, idx) => {
+          {/* 임시로 빌드 에러를 잡기 위해 수정 */}
+          {store?.etcLinks?.map((url, idx) => {
             const label = url.includes("instagram")
               ? "인스타그램"
               : url.includes("naver")

@@ -20,14 +20,14 @@ export function useOwnerStepForm(
   const [touched, setTouched] = useState<Record<OwnerFieldKey, boolean>>({
     name: false,
     phone: false,
-    code: false,
+    //code: false,
   });
 
   // 각 필드의 ref 저장 (포커스 이동 등에 사용)
   const inputRefs = useRef<Record<OwnerFieldKey, HTMLInputElement | null>>({
     name: null,
     phone: null,
-    code: null,
+    // code: null,
   });
   // 현재 활성화된 필드의 ref (자동 포커스를 위해)
   const inputRef = useRef<HTMLInputElement | null>(null);
