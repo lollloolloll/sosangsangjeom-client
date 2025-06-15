@@ -4,6 +4,7 @@ import {
 } from "@/entities/collaboration";
 import { IconButton, Tag } from "@/shared";
 import ArrowIcon from "@icons/24/arrow.svg";
+import { useRouter } from "next/navigation";
 
 interface IChatRoomCollaborationProps {
   title: string;
@@ -18,6 +19,12 @@ export default function ChatRoomCollaboration({
   collaborationType,
   state,
 }: IChatRoomCollaborationProps) {
+  const router = useRouter();
+
+  const handleBackClick = () => {
+    router.back();
+  };
+
   return (
     <div className="w-full bg-white p-4 border-t border-t-gray-300">
       <div className="flex items-center gap-3 w-full">
@@ -50,7 +57,7 @@ export default function ChatRoomCollaboration({
           화살표 버튼
         */}
         <div className="flex-shrink-0">
-          <IconButton icon={ArrowIcon} onClick={() => {}} />
+          <IconButton icon={ArrowIcon} onClick={handleBackClick} />
         </div>
       </div>
     </div>
