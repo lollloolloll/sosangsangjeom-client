@@ -3,6 +3,9 @@
 import { useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import api from "@/app/api";
+import { useAuthStore } from "@/entities/auth/model/authStore";
+import { storeRefreshToken } from "@/entities/auth";
+import { GetUserData, getUsersOwn, USER_ROLE } from "@/entities/user";
 
 const detectProviderFromSession = (): "GOOGLE" | "NAVER" | "KAKAO" | null => {
   const provider = sessionStorage.getItem("provider");
@@ -18,7 +21,7 @@ const CallbackPage = () => {
 
   useEffect(() => {
     const code = searchParams.get("code");
-    const provider = detectProviderFromSession(); // 아래 설명
+    const provider = detectProviderFromSession();
 
     if (!code || !provider) {
       console.error("code 또는 provider 누락");
@@ -26,7 +29,6 @@ const CallbackPage = () => {
     }
 
     const redirectUri = process.env.NEXT_PUBLIC_REDIRECT_URI;
-    console.log("redirectUri 확인:", redirectUri);
 
     const login = async () => {
       try {
@@ -38,9 +40,21 @@ const CallbackPage = () => {
 
         const { accessToken, refreshToken } = res.data.data;
 
-        console.log(accessToken, refreshToken);
+        // 토큰 저장
+        const setAccessToken = useAuthStore.getState().setAccessToken;
+        setAccessToken(accessToken);
+        storeRefreshToken(refreshToken);
 
-        router.push("/home");
+        // 사용자 정보 조회
+        const userRes = await getUsersOwn();
+
+        const user: GetUserData = userRes.data;
+
+        if (user.role === USER_ROLE.SOCIAL_GUEST) {
+          router.replace("/signup");
+        } else {
+          router.replace("/home");
+        }
       } catch (e) {
         console.error("소셜 로그인 실패", e);
       }
