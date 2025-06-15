@@ -1,8 +1,15 @@
 import { useRouter } from "next/navigation";
-import { Store, StoreCard } from "@/entities/store";
+import { StoreCard } from "@/entities/store";
+
+interface StoreCompact {
+  id: number;
+  name: string;
+  thumbnail?: string;
+  address: string;
+}
 
 interface RecentViewedStoresProps {
-  stores: Store[];
+  stores: StoreCompact[];
   onClearAll: React.MouseEventHandler<HTMLButtonElement>;
 }
 
@@ -31,9 +38,9 @@ export default function RecentViewedStores({
             key={store.id}
             thumbnail={store.thumbnail}
             name={store.name}
-            category={store.infoStoreCategory[0].value}
+            category={""} // 임시로 빌드 에러를 잡기 위해 수정
             address={store.address}
-            onClick={() => handleStoreClick(store.storeId)}
+            onClick={() => handleStoreClick(store.id)}
           />
         ))}
       </div>
