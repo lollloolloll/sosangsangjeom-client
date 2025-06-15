@@ -1,7 +1,7 @@
 import { create } from "zustand";
 
 // 회원가입 단계 배열
-const steps = ["agreement", "userType", "ownerInfo", "storeInfo"] as const;
+const steps = ["agreement", "ownerInfo", "storeInfo"] as const;
 
 type Step = (typeof steps)[number];
 
@@ -44,7 +44,7 @@ export const signupStore = create<SignupState>((set) => ({
   step: "agreement",
   ownerInfoStep: 0,
   storeInfoStep: 0,
-  userType: "",
+  userType: "business",
   name: "",
   phone: "",
   code: "",
