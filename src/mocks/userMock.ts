@@ -1,6 +1,7 @@
 import { PutInitialUserRequest } from "@/entities/auth";
 import { User, GetUserResponse } from "@/entities/user";
 import {
+  GetUserData,
   USER_AUTH_TYPE,
   USER_JOIN_TYPE,
   USER_OS_TYPE,
@@ -22,7 +23,7 @@ export const usersMock: User[] = Array.from({ length: 100 }, (_, i) => ({
   phoneNumber: `010-1234-${String(1000 + i).padStart(4, "0")}`,
   profileImageUrl: "https://placehold.co/100x100/png",
   type: authTypes[i % authTypes.length],
-  role: roles[i % roles.length],
+  role: roles[0],
   address: `인천 연수구 인천타워대로 ${i + 1}길`,
   storeName: `상점 ${i + 1}`,
   os: osTypes[i % osTypes.length],
@@ -49,6 +50,33 @@ export const usersMock: User[] = Array.from({ length: 100 }, (_, i) => ({
   agreements: [],
 }));
 
+export const getUsersMock: GetUserData[] = Array.from(
+  { length: 100 },
+  (_, i) => ({
+    id: i + 1,
+    oAuthId: `oauth-${i + 1}`,
+    loginId: `login-${i + 1}`,
+    name: `홍길동 ${i + 1}`,
+    nickname: `길동이${i + 1}`,
+    email: `user${i + 1}@example.com`,
+    phoneNumber: `010-1234-${String(1000 + i).padStart(4, "0")}`,
+    profileImageUrl: "https://placehold.co/100x100/png",
+    type: authTypes[i % authTypes.length],
+    role: roles[i % roles.length],
+    os: osTypes[i % osTypes.length],
+    isAgreedTermsOfService: true,
+    state: states[i % states.length],
+    joinType: joinTypes[i % joinTypes.length],
+    storeId: i + 1000,
+    lastLoginAt: new Date(Date.now() - 1000 * 60 * 60 * 24 * i).toISOString(),
+    createdAt: new Date(
+      Date.now() - 1000 * 60 * 60 * 24 * (30 + i)
+    ).toISOString(),
+    updatedAt: new Date().toISOString(),
+    deletedAt: null,
+  })
+);
+
 /* ============================================================================
  * MOCK API HANDLER
  * ============================================================================
@@ -73,7 +101,7 @@ export const mockPutUsers = (request: PutInitialUserRequest): BasicResponse => {
  * 내 정보 조회
  */
 export const mockGetUsers = (): GetUserResponse => {
-  const user = usersMock.find((s) => s.id === 1);
+  const user = getUsersMock.find((s) => s.id === 1);
 
   if (!user) {
     throw new Error("Store not found");
