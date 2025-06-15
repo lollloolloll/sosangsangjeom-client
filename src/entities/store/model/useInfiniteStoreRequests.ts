@@ -1,9 +1,9 @@
-import { GetStoreData, getStores } from "@/entities/store";
+import { Store, getStores } from "@/entities/store";
 import { useInfiniteScroll } from "@/shared";
 
 export const useInfiniteStoreRequests = (name?: string) => {
   const { data, isLoading, isFetched, triggerRef, scrollContainerRef } =
-    useInfiniteScroll<GetStoreData>({
+    useInfiniteScroll<Store>({
       fetchFn: async (page, take) => {
         const response = await getStores({
           name,
@@ -12,7 +12,7 @@ export const useInfiniteStoreRequests = (name?: string) => {
         });
 
         return {
-          items: response.data,
+          items: response.data ?? [],
           totalPage: response.meta.totalPage,
         };
       },

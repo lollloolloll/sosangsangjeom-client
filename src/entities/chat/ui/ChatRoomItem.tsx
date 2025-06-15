@@ -2,15 +2,15 @@ import { Badge, Avatar } from "@/shared";
 import Image from "next/image";
 
 interface IChatRoomItemProps {
-  thumbnailUrl: string;
-  title: string;
+  thumbnailUrl?: string;
+  chatRoomName: string;
   lastMessage: string;
   lastMessageTime: string;
   unreadMessageCount: number;
 }
 export default function ChatRoomItem({
   thumbnailUrl,
-  title,
+  chatRoomName,
   lastMessage,
   lastMessageTime,
   unreadMessageCount,
@@ -34,7 +34,7 @@ export default function ChatRoomItem({
         {thumbnailUrl ? (
           <Image
             src={thumbnailUrl}
-            alt={title}
+            alt={chatRoomName}
             width={48}
             height={48}
             className="rounded-full"
@@ -47,7 +47,7 @@ export default function ChatRoomItem({
         <div className="flex-1 min-w-0 flex flex-col gap-0.5">
           <div className="flex items-center gap-1 justify-between">
             <span className="text-headline text-gray-900 truncate font-bold">
-              {title}
+              {chatRoomName}
             </span>
             <p className="text-callout text-gray-500 mb-1 shrink-0">
               {lastMessageTime}

@@ -1,6 +1,6 @@
 // import axios from "axios";
 import { PutInitialUserRequest } from "../types";
-import { mockPutInitialUser } from "@/mocks/userMock";
+import { mockPutUsers } from "@/mocks/userMock";
 import { BasicResponse } from "@/shared";
 
 /**
@@ -13,5 +13,5 @@ export const putInitialUser = async (
   // const response = await axios.put<BasicResponse>("/users/initial", payload);
   // return response.data;
 
-  return mockPutInitialUser(payload);
+  return mockPutUsers(payload);
 };

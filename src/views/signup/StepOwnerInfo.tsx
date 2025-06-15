@@ -14,13 +14,12 @@ import { Button } from "@/shared";
 export default function StepOwnerInfo() {
   const name = signupStore((state) => state.name);
   const phone = signupStore((state) => state.phone);
-  const code = signupStore((state) => state.code);
   const ownerInfoStep = signupStore((state) => state.ownerInfoStep);
   const setOwnerInfoStep = signupStore((state) => state.setOwnerInfoStep);
   const nextStep = signupStore((state) => state.nextStep);
   const updateField = signupStore((state) => state.updateField);
 
-  const values: OwnerFieldValues = { name, phone, code };
+  const values: OwnerFieldValues = { name, phone };
 
   const {
     current,
@@ -35,13 +34,13 @@ export default function StepOwnerInfo() {
 
   // 하단 버튼 클릭 핸들러
   const handleNextClick = () => {
-    if (stepOwnerFields[currentFieldIndex].key === "code")
+    if (stepOwnerFields[currentFieldIndex].key === "phone")
       updateField("isNextDisabled", false);
     handleNext();
   };
 
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex flex-col min-h-screen px-4">
       {/* 사장님 회원정보 입력 단계 0 - 본인인증 시작 화면 */}
       {ownerInfoStep === 0 && (
         <>
@@ -56,6 +55,7 @@ export default function StepOwnerInfo() {
             <Button
               variant="primary"
               size="lg"
+              isRounded
               className="w-full"
               onClick={() => setOwnerInfoStep(1)}
             >
@@ -70,7 +70,7 @@ export default function StepOwnerInfo() {
           <div className="flex-1 overflow-y-auto pb-32">
             <SignupTitle title={current.title} />
 
-            <div className="space-y-6">
+            <div className="flex flex-col gap-10 mt-5">
               <AnimatePresence>
                 {[...stepOwnerFields]
                   .slice(0, currentFieldIndex + 1)
@@ -97,11 +97,12 @@ export default function StepOwnerInfo() {
               </AnimatePresence>
             </div>
           </div>
-          <div className="w-full sticky bottom-0 px-4 py-4 z-10">
+          <div className="w-full fixed bottom-5 left-0 px-4">
             <Button
               variant="primary"
               size="lg"
               className="w-full"
+              isRounded
               onClick={handleNextClick}
               isDisabled={!isCurrentValid}
             >

@@ -1,8 +1,15 @@
-import { GetStoreData } from "@/entities/store";
+import { Store } from "@/entities/store";
 import { useEffect, useState } from "react";
 
 const STORAGE_KEY = "recentViewedStores";
 const MAX_ITEMS = 10;
+
+interface StoreCompact {
+  id: number;
+  name: string;
+  thumbnail?: string;
+  address: string;
+}
 
 /**
  * 최근 본 상점 목록을 localStorage에 저장하고 관리하는 커스텀 훅
@@ -12,7 +19,7 @@ const MAX_ITEMS = 10;
  * - 전체 삭제
  */
 export const useRecentViewedStores = () => {
-  const [stores, setStores] = useState<GetStoreData[]>([]);
+  const [stores, setStores] = useState<StoreCompact[]>([]);
 
   useEffect(() => {
     try {
@@ -25,11 +32,18 @@ export const useRecentViewedStores = () => {
     }
   }, []);
 
-  const addStore = (store: GetStoreData) => {
-    const updated = [store, ...stores.filter((s) => s.id !== store.id)].slice(
+  const addStore = (store: Store) => {
+    const compact = {
+      id: store.id,
+      name: store.name,
+      thumbnail: store.thumbnail,
+      address: store.address,
+    };
+    const updated = [compact, ...stores.filter((s) => s.id !== store.id)].slice(
       0,
       MAX_ITEMS
     );
+
     setStores(updated);
     localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
   };

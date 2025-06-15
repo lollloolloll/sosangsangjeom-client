@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { ChatRoomItem } from "@/entities/chat";
 
 const meta = {
-  title: "Chatting/ChatRoomItem",
+  title: "Chat/ChatRoomItem",
   component: ChatRoomItem,
   tags: ["autodocs"],
   parameters: {
@@ -44,7 +44,7 @@ const meta = {
       control: "text",
       description: "채팅방 썸네일 이미지 URL",
     },
-    title: {
+    chatRoomName: {
       control: "text",
       description: "채팅방 제목",
     },
@@ -69,19 +69,9 @@ type Story = StoryObj<typeof ChatRoomItem>;
 export const Default: Story = {
   args: {
     thumbnailUrl: "https://placehold.co/100x100/png",
-    title: "상점 채팅방",
+    chatRoomName: "상점 채팅방",
     lastMessage: "안녕하세요! 문의하신 상품 관련 답변드립니다.",
     lastMessageTime: "5월 9일",
     unreadMessageCount: 3,
-  },
-};
-
-export const Typing: Story = {
-  args: {
-    thumbnailUrl: "https://placehold.co/100x100/png",
-    title: "상점 채팅방",
-    lastMessage: "",
-    lastMessageTime: "5월 9일",
-    unreadMessageCount: 0,
   },
 };
