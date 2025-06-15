@@ -15,72 +15,8 @@ interface IButtonProps {
   iconPosition?: "left" | "right"; // icon variant에서만 사용
   isSelected?: boolean; // icon variant에서만 사용
   isChecked?: boolean; // check variant에서만 사용
+  isSignupStep?: boolean; // check variant에서만 사용
 }
-
-const buttonStyles = cva("flex items-center whitespace-nowrap", {
-  variants: {
-    variant: {
-      primary:
-        "w-full justify-center rounded-lg bg-Chateau-Green-400 text-gray-100 hover:bg-Chateau-Green-500",
-      secondary:
-        "w-full justify-center bg-gray-100 rounded-lg border border-Chateau-Green-400 text-Chateau-Green-400 hover:bg-gray-200",
-      icon: "h-12 justify-center gap-2 px-3 py-2 rounded-lg text-button-m bg-gray-300 text-gray-900",
-      check:
-        "w-full h-12 min-h-[3.5rem] gap-3 p-4 rounded-lg text-button-m bg-gray-100 text-gray-700 border border-Chateau-Green-400",
-    },
-    size: {
-      sm: "text-button-s h-[2.125rem] px-4 py-2",
-      md: "text-button-m h-[2.6875rem] px-6 py-3",
-      lg: "text-button-l h-[3.375rem] px-8 py-4",
-    },
-
-    isRounded: {
-      true: "",
-      false: "",
-    },
-    isDisabled: {
-      true: "",
-      false: "",
-    },
-    isSelected: {
-      true: "",
-      false: "",
-    },
-  },
-
-  compoundVariants: [
-    {
-      variant: "primary",
-      isDisabled: true,
-      className: "!bg-gray-300 !text-gray-500",
-    },
-    {
-      variant: "primary",
-      isRounded: true,
-      className: "!rounded-full",
-    },
-    {
-      variant: "secondary",
-      isRounded: true,
-      className: "!rounded-full",
-    },
-    {
-      variant: "icon",
-      isDisabled: true,
-      className: "!bg-gray-200 !text-gray-500",
-    },
-    {
-      variant: "icon",
-      isSelected: true,
-      className: "!bg-green-10 !text-Chateau-Green-400",
-    },
-    {
-      variant: "check",
-      isDisabled: true,
-      className: "!bg-gray-200 !text-gray-500 !border-gray-300",
-    },
-  ],
-});
 
 export default function Button({
   children,
@@ -94,7 +30,83 @@ export default function Button({
   iconPosition,
   isSelected = false,
   isChecked = false,
+  isSignupStep = false,
 }: IButtonProps) {
+  const buttonStyles = cva("flex items-center whitespace-nowrap", {
+    variants: {
+      variant: {
+        primary:
+          "w-full justify-center rounded-lg bg-Chateau-Green-400 text-gray-100 hover:bg-Chateau-Green-500",
+        secondary:
+          "w-full justify-center bg-gray-100 rounded-lg border border-Chateau-Green-400 text-Chateau-Green-400 hover:bg-gray-200",
+        icon: "h-12 justify-center gap-2 px-3 py-2 rounded-lg text-button-m bg-gray-300 text-gray-900",
+        check:
+          "w-full h-12 min-h-[3.5rem] gap-3 p-4 rounded-lg text-button-m bg-gray-100 text-gray-700 border border-Chateau-Green-400",
+      },
+      size: {
+        sm: "text-button-s h-[2.125rem] px-4 py-2",
+        md: "text-button-m h-[2.6875rem] px-6 py-3",
+        lg: "text-button-l h-[3.375rem] px-8 py-4",
+      },
+
+      isRounded: {
+        true: "",
+        false: "",
+      },
+      isDisabled: {
+        true: "",
+        false: "",
+      },
+      isSelected: {
+        true: "",
+        false: "",
+      },
+      isSignupStep: {
+        true: "",
+        false: "",
+      },
+    },
+
+    compoundVariants: [
+      {
+        variant: "primary",
+        isDisabled: true,
+        className: "!bg-gray-300 !text-gray-500",
+      },
+      {
+        variant: "primary",
+        isRounded: true,
+        className: "!rounded-full",
+      },
+      {
+        variant: "secondary",
+        isRounded: true,
+        className: "!rounded-full",
+      },
+      {
+        variant: "icon",
+        isDisabled: true,
+        className: "!bg-gray-200 !text-gray-500",
+      },
+      {
+        variant: "icon",
+        isSelected: true,
+        className: "!bg-green-10 !text-Chateau-Green-400",
+      },
+      {
+        variant: "check",
+        isDisabled: true,
+        className: "!bg-gray-200 !text-gray-500 !border-gray-300",
+      },
+      {
+        variant: "check",
+        isSignupStep: true,
+        className:
+          "!bg-gray-300 !text-gray-900 !border-gray-300 !min-h-12 !p-3",
+      },
+    ],
+  });
+
   return (
     <button
       className={clsx(
@@ -104,6 +116,7 @@ export default function Button({
           isRounded,
           isDisabled,
           isSelected,
+          isSignupStep,
         }),
         className
       )}
