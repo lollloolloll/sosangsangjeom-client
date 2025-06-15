@@ -7,8 +7,8 @@ const MAX_ITEMS = 10;
 interface StoreCompact {
   id: number;
   name: string;
-  thumbnail?: string | null;
-  address?: string | null;
+  thumbnail?: string;
+  address: string;
 }
 
 /**

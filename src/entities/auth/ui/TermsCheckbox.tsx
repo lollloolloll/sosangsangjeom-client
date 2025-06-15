@@ -14,7 +14,7 @@ export default function TermsCheckbox({
 }: TermsCheckboxProps) {
   return (
     <div className="w-full flex items-center justify-between">
-      <label className="max-w-[15.375rem] flex items-center gap-3 text-gray-700 text-callout">
+      <label className="max-w-[13.125rem] flex items-center gap-3 text-gray-700 text-callout break-keep whitespace-pre-line">
         <Checkbox isChecked={isChecked} onChange={onChange} />
         {children}
       </label>

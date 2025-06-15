@@ -11,6 +11,8 @@ const HIDE_NAV_PATHS = [
   "/onboarding",
   "/signup",
   "/login",
+  "/callback",
+  "/signup/complete",
 ];
 
 export default function LayoutWithNav({

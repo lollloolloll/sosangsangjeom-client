@@ -9,8 +9,7 @@ export default function SignupLayout({
 }) {
   const { step } = signupStore();
 
-  const isGrayBackground =
-    step === "agreement" || step === "userType" || step === "storeInfo";
+  const isGrayBackground = step === "agreement";
   const bgColorClass = isGrayBackground ? "bg-gray-200" : "bg-white";
 
   return <div className={`h-screen ${bgColorClass}`}>{children}</div>;
