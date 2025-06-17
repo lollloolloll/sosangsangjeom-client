@@ -63,7 +63,11 @@ const CallbackPage = () => {
     login();
   }, [searchParams, router]);
 
-  return <p className="text-center mt-40">로그인 처리 중입니다...</p>;
+  return (
+    <div className="flex justify-center items-center h-screen">
+      <div className="w-10 h-10 border-4 border-gray-300 border-t-primary-500 rounded-full animate-spin" />
+    </div>
+  );
 };
 
 export default CallbackPage;
