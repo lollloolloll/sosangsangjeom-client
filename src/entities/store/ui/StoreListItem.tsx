@@ -4,7 +4,7 @@ interface IStoreListItemProps {
   thumbnail?: string;
   name: string;
   category: string;
-  address: string;
+  address?: string;
   onClick?: () => void;
 }
 

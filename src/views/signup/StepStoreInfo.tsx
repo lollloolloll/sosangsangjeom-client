@@ -13,24 +13,21 @@ import {
   signupStore,
   putInitialUser,
   PutInitialUserRequest,
+  GetNaverSearchData,
+  getNaverSearch,
 } from "@/entities/auth";
-import {
-  Store,
-  StoreListItem,
-  useInfiniteStoreRequests,
-} from "@/entities/store";
-import {
-  Button,
-  FixedBottomSheetWithBackdrop,
-  useDaumPostcode,
-  openDaumPostcode,
-} from "@/shared";
+import { StoreListItem } from "@/entities/store";
+import { Button, FixedBottomSheetWithBackdrop, useDebounce } from "@/shared";
 import { useRouter } from "next/navigation";
 
 export default function StepStoreInfo() {
   const router = useRouter();
-  const [searchValue, setSearchValue] = useState(""); // 상점 검색어
+  const [searchValue, setSearchValue] = useState(""); // 장소 검색어
+  const [results, setResults] = useState<GetNaverSearchData[]>([]); // 장소 검색 결과
+  const [isLoading, setIsLoading] = useState(false); // 장소 검색어 로딩 상태
   const [showLastChecked, setShowLastChecked] = useState(false); // 마지막 확인 바텀시트 표시 여부
+
+  const debouncedQuery = useDebounce(searchValue, 400);
 
   const name = signupStore((state) => state.name);
   const phone = signupStore((state) => state.phone);
@@ -42,15 +39,30 @@ export default function StepStoreInfo() {
   const nextStep = signupStore((state) => state.nextStep);
   const updateField = signupStore((state) => state.updateField);
 
-  useDaumPostcode(); // 다음 주소 검색 API 훅
+  // 네이버 장소 검색
+  useEffect(() => {
+    const fetchSearchResults = async () => {
+      if (!debouncedQuery) return;
+
+      try {
+        setIsLoading(true);
+        const res = await getNaverSearch({ search: debouncedQuery });
+        setResults(res.data.items);
+      } catch (err) {
+        console.error("검색 실패:", err);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchSearchResults();
+  }, [debouncedQuery]);
 
   const values: StoreFieldValues = { storeName, address, detailAddress };
 
   const storeNameField = stepStoreFields.find(
     (field) => field.key === "storeName"
   );
-
-  const { data, isLoading } = useInfiniteStoreRequests(searchValue); // 상점 검색
 
   const {
     current,
@@ -84,9 +96,9 @@ export default function StepStoreInfo() {
   };
 
   // 상점 리스트 아이템 선택 핸들러
-  const handleStoreListItemClick = (store: Store) => {
-    updateField("storeName", store.name);
-    updateField("address", store.address);
+  const handleStoreListItemClick = (store: GetNaverSearchData) => {
+    updateField("storeName", store.title);
+    updateField("address", store.address || "");
     setShowLastChecked(true);
   };
 
@@ -116,15 +128,6 @@ export default function StepStoreInfo() {
       router.push("/signup/complete");
     } catch (err) {
       console.error("초기 정보 업데이트 실패", err);
-    }
-  };
-
-  // 주소 검색 핸들러
-  const handleAddressSearch = () => {
-    if (stepStoreFields[currentFieldIndex].key === "address") {
-      openDaumPostcode((data) => {
-        updateField("address", data.address);
-      });
     }
   };
 
@@ -175,8 +178,12 @@ export default function StepStoreInfo() {
               onChangeSearch={(e) => setSearchValue(e)}
               onCloseClick={() => setStoreInfoStep(0)}
             />
-
-            {data.length > 0 ? (
+            {isLoading && (
+              <div className="flex justify-center items-center h-screen">
+                <div className="w-10 h-10 border-4 border-gray-300 border-t-primary-500 rounded-full animate-spin" />
+              </div>
+            )}
+            {!isLoading && results.length > 0 && (
               <div className="flex flex-col">
                 {showLastChecked && (
                   <FixedBottomSheetWithBackdrop
@@ -197,39 +204,16 @@ export default function StepStoreInfo() {
                     </div>
                   </FixedBottomSheetWithBackdrop>
                 )}
-                {data.map((store) => (
+                {results.map((store) => (
                   <StoreListItem
                     key={store.storeId}
-                    thumbnail={store.thumbnail}
-                    name={store.name}
+                    thumbnail={""}
+                    name={store.title}
                     category={""} // 임시로 빌드 에러를 잡기 위해 수정
                     address={store.address}
                     onClick={() => handleStoreListItemClick(store)}
                   />
                 ))}
-              </div>
-            ) : (
-              !isLoading &&
-              searchValue.trim() && (
-                <div className="w-full flex flex-col items-center justify-center gap-6 pt-20">
-                  <p className="text-headline text-gray-900">
-                    {searchValue} 검색 결과가 없습니다.
-                  </p>
-                  <Button
-                    variant="primary"
-                    size="lg"
-                    className="max-w-fit"
-                    isRounded
-                    onClick={() => setStoreInfoStep(2)}
-                  >
-                    직접 등록하기
-                  </Button>
-                </div>
-              )
-            )}
-            {isLoading && (
-              <div className="text-center text-sm text-gray-400 mt-8">
-                검색 중...
               </div>
             )}
           </div>
