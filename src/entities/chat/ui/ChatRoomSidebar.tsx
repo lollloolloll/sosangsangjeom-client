@@ -12,6 +12,7 @@ interface ChatRoomSidebarProps {
   chatRoomTitle: string;
   participantCount: number;
   participantProfileImages?: string[];
+  participantNames?: string[];
 }
 
 export default function ChatRoomSidebar({
@@ -20,6 +21,7 @@ export default function ChatRoomSidebar({
   chatRoomTitle,
   participantCount,
   participantProfileImages = [],
+  participantNames = [],
 }: ChatRoomSidebarProps) {
   return (
     <>
@@ -60,7 +62,9 @@ export default function ChatRoomSidebar({
                 {image ? (
                   <Image
                     src={image}
-                    alt={`Participant ${index + 1}`}
+                    alt={`${
+                      participantNames[index] || `Participant ${index + 1}`
+                    } 썸네일`}
                     width={36}
                     height={36}
                     className="w-9 h-9 rounded-full object-cover"
@@ -68,7 +72,9 @@ export default function ChatRoomSidebar({
                 ) : (
                   <Avatar type="user" size="xs" />
                 )}
-                <span className="text-gray-700">참가자 {index + 1}</span>
+                <span className="text-gray-700">
+                  {participantNames[index] || `참가자 ${index + 1}`}
+                </span>
               </div>
             ))}
           </div>

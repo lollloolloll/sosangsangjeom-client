@@ -182,6 +182,14 @@ export default function ChatRoom() {
             })
             .filter(Boolean) as string[]
         }
+        participantNames={
+          chatRoomData?.chatMember
+            ?.map((member) => {
+              const user = usersMock.find((u) => u.id === member.userId);
+              return user?.name;
+            })
+            .filter(Boolean) as string[]
+        }
       />
     </div>
   );
