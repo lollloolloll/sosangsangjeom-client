@@ -10,6 +10,7 @@ import Image from "next/image";
 interface IChatRoomItemProps {
   thumbnailUrl?: string; // 채팅방 썸네일 이미지 URL
   senderName: string; // 마지막 메시지 보낸 사람 이름
+  senderProfile?: string;
   lastMessage: string; // 마지막 메시지 내용
   lastMessageTime: string; // 마지막 메시지 시간 (ISO 8601 형식의 문자열)
   readMemberCount: number; // 읽지 않은 메시지 수
@@ -17,7 +18,7 @@ interface IChatRoomItemProps {
 }
 
 export default function ChatRoomMessageItem({
-  thumbnailUrl,
+  senderProfile,
   senderName,
   lastMessage,
   lastMessageTime,
@@ -71,9 +72,9 @@ export default function ChatRoomMessageItem({
         </div>
         {/* 아바타 */}
         <div className="flex-shrink-0">
-          {thumbnailUrl ? (
+          {senderProfile ? (
             <Image
-              src={thumbnailUrl}
+              src={senderProfile}
               alt={`${senderName} 썸네일`}
               width={36}
               height={36}
@@ -94,9 +95,9 @@ export default function ChatRoomMessageItem({
       <div className="flex items-start gap-2 max-w-[80%] bg-gray-200">
         {/* 썸네일 아바타 */}
         <div className="flex-shrink-0">
-          {thumbnailUrl ? (
+          {senderProfile ? (
             <Image
-              src={thumbnailUrl}
+              src={senderProfile}
               alt={`${senderName} 썸네일`}
               width={36}
               height={36}

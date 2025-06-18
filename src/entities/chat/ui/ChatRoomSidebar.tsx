@@ -51,9 +51,9 @@ export default function ChatRoomSidebar({
 
         {/* 메뉴 내용 */}
         <div className="p-4 flex-1 overflow-y-auto">
-          <span className="font-bold text-headline text-gray-700 mb-2">
+          <p className="font-bold text-headline text-gray-700 mb-3">
             참여 인원 ({participantCount}명)
-          </span>
+          </p>
           <div className="flex flex-col gap-3">
             {participantProfileImages?.map((image, index) => (
               <div key={index} className="flex items-center gap-3">
@@ -76,8 +76,8 @@ export default function ChatRoomSidebar({
         </div>
 
         {/* 하단 고정 버튼들 */}
-        <div className="absolute bottom-0 left-0 right-0 p-4 bg-white border-t">
-          <div className="flex justify-around items-center">
+        <div className="absolute bottom-0 left-0 right-0 bg-white border-t">
+          <div className="flex justify-between items-center px-4">
             <button className="flex flex-col items-center gap-2 p-4 hover:bg-gray-100 rounded-lg transition-colors min-w-0">
               <LogoutIcon className="w-6 h-6 flex-shrink-0" />
               <span className="text-xs text-gray-400 whitespace-nowrap">
