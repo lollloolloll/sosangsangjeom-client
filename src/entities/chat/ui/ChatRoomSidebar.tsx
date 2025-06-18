@@ -3,15 +3,23 @@
 import ArrowIcon from "@icons/24/arrow.svg";
 import LogoutIcon from "@icons/36/logout.svg";
 import AlertIcon from "@icons/36/alert.svg";
+import Image from "next/image";
+import Avatar from "@/shared/ui/Avatar";
 
 interface ChatRoomSidebarProps {
   isOpen: boolean;
   onClose: () => void;
+  chatRoomTitle: string;
+  participantCount: number;
+  participantProfileImages?: string[];
 }
 
 export default function ChatRoomSidebar({
   isOpen,
   onClose,
+  chatRoomTitle,
+  participantCount,
+  participantProfileImages = [],
 }: ChatRoomSidebarProps) {
   return (
     <>
@@ -30,7 +38,7 @@ export default function ChatRoomSidebar({
       >
         {/* 헤더 */}
         <div className="flex justify-between items-center border-b p-4 pl-4 pr-2">
-          <h2 className="text-xl font-bold">대화 정보</h2>
+          <h2 className="text-xl font-bold">{chatRoomTitle}</h2>
           <button
             onClick={onClose}
             className="flex-shrink-0 p-2 hover:bg-gray-100 rounded-full transition-colors"
@@ -41,11 +49,27 @@ export default function ChatRoomSidebar({
 
         {/* 메뉴 내용 */}
         <div className="p-4 flex-1 overflow-y-auto">
-          <h3 className="font-semibold text-gray-800 mb-2">대화 상대</h3>
-          <ul>
-            <li className="p-2">사용자 1</li>
-            <li className="p-2">사용자 2</li>
-          </ul>
+          <h3 className="font-semibold text-gray-800 mb-2">
+            대화 상대 ({participantCount}명)
+          </h3>
+          <div className="flex flex-col gap-3">
+            {participantProfileImages?.map((image, index) => (
+              <div key={index} className="flex items-center gap-3">
+                {image ? (
+                  <Image
+                    src={image}
+                    alt={`Participant ${index + 1}`}
+                    width={48}
+                    height={48}
+                    className="rounded-full"
+                  />
+                ) : (
+                  <Avatar type="user" size="md" />
+                )}
+                <span className="text-gray-700">참가자 {index + 1}</span>
+              </div>
+            ))}
+          </div>
           <div className="border-t my-4" />
         </div>
 
