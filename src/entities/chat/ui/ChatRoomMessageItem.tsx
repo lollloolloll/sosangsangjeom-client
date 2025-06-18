@@ -40,7 +40,7 @@ export default function ChatRoomMessageItem({
     // ===================================
     //  isMine이 true일 때 (내 메시지)
     // ===================================
-    <div className="p-4 flex justify-end">
+    <div className="py-4 flex justify-end">
       <div className="flex items-start gap-2 max-w-[80%] bg-gray-200">
         {/* 채팅 내용 */}
         <div className="flex-1 min-w-0">
@@ -90,7 +90,7 @@ export default function ChatRoomMessageItem({
     //  isMine이 false일 때 (상대방 메시지)
     // ===================================
 
-    <div className="p-4">
+    <div className="py-4">
       <div className="flex items-start gap-2 max-w-[80%] bg-gray-200">
         {/* 썸네일 아바타 */}
         <div className="flex-shrink-0">
