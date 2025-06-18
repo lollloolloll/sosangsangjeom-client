@@ -1,6 +1,8 @@
-// src/widgets/chat/ui/ChatRoomSidebar.tsx
-
 "use client";
+
+import ArrowIcon from "@icons/24/arrow.svg";
+import LogoutIcon from "@icons/36/logout.svg";
+import AlertIcon from "@icons/36/alert.svg";
 
 interface ChatRoomSidebarProps {
   isOpen: boolean;
@@ -26,23 +28,43 @@ export default function ChatRoomSidebar({
                     transform transition-transform duration-300 ease-in-out
                     ${isOpen ? "translate-x-0" : "translate-x-full"}`}
       >
-        <div className="p-4 border-b">
-          <div className="flex justify-between items-center">
-            <h2 className="text-xl font-bold">대화 정보</h2>
-          </div>
+        {/* 헤더 */}
+        <div className="flex justify-between items-center border-b p-4 pl-4 pr-2">
+          <h2 className="text-xl font-bold">대화 정보</h2>
+          <button
+            onClick={onClose}
+            className="flex-shrink-0 p-2 hover:bg-gray-100 rounded-full transition-colors"
+          >
+            <ArrowIcon className="w-6 h-6" />
+          </button>
         </div>
 
-        {/* 메뉴 내용 (예시) */}
-        <div className="p-4">
+        {/* 메뉴 내용 */}
+        <div className="p-4 flex-1 overflow-y-auto">
           <h3 className="font-semibold text-gray-800 mb-2">대화 상대</h3>
           <ul>
             <li className="p-2">사용자 1</li>
             <li className="p-2">사용자 2</li>
           </ul>
           <div className="border-t my-4" />
-          <button className="w-full text-left p-2 text-red-500 hover:bg-red-50 rounded">
-            채팅방 나가기
-          </button>
+        </div>
+
+        {/* 하단 고정 버튼들 */}
+        <div className="absolute bottom-0 left-0 right-0 p-4 bg-white border-t">
+          <div className="flex justify-around items-center">
+            <button className="flex flex-col items-center gap-2 p-4 hover:bg-gray-100 rounded-lg transition-colors min-w-0">
+              <LogoutIcon className="w-6 h-6 flex-shrink-0" />
+              <span className="text-xs text-gray-400 whitespace-nowrap">
+                나가기
+              </span>
+            </button>
+            <button className="flex flex-col items-center gap-2 p-4 hover:bg-gray-100 rounded-lg transition-colors min-w-0">
+              <AlertIcon className="w-6 h-6 flex-shrink-0" />
+              <span className="text-xs text-gray-400 whitespace-nowrap">
+                알림
+              </span>
+            </button>
+          </div>
         </div>
       </aside>
     </>
