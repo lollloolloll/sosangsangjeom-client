@@ -205,3 +205,84 @@ export const mockPostChatMessages = (
     message: "채팅 메시지 전송 성공",
   };
 };
+
+/**
+ * [GET] /chat-rooms/{chatRoomId}
+ * 채팅방 상세 정보 조회
+ */
+export const mockGetChatRoomDetail = (chatRoomId: number) => {
+  const room = chatRoomsMock.find((room) => room.id === chatRoomId);
+  if (!room) {
+    return {
+      data: null,
+      resultCode: 404,
+      message: "채팅방을 찾을 수 없습니다.",
+    };
+  }
+
+  return {
+    data: {
+      id: room.id,
+      type: room.type,
+      title: room.title,
+      agreements: room.agreements,
+      chatMember: room.chatMember.map((member) => ({
+        id: member.id,
+        userId: member.userId,
+        userProfileImage: member.userProfileImage,
+        chatRoomId: member.chatRoomId,
+        lastReadAt: member.lastReadAt,
+        createdAt: member.createdAt,
+        updatedAt: member.updatedAt,
+        deletedAt: member.deletedAt,
+      })),
+    },
+    resultCode: 999999,
+    message: "채팅방 상세 정보 조회 성공",
+  };
+};
+
+/**
+ * [GET] /chat-rooms/{chatRoomId}/messages
+ * 채팅방 메시지 목록 조회
+ */
+export const mockGetChatRoomMessages = (
+  chatRoomId: number,
+  page: number,
+  take: number
+) => {
+  const roomMessages = chatMessagesMock.filter(
+    (msg) => msg.chatRoomId === chatRoomId
+  );
+
+  // 최신 메시지가 먼저 오도록 정렬
+  const sortedMessages = roomMessages.sort(
+    (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+  );
+
+  const start = (page - 1) * take;
+  const end = start + take;
+  const paginatedMessages = sortedMessages.slice(start, end);
+
+  return {
+    data: paginatedMessages.map((msg) => ({
+      id: msg.id,
+      chatRoomId: msg.chatRoomId,
+      senderId: msg.senderId,
+      content: msg.content ?? "",
+      imageUrl: msg.imageUrl ?? "",
+      createdAt: msg.createdAt,
+      updatedAt: msg.updatedAt,
+      deletedAt: msg.deletedAt ?? null,
+      readMemberCount: 13, // 임시 값
+    })),
+    meta: {
+      currentPage: page,
+      currentTake: take,
+      totalPage: Math.ceil(roomMessages.length / take),
+      totalCount: roomMessages.length,
+    },
+    resultCode: 999999,
+    message: "채팅방 메시지 목록 조회 성공",
+  };
+};

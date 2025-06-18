@@ -1,30 +1,26 @@
 import { useInfiniteScroll } from "@/shared";
-import { ChatMessage } from "../types";
-
-interface GetChatMessagesData {
-  items: ChatMessage[];
-  totalPage: number;
-}
+import { GetChatMessageData } from "../types";
+import { mockGetChatRoomMessages } from "@/mocks/chatMock";
 
 export const useInfiniteChatMessages = (chatRoomId: string) => {
   const { data, isLoading, triggerRef, scrollContainerRef } =
-    useInfiniteScroll<GetChatMessagesData>({
+    useInfiniteScroll<GetChatMessageData>({
       fetchFn: async (page, take) => {
-        // TODO: 실제 API 연동 시 이 부분을 수정해야 합니다
-        const response = await fetch(
-          `/api/chat/${chatRoomId}/messages?page=${page}&take=${take}`
+        const response = mockGetChatRoomMessages(
+          parseInt(chatRoomId),
+          page,
+          take
         );
-        const data = await response.json();
 
         return {
-          items: data.messages ?? [],
-          totalPage: data.totalPage,
+          items: response.data,
+          totalPage: response.meta.totalPage,
         };
       },
     });
 
   return {
-    messages: data?.flatMap((item) => item.items) ?? [],
+    messages: data,
     isLoading,
     triggerRef,
     scrollContainerRef,

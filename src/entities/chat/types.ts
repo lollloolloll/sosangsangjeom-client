@@ -141,6 +141,34 @@ export interface GetChatRoomsResponse {
 }
 
 /**
+ * [GET] /chat-rooms/{chatRoomId}/messages
+ * 채팅방 메시지 목록 조회
+ */
+export interface GetChatMessageData {
+  id: number;
+  chatRoomId: number;
+  senderId: number;
+  content: string;
+  imageUrl: string | null;
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: string | null;
+  readMemberCount: number;
+}
+
+export interface GetChatMessagesResponse {
+  data: GetChatMessageData[];
+  meta: {
+    currentPage: number;
+    currentTake: number;
+    totalPage: number;
+    totalCount: number;
+  };
+  resultCode: number;
+  message: string;
+}
+
+/**
  * [POST] /chat-messages
  * 채팅 메세지 생성
  */
