@@ -21,6 +21,7 @@ export enum ChatType {
 export interface ChatRoom {
   id: number; // 채팅 아이디
   type: ChatType; // 채팅 타입
+  title: string; // 채팅방 제목
   chatMember: ChatMember[]; // 채팅 회원
   chatMessage: ChatMessage[]; // 채팅 메세지
 
@@ -100,6 +101,7 @@ export interface GetChatRoomsParams {
 export interface GetChatRoomsData {
   id: number; // 채팅방 아이디
   type: ChatType; // 채팅방 타입
+  title: string; // 채팅방 제목
   createdAt: string; // 생성일
   updatedAt: string; // 수정일
   deletedAt: string | null; // 삭제일
