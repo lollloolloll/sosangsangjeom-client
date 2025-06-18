@@ -63,7 +63,7 @@ export default function ChatRoomSidebar({
                   <Image
                     src={image}
                     alt={`${
-                      participantNames[index] || `Participant ${index + 1}`
+                      participantNames[index] || `참가자 ${index + 1}`
                     } 썸네일`}
                     width={36}
                     height={36}
