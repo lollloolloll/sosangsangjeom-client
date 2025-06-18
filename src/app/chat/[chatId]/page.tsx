@@ -164,7 +164,17 @@ export default function ChatRoom() {
           </button>
         </div>
       </div>
-      <ChatRoomSidebar isOpen={isSideBarOpen} onClose={handleCloseSideBar} />
+      <ChatRoomSidebar
+        isOpen={isSideBarOpen}
+        onClose={handleCloseSideBar}
+        chatRoomTitle={chatRoomData?.agreements?.title || "채팅방"}
+        participantCount={chatRoomData?.chatMember?.length || 0}
+        participantProfileImages={
+          chatRoomData?.chatMember
+            ?.map((member) => member.userProfileImage)
+            .filter(Boolean) as string[]
+        }
+      />
     </div>
   );
 }
