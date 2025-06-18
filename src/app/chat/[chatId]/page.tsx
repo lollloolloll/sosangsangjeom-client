@@ -175,20 +175,16 @@ export default function ChatRoom() {
         chatRoomTitle={chatRoomData?.title || "채팅방"}
         participantCount={chatRoomData?.chatMember?.length || 0}
         participantProfileImages={
-          chatRoomData?.chatMember
-            ?.map((member) => {
-              const user = usersMock.find((u) => u.id === member.userId);
-              return user?.profileImageUrl;
-            })
-            .filter(Boolean) as string[]
+          chatRoomData?.chatMember?.map((member) => {
+            const user = usersMock.find((u) => u.id === member.userId);
+            return user?.profileImageUrl || "";
+          }) || []
         }
         participantNames={
-          chatRoomData?.chatMember
-            ?.map((member) => {
-              const user = usersMock.find((u) => u.id === member.userId);
-              return user?.name;
-            })
-            .filter(Boolean) as string[]
+          chatRoomData?.chatMember?.map((member) => {
+            const user = usersMock.find((u) => u.id === member.userId);
+            return user?.name || `참가자 ${member.userId}`;
+          }) || []
         }
       />
     </div>
