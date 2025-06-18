@@ -115,6 +115,7 @@ export default function ChatRoom() {
     <div className="flex flex-col h-screen bg-gray-200">
       <Header
         variant="chatDetail"
+        title={chatRoomData?.title || "채팅방"}
         onBackClick={handleBackClick}
         onHamburgerClick={handleHamburgerClick}
         className={"bg-white border-b border-gray-200"}

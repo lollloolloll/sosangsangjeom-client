@@ -23,6 +23,7 @@ export const chatRoomsMock: ChatRoom[] = Array.from({ length: 100 }, (_, i) => {
   const room: ChatRoom = {
     id: i + 1,
     type: i % 2 === 0 ? chatTypes[0] : chatTypes[1],
+    title: `채팅방 ${i + 1}`,
     agreementsId: agreement?.id ?? null,
     agreements: agreement ?? null,
     chatMember: [],
@@ -146,6 +147,7 @@ export const mockGetChatRooms = ({
   const paginated = filtered.slice(start, end).map((room) => ({
     id: room.id,
     type: room.type,
+    title: room.title,
     createdAt: room.createdAt,
     updatedAt: room.updatedAt,
     deletedAt: room.deletedAt ?? null,
