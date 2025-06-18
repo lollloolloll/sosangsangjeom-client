@@ -79,6 +79,7 @@ interface MyHeaderProps extends BaseHeaderProps {
 
 interface ChatDetailHeaderProps extends BaseHeaderProps {
   variant: "chatDetail";
+  title: string;
   className?: string;
   onBackClick: () => void;
   onHamburgerClick: () => void;
@@ -247,7 +248,7 @@ export default function Header(props: IHeaderProps) {
           <div className="flex w-auto h-auto p-2">
             <IconButton icon={BackIcon} onClick={props.onBackClick} />
           </div>
-          <p className="text-headline text-gray-700">소상상점</p>
+          <p className="text-headline text-gray-700">{props.title}</p>
           <div className="flex w-auto h-auto p-2">
             <IconButton icon={Hamburger} onClick={props.onHamburgerClick} />
           </div>
