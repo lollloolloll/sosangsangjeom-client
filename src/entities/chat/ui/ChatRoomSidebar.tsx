@@ -56,18 +56,18 @@ export default function ChatRoomSidebar({
           <p className="font-bold text-headline text-gray-700 mb-3">
             참여 인원 ({participantCount}명)
           </p>
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-4">
             {participantProfileImages?.map((image, index) => (
-              <div key={index} className="flex items-center gap-3">
+              <div key={index} className="flex items-center gap-4">
                 {image ? (
                   <Image
                     src={image}
                     alt={`${
                       participantNames[index] || `참가자 ${index + 1}`
                     } 썸네일`}
-                    width={36}
-                    height={36}
-                    className="w-9 h-9 rounded-full object-cover"
+                    width={42}
+                    height={42}
+                    className="w-10.5 h-10.5 rounded-full object-cover"
                   />
                 ) : (
                   <Avatar type="user" size="xs" />
@@ -85,13 +85,13 @@ export default function ChatRoomSidebar({
         <div className="absolute bottom-0 left-0 right-0 bg-white border-t">
           <div className="flex justify-between items-center px-4">
             <button className="flex flex-col items-center gap-2 p-4 hover:bg-gray-100 rounded-lg transition-colors min-w-0">
-              <LogoutIcon className="w-6 h-6 flex-shrink-0" />
+              <LogoutIcon className=" flex-shrink-0" />
               <span className="text-xs text-gray-400 whitespace-nowrap">
                 나가기
               </span>
             </button>
             <button className="flex flex-col items-center gap-2 p-4 hover:bg-gray-100 rounded-lg transition-colors min-w-0">
-              <AlertIcon className="w-6 h-6 flex-shrink-0" />
+              <AlertIcon className=" flex-shrink-0" />
               <span className="text-xs text-gray-400 whitespace-nowrap">
                 알림
               </span>
