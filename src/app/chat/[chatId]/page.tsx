@@ -139,6 +139,10 @@ export default function ChatRoom() {
         {messages.map((message) => (
           <ChatRoomMessageItem
             key={message.id}
+            senderProfile={(() => {
+              const sender = usersMock.find((u) => u.name === message.sender);
+              return sender?.profileImageUrl || undefined;
+            })()}
             senderName={message.senderName}
             lastMessage={message.content}
             lastMessageTime={message.timestamp}
