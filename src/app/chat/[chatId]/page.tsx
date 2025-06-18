@@ -172,7 +172,10 @@ export default function ChatRoom() {
         participantCount={chatRoomData?.chatMember?.length || 0}
         participantProfileImages={
           chatRoomData?.chatMember
-            ?.map((member) => member.userProfileImage)
+            ?.map((member) => {
+              const user = usersMock.find((u) => u.id === member.userId);
+              return user?.profileImageUrl;
+            })
             .filter(Boolean) as string[]
         }
       />
