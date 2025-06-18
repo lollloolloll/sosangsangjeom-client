@@ -168,7 +168,7 @@ export default function ChatRoom() {
       <ChatRoomSidebar
         isOpen={isSideBarOpen}
         onClose={handleCloseSideBar}
-        chatRoomTitle={chatRoomData?.agreements?.title || "채팅방"}
+        chatRoomTitle={chatRoomData?.title || "채팅방"}
         participantCount={chatRoomData?.chatMember?.length || 0}
         participantProfileImages={
           chatRoomData?.chatMember
