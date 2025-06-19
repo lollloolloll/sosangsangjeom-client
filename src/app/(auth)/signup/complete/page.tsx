@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { Button } from "@/shared";
 import { signupStore } from "@/entities/auth";
+import Complete from "@icons/signup_complete.svg";
 
 export default function SignupCompletePage() {
   const router = useRouter();
@@ -18,8 +19,11 @@ export default function SignupCompletePage() {
         <p>소상상점 정착을 위해</p>
         <p>웰컴 50% 쿠폰팩을 드렸어요!</p>
       </div>
+      <div className="flex w-full justify-center mt-12">
+        <Complete />
+      </div>
 
-      <div className="w-full fixed bottom-5 left-0 px-4 z-10">
+      <div className="w-full fixed bottom-5 left-0 px-4">
         <Button
           variant="primary"
           size="lg"

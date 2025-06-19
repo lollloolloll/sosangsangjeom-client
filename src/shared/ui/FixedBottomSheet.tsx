@@ -31,10 +31,10 @@ export default function FixedBottomSheet({
 
       {/* 버튼 영역 */}
       <div className="w-full flex px-4 py-2 gap-2">
-        <Button variant="secondary" size="lg" onClick={onLeftClick}>
+        <Button variant="secondary" size="lg" isRounded onClick={onLeftClick}>
           {leftButtonLabel}
         </Button>
-        <Button variant="primary" size="lg" onClick={onRightClick}>
+        <Button variant="primary" size="lg" isRounded onClick={onRightClick}>
           {rightButtonLabel}
         </Button>
       </div>
