@@ -20,14 +20,12 @@ export function useStoreStepForm(
   const [touched, setTouched] = useState<Record<StoreFieldKey, boolean>>({
     storeName: false,
     address: false,
-    detailAddress: false,
   });
 
   // 각 필드의 ref 저장 (포커스 이동 등에 사용)
   const inputRefs = useRef<Record<StoreFieldKey, HTMLInputElement | null>>({
     storeName: null,
     address: null,
-    detailAddress: null,
   });
   // 현재 활성화된 필드의 ref (자동 포커스를 위해)
   const inputRef = useRef<HTMLInputElement | null>(null);
