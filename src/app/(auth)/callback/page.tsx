@@ -2,10 +2,10 @@
 
 import { useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import api from "@/app/api";
 import { useAuthStore } from "@/entities/auth/model/authStore";
 import { storeRefreshToken } from "@/entities/auth";
 import { GetUserData, getUsersOwn, USER_ROLE } from "@/entities/user";
+import api from "@/shared/api";
 
 const detectProviderFromSession = (): "GOOGLE" | "NAVER" | "KAKAO" | null => {
   const provider = sessionStorage.getItem("provider");
