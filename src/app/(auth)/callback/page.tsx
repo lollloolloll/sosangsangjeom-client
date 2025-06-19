@@ -2,10 +2,10 @@
 
 import { useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import api from "@/app/api";
 import { useAuthStore } from "@/entities/auth/model/authStore";
 import { storeRefreshToken } from "@/entities/auth";
 import { GetUserData, getUsersOwn, USER_ROLE } from "@/entities/user";
+import api from "@/shared/api";
 
 const detectProviderFromSession = (): "GOOGLE" | "NAVER" | "KAKAO" | null => {
   const provider = sessionStorage.getItem("provider");
@@ -63,7 +63,11 @@ const CallbackPage = () => {
     login();
   }, [searchParams, router]);
 
-  return <p className="text-center mt-40">로그인 처리 중입니다...</p>;
+  return (
+    <div className="flex justify-center items-center h-screen">
+      <div className="w-10 h-10 border-4 border-gray-300 border-t-primary-500 rounded-full animate-spin" />
+    </div>
+  );
 };
 
 export default CallbackPage;

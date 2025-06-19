@@ -1,11 +1,13 @@
-// import axios from "axios";
 import { mockGetStores, mockGetStoresUnique } from "@/mocks/storeMock";
 import {
   GetStoreParams,
   GetStoreResponse,
+  GetStoreSearchParams,
+  GetStoreSearchResponse,
   GetStoreUniqueParams,
   GetStoreUniqueResponse,
 } from "../types";
+import api from "@/shared/api";
 
 /**
  * 상점 목록 조회
@@ -39,4 +41,21 @@ export const getStoreUnique = async (
       resolve(mockGetStoresUnique(storeId));
     }, 300);
   });
+};
+
+/**
+ * [GET] /stores/initial/search
+ * 상점 검색
+ */
+export const getStoresSearch = async (
+  params: GetStoreSearchParams
+): Promise<GetStoreSearchResponse> => {
+  const response = await api.get<GetStoreSearchResponse>(
+    "/stores/initial/search",
+    {
+      params,
+    }
+  );
+  console.log(response);
+  return response.data;
 };

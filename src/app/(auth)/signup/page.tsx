@@ -26,11 +26,16 @@ export default function SignupPage() {
   };
 
   const headerDisabled = step === "storeInfo" && storeInfoStep === 1;
+  const bgColorClass = step === "agreement" ? "bg-gray-200" : "bg-white";
 
   return (
     <div className="h-screen overflow-hidden flex flex-col">
       {!headerDisabled && (
-        <Header variant="back" onBackClick={handleBack} className="px-2" />
+        <Header
+          variant="back"
+          onBackClick={handleBack}
+          className={`px-2 ${bgColorClass}`}
+        />
       )}
 
       <form onSubmit={(e) => e.preventDefault()}>

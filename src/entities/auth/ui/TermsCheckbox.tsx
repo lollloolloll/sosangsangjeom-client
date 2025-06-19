@@ -5,12 +5,14 @@ interface TermsCheckboxProps {
   children: string;
   isChecked: boolean;
   onChange: () => void;
+  onClick: () => void;
 }
 
 export default function TermsCheckbox({
   children,
   isChecked,
   onChange,
+  onClick,
 }: TermsCheckboxProps) {
   return (
     <div className="w-full flex items-center justify-between">
@@ -18,7 +20,7 @@ export default function TermsCheckbox({
         <Checkbox isChecked={isChecked} onChange={onChange} />
         {children}
       </label>
-      <Arrow />
+      <Arrow onClick={onClick} />
     </div>
   );
 }

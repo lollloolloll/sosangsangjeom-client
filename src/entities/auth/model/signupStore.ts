@@ -23,7 +23,6 @@ interface SignupState {
   code: string; // 휴대폰 인증 번호
   storeName: string; // 가게 이름
   address: string; // 가게 주소
-  detailAddress: string; // 가게 상세 주소
   isNextDisabled: boolean; // 다음 단계로 진행할 수 있는지 여부
 
   // 특정 필드 값을 업데이트하는 함수
@@ -50,7 +49,6 @@ export const signupStore = create<SignupState>((set) => ({
   code: "",
   storeName: "",
   address: "",
-  detailAddress: "",
   terms: { service: false, privacy: false, location: false },
   isNextDisabled: true,
 
