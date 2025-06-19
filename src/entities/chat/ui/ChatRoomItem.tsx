@@ -54,7 +54,7 @@ export default function ChatRoomItem({
             <span className="text-headline text-gray-900 truncate font-bold">
               {chatRoomName}
             </span>
-            <p className="text-callout text-gray-500 mb-1 shrink-0">
+            <p className="text-callout text-gray-500  shrink-0">
               {lastMessageTime}
             </p>
           </div>

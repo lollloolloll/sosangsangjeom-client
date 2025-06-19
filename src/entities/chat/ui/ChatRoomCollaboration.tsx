@@ -46,7 +46,7 @@ export default function ChatRoomCollaboration({
 
           {/* 제목 및 설명 */}
           <div>
-            <h2 className="text-title-l font-bold text-gray-900 mb-1">
+            <h2 className="text-title font-bold text-gray-900 mb-1">
               {title}
             </h2>
             <p className="text-body text-gray-700">{description}</p>
