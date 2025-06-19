@@ -1,10 +1,11 @@
 import {
   GetNaverSearchParams,
   GetNaverSearchResponse,
+  GetTermsResponse,
   PutInitialUserRequest,
 } from "../types";
 import { BasicResponse } from "@/shared";
-import api from "@/app/api";
+import api from "@/shared/api";
 
 /**
  * [PUT] /users/initial
@@ -15,8 +16,6 @@ export const putInitialUser = async (
 ): Promise<BasicResponse> => {
   const response = await api.put<BasicResponse>("/users/initial", payload);
   return response.data;
-
-  // return mockPutUsers(payload);
 };
 
 /**
@@ -32,6 +31,16 @@ export const getNaverSearch = async (
       params,
     }
   );
+  console.log(response);
+  return response.data;
+};
+
+/**
+ * [GET] /terms
+ * 약관 조회
+ */
+export const getTerms = async (): Promise<GetTermsResponse> => {
+  const response = await api.get<GetTermsResponse>("/terms");
   console.log(response);
   return response.data;
 };

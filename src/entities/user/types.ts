@@ -9,8 +9,8 @@ import { Post, PostComment } from "../post/types";
  */
 
 export enum USER_JOIN_TYPE {
-  COLLECT, // 연결(수집된 상점)
-  COLLECT_REQUEST, // 수집 요청(수집되지 않은 상점)
+  COLLECT = "COLLECT", // 연결(수집된 상점)
+  COLLECT_REQUEST = "COLLECT_REQUEST", // 수집 요청(수집되지 않은 상점)
 }
 
 export enum USER_STATE {
