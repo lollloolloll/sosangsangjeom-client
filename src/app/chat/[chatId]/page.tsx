@@ -6,7 +6,7 @@ import Header from "@/widgets/header/ui/Header";
 import {
   ChatRoomMessageItem,
   ChatRoomCollaboration,
-  ChatRoom as EntityChatRoom,
+  ChatRoom,
   ChatRoomSidebar,
   useInfiniteChatMessages,
   GetChatMessageData,
@@ -14,12 +14,12 @@ import {
 import { mockPostChatMessages, mockGetChatRoomDetail } from "@/mocks/chatMock";
 import { usersMock } from "@/mocks";
 
-export default function ChatRoom() {
+export default function ChatRoomPage() {
   const params = useParams();
   const router = useRouter();
   const chatId = params.chatId as string;
   const [newMessage, setNewMessage] = useState("");
-  const [chatRoomData, setChatRoomData] = useState<EntityChatRoom | null>(null);
+  const [chatRoomData, setChatRoomData] = useState<ChatRoom | null>(null);
   const [isSideBarOpen, setIsSideBarOpen] = useState(false);
   const currentUserId = 1;
 
@@ -29,7 +29,7 @@ export default function ChatRoom() {
   useEffect(() => {
     const response = mockGetChatRoomDetail(parseInt(chatId));
     if (response.resultCode === 999999 && response.data) {
-      setChatRoomData(response.data as EntityChatRoom);
+      setChatRoomData(response.data as ChatRoom);
     }
   }, [chatId]);
 
