@@ -61,10 +61,6 @@ export const StoreInfoSchema = z.object({
     .max(30, { message: "가게 이름은 30자 이내로 입력해주세요." }),
 
   address: z.string().min(1, { message: "주소를 입력해주세요." }),
-
-  detailAddress: z
-    .string()
-    .min(2, { message: "상세 주소를 2자 이상 입력해주세요." }),
 });
 
 export type StoreFieldValues = z.infer<typeof StoreInfoSchema>;
