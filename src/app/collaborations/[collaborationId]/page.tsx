@@ -28,7 +28,7 @@ export default function CollaborationDetailPage() {
       const res = await getAgreementUniqueRequests({
         id: Number(collaborationId),
       });
-      setCollaboration(res.data ?? null);
+      setCollaboration(res.data);
     };
     fetch();
   }, [collaborationId]);
@@ -47,15 +47,13 @@ export default function CollaborationDetailPage() {
     return () => observer.disconnect();
   }, []);
 
-  if (!collaboration) return <p className="p-4">불러오는 중...</p>;
-
   return (
     <div className="h-screen overflow-auto w-full bg-gray-100 pb-24">
       {/* 헤더 */}
       <div className="fixed top-0 left-0 right-0 z-20">
         <Header
           variant="storeDetail"
-          storeName="협업 상세"
+          storeName={isScrolled ? "협업 상세" : ""}
           className={isScrolled ? "bg-gray-100 px-2" : "px-2"}
           onBackClick={() => {
             router.back();
@@ -83,9 +81,15 @@ export default function CollaborationDetailPage() {
         <div className="flex gap-1">
           <Tag
             variant="default"
-            color={AGREEMENTS_PROGRESS_STATE_META[collaboration.state].color}
+            color={
+              collaboration?.state
+                ? AGREEMENTS_PROGRESS_STATE_META[collaboration.state].color
+                : "gray"
+            }
           >
-            {AGREEMENTS_PROGRESS_STATE_META[collaboration.state].label}
+            {collaboration?.state
+              ? AGREEMENTS_PROGRESS_STATE_META[collaboration.state].label
+              : ""}
           </Tag>
         </div>
         <p className="text-title text-gray-900 font-bold py-1">
@@ -112,7 +116,7 @@ export default function CollaborationDetailPage() {
       {selectedTab === 1 && <CollaborationOverviewTab />}
 
       {/* 하단 고정 버튼 */}
-      {collaboration.state === "RECRUITING" && (
+      {collaboration?.state === "RECRUITING" && (
         <div className="flex gap-2 fixed w-full bottom-0 left-0 px-4 py-2 z-10 bg-gray-100 border-t border-gray-300">
           <Button variant="secondary" size="lg" onClick={() => {}}>
             채팅하기
@@ -122,7 +126,7 @@ export default function CollaborationDetailPage() {
           </Button>
         </div>
       )}
-      {collaboration.state === "STARTING" && (
+      {collaboration?.state === "STARTING" && (
         <div className="fixed w-full bottom-0 left-0 px-4 py-2 z-10 bg-gray-100 border-t border-gray-300">
           <Button
             variant="primary"
@@ -135,7 +139,7 @@ export default function CollaborationDetailPage() {
           </Button>
         </div>
       )}
-      {collaboration.state === "COMPLETED" && (
+      {collaboration?.state === "COMPLETED" && (
         <div className="fixed w-full bottom-0 left-0 px-4 py-2 z-10 bg-gray-100 border-t border-gray-300">
           <Button variant="secondary" size="lg" isRounded onClick={() => {}}>
             재진행 요청하기
