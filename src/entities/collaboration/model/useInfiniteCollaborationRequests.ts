@@ -5,7 +5,7 @@ import {
 import { useInfiniteScroll } from "@/shared";
 
 export const useInfiniteCollaborationRequests = (keyword?: string) => {
-  const { data, isLoading, triggerRef, scrollContainerRef } =
+  const { data, isLoading, isFetched, triggerRef, scrollContainerRef } =
     useInfiniteScroll<GetAgreementsData>({
       fetchFn: async (page, take) => {
         const response = await getAgreementRequests({
@@ -22,9 +22,12 @@ export const useInfiniteCollaborationRequests = (keyword?: string) => {
       },
     });
 
+  const isEmpty = isFetched && data.length === 0;
+
   return {
     data,
     isLoading,
+    isEmpty,
     triggerRef,
     scrollContainerRef,
   };
