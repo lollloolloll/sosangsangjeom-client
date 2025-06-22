@@ -48,7 +48,7 @@ export default function ChatRoomPage() {
 
     const response = mockPostChatMessages(request);
 
-    if (response.resultCode === 999999) {
+    if (response.resultCode === 200000) {
       // TODO: 메시지 추가 로직 수정 필요
       console.log("메시지 전송 성공");
     } else {
