@@ -56,8 +56,8 @@ export default function ChatRoomMessageItem({
             {/* 시간과 읽음 카운트 */}
             <div className="flex flex-col items-end mr-2 flex-shrink-0">
               {readMemberCount > 0 && (
-                <p className="text-green-400 font-bold text-caption-1">
-                  {readMemberCount > 99 ? "99+" : readMemberCount}
+                <p className="text-Chateau-Green-400 font-bold text-caption-1">
+                  읽음 {readMemberCount > 99 ? "99+" : readMemberCount}
                 </p>
               )}
               <span className="text-caption-1 text-gray-500">
@@ -132,8 +132,8 @@ export default function ChatRoomMessageItem({
               {/* 읽지 않은 메시지 카운트 */}
               {readMemberCount > 0 && (
                 // 카운트는 하나의 정보 단위이므로 <p> 태그가 적합합니다.
-                <p className="text-green-400 font-bold text-caption-1">
-                  {readMemberCount > 99 ? "99+" : readMemberCount}
+                <p className="text-Chateau-Green-400 font-bold text-caption-1">
+                  읽음 {readMemberCount > 99 ? "99+" : readMemberCount}
                 </p>
               )}
               {/* 마지막 메시지 시간 */}
