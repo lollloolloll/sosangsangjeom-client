@@ -107,7 +107,7 @@ export const mockPostChatRooms = (
 
   return {
     data: { id: Math.floor(Math.random() * 10000) },
-    resultCode: 999999,
+    resultCode: 200000,
     message: "결과 메세지가 반환됩니다.",
   };
 };
@@ -183,7 +183,7 @@ export const mockGetChatRooms = ({
       totalPage: Math.ceil(filtered.length / take),
       totalCount: filtered.length,
     },
-    resultCode: 999999,
+    resultCode: 200000,
     message: "채팅방 목록 조회 성공",
   };
 };
@@ -201,7 +201,7 @@ export const mockPostChatMessages = (
     data: {
       id: Math.floor(Math.random() * 100000),
     },
-    resultCode: 999999,
+    resultCode: 200000,
     message: "채팅 메시지 전송 성공",
   };
 };
@@ -237,7 +237,7 @@ export const mockGetChatRoomDetail = (chatRoomId: number) => {
         deletedAt: member.deletedAt,
       })),
     },
-    resultCode: 999999,
+    resultCode: 200000,
     message: "채팅방 상세 정보 조회 성공",
   };
 };
@@ -282,7 +282,7 @@ export const mockGetChatRoomMessages = (
       totalPage: Math.ceil(roomMessages.length / take),
       totalCount: roomMessages.length,
     },
-    resultCode: 999999,
+    resultCode: 200000,
     message: "채팅방 메시지 목록 조회 성공",
   };
 };
