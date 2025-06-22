@@ -3,8 +3,8 @@
 import ArrowIcon from "@icons/24/arrow.svg";
 import LogoutIcon from "@icons/36/logout.svg";
 import AlertIcon from "@icons/36/alert.svg";
-import Image from "next/image";
-import { IconButton, Avatar } from "@/shared";
+import { IconButton } from "@/shared";
+import { UserProfile } from "@/entities/user";
 
 interface ChatRoomSidebarProps {
   isOpen: boolean;
@@ -57,23 +57,13 @@ export default function ChatRoomSidebar({
           </p>
           <div className="flex flex-col">
             {participantProfileImages?.map((image, index) => (
-              <div key={index} className="flex items-center gap-4 py-2">
-                {image ? (
-                  <Image
-                    src={image}
-                    alt={`${
-                      participantNames[index] || `참가자 ${index + 1}`
-                    } 썸네일`}
-                    width={42}
-                    height={42}
-                    className="w-10.5 h-10.5 rounded-full object-cover"
-                  />
-                ) : (
-                  <Avatar type="user" size="chatSide" />
-                )}
-                <span className="text-gray-700">
-                  {participantNames[index] || `참가자 ${index + 1}`}
-                </span>
+              <div key={index} className="py-2">
+                <UserProfile
+                  image={image}
+                  name={participantNames[index] || `참가자 ${index + 1}`}
+                  index={index}
+                  size="md"
+                />
               </div>
             ))}
           </div>
