@@ -39,7 +39,7 @@ export default function ChatRoomSidebar({
                     ${isOpen ? "translate-x-0" : "translate-x-full"}`}
       >
         {/* 헤더 */}
-        <div className="flex justify-between items-center border-b p-4 pl-4 pr-2">
+        <div className="flex justify-between items-center p-4 pl-4 pr-2">
           <span className="text-headline font-bold text-gray-700">
             {chatRoomTitle}
           </span>
@@ -77,11 +77,11 @@ export default function ChatRoomSidebar({
               </div>
             ))}
           </div>
-          <div className="border-t my-4" />
+          <div className="my-4" />
         </div>
 
         {/* 하단 고정 버튼들 */}
-        <div className="absolute bottom-0 left-0 right-0 bg-white border-t">
+        <div className="absolute bottom-0 left-0 right-0 bg-white ">
           <div className="flex justify-between items-center px-4">
             <button className="flex flex-col items-center gap-2 p-4 hover:bg-gray-100 rounded-lg transition-colors min-w-0">
               <LogoutIcon className=" flex-shrink-0" />

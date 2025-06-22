@@ -33,6 +33,7 @@ export default function ChatPage() {
           variant="chat"
           onBackClick={() => {}}
           onSearchClick={() => {}}
+          className="py-2"
         />
         <TabList
           tabs={["개인", "협업"]}
