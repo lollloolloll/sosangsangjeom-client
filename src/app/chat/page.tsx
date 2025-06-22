@@ -25,7 +25,7 @@ export default function ChatPage() {
   }, [allChatRooms, selectedChatType]);
 
   const router = useRouter();
-
+  console.log("allChatRooms===" + allChatRooms);
   console.log("filteredChatData ==" + filteredChatRooms);
 
   return (
