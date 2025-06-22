@@ -28,7 +28,7 @@ export default function ChatRoomPage() {
 
   useEffect(() => {
     const response = mockGetChatRoomDetail(parseInt(chatId));
-    if (response.resultCode === 999999 && response.data) {
+    if (response.resultCode === 200000 && response.data) {
       setChatRoomData(response.data as ChatRoom);
     }
   }, [chatId]);
@@ -116,7 +116,7 @@ export default function ChatRoomPage() {
         <div ref={triggerRef} className="h-10" />
       </div>
 
-      <div className="border-t p-4">
+      <div className="border-t p-4 pb-20">
         <div className="flex gap-2">
           <input
             type="text"
