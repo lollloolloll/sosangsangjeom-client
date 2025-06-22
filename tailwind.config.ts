@@ -79,7 +79,7 @@ const config: Config = {
         ],
         subheadline: [
           "12px",
-          { lineHeight: "18px", fontWeight: "400", letterSpacing: "-0.3px" },
+          { lineHeight: "18px", fontWeight: "500", letterSpacing: "-0.3px" },
         ],
         footnote: [
           "12px",

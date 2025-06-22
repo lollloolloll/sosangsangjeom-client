@@ -1,26 +1,27 @@
 "use client";
 
 import { useParams, useRouter } from "next/navigation";
+import { useEffect } from "react";
 import { SearchEmptyView } from "@/views/search";
 import BannerList from "@/widgets/banner/ui/BannerList";
-import {
-  DetailedStoreListItem,
-  useInfiniteStoreRequests,
-} from "@/entities/store";
-import { Button, Chip } from "@/shared";
 import Header from "@/widgets/header/ui/Header";
+import {
+  DetailedCollaborationItem,
+  useInfiniteCollaborationRequests,
+} from "@/entities/collaboration";
 import { searchStore, useRecentSearches } from "@/entities/search";
-import { useEffect } from "react";
+import { Button, Chip } from "@/shared";
 
 export default function SearchResultPage() {
+  const router = useRouter();
   const { keyword } = useParams() as { keyword: string };
   const decodedKeyword = decodeURIComponent(keyword);
-  const router = useRouter();
+
   const searchTerm = searchStore((s) => s.searchTerm);
   const setSearchTerm = searchStore((s) => s.setSearchTerm);
-  const { data, isLoading, triggerRef, isEmpty } =
-    useInfiniteStoreRequests(decodedKeyword);
   const { addSearch } = useRecentSearches();
+  const { data, isLoading, triggerRef, isEmpty } =
+    useInfiniteCollaborationRequests(decodedKeyword);
 
   const handleKeyDown: React.KeyboardEventHandler<HTMLInputElement> = (e) => {
     if (e.key === "Enter") {
@@ -84,17 +85,17 @@ export default function SearchResultPage() {
             {/* 상위 3개 아이템 */}
             <div className="flex flex-col">
               {topItems.map((item) => (
-                <DetailedStoreListItem
+                <DetailedCollaborationItem
                   key={item.id}
                   thumbnailUrl={item.thumbnail}
-                  name={item.name}
-                  description={item.content}
-                  category={item.infoStoreCategory[0].value}
-                  distance="1.2km"
-                  liked={false}
+                  title={item.title}
+                  category={item.infoAgreementsCategory?.value || ""}
+                  region={item.region}
+                  storename={item.storename}
+                  liked={true}
                   onLikeToggle={() => {}}
                   onClick={() => {
-                    router.push(`/store/${item.storeId}`);
+                    router.push(`/collaborations/${item.id}`);
                   }}
                 />
               ))}
@@ -124,17 +125,17 @@ export default function SearchResultPage() {
             {/* 나머지 검색 결과 */}
             <div className="flex flex-col">
               {restItems.map((item) => (
-                <DetailedStoreListItem
+                <DetailedCollaborationItem
                   key={item.id}
                   thumbnailUrl={item.thumbnail}
-                  name={item.name}
-                  description={item.content}
-                  category={item.infoStoreCategory[0].value}
-                  distance="1.2km"
-                  liked={false}
+                  title={item.title}
+                  category={item.infoAgreementsCategory?.value || ""}
+                  region={item.region}
+                  storename={item.storename}
+                  liked={true}
                   onLikeToggle={() => {}}
                   onClick={() => {
-                    router.push(`/store/${item.storeId}`);
+                    router.push(`/collaborations/${item.id}`);
                   }}
                 />
               ))}

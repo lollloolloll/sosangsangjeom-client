@@ -37,7 +37,7 @@ export const stepOwnerFields: StepOwnerField[] = [
   // },
 ];
 
-export type StoreFieldKey = "storeName" | "address" | "detailAddress";
+export type StoreFieldKey = "storeName" | "address";
 
 export interface StepStoreField {
   key: StoreFieldKey;
@@ -64,14 +64,6 @@ export const stepStoreFields: StepStoreField[] = [
     label: "주소",
     placeholder: "주소",
     buttonText: "완료",
-    type: "text",
-  },
-  {
-    key: "detailAddress",
-    title: "상세 주소를 입력해주세요.",
-    label: "상세 주소",
-    placeholder: "상세 주소",
-    buttonText: "확인",
     type: "text",
   },
 ];
