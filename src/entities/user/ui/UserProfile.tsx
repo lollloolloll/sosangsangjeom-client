@@ -4,14 +4,12 @@ import { Avatar } from "@/shared";
 interface UserProfileProps {
   image?: string;
   name: string;
-  index?: number;
   size?: "sm" | "md" | "lg";
 }
 
 export default function UserProfile({
   image,
   name,
-  index = 0,
   size = "md",
 }: UserProfileProps) {
   const sizeClasses = {
@@ -20,10 +18,13 @@ export default function UserProfile({
     lg: "w-12 h-12",
   };
 
-  const avatarSizes = {
-    sm: "chatSide" as const,
-    md: "chatSide" as const,
-    lg: "default" as const,
+  const avatarSizes: Record<
+    "sm" | "md" | "lg",
+    "chatSide" | "sm" | "md" | "lg"
+  > = {
+    sm: "chatSide",
+    md: "chatSide",
+    lg: "lg",
   };
 
   return (
@@ -31,7 +32,7 @@ export default function UserProfile({
       {image ? (
         <Image
           src={image}
-          alt={`${name || `참가자 ${index + 1}`} 썸네일`}
+          alt={`${name} 썸네일`}
           width={42}
           height={42}
           className={`${sizeClasses[size]} rounded-full object-cover`}
@@ -39,7 +40,7 @@ export default function UserProfile({
       ) : (
         <Avatar type="user" size={avatarSizes[size]} />
       )}
-      <span className="text-gray-700">{name || `참가자 ${index + 1}`}</span>
+      <span className="text-gray-700">{name}</span>
     </div>
   );
 }
