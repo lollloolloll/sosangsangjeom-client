@@ -116,7 +116,7 @@ export default function ChatRoomPage() {
         <div ref={triggerRef} className="h-10" />
       </div>
 
-      <div className="border-t p-4 pb-20">
+      <div className="border-t p-4 ">
         <div className="flex gap-2">
           <input
             type="text"
