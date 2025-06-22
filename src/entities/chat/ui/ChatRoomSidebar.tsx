@@ -4,7 +4,7 @@ import ArrowIcon from "@icons/24/arrow.svg";
 import LogoutIcon from "@icons/36/logout.svg";
 import AlertIcon from "@icons/36/alert.svg";
 import Image from "next/image";
-import Avatar from "@/shared/ui/Avatar";
+import { IconButton,Avatar } from "@/shared";
 
 interface ChatRoomSidebarProps {
   isOpen: boolean;
@@ -43,12 +43,11 @@ export default function ChatRoomSidebar({
           <span className="text-headline font-bold text-gray-700">
             {chatRoomTitle}
           </span>
-          <button
+          <IconButton
+            icon={ArrowIcon}
             onClick={onClose}
-            className="flex-shrink-0 p-2 hover:bg-gray-100 rounded-full transition-colors"
-          >
-            <ArrowIcon className="w-6 h-6" />
-          </button>
+            iconColor="text-gray-500"
+          />
         </div>
 
         {/* 메뉴 내용 */}
