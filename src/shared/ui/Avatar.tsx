@@ -5,7 +5,7 @@ import LargeStore from "@icons/40/store.svg";
 
 interface AvatarProps {
   type: "store" | "user";
-  size: "chat" | "sm" | "md" | "lg" | "chatSide";
+  size: "sm" | "md" | "lg" | "chatSide" | "chat";
   isSelected?: boolean;
 }
 

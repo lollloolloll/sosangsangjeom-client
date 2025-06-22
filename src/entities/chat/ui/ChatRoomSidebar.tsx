@@ -61,7 +61,7 @@ export default function ChatRoomSidebar({
                 <UserProfile
                   image={image}
                   name={participantNames[index] || `참가자 ${index + 1}`}
-                  size="md"
+                  size="chatSide"
                 />
               </div>
             ))}

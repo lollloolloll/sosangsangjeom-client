@@ -81,7 +81,7 @@ export default function ChatRoomMessageItem({
               className="w-9 h-9 rounded-full object-cover"
             />
           ) : (
-            <Avatar type="user" size="chatSide" />
+            <Avatar type="user" size="chat" />
           )}
         </div>
       </div>
@@ -104,7 +104,7 @@ export default function ChatRoomMessageItem({
               className="w-9 h-9 rounded-full object-cover"
             />
           ) : (
-            <Avatar type="user" size="chatSide" />
+            <Avatar type="user" size="chat" />
           )}
         </div>
 
