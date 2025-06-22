@@ -4,7 +4,7 @@ import { Avatar } from "@/shared";
 interface UserProfileProps {
   image?: string;
   name: string;
-  size?: "sm" | "md" | "lg";
+  size?: "sm" | "md" | "lg" | "chatSide";
 }
 
 export default function UserProfile({
@@ -16,6 +16,7 @@ export default function UserProfile({
     sm: "w-8 h-8",
     md: "w-12 h-12",
     lg: "w-20 h-20",
+    chatSide: "w-10.5 h-10.5",
   };
 
   return (
@@ -29,7 +30,7 @@ export default function UserProfile({
           className={`${sizeClasses[size]} rounded-full object-cover`}
         />
       ) : (
-        <Avatar type="user" size={size} />
+        <Avatar type="user" size="chatSide" />
       )}
       <span className="text-gray-700">{name}</span>
     </div>
