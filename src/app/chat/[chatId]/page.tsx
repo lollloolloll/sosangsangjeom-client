@@ -93,22 +93,25 @@ export default function ChatRoomPage() {
         )}
       </div>
       <div ref={scrollContainerRef} className="flex-1 overflow-y-auto p-4">
-        {messages?.map((message: GetChatMessageData) => {
-          const senderUser = usersMock.find(
-            (user) => user.id === message.senderId
-          );
-          return (
-            <ChatRoomMessageItem
-              key={message.id}
-              senderProfile={senderUser?.profileImageUrl || undefined}
-              senderName={senderUser?.name || "알 수 없음"}
-              lastMessage={message.content}
-              lastMessageTime={message.createdAt}
-              isMine={message.senderId === currentUserId}
-              readMemberCount={message.readMemberCount}
-            />
-          );
-        })}
+        {messages
+          ?.slice()
+          .reverse()
+          .map((message: GetChatMessageData) => {
+            const senderUser = usersMock.find(
+              (user) => user.id === message.senderId
+            );
+            return (
+              <ChatRoomMessageItem
+                key={message.id}
+                senderProfile={senderUser?.profileImageUrl || undefined}
+                senderName={senderUser?.name || "알 수 없음"}
+                lastMessage={message.content}
+                lastMessageTime={message.createdAt}
+                isMine={message.senderId === currentUserId}
+                readMemberCount={message.readMemberCount}
+              />
+            );
+          })}
         {isLoading && <div className="text-center py-4">로딩 중...</div>}
         <div ref={triggerRef} className="h-10" />
       </div>
