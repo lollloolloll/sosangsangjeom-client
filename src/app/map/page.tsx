@@ -3,19 +3,20 @@
 import { useRouter } from "next/navigation";
 import ChipList from "@/widgets/chipList/ui/ChipList";
 import FloatingSheet from "@/widgets/floatingSheet/ui/FloatingSheet";
-import { searchStore, useRecentViewedStores } from "@/entities/search";
+import { searchStore } from "@/entities/search";
 import {
-  DetailedStoreListItem,
-  useInfiniteStoreRequests,
-} from "@/entities/store";
+  DetailedCollaborationItem,
+  useInfiniteCollaborationRequests,
+} from "@/entities/collaboration";
 import { Button, SearchInput } from "@/shared";
 
 export default function MapPage() {
   const router = useRouter();
+
   const searchTerm = searchStore((s) => s.searchTerm);
-  const { addStore } = useRecentViewedStores();
+
   const { data, isLoading, triggerRef, scrollContainerRef } =
-    useInfiniteStoreRequests();
+    useInfiniteCollaborationRequests();
 
   return (
     <div>
@@ -56,18 +57,17 @@ export default function MapPage() {
         scrollRef={scrollContainerRef}
       >
         {data.map((item) => (
-          <DetailedStoreListItem
+          <DetailedCollaborationItem
             key={item.id}
             thumbnailUrl={item.thumbnail}
-            name={item.name}
-            description={item.content}
-            category={item.infoStoreCategory[0].value}
-            distance="1.2km"
-            liked={false}
+            title={item.title}
+            category={item.infoAgreementsCategory?.value || ""}
+            region={item.region}
+            storename={item.storename}
+            liked={true}
             onLikeToggle={() => {}}
             onClick={() => {
-              router.push(`/store/${item.storeId}`);
-              addStore(item);
+              router.push(`/collaborations/${item.id}`);
             }}
           />
         ))}

@@ -1,10 +1,10 @@
+import { DetailedCollaborationItem } from "@/entities/collaboration";
 import type { Meta, StoryObj } from "@storybook/react";
 import { fn } from "@storybook/test";
-import { DetailedStoreListItem } from "@/entities/store";
 
 const meta = {
-  title: "Store/DetailedStoreListItem",
-  component: DetailedStoreListItem,
+  title: "Collaboration/DetailedCollaborationItem",
+  component: DetailedCollaborationItem,
   tags: ["autodocs"],
   parameters: {
     layout: "fullscreen",
@@ -18,7 +18,7 @@ const meta = {
 - 카드 클릭 시 해당 상점 상세 페이지로 이동합니다.
 
 \`\`\`tsx
-<DetailedStoreListItem
+<DetailedCollaborationItem
   thumbnailUrl="/images/sample.jpg"
   name="테스트 상점"
   description="방학동 감성카페와 꽃집 콜라보"
@@ -79,10 +79,10 @@ const meta = {
       description: "스토어 아이템 클릭 핸들러",
     },
   },
-} satisfies Meta<typeof DetailedStoreListItem>;
+} satisfies Meta<typeof DetailedCollaborationItem>;
 
 export default meta;
-type Story = StoryObj<typeof DetailedStoreListItem>;
+type Story = StoryObj<typeof DetailedCollaborationItem>;
 
 export const Default: Story = {
   args: {
