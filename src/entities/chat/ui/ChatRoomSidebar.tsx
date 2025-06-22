@@ -55,9 +55,9 @@ export default function ChatRoomSidebar({
           <p className="font-bold text-headline text-gray-700 mb-3">
             참여 인원 ({participantCount}명)
           </p>
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col">
             {participantProfileImages?.map((image, index) => (
-              <div key={index} className="flex items-center gap-4">
+              <div key={index} className="flex items-center gap-4 py-2">
                 {image ? (
                   <Image
                     src={image}
