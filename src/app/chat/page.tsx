@@ -26,6 +26,8 @@ export default function ChatPage() {
 
   const router = useRouter();
 
+  console.log("filteredChatData ==" + filteredChatRooms);
+
   return (
     <div className="h-screen flex flex-col bg-gray-200">
       <div className="bg-white">
