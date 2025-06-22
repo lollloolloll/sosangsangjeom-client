@@ -4,7 +4,7 @@ import ArrowIcon from "@icons/24/arrow.svg";
 import LogoutIcon from "@icons/36/logout.svg";
 import AlertIcon from "@icons/36/alert.svg";
 import Image from "next/image";
-import { IconButton,Avatar } from "@/shared";
+import { IconButton, Avatar } from "@/shared";
 
 interface ChatRoomSidebarProps {
   isOpen: boolean;
