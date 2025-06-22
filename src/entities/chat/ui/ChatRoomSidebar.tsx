@@ -85,13 +85,13 @@ export default function ChatRoomSidebar({
           <div className="flex justify-between items-center px-4">
             <button className="flex flex-col items-center gap-2 p-4 hover:bg-gray-100 rounded-lg transition-colors min-w-0">
               <LogoutIcon className=" flex-shrink-0" />
-              <span className="text-xs text-gray-400 whitespace-nowrap">
+              <span className="text-xs text-gray-700 whitespace-nowrap">
                 나가기
               </span>
             </button>
             <button className="flex flex-col items-center gap-2 p-4 hover:bg-gray-100 rounded-lg transition-colors min-w-0">
               <AlertIcon className=" flex-shrink-0" />
-              <span className="text-xs text-gray-400 whitespace-nowrap">
+              <span className="text-xs text-gray-700 whitespace-nowrap">
                 알림
               </span>
             </button>
