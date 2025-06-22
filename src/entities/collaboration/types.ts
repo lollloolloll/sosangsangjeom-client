@@ -223,8 +223,8 @@ export interface GetAgreementsData {
   updatedAt: string; // 수정일
   deletedAt: string | null; // 삭제일
   infoAgreementsCategory?: InfoAgreementsCategory | null; // 협업 카테고리
-  storename?: string; // 상점 이름
-  region?: string; // 협업 지역
+  storename: string; // 상점 이름
+  region: string; // 협업 지역
   participantThumbnailUrls?: string[]; // 참가자 프로필
   collaborationType?: string[]; //협업 종류
 }

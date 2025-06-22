@@ -1,0 +1,45 @@
+import { Thumbnail, Tag } from "@/shared";
+
+interface ICollaborationGalleryItemProps {
+  thumbnailUrl?: string;
+  title: string;
+  category: string;
+  region: string;
+  storename: string;
+  onClick: () => void;
+}
+
+export default function CollaborationGalleryItem({
+  thumbnailUrl,
+  title,
+  category,
+  region,
+  storename,
+  onClick,
+}: ICollaborationGalleryItemProps) {
+  return (
+    <div
+      className="flex flex-col gap-3 min-w-40 max-w-40 bg-white cursor-pointer"
+      onClick={onClick}
+    >
+      <Thumbnail
+        src={thumbnailUrl}
+        alt={title}
+        fullWidth
+        className="w-40 h-40"
+      />
+
+      <div className="flex flex-col gap-2">
+        <Tag variant="default" color="red">
+          {category}
+        </Tag>
+        <div className="flex flex-col gap-1">
+          <p className="text-callout font-bold text-gray-900">{title}</p>
+          <p className="text-subheadline text-gray-700">
+            {region} · {storename}
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
