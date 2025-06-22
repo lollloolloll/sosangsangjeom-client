@@ -13,10 +13,17 @@ export default function UserProfile({
   size = "md",
 }: UserProfileProps) {
   const sizeClasses = {
-    sm: "w-8 h-8",
-    md: "w-12 h-12",
-    lg: "w-20 h-20",
-    chatSide: "w-10.5 h-10.5",
+    sm: "max-w-8 max-h-8",
+    md: "max-w-12 max-h-12",
+    lg: "max-w-20 max-h-20",
+    chatSide: "max-w-10.5 max-h-10.5",
+  };
+
+  const sizeValues = {
+    sm: 32,
+    md: 48,
+    lg: 80,
+    chatSide: 42,
   };
 
   return (
@@ -25,12 +32,12 @@ export default function UserProfile({
         <Image
           src={image}
           alt={`${name} 썸네일`}
-          width={42}
-          height={42}
+          width={sizeValues[size]}
+          height={sizeValues[size]}
           className={`${sizeClasses[size]} rounded-full object-cover`}
         />
       ) : (
-        <Avatar type="user" size="chatSide" />
+        <Avatar type="user" size={size} />
       )}
       <span className="text-gray-700">{name}</span>
     </div>
