@@ -65,7 +65,7 @@ export default function ChatRoomMessageItem({
               </span>
             </div>
             {/* 메시지 버블 (초록 배경, 흰 폰트) */}
-            <div className="rounded-lg p-2 shadow-sm bg-green-400 text-white">
+            <div className="rounded-lg  py-3 px-4 bg-Chateau-Green-400 text-white">
               <p className="text-callout break-words">{lastMessage}</p>
             </div>
           </div>
@@ -120,7 +120,7 @@ export default function ChatRoomMessageItem({
           {/* 2. 메시지 버블과 오른쪽 정보를 감싸는 컨테이너 */}
           <div className="flex items-end">
             {/* 2-1. 메시지 버블 */}
-            <div className="rounded-lg bg-white p-2 shadow-sm max-w-xs sm:max-w-sm md:max-w-md">
+            <div className="rounded-lg bg-white py-3 px-4 max-w-xs sm:max-w-sm md:max-w-md">
               {/* 실제 메시지 내용은 <p> 태그에 담습니다. */}
               <p className="text-callout text-gray-700 break-words">
                 {lastMessage}
