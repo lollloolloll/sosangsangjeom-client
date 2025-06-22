@@ -69,7 +69,7 @@ export default function ChatRoomSidebar({
                     className="w-10.5 h-10.5 rounded-full object-cover"
                   />
                 ) : (
-                  <Avatar type="user" size="xs" />
+                  <Avatar type="user" size="chatSide" />
                 )}
                 <span className="text-gray-700">
                   {participantNames[index] || `참가자 ${index + 1}`}
