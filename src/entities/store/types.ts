@@ -177,3 +177,43 @@ export interface GetStoreUniqueResponse {
   resultCode: number;
   message: string;
 }
+
+/**
+ * [GET] /stores/initial/search
+ * 상점 검색
+ */
+export interface GetStoreSearchParams {
+  storeName: string; // 상점명
+  address: string; // 상점 주소
+}
+export interface GetStoreSearchData {
+  id: number; // 게시물 아이디
+  storeId?: number | null; // 상점 공유 아이디
+  crawlerUrl?: string | null; // 크롤링 URL
+  name: string; // 상점명
+  businessType: STORE_BUSINESS_TYPE; // 비즈니스 타입
+  address: string; // 주소
+  phone?: string | null; // 전화번호
+  thumbnail?: string | null; // 썸네일 URL
+  businessHours?: string | null; // 영업시간
+  homepageLink?: string | null; // 홈페이지 링크
+  instagramLink?: string | null; // 인스타그램 링크
+  naverPlaceLink?: string | null; // 네이버 플레이스 링크
+  naverBlogLink?: string | null; // 네이버 블로그 링크
+  etcLinks?: string[] | null; // 기타 링크들
+  images: string[]; // 이미지 URL
+  content?: string | null; // 소개
+  reviewImages: string[]; // 리뷰 이미지
+  merchantNumber?: string | null; // 사업자 번호
+  latitude?: number | null; // 위도
+  longitude?: number | null; // 경도
+  state: STORE_STATE; // 상태 여부
+  createdAt: string; // 생성일
+  updatedAt: string; // 수정일
+  deletedAt?: string | null; // 삭제일
+}
+export interface GetStoreSearchResponse {
+  resultCode: number; // 반환 코드
+  message: string; // 결과 메시지
+  data: GetStoreSearchData;
+}
