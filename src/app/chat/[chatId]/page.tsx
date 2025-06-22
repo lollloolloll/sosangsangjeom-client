@@ -75,7 +75,7 @@ export default function ChatRoomPage() {
         title={chatRoomData?.title || "채팅방"}
         onBackClick={handleBackClick}
         onHamburgerClick={handleHamburgerClick}
-        className={"bg-white border-b border-gray-200"}
+        className={"bg-white border-b border-gray-200 px-2"}
       />
       <div>
         {chatRoomData?.agreements && (

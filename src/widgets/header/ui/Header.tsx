@@ -243,7 +243,7 @@ export default function Header(props: IHeaderProps) {
     case "chatDetail":
       return (
         <div
-          className={`w-full min-h-14 flex justify-between items-center px-2 ${props.className}`}
+          className={`w-full min-h-14 flex justify-between items-center ${props.className}`}
         >
           <div className="flex w-auto h-auto p-2">
             <IconButton icon={BackIcon} onClick={props.onBackClick} />
