@@ -20,7 +20,7 @@ export default function SearchSuggestionsView({
           <li
             key={idx}
             onClick={() => onSelect(item)}
-            className="py-[0.375rem] text-body text-gray-700 bg-gray-100 cursor-pointer"
+            className="gap-1 py-[0.4rem] text-body text-gray-700 bg-gray-100 cursor-pointer"
           >
             {parts.map((part, i) =>
               part.toLowerCase() === keyword.toLowerCase() ? (
