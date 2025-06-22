@@ -14,17 +14,8 @@ export default function UserProfile({
 }: UserProfileProps) {
   const sizeClasses = {
     sm: "w-8 h-8",
-    md: "w-10.5 h-10.5",
-    lg: "w-12 h-12",
-  };
-
-  const avatarSizes: Record<
-    "sm" | "md" | "lg",
-    "chatSide" | "sm" | "md" | "lg"
-  > = {
-    sm: "chatSide",
-    md: "chatSide",
-    lg: "lg",
+    md: "w-12 h-12",
+    lg: "w-20 h-20",
   };
 
   return (
@@ -38,7 +29,7 @@ export default function UserProfile({
           className={`${sizeClasses[size]} rounded-full object-cover`}
         />
       ) : (
-        <Avatar type="user" size={avatarSizes[size]} />
+        <Avatar type="user" size={size} />
       )}
       <span className="text-gray-700">{name}</span>
     </div>

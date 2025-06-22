@@ -127,7 +127,7 @@ export default function ChatRoomPage() {
           />
           <button
             onClick={handleSendMessage}
-            className="bg-blue-500 text-white px-4 py-2 rounded-lg"
+            className="bg-Chateau-Green-400 text-white px-4 py-2 rounded-lg"
           >
             전송
           </button>
