@@ -212,11 +212,11 @@ export default function Header(props: IHeaderProps) {
         <div
           className={`w-full min-h-14 flex justify-between items-center ${props.className}`}
         >
-          <div className="flex w-auto h-auto p-2">
+          <div className="flex w-auto h-auto ">
             <IconButton icon={BackIcon} onClick={props.onBackClick} />
           </div>
           <p className="text-headline text-gray-700">채팅</p>
-          <div className="flex w-auto h-auto p-2">
+          <div className="flex w-auto h-auto ">
             <IconButton icon={SearchIcon} onClick={props.onSearchClick} />
           </div>
         </div>
@@ -245,11 +245,11 @@ export default function Header(props: IHeaderProps) {
         <div
           className={`w-full min-h-14 flex justify-between items-center ${props.className}`}
         >
-          <div className="flex w-auto h-auto p-2">
+          <div className="flex w-auto h-auto">
             <IconButton icon={BackIcon} onClick={props.onBackClick} />
           </div>
           <p className="text-headline text-gray-700">{props.title}</p>
-          <div className="flex w-auto h-auto p-2">
+          <div className="flex w-auto h-auto">
             <IconButton icon={Hamburger} onClick={props.onHamburgerClick} />
           </div>
         </div>
