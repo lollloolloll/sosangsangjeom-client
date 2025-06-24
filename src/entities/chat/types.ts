@@ -21,6 +21,7 @@ export enum ChatType {
 export interface ChatRoom {
   id: number; // 채팅 아이디
   type: ChatType; // 채팅 타입
+  title: string; // 채팅방 제목
   chatMember: ChatMember[]; // 채팅 회원
   chatMessage: ChatMessage[]; // 채팅 메세지
 
@@ -30,7 +31,6 @@ export interface ChatRoom {
   createdAt: string; // 생성일
   updatedAt: string; // 수정일
   deletedAt?: string | null; // 삭제일
-  unreadMessageCount: number; //안 읽은 메시지 개수
 }
 
 // 채팅 회원
@@ -101,6 +101,7 @@ export interface GetChatRoomsParams {
 export interface GetChatRoomsData {
   id: number; // 채팅방 아이디
   type: ChatType; // 채팅방 타입
+  title: string; // 채팅방 제목
   createdAt: string; // 생성일
   updatedAt: string; // 수정일
   deletedAt: string | null; // 삭제일
@@ -124,10 +125,39 @@ export interface GetChatRoomsData {
     createdAt: string; // 생성일
     updatedAt: string; // 수정일
     deletedAt: string | null; // 삭제일
+    readMemberCount: number; //이 메시지를 읽은 멤버 수
   }[];
 }
 export interface GetChatRoomsResponse {
   data: GetChatRoomsData[];
+  meta: {
+    currentPage: number;
+    currentTake: number;
+    totalPage: number;
+    totalCount: number;
+  };
+  resultCode: number;
+  message: string;
+}
+
+/**
+ * [GET] /chat-rooms/{chatRoomId}/messages
+ * 채팅방 메시지 목록 조회
+ */
+export interface GetChatMessageData {
+  id: number;
+  chatRoomId: number;
+  senderId: number;
+  content: string;
+  imageUrl: string | null;
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: string | null;
+  readMemberCount: number;
+}
+
+export interface GetChatMessagesResponse {
+  data: GetChatMessageData[];
   meta: {
     currentPage: number;
     currentTake: number;
