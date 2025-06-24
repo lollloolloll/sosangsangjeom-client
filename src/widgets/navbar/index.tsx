@@ -8,6 +8,7 @@ const HIDE_NAV_PATHS = [
   /^\/collaborations\/\d+\/apply$/,
   /^\/collaborations\/\d+$/,
   /^\/store\/\d+$/,
+  /^\/chat\/\d+$/,
   "/onboarding",
   "/signup",
   "/login",
