@@ -5,6 +5,7 @@ import ShareIcon from "@icons/24/share.svg";
 import HeartIcon from "@icons/24/heart.svg";
 import WriteIcon from "@icons/24/write.svg";
 import SettingIcon from "@icons/24/setting.svg";
+import Hamburger from "@icons/24/hamburger.svg";
 import Logo from "@icons/gnb/collaboration_color.svg";
 import { IconButton, Chip, SearchInput } from "@/shared";
 
@@ -16,7 +17,8 @@ interface BaseHeaderProps {
     | "search"
     | "storeDetail"
     | "chat"
-    | "my";
+    | "my"
+    | "chatDetail";
 }
 
 interface DefaultHeaderProps extends BaseHeaderProps {
@@ -61,7 +63,7 @@ interface StoreDetailHeaderProps extends BaseHeaderProps {
   onShareClick: () => void;
 }
 
-interface ChattingHeaderProps extends BaseHeaderProps {
+interface ChatHeaderProps extends BaseHeaderProps {
   variant: "chat";
   className?: string;
   onBackClick: () => void;
@@ -75,15 +77,24 @@ interface MyHeaderProps extends BaseHeaderProps {
   onSettingClick: () => void;
 }
 
+interface ChatDetailHeaderProps extends BaseHeaderProps {
+  variant: "chatDetail";
+  title: string;
+  className?: string;
+  onBackClick: () => void;
+  onHamburgerClick: () => void;
+}
+
 type IHeaderProps =
   | DefaultHeaderProps
   | FloatingHeaderProps
   | BackHeaderProps
   | SearchHeaderProps
   | StoreDetailHeaderProps
-  | ChattingHeaderProps
+  | ChatHeaderProps
   | StoreDetailHeaderProps
-  | MyHeaderProps;
+  | MyHeaderProps
+  | ChatDetailHeaderProps;
 
 export default function Header(props: IHeaderProps) {
   switch (props.variant) {
@@ -199,13 +210,13 @@ export default function Header(props: IHeaderProps) {
     case "chat":
       return (
         <div
-          className={`w-full min-h-14 flex justify-between items-center px-2 ${props.className}`}
+          className={`w-full min-h-14 flex justify-between items-center ${props.className}`}
         >
-          <div className="flex w-auto h-auto p-2">
+          <div className="flex w-auto h-auto ">
             <IconButton icon={BackIcon} onClick={props.onBackClick} />
           </div>
           <p className="text-headline text-gray-700">채팅</p>
-          <div className="flex w-auto h-auto p-2">
+          <div className="flex w-auto h-auto ">
             <IconButton icon={SearchIcon} onClick={props.onSearchClick} />
           </div>
         </div>
@@ -225,6 +236,21 @@ export default function Header(props: IHeaderProps) {
           <div className="flex items-center">
             <IconButton icon={WriteIcon} onClick={props.onWriteClick} />
             <IconButton icon={SettingIcon} onClick={props.onSettingClick} />
+          </div>
+        </div>
+      );
+
+    case "chatDetail":
+      return (
+        <div
+          className={`w-full min-h-14 flex justify-between items-center ${props.className}`}
+        >
+          <div className="flex w-auto h-auto">
+            <IconButton icon={BackIcon} onClick={props.onBackClick} />
+          </div>
+          <p className="text-headline text-gray-700">{props.title}</p>
+          <div className="flex w-auto h-auto">
+            <IconButton icon={Hamburger} onClick={props.onHamburgerClick} />
           </div>
         </div>
       );

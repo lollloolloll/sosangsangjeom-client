@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import CollaborationNoticeItem from "@/entities/collaboration/ui/CollaborationNoticeItem";
+import CollaborationNoticeItem from "@/entities/collaboration/ui/new/CollaborationNoticeItem";
 
 const meta = {
   title: "Collaboration/CollaborationNoticeItem",
