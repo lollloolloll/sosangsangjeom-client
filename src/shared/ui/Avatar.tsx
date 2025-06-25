@@ -5,7 +5,7 @@ import LargeStore from "@icons/40/store.svg";
 
 interface AvatarProps {
   type: "store" | "user";
-  size: "sm" | "md" | "lg";
+  size: "sm" | "md" | "lg" | "chatSide" | "chat";
   isSelected?: boolean;
 }
 
@@ -14,6 +14,8 @@ export default function Avatar({ type, size, isSelected }: AvatarProps) {
     "max-w-20 max-h-20 rounded-2xl p-3": size === "lg",
     "max-w-12 max-h-12 rounded-full p-2": size === "md",
     "max-w-8 max-h-8 rounded-full p-[0.4rem]": size === "sm",
+    "max-w-9 max-h-9 rounded-full p-[0.4rem]": size === "chat",
+    "max-w-10.5 max-h-10.5 rounded-full p-[0.4rem]": size === "chatSide",
 
     "bg-gray-400": !isSelected,
     "bg-Chateau-Green-400": isSelected,
