@@ -7,6 +7,7 @@ import ArrowIcon from "@icons/24/arrow.svg";
 import { useRouter } from "next/navigation";
 
 interface IChatRoomCollaborationProps {
+  id: number;
   title: string;
   description: string;
   collaborationType?: string[];
@@ -14,6 +15,7 @@ interface IChatRoomCollaborationProps {
 }
 
 export default function ChatRoomCollaboration({
+  id,
   title,
   description,
   collaborationType,
@@ -22,11 +24,11 @@ export default function ChatRoomCollaboration({
   const router = useRouter();
 
   const handleBackClick = () => {
-    router.back();
+    router.push(`/collaborations/${id}`);
   };
 
   return (
-    <div className="w-full bg-white p-4 border-t border-t-gray-300">
+    <div className="w-full bg-white pl-4 pr-2 py-4 border-t border-t-gray-300">
       <div className="flex items-center gap-3 w-full">
         <div className="flex-1 min-w-0 gap-2">
           {/* 태그 영역 */}
@@ -46,9 +48,7 @@ export default function ChatRoomCollaboration({
 
           {/* 제목 및 설명 */}
           <div>
-            <h2 className="text-title font-bold text-gray-900 mb-1">
-              {title}
-            </h2>
+            <h2 className="text-title font-bold text-gray-900 mb-1">{title}</h2>
             <p className="text-body text-gray-700">{description}</p>
           </div>
         </div>

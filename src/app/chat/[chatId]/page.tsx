@@ -80,6 +80,7 @@ export default function ChatRoomPage() {
       <div>
         {chatRoomData?.agreements && (
           <ChatRoomCollaboration
+            id={chatRoomData.agreements.id}
             title={chatRoomData.agreements.title}
             description={chatRoomData.agreements.contentHtml}
             collaborationType={
