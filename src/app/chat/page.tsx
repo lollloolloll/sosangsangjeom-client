@@ -37,17 +37,15 @@ export default function ChatPage() {
         <div className="h-full flex flex-col justify-center items-center bg-white">
           <div className="flex flex-col items-center gap-8 text-center">
             <div>
-              <p className="text-callout text-gray-700">
-                생성된 채팅방이 없어요
-              </p>
+              <p className="text-body text-gray-700">생성된 채팅방이 없어요</p>
               <p className="text-subheadline text-gray-500 mt-1">
                 {`관심있는 ${
                   selectedChatType === ChatType.PERSONAL ? "상점" : "협업"
                 }에 연락해 보세요`}
               </p>
             </div>
-            <div className="border border-green-400 rounded-lg px-6 py-2 cursor-pointer">
-              <span className="text-green-400 font-semibold">
+            <div className="border border-Chateau-Green-400 rounded-lg px-8 py-4 cursor-pointer">
+              <span className="text-Chateau-Green-400 text-button-l">
                 {`${
                   selectedChatType === ChatType.PERSONAL ? "상점" : "협업"
                 } 보러가기`}
