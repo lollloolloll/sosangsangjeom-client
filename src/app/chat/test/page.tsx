@@ -10,9 +10,8 @@ export default function ChatTestPage() {
     ChatType.PERSONAL
   );
 
-  // never[]는 "요소가 없는 배열"이라는 의미를 명확히 합니다.
-  const filteredChatRooms: never[] = [];
-  const isLoading = false;
+  // 이 테스트 페이지는 항상 채팅방이 없는 상태를 가정하므로,
+  // 데이터 로딩 로직이나 실제 데이터 처리는 필요 없습니다.
 
   return (
     <div className="h-screen flex flex-col bg-gray-200">
@@ -21,7 +20,7 @@ export default function ChatTestPage() {
           variant="chat"
           onBackClick={() => {}}
           onSearchClick={() => {}}
-          className="py-2"
+          className="px-2"
         />
         <TabList
           tabs={["개인", "협업"]}
@@ -32,39 +31,27 @@ export default function ChatTestPage() {
           }}
         />
       </div>
-      <div className="flex-1 overflow-y-auto">
-        {/* filteredChatRooms.length는 항상 0이므로, else 블록이 실행됩니다. */}
-        {filteredChatRooms.length > 0 ? (
-          <p>채팅방이 있습니다.</p>
-        ) : (
-          <div className="h-full flex flex-col justify-center items-center bg-white">
-            {isLoading ? (
-              <p>로딩 중...</p>
-            ) : (
-              <div className="flex flex-col items-center gap-8 text-center">
-                <div>
-                  <p className="text-callout text-gray-700">
-                    생성된 채팅방이 없어요
-                  </p>
-                  <p className="text-subheadline text-gray-500 mt-1">
-                    {`관심있는 ${
-                      selectedChatType === ChatType.PERSONAL ? "상점" : "협업"
-                    }에 연락해 보세요`}
-                  </p>
-                </div>
 
-                <div className="border border-green-400 rounded-lg px-6 py-2 cursor-pointer">
-                  <span className="text-green-400 font-semibold">
-                    {`${
-                      selectedChatType === ChatType.PERSONAL ? "개인" : "협업"
-                    } 보러가기`}
-                  </span>
-                </div>
-              </div>
-            )}
+      <div className="flex-1 overflow-y-auto">
+        <div className="h-full flex flex-col justify-center items-center bg-white">
+          <div className="flex flex-col items-center gap-8 text-center">
+            <div>
+              <p className="text-body text-gray-700">생성된 채팅방이 없어요</p>
+              <p className="text-subheadline text-gray-500 mt-1">
+                {`관심있는 ${
+                  selectedChatType === ChatType.PERSONAL ? "상점" : "협업"
+                }에 연락해 보세요`}
+              </p>
+            </div>
+            <div className="border border-Chateau-Green-400 rounded-lg px-8 py-4 cursor-pointer">
+              <span className="text-Chateau-Green-400 text-button-l">
+                {`${
+                  selectedChatType === ChatType.PERSONAL ? "상점" : "협업"
+                } 보러가기`}
+              </span>
+            </div>
           </div>
-        )}
-        <div className="h-10" />
+        </div>
       </div>
     </div>
   );
