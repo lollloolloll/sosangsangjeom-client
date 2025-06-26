@@ -1,18 +1,33 @@
-import { mockCollaborationMethods } from "@/mocks/collaborationMock";
-
 import {
   CollaborationMethodItem,
   createCollaborationStore,
 } from "@/entities/collaboration";
+import { IMethodMenu } from "@/entities/collaboration/ui/new/CollaborationMethodItem";
 import { Button } from "@/shared";
+import { useState } from "react";
 
 export default function StepMethod() {
+  const [selectedOption, setSelectedOption] = useState("");
+
   const nextStep = createCollaborationStore((s) => s.nextStep);
   const isNextDisabled = createCollaborationStore((s) => s.isNextDisabled);
   const updateField = createCollaborationStore((s) => s.updateField);
   const method = createCollaborationStore((s) => s.method);
 
+  const methodList: IMethodMenu[] = [
+    { label: "함께 제작" },
+    { label: "함께 할인" },
+    { label: "공동 구매" },
+    { label: "공간 공유" },
+  ];
+
   const handleMethodItemClick = (index: number) => {
+    const selectedLabel = methodList[index].label;
+
+    if (selectedLabel !== "함께 제작") {
+      setSelectedOption(""); // 하위 옵션 초기화
+    }
+
     updateField("method", index);
     updateField("isNextDisabled", false);
   };
@@ -22,14 +37,24 @@ export default function StepMethod() {
       {/* 스크롤 가능한 영역 */}
       <div className="overflow-y-auto scrollbar-hidden h-full pb-44">
         <div className="flex flex-col gap-2 py-3">
-          {mockCollaborationMethods.map((item, index) => (
+          {methodList.map((item, index) => (
             <CollaborationMethodItem
-              key={item.method}
-              method={item.method}
-              description={item.description}
-              tag={item.tag}
+              key={item.label}
+              method={item}
               isSelected={method === index}
               onClick={() => handleMethodItemClick(index)}
+              selectedDetailOption={
+                item.label === "함께 제작" ? selectedOption : undefined
+              }
+              onSelectDetailOption={
+                item.label === "함께 제작"
+                  ? (option) => {
+                      setSelectedOption(option);
+                      updateField("method", index);
+                      updateField("isNextDisabled", false);
+                    }
+                  : undefined
+              }
             />
           ))}
         </div>
