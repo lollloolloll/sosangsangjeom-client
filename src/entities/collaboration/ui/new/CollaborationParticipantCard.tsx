@@ -1,12 +1,14 @@
+import Participant1 from "@icons/collaboration_participant-1.png";
+import Participant2 from "@icons/collaboration_participant-2.png";
 import DecreaseIcon from "@icons/participant_decrease.svg";
 import IncreaseIcon from "@icons/participant_increase.svg";
 
-import { IconButton, Thumbnail } from "@/shared";
+import { IconButton } from "@/shared";
+import Image from "next/image";
 
 interface CollaborationParticipantCardProps {
   title: string;
   description: string;
-  thumbnailUrl: string;
   isSelected: boolean;
   onClick: () => void;
 
@@ -20,7 +22,6 @@ interface CollaborationParticipantCardProps {
 export default function CollaborationParticipantCard({
   title,
   description,
-  thumbnailUrl,
   isSelected,
   onClick,
   isCount,
@@ -38,6 +39,8 @@ export default function CollaborationParticipantCard({
       ? count < max
       : false;
 
+  const icon = title === "1:1 협업" ? Participant1.src : Participant2.src;
+
   const borderStyles = isSelected ? "border-Chateau-Green-400" : "";
 
   return (
@@ -45,13 +48,16 @@ export default function CollaborationParticipantCard({
       className={`w-full rounded-lg bg-white border-[3px] ${borderStyles}`}
       onClick={onClick}
     >
-      <div className="max-h-[8.56rem] overflow-hidden">
-        <Thumbnail
-          src={thumbnailUrl}
-          alt="협업 인원 선택"
-          fullWidth
-          aspectRatio="16/9"
-        />
+      <div className="max-h-[7.31rem] overflow-hidden">
+        <div className="min-w-[64px] min-h-[64px]">
+          <Image
+            src={icon}
+            alt="협업 아이콘"
+            width={326}
+            height={117}
+            className="object-contain mx-auto"
+          />
+        </div>
       </div>
       <div className="flex flex-row justify-between items-center pl-4 pt-4 mb-[0.125rem]">
         <p className="text-headline font-bold text-gray-900 mb-1">{title}</p>
