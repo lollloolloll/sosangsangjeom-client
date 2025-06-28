@@ -39,9 +39,12 @@ const meta = {
       action: "changed",
       description: "체크 상태 변경 시 호출되는 콜백 함수",
     },
+    onClick: {
+      action: "clicked",
+      description: "화살표 클릭 시 호출되는 클릭 함수",
+    },
   },
 } satisfies Meta<typeof TermsCheckbox>;
-
 
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -51,6 +54,7 @@ export const Default: Story = {
     children: "서비스 이용약관 동의",
     isChecked: false,
     onChange: fn(),
+    onClick: fn(),
   },
 };
 
@@ -59,5 +63,6 @@ export const Checked: Story = {
     children: "개인정보 수집 및 이용 동의",
     isChecked: true,
     onChange: fn(),
+    onClick: fn(),
   },
 };
