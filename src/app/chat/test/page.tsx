@@ -3,12 +3,15 @@
 import Header from "@/widgets/header/ui/Header";
 import { ChatType } from "@/entities/chat/types";
 import { TabList } from "@/shared/";
+import Button from "@/shared/ui/button/Button";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 export default function ChatTestPage() {
   const [selectedChatType, setSelectedChatType] = useState<ChatType>(
     ChatType.PERSONAL
   );
+  const router = useRouter();
 
   // 이 테스트 페이지는 항상 채팅방이 없는 상태를 가정하므로,
   // 데이터 로딩 로직이나 실제 데이터 처리는 필요 없습니다.
@@ -43,13 +46,19 @@ export default function ChatTestPage() {
                 }에 연락해 보세요`}
               </p>
             </div>
-            <div className="border border-Chateau-Green-400 rounded-lg px-8 py-4 cursor-pointer">
-              <span className="text-Chateau-Green-400 text-button-l">
-                {`${
-                  selectedChatType === ChatType.PERSONAL ? "상점" : "협업"
-                } 보러가기`}
-              </span>
-            </div>
+            <Button
+              variant="secondary"
+              size="lg"
+              onClick={() => {
+                const path =
+                  selectedChatType === ChatType.PERSONAL ? "/store" : "/collaborations";
+                router.push(path);
+              }}
+            >
+              {`${
+                selectedChatType === ChatType.PERSONAL ? "상점" : "협업"
+              } 보러가기`}
+            </Button>
           </div>
         </div>
       </div>
