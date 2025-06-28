@@ -3,10 +3,9 @@
 import Header from "@/widgets/header/ui/Header";
 import { ChatRoomItem, useInfiniteChatRoomRequests } from "@/entities/chat";
 import { ChatType } from "@/entities/chat/types";
-import { TabList } from "@/shared/";
+import { TabList, Button } from "@/shared/";
 import { useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
-import Button from "@/shared/ui/button/Button";
 
 export default function ChatPage() {
   const [selectedChatType, setSelectedChatType] = useState<ChatType>(
@@ -50,7 +49,9 @@ export default function ChatPage() {
               size="lg"
               onClick={() => {
                 const path =
-                  selectedChatType === ChatType.PERSONAL ? "/store" : "/collaborations";
+                  selectedChatType === ChatType.PERSONAL
+                    ? "/store"
+                    : "/collaborations";
                 router.push(path);
               }}
             >
