@@ -16,7 +16,7 @@ export default function StepPeople() {
     (s) => s.decreaseParticipant
   );
 
-  const handleItemClick = (count: number | null) => {
+  const handleItemClick = (count: number) => {
     updateField("participantCount", count);
     updateField("isNextDisabled", false);
   };

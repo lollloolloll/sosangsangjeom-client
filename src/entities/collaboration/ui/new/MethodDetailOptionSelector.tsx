@@ -3,7 +3,7 @@ export interface IMethodDetailData {
   value: string;
 }
 interface MethodDetailOptionSelectorProps {
-  category: IMethodDetailData[];
+  category?: IMethodDetailData[];
   selectId: number;
   onClick: (id: number) => void;
 }
@@ -15,7 +15,7 @@ export default function MethodDetailOptionSelector({
 }: MethodDetailOptionSelectorProps) {
   return (
     <div className="grid grid-cols-3 gap-1">
-      {category.map((item) => {
+      {category?.map((item) => {
         const isSelected = selectId === item.id;
 
         return (

@@ -13,7 +13,7 @@ interface ICollaborationMethodItemProps {
   isSelected: boolean;
   onClick: React.MouseEventHandler<HTMLDivElement>;
 
-  category: IMethodDetailData[];
+  category?: IMethodDetailData[];
   selectedCategoryId?: number;
   onSelectCategory?: (id: number) => void;
 }
