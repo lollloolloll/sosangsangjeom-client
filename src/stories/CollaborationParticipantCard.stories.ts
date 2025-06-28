@@ -13,7 +13,6 @@ const meta = {
         component: `
 CollaborationParticipantCard 컴포넌트는 협업 참여자를 선택하거나, 인원을 조정할 수 있는 카드형 UI입니다.
 
-- 썸네일 이미지(\`thumbnailUrl\`)를 표시합니다.
 - \`title\`, \`description\` 텍스트를 표시합니다.
 - \`isCount\`가 true인 경우, 인원 수 조정 버튼(- / +)과 현재 인원(\`count\`)을 표시합니다.
 - 인원 수는 \`onIncrease\`, \`onDecrease\` 핸들러로 제어합니다.
@@ -37,7 +36,6 @@ CollaborationParticipantCard 컴포넌트는 협업 참여자를 선택하거나
   argTypes: {
     title: { control: "text", description: "카드 제목 (협업 타입)" },
     description: { control: "text", description: "카드 설명 텍스트" },
-    thumbnailUrl: { control: "text", description: "썸네일 이미지 URL" },
     isSelected: {
       control: "boolean",
       description: "선택된 상태 여부 ",
@@ -74,7 +72,6 @@ export const Default: Story = {
     title: "1:1 협업",
     description:
       "두 명이 함께하는 협업입니다. 서로의 경험을 나누고 협력할 수 있어요.",
-    thumbnailUrl: "https://placehold.co/600x400",
     isSelected: false,
     onClick: fn(),
     isCount: false,
@@ -85,7 +82,6 @@ export const WithCounter: Story = {
   args: {
     title: "단체 협업",
     description: "최대 5명까지 함께하는 단체 협업입니다.",
-    thumbnailUrl: "https://placehold.co/600x400",
     isSelected: true,
     onClick: fn(),
     isCount: true,
