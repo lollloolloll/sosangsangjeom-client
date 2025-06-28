@@ -35,8 +35,6 @@ export default function Home() {
           take: 10,
           sort: "CREATED_AT:DESC",
         });
-
-        console.log("협업 목록:", response.data);
         setData(response.data);
       } catch (error) {
         console.error("협업 요청 실패:", error);
