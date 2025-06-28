@@ -1,17 +1,31 @@
+import React from "react";
 
-import React from 'react';
-
-interface AlertBoxProps {
+interface IAlertBoxProps {
   title: string;
   body: string;
   category: string;
   isUnread: boolean;
-  timeAgo: string; // Added timeAgo based on Figma data "1일 전"
+  timeAgo: string;
 }
 
-const AlertBox: React.FC<AlertBoxProps> = ({ title, body, category, isUnread, timeAgo }) => {
+export default function AlertBox({
+  title,
+  body,
+  category,
+  isUnread,
+  timeAgo,
+}: IAlertBoxProps) {
+  let alertBoxStyle: string;
+
+  if (isUnread) {
+    alertBoxStyle = "bg-Chateau-Green-100 border-gray-200";
+  } else {
+    alertBoxStyle = "bg-white border-gray-100";
+  }
   return (
-    <div className={`p-4 border rounded-lg flex flex-col gap-3 ${isUnread ? 'bg-white border-gray-200' : 'bg-gray-50 border-gray-100'}`}>
+    <div
+      className={`p-4 w-full border rounded-lg flex flex-col gap-3 ${alertBoxStyle}`}
+    >
       <div className="flex justify-between items-center">
         <span className="text-sm font-normal text-green-600">{category}</span>
         <span className="text-sm font-normal text-gray-500">{timeAgo}</span>
@@ -22,6 +36,4 @@ const AlertBox: React.FC<AlertBoxProps> = ({ title, body, category, isUnread, ti
       </div>
     </div>
   );
-};
-
-export default AlertBox;
+}
