@@ -6,6 +6,7 @@ import { ChatType } from "@/entities/chat/types";
 import { TabList } from "@/shared/";
 import { useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
+import Button from "@/shared/ui/button/Button";
 
 export default function ChatPage() {
   const [selectedChatType, setSelectedChatType] = useState<ChatType>(
@@ -44,13 +45,19 @@ export default function ChatPage() {
                 }에 연락해 보세요`}
               </p>
             </div>
-            <div className="border border-Chateau-Green-400 rounded-lg px-8 py-4 cursor-pointer">
-              <span className="text-Chateau-Green-400 text-button-l">
-                {`${
-                  selectedChatType === ChatType.PERSONAL ? "상점" : "협업"
-                } 보러가기`}
-              </span>
-            </div>
+            <Button
+              variant="secondary"
+              size="lg"
+              onClick={() => {
+                const path =
+                  selectedChatType === ChatType.PERSONAL ? "/store" : "/collaborations";
+                router.push(path);
+              }}
+            >
+              {`${
+                selectedChatType === ChatType.PERSONAL ? "상점" : "협업"
+              } 보러가기`}
+            </Button>
           </div>
         </div>
       );
