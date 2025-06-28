@@ -1,62 +1,100 @@
+import { useEffect, useState } from "react";
+
 import {
   CollaborationMethodItem,
   createCollaborationStore,
+  infoAgreementsCategory,
+  InfoAgreementsCategoryData,
+  infoAgreementsType,
+  InfoAgreementsTypeData,
 } from "@/entities/collaboration";
-import { IMethodMenu } from "@/entities/collaboration/ui/new/CollaborationMethodItem";
+import { IMethodDetailData } from "@/entities/collaboration/ui/new/MethodDetailOptionSelector";
 import { Button } from "@/shared";
-import { useState } from "react";
 
 export default function StepMethod() {
-  const [selectedOption, setSelectedOption] = useState("");
+  const [typeList, setTypeList] = useState<InfoAgreementsTypeData[]>();
+  const [categoryList, setCategoryList] = useState<IMethodDetailData[]>([]);
+  const [selectedOption, setSelectedOption] = useState(0);
+  const [isLoading, setIsLoading] = useState(true);
 
   const nextStep = createCollaborationStore((s) => s.nextStep);
   const isNextDisabled = createCollaborationStore((s) => s.isNextDisabled);
   const updateField = createCollaborationStore((s) => s.updateField);
   const method = createCollaborationStore((s) => s.method);
 
-  const methodList: IMethodMenu[] = [
-    { label: "함께 제작" },
-    { label: "함께 할인" },
-    { label: "공동 구매" },
-    { label: "공간 공유" },
-  ];
+  useEffect(() => {
+    const fetchTypes = async () => {
+      try {
+        const { data } = await infoAgreementsType();
+        setTypeList(data);
+        console.log(data);
+      } catch (error) {
+        console.error("타입 불러오기 실패:", error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    const fetchCategories = async () => {
+      try {
+        const { data } = await infoAgreementsCategory();
+
+        const list = data.map((item: InfoAgreementsCategoryData) => ({
+          id: item.id,
+          value: item.value,
+        }));
+
+        setCategoryList(list);
+        console.log(data);
+      } catch (error) {
+        console.error("카테고리 불러오기 실패:", error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchTypes();
+    fetchCategories();
+  }, []);
 
   const handleMethodItemClick = (index: number) => {
-    const selectedLabel = methodList[index].label;
-
-    if (selectedLabel !== "함께 제작") {
-      setSelectedOption(""); // 하위 옵션 초기화
+    if (typeList && typeList[index].id !== 1) {
+      setSelectedOption(0); // 하위 옵션 초기화
     }
 
-    updateField("method", index);
+    updateField("method", index + 1);
     updateField("isNextDisabled", false);
   };
+
+  if (isLoading) return <p className="p-4">로딩 중...</p>;
 
   return (
     <div className="h-screen overflow-hidden relative">
       {/* 스크롤 가능한 영역 */}
       <div className="overflow-y-auto scrollbar-hidden h-full pb-44">
         <div className="flex flex-col gap-2 py-3">
-          {methodList.map((item, index) => (
-            <CollaborationMethodItem
-              key={item.label}
-              method={item}
-              isSelected={method === index}
-              onClick={() => handleMethodItemClick(index)}
-              selectedDetailOption={
-                item.label === "함께 제작" ? selectedOption : undefined
-              }
-              onSelectDetailOption={
-                item.label === "함께 제작"
-                  ? (option) => {
-                      setSelectedOption(option);
-                      updateField("method", index);
-                      updateField("isNextDisabled", false);
-                    }
-                  : undefined
-              }
-            />
-          ))}
+          {typeList &&
+            typeList.map((item, index) => (
+              <CollaborationMethodItem
+                key={item.id}
+                typeValue={item.value}
+                description={item.description}
+                isSelected={method === item.id}
+                onClick={() => handleMethodItemClick(index)}
+                category={categoryList}
+                selectedCategoryId={item.id === 1 ? selectedOption : undefined}
+                onSelectCategory={
+                  item.id === 1
+                    ? (id) => {
+                        setSelectedOption(id);
+                        updateField("method", index + 1);
+                        updateField("detailCategory", id);
+                        updateField("isNextDisabled", false);
+                      }
+                    : undefined
+                }
+              />
+            ))}
         </div>
 
         <p className="py-4 text-callout text-center text-gray-500">

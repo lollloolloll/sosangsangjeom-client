@@ -1,4 +1,3 @@
-// import axios from "axios";
 import {
   mockGetAgreements,
   mockGetAgreementsUnique,
@@ -8,7 +7,42 @@ import {
   GetAgreementsResponse,
   GetAgreementsUniqueParams,
   GetAgreementsUniqueResponse,
+  PostAgreementsRequest,
+  PostAgreementsResponse,
 } from "../types";
+import api from "@/shared/api";
+
+/**
+ * [GET] /info/agreements-category
+ * 협업 카테고리(메타데이터) 조회
+ */
+export const infoAgreementsCategory = async () => {
+  const response = await api.get("/info/agreements-category");
+  return response.data;
+};
+
+/**
+ * [GET] /info/agreements-type
+ * 협업 타입(메타데이터) 조회
+ */
+export const infoAgreementsType = async () => {
+  const response = await api.get("/info/agreements-type");
+  return response.data;
+};
+
+/**
+ * [POST] /agreements
+ * 협업 요청 생성
+ */
+export const postAgreements = async (
+  payload: PostAgreementsRequest
+): Promise<PostAgreementsResponse> => {
+  const response = await api.put<PostAgreementsResponse>(
+    "/agreements",
+    payload
+  );
+  return response.data;
+};
 
 /**
  * 협약 요청 목록 조회
