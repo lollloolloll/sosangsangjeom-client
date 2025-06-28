@@ -2,8 +2,7 @@
 
 import Header from "@/widgets/header/ui/Header";
 import { ChatType } from "@/entities/chat/types";
-import { TabList } from "@/shared/";
-import Button from "@/shared/ui/button/Button";
+import { TabList, Button } from "@/shared/";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
@@ -51,7 +50,9 @@ export default function ChatTestPage() {
               size="lg"
               onClick={() => {
                 const path =
-                  selectedChatType === ChatType.PERSONAL ? "/store" : "/collaborations";
+                  selectedChatType === ChatType.PERSONAL
+                    ? "/store"
+                    : "/collaborations";
                 router.push(path);
               }}
             >
