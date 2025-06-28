@@ -8,8 +8,8 @@ import { ChatRoom } from "../chat/types";
  */
 
 export enum AGREEMENTS_PARTICIPANT_TYPE {
-  PERSONAL, // 개인
-  GROUP, // 그룹
+  PERSONAL = "PERSONAL", // 개인
+  GROUP = "GROUP", // 그룹
 }
 
 export enum AGREEMENTS_PROGRESS_STATE {

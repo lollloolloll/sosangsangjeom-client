@@ -2,8 +2,11 @@
 
 import { useRouter } from "next/navigation";
 import {
+  AGREEMENTS_PARTICIPANT_TYPE,
   CollaborationNoticeItem,
   createCollaborationStore,
+  postAgreements,
+  PostAgreementsRequest,
 } from "@/entities/collaboration";
 import { Button } from "@/shared";
 
@@ -12,10 +15,48 @@ export default function StepAgreeTerms() {
   const isNextDisabled = createCollaborationStore((s) => s.isNextDisabled);
   const updateField = createCollaborationStore((s) => s.updateField);
   const terms = createCollaborationStore((s) => s.terms);
+  const method = createCollaborationStore((s) => s.method);
+  const detailCategory = createCollaborationStore((s) => s.detailCategory);
+  const participantCount = createCollaborationStore((s) => s.participantCount);
+  const title = createCollaborationStore((s) => s.title);
+  // const goals = createCollaborationStore((s) => s.goals);
+  const description = createCollaborationStore((s) => s.description);
+  const startDate = createCollaborationStore((s) => s.startDate);
+  const endDate = createCollaborationStore((s) => s.endDate);
+  const imageUrl = createCollaborationStore((s) => s.imageUrl);
 
   const handleCheckButtonClick = () => {
     updateField("terms", !terms);
     updateField("isNextDisabled", terms);
+  };
+
+  // 협업 생성 버튼 클릭 핸들러
+  const handleSubmit = async () => {
+    const payload: PostAgreementsRequest = {
+      infoAgreementsTypeId: method ?? 0,
+      agreementsParticipantType:
+        participantCount ?? 0 >= 3
+          ? AGREEMENTS_PARTICIPANT_TYPE.GROUP
+          : AGREEMENTS_PARTICIPANT_TYPE.PERSONAL,
+      participantCount: participantCount ?? 0,
+      title: title,
+      contentHtml: description,
+      startDate: startDate ? startDate.toISOString() : "",
+      endDate: endDate ? endDate.toISOString() : "",
+      images: imageUrl,
+      isAgreedService: true,
+      infoAgreementsCategoryId: detailCategory ?? 0,
+    };
+
+    console.log(payload);
+
+    try {
+      await postAgreements(payload);
+      console.log(payload);
+      router.push("/collaborations");
+    } catch (err) {
+      console.error("협업 생성 실패", err);
+    }
   };
 
   return (
@@ -49,7 +90,7 @@ export default function StepAgreeTerms() {
           size="lg"
           isRounded
           className="w-full"
-          onClick={() => router.push("/collaborations")}
+          onClick={handleSubmit}
           isDisabled={isNextDisabled}
         >
           업로드
