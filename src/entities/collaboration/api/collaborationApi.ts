@@ -37,7 +37,7 @@ export const infoAgreementsType = async () => {
 export const postAgreements = async (
   payload: PostAgreementsRequest
 ): Promise<PostAgreementsResponse> => {
-  const response = await api.put<PostAgreementsResponse>(
+  const response = await api.post<PostAgreementsResponse>(
     "/agreements",
     payload
   );
