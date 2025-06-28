@@ -1,22 +1,26 @@
+export interface IMethodDetailData {
+  id: number;
+  value: string;
+}
 interface MethodDetailOptionSelectorProps {
-  selected: string;
-  onSelect: (value: string) => void;
+  category: IMethodDetailData[];
+  selectId: number;
+  onClick: (id: number) => void;
 }
 
-const options = ["장기 판매", "단기 판매", "이벤트", "전시", "기타", "-"];
-
 export default function MethodDetailOptionSelector({
-  selected,
-  onSelect,
+  category,
+  selectId,
+  onClick,
 }: MethodDetailOptionSelectorProps) {
   return (
     <div className="grid grid-cols-3 gap-1">
-      {options.map((option) => {
-        const isSelected = selected === option;
+      {category.map((item) => {
+        const isSelected = selectId === item.id;
 
         return (
           <button
-            key={option}
+            key={item.id}
             className={`h-10 p-2 rounded-[0.25rem] text-center border 
               ${
                 isSelected
@@ -24,9 +28,9 @@ export default function MethodDetailOptionSelector({
                   : "bg-gray-100 text-gray-700 border-gray-300 text-callout"
               }
             `}
-            onClick={() => onSelect(option)}
+            onClick={() => onClick(item.id)}
           >
-            {option}
+            {item.value}
           </button>
         );
       })}
