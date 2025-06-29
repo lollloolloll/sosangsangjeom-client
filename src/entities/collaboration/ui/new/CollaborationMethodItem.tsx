@@ -1,36 +1,89 @@
-import { Tag } from "@/shared";
+import Image, { StaticImageData } from "next/image";
+import Main2 from "@icons/main-2.png";
+import Main3 from "@icons/main-3.png";
+import Main4 from "@icons/main-4.png";
+import Main5 from "@icons/main-5.png";
+import MethodDetailOptionSelector, {
+  IMethodDetailData,
+} from "./MethodDetailOptionSelector";
 
 interface ICollaborationMethodItemProps {
-  method: string;
+  typeValue: string;
   description: string;
-  tag: string;
   isSelected: boolean;
   onClick: React.MouseEventHandler<HTMLDivElement>;
+
+  category?: IMethodDetailData[];
+  selectedCategoryId?: number;
+  onSelectCategory?: (id: number) => void;
 }
 
+// 아이콘 매핑
+const textToIcon: Record<string, StaticImageData> = {
+  "함께 제작": Main2,
+  "함께 할인": Main3,
+  "공동 구매": Main4,
+  "공간 공유": Main5,
+};
+
 export default function CollaborationMethodItem({
-  method,
+  typeValue,
   description,
-  tag,
+  category,
   isSelected,
   onClick,
+  selectedCategoryId,
+  onSelectCategory,
 }: ICollaborationMethodItemProps) {
+  const Icon = textToIcon[typeValue];
+
   const borderStyles = isSelected
     ? "border-Chateau-Green-400"
     : "border-gray-100";
 
   return (
-    <div
-      className={`w-full flex flex-col p-4 gap-3 bg-gray-100 rounded-lg  border-[3px] ${borderStyles}`}
-      onClick={onClick}
-    >
-      <div className="flex flex-col gap-1">
-        <p className="text-headline font-bold">{method}</p>
-        <p className="text-callout text-gray-700">{description}</p>
-      </div>
-      <Tag variant="default" color="green">
-        {tag}
-      </Tag>
-    </div>
+    <>
+      {typeValue === "함께 제작" ? (
+        <div
+          className={`flex flex-col p-4 gap-4 bg-gray-100 rounded-lg  border-[2px] ${borderStyles}`}
+        >
+          <div className="w-full flex items-center gap-3" onClick={onClick}>
+            <Image
+              src={Icon}
+              alt={typeValue}
+              width={48}
+              height={48}
+              className="mx-auto"
+            />
+            <div className="w-full flex flex-col gap-1">
+              <p className="text-headline font-bold">{typeValue}</p>
+              <p className="text-callout text-gray-700">{description}</p>
+            </div>
+          </div>
+          <MethodDetailOptionSelector
+            category={category}
+            selectId={selectedCategoryId ?? 0}
+            onClick={onSelectCategory ?? (() => {})}
+          ></MethodDetailOptionSelector>
+        </div>
+      ) : (
+        <div
+          className={`min-h-24 w-full flex items-center p-4 gap-3 bg-gray-100 rounded-lg  border-[2px] ${borderStyles}`}
+          onClick={onClick}
+        >
+          <Image
+            src={Icon}
+            alt={typeValue}
+            width={48}
+            height={48}
+            className="mx-auto"
+          />
+          <div className="w-full flex flex-col gap-1">
+            <p className="text-headline font-bold">{typeValue}</p>
+            <p className="text-callout text-gray-700">{description}</p>
+          </div>
+        </div>
+      )}
+    </>
   );
 }

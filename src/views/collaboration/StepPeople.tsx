@@ -16,7 +16,7 @@ export default function StepPeople() {
     (s) => s.decreaseParticipant
   );
 
-  const handleItemClick = (count: number | null) => {
+  const handleItemClick = (count: number) => {
     updateField("participantCount", count);
     updateField("isNextDisabled", false);
   };
@@ -29,14 +29,12 @@ export default function StepPeople() {
           <CollaborationParticipantCard
             title="1:1 협업"
             description="두명이서 함께하는 협업이에요. 서로의 경험을 나누고 협력하여 진행할 수 있어요."
-            thumbnailUrl="https://placehold.co/600x400/png"
             isSelected={participantCount === 2}
             onClick={() => handleItemClick(2)}
           />
           <CollaborationParticipantCard
             title="그룹 협업"
             description="여러 명이 함께 참여하는 협업이에요. 다양한 의견을 나누고 서로 배우며 즐길 수 있어요."
-            thumbnailUrl="https://placehold.co/600x400/png"
             isSelected={(participantCount ?? 0) > 2}
             isCount
             count={(participantCount ?? 0) < 3 ? 3 : participantCount}

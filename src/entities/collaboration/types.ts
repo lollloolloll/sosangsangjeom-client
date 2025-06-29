@@ -8,8 +8,8 @@ import { ChatRoom } from "../chat/types";
  */
 
 export enum AGREEMENTS_PARTICIPANT_TYPE {
-  PERSONAL, // 개인
-  GROUP, // 그룹
+  PERSONAL = "PERSONAL", // 개인
+  GROUP = "GROUP", // 그룹
 }
 
 export enum AGREEMENTS_PROGRESS_STATE {
@@ -171,27 +171,49 @@ export interface AgreementsLike {
  */
 
 /**
- * [POST] /agreements-requests
- * 협약 요청 생성
+ * [GET] /info/agreements-category
+ * 협업 카테고리 조회
+ */
+export interface InfoAgreementsCategoryData {
+  id: number; // 협업 카테고리 아이디
+  value: string; // 협업 카테고리 값
+  agreementsTypeId: number; // 협업 타입 아이디
+  createdAt: string; // 생성일
+}
+
+/**
+ * [GET] /info/agreements-type
+ * 협업 타입 조회
+ */
+export interface InfoAgreementsTypeData {
+  id: number; // 협업 카테고리 아이디
+  value: string; // 협업 카테고리 값
+  description: string; // 협업 카테고리 설명
+  createdAt: string; // 생성일
+}
+
+/**
+ * [POST] /agreements
+ * 협업 요청 생성
  */
 export interface PostAgreementsRequest {
-  title: string; // 협약 요청 제목
-  content: string; // 콘텐츠
+  infoAgreementsTypeId: number; // 협업 타입 아이디
+  agreementsParticipantType: AGREEMENTS_PARTICIPANT_TYPE; // 협업 참여 인원 타입
+  participantCount: number; // 참가 인원
+  title: string; // 협업 요청 제목
   contentHtml: string; // 콘텐츠 Html
-  startDate?: string; // 시작일
-  endDate?: string; // 종료일
-  serviceType: null; // 협약 서비스 타입
-  agreementsType: null; // 협업 타입
-  goals?: string[]; // 목표 성과
-  thumbnail?: string; // 썸네일 URL
-  participantInputInfoIds?: number[]; // 신청자 입력 값 아이디
+  startDate: string; // 시작일
+  endDate: string; // 종료일
+  images?: string[]; // 이미지
+  isAgreedService: boolean; // 이용 동의 유무
+  infoAgreementsCategoryId: number; // 협업 카테고리 아이디
 }
 export interface PostAgreementsResponse {
+  resultCode: number;
+  message: string;
   data: {
     id: number; // 협약 요청 아이디
   };
-  resultCode: number;
-  message: string;
 }
 
 /**

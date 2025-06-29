@@ -31,17 +31,17 @@ CollaborationMethodItem 컴포넌트는 협업 방식 선택 화면에서 각 �
     },
   },
   argTypes: {
-    method: {
+    typeValue: {
       control: "text",
-      description: "협업 방식 이름 (타이틀)",
+      description: "협업 방식 이름",
     },
     description: {
       control: "text",
       description: "협업 방식에 대한 간단한 설명",
     },
-    tag: {
-      control: "text",
-      description: "협업 방식에 대한 태그 텍스트",
+    category: {
+      control: "object",
+      description: "협업 방식에 하위 카테고리",
     },
     isSelected: {
       control: "boolean",
@@ -51,6 +51,14 @@ CollaborationMethodItem 컴포넌트는 협업 방식 선택 화면에서 각 �
       action: "clicked",
       description: "아이템 클릭 시 호출되는 핸들러",
     },
+    selectedCategoryId: {
+      control: "number",
+      description: "선택된 하위 카테고리",
+    },
+    onSelectCategory: {
+      action: "clicked",
+      description: "하위 카테고리 클릭 시 호출되는 핸들러",
+    },
   },
 } satisfies Meta<typeof CollaborationMethodItem>;
 
@@ -59,10 +67,10 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   args: {
-    method: "공동 할인",
+    typeValue: "공동 할인",
     description: "여러 매장이 함께 할인 행사를 열어 고객을 유치해요.",
-    tag: "방문자 수 230% 증가",
     isSelected: false,
     onClick: fn(),
+    category: [],
   },
 };

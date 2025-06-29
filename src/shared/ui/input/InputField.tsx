@@ -38,11 +38,9 @@ export default function InputField({
   return (
     <div>
       <label className="text-body text-gray-500">{label}</label>
-      <div
-        className={`w-full flex justify-between items-center ${borderStyles}`}
-      >
+      <div className={`w-full flex gap-2 items-center ${borderStyles}`}>
         <input
-          className="bg-transparent py-2 pl-1 text-body focus:outline-none placeholder:text-gray-700"
+          className="w-full bg-transparent py-2 pl-1 text-body focus:outline-none placeholder:text-gray-700"
           type={type}
           value={value !== null && value !== undefined ? String(value) : ""}
           placeholder={placeholder}
