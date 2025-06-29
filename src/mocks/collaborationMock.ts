@@ -300,29 +300,6 @@ export const mockGetAgreementsUnique = ({
   };
 };
 
-export const mockCollaborationMethods = [
-  {
-    method: "공동 할인",
-    description: "여러 매장이 함께 할인 행사를 열어 고객을 유치해요.",
-    tag: "방문자 수 230% 증가",
-  },
-  {
-    method: "공동 제작",
-    description: "매장 간 협업으로 새로운 상품과 콘텐츠를 만들어요.",
-    tag: "매출 150% 증가",
-  },
-  {
-    method: "공동 체험",
-    description: "고객이 직접 참여할 수 있는 체험형 이벤트를 운영해요.",
-    tag: "구매 전환율 21% 증가",
-  },
-  {
-    method: "공동 홍보",
-    description: "매장이 함께 온라인에서 홍보 활동을 진행해요.",
-    tag: "SNS 언급량 400% 증가",
-  },
-];
-
 export const mockCollaborationGoals = [
   "지역 내 브랜드 인지도를 높여요",
   "매출 증가를 기대할 수 있어요",

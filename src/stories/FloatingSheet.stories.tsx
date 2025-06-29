@@ -79,11 +79,10 @@ export const Default: Story = {
             <DetailedCollaborationItem
               key={item.storeId}
               thumbnailUrl={item.thumbnailUrl}
-              name={item.name}
-              description={item.description}
+              title={item.name}
+              region="지역"
               category={item.category}
-              distance={item.distance}
-              coupon={item.coupon}
+              storename="상점명"
               liked={item.liked}
               onLikeToggle={() =>
                 setItems((prev) =>

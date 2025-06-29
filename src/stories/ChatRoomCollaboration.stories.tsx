@@ -25,6 +25,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   args: {
+    id: 0,
     title: "콜라보레이션 제목",
     description:
       "콜라보레이션에 대한 설명입니다. 이 설명은 카드 내부에 표시됩니다.",
