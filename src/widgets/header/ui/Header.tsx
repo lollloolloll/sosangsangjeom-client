@@ -18,7 +18,8 @@ interface BaseHeaderProps {
     | "storeDetail"
     | "chat"
     | "my"
-    | "chatDetail";
+    | "chatDetail"
+    | "alert";
 }
 
 interface DefaultHeaderProps extends BaseHeaderProps {
@@ -84,6 +85,12 @@ interface ChatDetailHeaderProps extends BaseHeaderProps {
   onBackClick: () => void;
   onHamburgerClick: () => void;
 }
+interface AlertHeaderProps extends BaseHeaderProps {
+  variant: "alert";
+  title: string;
+  className?: string;
+  onSettingClick: () => void;
+}
 
 type IHeaderProps =
   | DefaultHeaderProps
@@ -94,7 +101,8 @@ type IHeaderProps =
   | ChatHeaderProps
   | StoreDetailHeaderProps
   | MyHeaderProps
-  | ChatDetailHeaderProps;
+  | ChatDetailHeaderProps
+  | AlertHeaderProps;
 
 export default function Header(props: IHeaderProps) {
   switch (props.variant) {
@@ -251,6 +259,20 @@ export default function Header(props: IHeaderProps) {
           <p className="text-headline text-gray-700">{props.title}</p>
           <div className="flex w-auto h-auto">
             <IconButton icon={Hamburger} onClick={props.onHamburgerClick} />
+          </div>
+        </div>
+      );
+    case "alert":
+      return (
+        <div className="w-full min-h-14 flex items-center justify-between">
+          <div className="flex items-center gap-1 pl-4">
+            <Logo />
+            <p className="font-nps text-[20px] font-bold leading-[32px] text-Chateau-Green-400 tracking-[-0.3px]">
+              알림
+            </p>
+          </div>
+          <div className="pr-2">
+            <IconButton icon={SettingIcon} onClick={props.onSettingClick} />
           </div>
         </div>
       );
