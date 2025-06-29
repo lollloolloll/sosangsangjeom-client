@@ -11,12 +11,7 @@ export default function NotificationsPage() {
   return (
     <div className="flex flex-col h-screen">
       <div className="pl-4 pr-2 flex items-center space-x-2">
-        <Header
-          variant="default"
-          title="알림"
-          onSearchClick={() => {}}
-          onChatClick={() => {}}
-        />
+        <Header variant="alert" title="알림" onSettingClick={() => {}} />
       </div>
 
       {/* 메인 컨텐츠 영역 (스크롤 가능) */}

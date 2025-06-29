@@ -265,13 +265,13 @@ export default function Header(props: IHeaderProps) {
     case "alert":
       return (
         <div className="w-full min-h-14 flex items-center justify-between">
-          <div className="flex items-center gap-1 pl-4">
+          <div className="flex items-center gap-1">
             <Logo />
             <p className="font-nps text-[20px] font-bold leading-[32px] text-Chateau-Green-400 tracking-[-0.3px]">
               알림
             </p>
           </div>
-          <div className="pr-2">
+          <div>
             <IconButton icon={SettingIcon} onClick={props.onSettingClick} />
           </div>
         </div>
