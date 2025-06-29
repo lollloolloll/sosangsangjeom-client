@@ -1,16 +1,14 @@
-"use client";
-
-import { signupStore } from "@/entities/auth";
-
 export default function SignupLayout({
   children,
+  modal,
 }: {
   children: React.ReactNode;
+  modal: React.ReactNode;
 }) {
-  const { step } = signupStore();
-
-  const isGrayBackground = step === "agreement";
-  const bgColorClass = isGrayBackground ? "bg-gray-200" : "bg-white";
-
-  return <div className={`h-screen ${bgColorClass}`}>{children}</div>;
+  return (
+    <>
+      {children}
+      {modal}
+    </>
+  );
 }

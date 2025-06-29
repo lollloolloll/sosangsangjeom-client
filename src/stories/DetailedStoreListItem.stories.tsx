@@ -1,35 +1,21 @@
+import { DetailedCollaborationItem } from "@/entities/collaboration";
 import type { Meta, StoryObj } from "@storybook/react";
 import { fn } from "@storybook/test";
-import { DetailedStoreListItem } from "@/entities/store";
 
 const meta = {
-  title: "Store/DetailedStoreListItem",
-  component: DetailedStoreListItem,
+  title: "Collaboration/DetailedCollaborationItem",
+  component: DetailedCollaborationItem,
   tags: ["autodocs"],
   parameters: {
     layout: "fullscreen",
     docs: {
       description: {
         component: `
-상점 정보를 보여주는 리스트 카드입니다.
+협업 정보를 보여주는 리스트 카드입니다.
 
-- 대표 썸네일, 상점명, 설명, 카테고리, 거리, 쿠폰 정보, 찜 버튼으로 구성됩니다.
+- 대표 썸네일, 협업명, 카테고리, 지역, 찜 버튼 등으로 구성됩니다.
 - \`liked\` 값에 따라 하트 색상이 바뀌며, \`onLikeToggle\`으로 찜 상태를 변경할 수 있습니다.
-- 카드 클릭 시 해당 상점 상세 페이지로 이동합니다.
-
-\`\`\`tsx
-<DetailedStoreListItem
-  thumbnailUrl="/images/sample.jpg"
-  name="테스트 상점"
-  description="방학동 감성카페와 꽃집 콜라보"
-  category="카페"
-  distance="도보 3분"
-  coupon="음료 1+1 쿠폰"
-  liked={true}
-  onLikeToggle={handleLike}
-  onClick={onClick}
-/>
-\`\`\`
+- 카드 클릭 시 해당 협업 상세 페이지로 이동합니다.
         `.trim(),
       },
     },
@@ -46,25 +32,21 @@ const meta = {
       control: "text",
       description: "대표 이미지 URL",
     },
-    name: {
+    title: {
       control: "text",
-      description: "상점명",
-    },
-    description: {
-      control: "text",
-      description: "간단한 소개 (최대 35자 권장)",
+      description: "협업명",
     },
     category: {
       control: "text",
-      description: "상점 카테고리",
+      description: "협업 카테고리",
     },
-    distance: {
+    region: {
       control: "text",
-      description: "사용자 위치로부터 거리",
+      description: "주최 상점 지역",
     },
-    coupon: {
+    storename: {
       control: "text",
-      description: "쿠폰 안내 문구",
+      description: "주최 상점명",
     },
     liked: {
       control: "boolean",
@@ -79,19 +61,18 @@ const meta = {
       description: "스토어 아이템 클릭 핸들러",
     },
   },
-} satisfies Meta<typeof DetailedStoreListItem>;
+} satisfies Meta<typeof DetailedCollaborationItem>;
 
 export default meta;
-type Story = StoryObj<typeof DetailedStoreListItem>;
+type Story = StoryObj<typeof DetailedCollaborationItem>;
 
 export const Default: Story = {
   args: {
     thumbnailUrl: "https://placehold.co/600x400/png",
-    name: "살롱 드 송파: 아트 앤 크래프트 마켓",
-    description: "감성 로컬 아트 작품을 만나는 전시 팝업관",
+    title: "살롱 드 송파: 아트 앤 크래프트 마켓",
     category: "팝업",
-    distance: "도보 5분",
-    coupon: "선착순 50명 엽서 증정",
+    region: "도봉구",
+    storename: "상점명",
     liked: true,
     onLikeToggle: fn(),
     onClick: fn(),

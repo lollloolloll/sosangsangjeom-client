@@ -2,7 +2,7 @@ import { GetChatRoomsData, getChatRooms } from "@/entities/chat";
 import { useInfiniteScroll } from "@/shared";
 
 export const useInfiniteChatRoomRequests = (chatRoomId?: number) => {
-  const { data, isLoading, triggerRef, scrollContainerRef } =
+  const { data, isLoading, triggerRef, isFetched, scrollContainerRef } =
     useInfiniteScroll<GetChatRoomsData>({
       fetchFn: async (page, take) => {
         const response = await getChatRooms({
@@ -21,6 +21,7 @@ export const useInfiniteChatRoomRequests = (chatRoomId?: number) => {
   return {
     data,
     isLoading,
+    isFetched,
     triggerRef,
     scrollContainerRef,
   };

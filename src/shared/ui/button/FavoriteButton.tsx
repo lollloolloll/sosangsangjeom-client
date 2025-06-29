@@ -1,4 +1,5 @@
 import Heart from "@icons/button_heart.svg";
+import SHeart from "@icons/button_heart_s.svg";
 
 interface IFavoriteButtonProps {
   isSelected: boolean;
@@ -23,9 +24,14 @@ export default function FavoriteButton({
       className="flex items-center gap-1"
       type="button"
     >
-      <Heart className={colorStyles} />
+      {showCount ? (
+        <SHeart className={colorStyles} />
+      ) : (
+        <Heart className={colorStyles} />
+      )}
+
       {showCount && (
-        <span className="text-callout text-gray-700">{displayCount}</span>
+        <span className="text-subheadline text-gray-700">{displayCount}</span>
       )}
     </button>
   );

@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { useState } from "react";
 import { fn } from "@storybook/test";
+import { useState } from "react";
 import FloatingSheet from "@/widgets/floatingSheet/ui/FloatingSheet";
-import DetailedStoreListItem from "@/entities/store/ui/DetailedStoreListItem";
+import { DetailedCollaborationItem } from "@/entities/collaboration";
 
 const meta = {
   title: "Widgets/FloatingSheet",
@@ -17,7 +17,7 @@ FloatingSheet은 하단에서 등장하는 모달형 시트 컴포넌트입니�
 
 - 기본적으로 화면 하단 1/3 높이로 노출되며, 사용자의 터치 제스처에 따라 전체 화면 또는 최소 상태로 전환됩니다.
 - Header에는 위치 정보가 포함되며, 내부에 자유롭게 리스트 형태의 컴포넌트를 배치할 수 있습니다.
-- 이 예제에서는 DetailedStoreListItem을 반복 렌더링하여 구성합니다.
+- 이 예제에서는 DetailedCollaborationItem을 반복 렌더링하여 구성합니다.
         `.trim(),
       },
     },
@@ -76,14 +76,13 @@ export const Default: Story = {
       <FloatingSheet location="도봉구 방학동 13주변" onHeaderSortClick={fn()}>
         <div className="flex flex-col divide-y divide-gray-300">
           {items.map((item, index) => (
-            <DetailedStoreListItem
+            <DetailedCollaborationItem
               key={item.storeId}
               thumbnailUrl={item.thumbnailUrl}
-              name={item.name}
-              description={item.description}
+              title={item.name}
+              region="지역"
               category={item.category}
-              distance={item.distance}
-              coupon={item.coupon}
+              storename="상점명"
               liked={item.liked}
               onLikeToggle={() =>
                 setItems((prev) =>

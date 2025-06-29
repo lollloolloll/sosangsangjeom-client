@@ -4,7 +4,7 @@ interface IStoreListItemProps {
   thumbnail?: string;
   name: string;
   category: string;
-  address: string;
+  address?: string;
   onClick?: () => void;
 }
 
@@ -25,7 +25,7 @@ export default function StoreListItem({
       ) : (
         <Avatar type="store" size="md" isSelected={false} />
       )}
-      <div className="flex flex-col items-start gap-1">
+      <div className="flex flex-col items-start gap-1 text-left">
         <div className="flex flex-row items-center gap-2">
           <p className="text-body">{name}</p>
           <p className="text-subheadline text-gray-500">{category}</p>

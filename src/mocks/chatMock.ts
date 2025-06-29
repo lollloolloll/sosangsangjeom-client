@@ -23,6 +23,7 @@ export const chatRoomsMock: ChatRoom[] = Array.from({ length: 100 }, (_, i) => {
   const room: ChatRoom = {
     id: i + 1,
     type: i % 2 === 0 ? chatTypes[0] : chatTypes[1],
+    title: `채팅방 ${i + 1}`,
     agreementsId: agreement?.id ?? null,
     agreements: agreement ?? null,
     chatMember: [],
@@ -30,7 +31,6 @@ export const chatRoomsMock: ChatRoom[] = Array.from({ length: 100 }, (_, i) => {
     createdAt,
     updatedAt: createdAt,
     deletedAt: null,
-    unreadMessageCount: Math.floor(Math.random() * 30) + 1,
   };
 
   return room;
@@ -107,7 +107,7 @@ export const mockPostChatRooms = (
 
   return {
     data: { id: Math.floor(Math.random() * 10000) },
-    resultCode: 999999,
+    resultCode: 200000,
     message: "결과 메세지가 반환됩니다.",
   };
 };
@@ -141,15 +141,17 @@ export const mockGetChatRooms = ({
 
   const start = (page - 1) * take;
   const end = start + take;
-
+  const unreadMessageCount = 23;
+  const readMemberCount = 13;
   // GetChatRoomsData 구조에 맞게 매핑
   const paginated = filtered.slice(start, end).map((room) => ({
     id: room.id,
     type: room.type,
+    title: room.title,
     createdAt: room.createdAt,
     updatedAt: room.updatedAt,
     deletedAt: room.deletedAt ?? null,
-    unreadMessageCount: room.unreadMessageCount,
+    unreadMessageCount: unreadMessageCount,
     chatMember: room.chatMember.map((member) => ({
       id: member.id,
       userId: member.userId,
@@ -169,6 +171,7 @@ export const mockGetChatRooms = ({
       createdAt: msg.createdAt,
       updatedAt: msg.updatedAt,
       deletedAt: msg.deletedAt ?? null,
+      readMemberCount: readMemberCount,
     })),
   }));
 
@@ -180,7 +183,7 @@ export const mockGetChatRooms = ({
       totalPage: Math.ceil(filtered.length / take),
       totalCount: filtered.length,
     },
-    resultCode: 999999,
+    resultCode: 200000,
     message: "채팅방 목록 조회 성공",
   };
 };
@@ -198,7 +201,88 @@ export const mockPostChatMessages = (
     data: {
       id: Math.floor(Math.random() * 100000),
     },
-    resultCode: 999999,
+    resultCode: 200000,
     message: "채팅 메시지 전송 성공",
+  };
+};
+
+/**
+ * [GET] /chat-rooms/{chatRoomId}
+ * 채팅방 상세 정보 조회
+ */
+export const mockGetChatRoomDetail = (chatRoomId: number) => {
+  const room = chatRoomsMock.find((room) => room.id === chatRoomId);
+  if (!room) {
+    return {
+      data: null,
+      resultCode: 404,
+      message: "채팅방을 찾을 수 없습니다.",
+    };
+  }
+
+  return {
+    data: {
+      id: room.id,
+      type: room.type,
+      title: room.title,
+      agreements: room.agreements,
+      chatMember: room.chatMember.map((member) => ({
+        id: member.id,
+        userId: member.userId,
+        userProfileImage: member.userProfileImage,
+        chatRoomId: member.chatRoomId,
+        lastReadAt: member.lastReadAt,
+        createdAt: member.createdAt,
+        updatedAt: member.updatedAt,
+        deletedAt: member.deletedAt,
+      })),
+    },
+    resultCode: 200000,
+    message: "채팅방 상세 정보 조회 성공",
+  };
+};
+
+/**
+ * [GET] /chat-rooms/{chatRoomId}/messages
+ * 채팅방 메시지 목록 조회
+ */
+export const mockGetChatRoomMessages = (
+  chatRoomId: number,
+  page: number,
+  take: number
+) => {
+  const roomMessages = chatMessagesMock.filter(
+    (msg) => msg.chatRoomId === chatRoomId
+  );
+
+  // 최신 메시지가 먼저 오도록 정렬
+  const sortedMessages = roomMessages.sort(
+    (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+  );
+
+  const start = (page - 1) * take;
+  const end = start + take;
+  const paginatedMessages = sortedMessages.slice(start, end);
+
+  return {
+    data: paginatedMessages.map((msg) => ({
+      id: msg.id,
+      chatRoomId: msg.chatRoomId,
+      senderId: msg.senderId,
+      content: msg.content ?? "",
+      imageUrl: msg.imageUrl ?? "",
+      createdAt: msg.createdAt,
+      updatedAt: msg.updatedAt,
+      deletedAt: msg.deletedAt ?? null,
+      readMemberCount: 13, // 임시 값
+    })),
+    meta: {
+      currentPage: page,
+      currentTake: take,
+      totalPage: Math.ceil(roomMessages.length / take),
+      totalCount: roomMessages.length,
+    },
+    resultCode: 200000,
+    message: "채팅방 메시지 목록 조회 성공",
   };
 };
