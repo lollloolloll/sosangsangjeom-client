@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { AlertBox } from "@/entities/alert";
+import { AlertBox } from "@/entities/notification";
 
 const meta = {
   title: "Alert/AlertBox",
