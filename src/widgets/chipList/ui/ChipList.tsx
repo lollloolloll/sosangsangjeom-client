@@ -33,10 +33,11 @@ export default function ChipList<T extends string>({
   const handleDropdownItemClick = useCallback(
     (dropdownItem: T) => {
       setSelectedDropdownItem(dropdownItem);
+      handleChipClick(dropdownItem);
       onDropdownItemClick?.(dropdownItem);
       setDropdownOpen(false);
     },
-    [onDropdownItemClick]
+    [onDropdownItemClick, handleChipClick]
   );
 
   return (
@@ -45,12 +46,9 @@ export default function ChipList<T extends string>({
       {dropdown && (
         <div className="relative">
           <Chip
-            isSelected={false}
+            isSelected={selectedDropdownItem === selectedChip}
             dropdown={true}
-            onClick={() => {
-              setDropdownOpen((prev) => !prev);
-              onChipClick(selectedDropdownItem);
-            }}
+            onClick={() => setDropdownOpen((prev) => !prev)}
           >
             {selectedDropdownItem}
           </Chip>
