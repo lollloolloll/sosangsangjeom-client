@@ -29,7 +29,9 @@ export default function MyPage() {
       <div className="pl-4 pr-2">
         <Header
           variant="my"
-          onWriteClick={() => {}}
+          onWriteClick={() => {
+            router.push("/mypage/edit");
+          }}
           onSettingClick={() => {
             router.push("/mypage/settings");
           }}
