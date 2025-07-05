@@ -49,7 +49,9 @@ export default function CollaborationPage() {
             <ChipList //chiplist 드롭다운 레이아웃 개선 필요(클릭 이벤트 정상 작동 css수정 필요)
               dropdown={["최신순", "인기순"]}
               chipList={[]}
-              onChipClick={() => {}}
+              onChipClick={() => {
+                console.log("드롭다운 칩클릭...!");
+              }}
               onDropdownItemClick={(dropdownItem) => console.log(dropdownItem)}
             />
           </div>

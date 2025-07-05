@@ -40,14 +40,17 @@ export default function ChipList<T extends string>({
   );
 
   return (
-    <div className="w-full flex items-center gap-2 overflow-y-scroll scrollbar-hidden">
+    <div className="w-full flex items-center gap-2">
       {/* 드롭다운이 있는 경우 */}
       {dropdown && (
-        <div className="flex flex-col">
+        <div className="relative">
           <Chip
             isSelected={false}
             dropdown={true}
-            onClick={() => setDropdownOpen((prev) => !prev)}
+            onClick={() => {
+              setDropdownOpen((prev) => !prev);
+              onChipClick(selectedDropdownItem);
+            }}
           >
             {selectedDropdownItem}
           </Chip>
