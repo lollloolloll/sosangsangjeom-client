@@ -10,6 +10,7 @@ export { default as CollaborationNoticeItem } from "./ui/new/CollaborationNotice
 export { default as CollaborationParticipantCard } from "./ui/new/CollaborationParticipantCard";
 export { default as CollaborationCard } from "./ui/CollaborationCard";
 export { default as CollaborationGalleryItem } from "./ui/CollaborationGalleryItem";
+export { default as CollaborationListItem } from "./ui/CollaborationListItem";
 export { default as DetailedCollaborationItem } from "./ui/DetailedCollaborationItem";
 
 export * from "./constants";
