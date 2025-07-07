@@ -40,3 +40,9 @@ next-env.d.ts
 
 
 .idea
+
+.env.local
+.env.*
+.env
+
+.prettierrc
