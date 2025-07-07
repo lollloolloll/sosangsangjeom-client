@@ -1,12 +1,16 @@
 "use client";
 
+import {
+  AGREEMENTS_PROGRESS_STATE,
+  CollaborationListItem,
+} from "@/entities/collaboration";
 import ChipList from "@/widgets/chipList/ui/ChipList";
 
 export default function MyPageCollaborationTab() {
   return (
     <div className="w-full bg-white">
       {/* 협업 정보 */}
-      <div className="flex flex-col px-4 pt-5 pb-8 border-b border-gray-300">
+      <div className="flex flex-col px-4 pt-5 pb-8">
         <p className="text-title text-gray-900 font-bold py-1">협업 정보</p>
 
         {/* 전체 협업 요약 */}
@@ -30,7 +34,17 @@ export default function MyPageCollaborationTab() {
           onChipClick={() => {}}
         />
 
-        <div className="flex flex-col mt-3"></div>
+        <div className="flex flex-col mt-3">
+          <CollaborationListItem
+            thumbnailUrl=""
+            title="제목"
+            category="카테고리"
+            progressState={AGREEMENTS_PROGRESS_STATE.COMPLETED}
+            participantThumbnailUrls={[""]}
+            participantCount={6}
+            onClick={() => {}}
+          />
+        </div>
       </div>
     </div>
   );
