@@ -37,7 +37,7 @@ export default function Dropdown<T extends string>({
       {isOpen && (
         <div
           ref={dropdownRef}
-          className="absolute top-full p-1 min-w-36 rounded-lg border border-gray-300 bg-white shadow-lg shadow-black/10 z-10"
+          className="absolute top-full p-1 min-w-36 rounded-lg border border-gray-300 bg-white shadow-lg shadow-black/10 z-30"
         >
           {dropdownList.map((dropdownItem) => (
             <DropdownItem
