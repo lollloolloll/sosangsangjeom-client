@@ -42,6 +42,8 @@ next-env.d.ts
 .idea
 
 .env.local
+
+.env.local
 .env.*
 .env
 

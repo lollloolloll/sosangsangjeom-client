@@ -33,6 +33,7 @@ export default function ChipList<T extends string>({
   const handleDropdownItemClick = useCallback(
     (dropdownItem: T) => {
       setSelectedDropdownItem(dropdownItem);
+<<<<<<< HEAD
       handleChipClick(dropdownItem);
       onDropdownItemClick?.(dropdownItem);
       setDropdownOpen(false);
@@ -47,6 +48,21 @@ export default function ChipList<T extends string>({
         <div className="relative">
           <Chip
             isSelected={selectedDropdownItem === selectedChip}
+=======
+      onDropdownItemClick?.(dropdownItem);
+      setDropdownOpen(false);
+    },
+    [onDropdownItemClick]
+  );
+
+  return (
+    <div className="w-full flex items-center gap-2 overflow-y-scroll scrollbar-hidden">
+      {/* 드롭다운이 있는 경우 */}
+      {dropdown && (
+        <div className="flex flex-col">
+          <Chip
+            isSelected={false}
+>>>>>>> develop
             dropdown={true}
             onClick={() => setDropdownOpen((prev) => !prev)}
           >
