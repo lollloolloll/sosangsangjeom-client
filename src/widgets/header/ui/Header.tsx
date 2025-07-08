@@ -18,8 +18,12 @@ interface BaseHeaderProps {
     | "storeDetail"
     | "chat"
     | "my"
+<<<<<<< HEAD
     | "chatDetail"
     | "alert";
+=======
+    | "chatDetail";
+>>>>>>> develop
 }
 
 interface DefaultHeaderProps extends BaseHeaderProps {
@@ -85,12 +89,15 @@ interface ChatDetailHeaderProps extends BaseHeaderProps {
   onBackClick: () => void;
   onHamburgerClick: () => void;
 }
+<<<<<<< HEAD
 interface AlertHeaderProps extends BaseHeaderProps {
   variant: "alert";
   title: string;
   className?: string;
   onSettingClick: () => void;
 }
+=======
+>>>>>>> develop
 
 type IHeaderProps =
   | DefaultHeaderProps
@@ -101,8 +108,12 @@ type IHeaderProps =
   | ChatHeaderProps
   | StoreDetailHeaderProps
   | MyHeaderProps
+<<<<<<< HEAD
   | ChatDetailHeaderProps
   | AlertHeaderProps;
+=======
+  | ChatDetailHeaderProps;
+>>>>>>> develop
 
 export default function Header(props: IHeaderProps) {
   switch (props.variant) {
@@ -262,6 +273,7 @@ export default function Header(props: IHeaderProps) {
           </div>
         </div>
       );
+<<<<<<< HEAD
     case "alert":
       return (
         <div className="w-full min-h-14 flex items-center justify-between">
@@ -276,6 +288,8 @@ export default function Header(props: IHeaderProps) {
           </div>
         </div>
       );
+=======
+>>>>>>> develop
 
     default:
       return null;
