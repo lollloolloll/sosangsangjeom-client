@@ -54,10 +54,7 @@ Header는 페이지 상단에서 다양한 역할을 수행하는 복합 헤더 
         "storeDetail",
         "my",
         "chatDetail",
-<<<<<<< HEAD
         "alert",
-=======
->>>>>>> develop
       ],
       description: "헤더 타입 선택",
     },
@@ -188,12 +185,9 @@ export const ChatDetail: Story = {
     onHamburgerClick: fn(),
   },
 };
-<<<<<<< HEAD
 
 export const Alert: Story = {
   args: {
     variant: "alert",
   },
 };
-=======
->>>>>>> develop
