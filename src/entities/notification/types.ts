@@ -3,9 +3,9 @@
  * ============================================================================
  */
 export enum NOTIFICATION_CATEGORY {
-  NOTIFICATION = "NOTIFICATION", // 공지
-  CHAT = "HONEYTIP", // 꿀팁
-  ACTIVE = "ACTIVE", // 활동
+  NOTIFICATION = 'NOTIFICATION', // 공지
+  HONEYTIP = 'HONEYTIP', // 꿀팁
+  ACTIVE = 'ACTIVE', // 활동
 }
 /* ============================================================================
  * DOMAIN MODELS (임시)
