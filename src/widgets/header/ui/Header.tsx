@@ -1,33 +1,29 @@
-import SearchIcon from "@icons/24/search.svg";
-import ChatIcon from "@icons/24/chat.svg";
-import BackIcon from "@icons/24/back.svg";
-import ShareIcon from "@icons/24/share.svg";
-import HeartIcon from "@icons/24/heart.svg";
-import WriteIcon from "@icons/24/write.svg";
-import SettingIcon from "@icons/24/setting.svg";
-import Hamburger from "@icons/24/hamburger.svg";
-import Logo from "@icons/gnb/collaboration_color.svg";
-import { IconButton, Chip, SearchInput } from "@/shared";
+import SearchIcon from '@icons/24/search.svg';
+import ChatIcon from '@icons/24/chat.svg';
+import BackIcon from '@icons/24/back.svg';
+import ShareIcon from '@icons/24/share.svg';
+import HeartIcon from '@icons/24/heart.svg';
+import WriteIcon from '@icons/24/write.svg';
+import SettingIcon from '@icons/24/setting.svg';
+import Hamburger from '@icons/24/hamburger.svg';
+import Logo from '@icons/gnb/collaboration_color.svg';
+import { IconButton, Chip, SearchInput } from '@/shared';
 
 interface BaseHeaderProps {
   variant:
-    | "default"
-    | "floating"
-    | "back"
-    | "search"
-    | "storeDetail"
-    | "chat"
-    | "my"
-<<<<<<< HEAD
-    | "chatDetail"
-    | "alert";
-=======
-    | "chatDetail";
->>>>>>> develop
+    | 'default'
+    | 'floating'
+    | 'back'
+    | 'search'
+    | 'storeDetail'
+    | 'chat'
+    | 'my'
+    | 'chatDetail'
+    | 'alert';
 }
 
 interface DefaultHeaderProps extends BaseHeaderProps {
-  variant: "default";
+  variant: 'default';
   title: string;
   className?: string;
   onSearchClick: () => void;
@@ -35,21 +31,21 @@ interface DefaultHeaderProps extends BaseHeaderProps {
 }
 
 interface FloatingHeaderProps extends BaseHeaderProps {
-  variant: "floating";
+  variant: 'floating';
   location: string;
   className?: string;
   onSortClick: React.MouseEventHandler<HTMLButtonElement>;
 }
 
 interface BackHeaderProps extends BaseHeaderProps {
-  variant: "back";
+  variant: 'back';
   className?: string;
   currentStep?: string;
   onBackClick: () => void;
 }
 
 interface SearchHeaderProps extends BaseHeaderProps {
-  variant: "search";
+  variant: 'search';
   searchValue: string;
   placeholder?: string;
   isGray?: boolean;
@@ -60,7 +56,7 @@ interface SearchHeaderProps extends BaseHeaderProps {
 }
 
 interface StoreDetailHeaderProps extends BaseHeaderProps {
-  variant: "storeDetail";
+  variant: 'storeDetail';
   className?: string;
   storeName?: string;
   onBackClick: () => void;
@@ -69,35 +65,32 @@ interface StoreDetailHeaderProps extends BaseHeaderProps {
 }
 
 interface ChatHeaderProps extends BaseHeaderProps {
-  variant: "chat";
+  variant: 'chat';
   className?: string;
   onBackClick: () => void;
   onSearchClick: () => void;
 }
 
 interface MyHeaderProps extends BaseHeaderProps {
-  variant: "my";
+  variant: 'my';
   className?: string;
   onWriteClick: () => void;
   onSettingClick: () => void;
 }
 
 interface ChatDetailHeaderProps extends BaseHeaderProps {
-  variant: "chatDetail";
+  variant: 'chatDetail';
   title: string;
   className?: string;
   onBackClick: () => void;
   onHamburgerClick: () => void;
 }
-<<<<<<< HEAD
 interface AlertHeaderProps extends BaseHeaderProps {
-  variant: "alert";
+  variant: 'alert';
   title: string;
   className?: string;
   onSettingClick: () => void;
 }
-=======
->>>>>>> develop
 
 type IHeaderProps =
   | DefaultHeaderProps
@@ -108,16 +101,12 @@ type IHeaderProps =
   | ChatHeaderProps
   | StoreDetailHeaderProps
   | MyHeaderProps
-<<<<<<< HEAD
   | ChatDetailHeaderProps
   | AlertHeaderProps;
-=======
-  | ChatDetailHeaderProps;
->>>>>>> develop
 
 export default function Header(props: IHeaderProps) {
   switch (props.variant) {
-    case "default":
+    case 'default':
       return (
         <div
           className={`w-full min-h-14 flex justify-between items-center ${props.className}`}
@@ -135,7 +124,7 @@ export default function Header(props: IHeaderProps) {
         </div>
       );
 
-    case "floating":
+    case 'floating':
       return (
         <div
           className={`w-full min-h-14 flex justify-between items-center ${props.className}`}
@@ -152,7 +141,7 @@ export default function Header(props: IHeaderProps) {
         </div>
       );
 
-    case "back":
+    case 'back':
       return (
         <div className={`w-full min-h-14 flex items-center ${props.className}`}>
           <div className="flex-1">
@@ -165,7 +154,7 @@ export default function Header(props: IHeaderProps) {
         </div>
       );
 
-    case "search":
+    case 'search':
       return (
         <div
           className={`w-full min-h-14 flex justify-between items-center py-2 ${props.className}`}
@@ -173,7 +162,7 @@ export default function Header(props: IHeaderProps) {
           <SearchInput
             value={props.searchValue}
             onChange={(value: string) => props.onChangeSearch(value)}
-            placeholder={props.placeholder || "검색"}
+            placeholder={props.placeholder || '검색'}
             isGray={props.isGray}
             onKeyDown={props.onKeyDown}
           />
@@ -186,7 +175,7 @@ export default function Header(props: IHeaderProps) {
         </div>
       );
 
-    case "storeDetail":
+    case 'storeDetail':
       return (
         <div
           className={`grid grid-cols-3 items-center w-full min-h-14 ${props.className}`}
@@ -194,7 +183,7 @@ export default function Header(props: IHeaderProps) {
             !props.storeName
               ? {
                   background:
-                    "linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.00) 100%)",
+                    'linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.00) 100%)',
                 }
               : undefined
           }
@@ -203,7 +192,7 @@ export default function Header(props: IHeaderProps) {
             <IconButton
               icon={BackIcon}
               onClick={props.onBackClick}
-              iconColor={props.storeName ? "text-gray-500" : "text-gray-100"}
+              iconColor={props.storeName ? 'text-gray-500' : 'text-gray-100'}
             />
           </div>
 
@@ -215,18 +204,18 @@ export default function Header(props: IHeaderProps) {
             <IconButton
               icon={HeartIcon}
               onClick={props.onHeartClick}
-              iconColor={props.storeName ? "text-gray-500" : "text-gray-100"}
+              iconColor={props.storeName ? 'text-gray-500' : 'text-gray-100'}
             />
             <IconButton
               icon={ShareIcon}
               onClick={props.onShareClick}
-              iconColor={props.storeName ? "text-gray-500" : "text-gray-100"}
+              iconColor={props.storeName ? 'text-gray-500' : 'text-gray-100'}
             />
           </div>
         </div>
       );
 
-    case "chat":
+    case 'chat':
       return (
         <div
           className={`w-full min-h-14 flex justify-between items-center ${props.className}`}
@@ -241,7 +230,7 @@ export default function Header(props: IHeaderProps) {
         </div>
       );
 
-    case "my":
+    case 'my':
       return (
         <div
           className={`w-full min-h-14 flex justify-between items-center ${props.className}`}
@@ -259,7 +248,7 @@ export default function Header(props: IHeaderProps) {
         </div>
       );
 
-    case "chatDetail":
+    case 'chatDetail':
       return (
         <div
           className={`w-full min-h-14 flex justify-between items-center ${props.className}`}
@@ -273,8 +262,7 @@ export default function Header(props: IHeaderProps) {
           </div>
         </div>
       );
-<<<<<<< HEAD
-    case "alert":
+    case 'alert':
       return (
         <div className="w-full min-h-14 flex items-center justify-between">
           <div className="flex items-center gap-1">
@@ -288,8 +276,6 @@ export default function Header(props: IHeaderProps) {
           </div>
         </div>
       );
-=======
->>>>>>> develop
 
     default:
       return null;
