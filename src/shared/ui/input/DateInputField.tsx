@@ -15,6 +15,7 @@ interface IDateInputFieldProps {
   placeholder: string;
   value: DateRange;
   onOpen: () => void;
+  onClick?: () => void;
   isError?: boolean;
   errorMessage?: string;
 }
@@ -25,6 +26,7 @@ export default function DateInputField({
   placeholder,
   value,
   onOpen,
+  onClick,
   isError = false,
   errorMessage,
 }: IDateInputFieldProps) {
@@ -47,7 +49,12 @@ export default function DateInputField({
           type="text"
           value={displayValue}
           readOnly
-          onClick={onOpen}
+          onClick={() => {
+            if (onClick) {
+              onClick();
+            }
+            onOpen();
+          }}
           placeholder={placeholder}
           className="w-full bg-transparent outline-none font-pretendard text-body cursor-pointer text-gray-800 placeholder:text-gray-700"
         />
