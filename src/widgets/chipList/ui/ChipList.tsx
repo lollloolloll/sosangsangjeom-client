@@ -1,5 +1,5 @@
-import { useCallback, useState } from "react";
-import { Chip, Dropdown } from "@/shared";
+import { useCallback, useState } from 'react';
+import { Chip, Dropdown } from '@/shared';
 
 interface IChipListProps<T extends string> {
   dropdown?: T[];
@@ -33,19 +33,20 @@ export default function ChipList<T extends string>({
   const handleDropdownItemClick = useCallback(
     (dropdownItem: T) => {
       setSelectedDropdownItem(dropdownItem);
+      handleChipClick(dropdownItem);
       onDropdownItemClick?.(dropdownItem);
       setDropdownOpen(false);
     },
-    [onDropdownItemClick]
+    [onDropdownItemClick, handleChipClick]
   );
 
   return (
-    <div className="w-full flex items-center gap-2 overflow-y-scroll scrollbar-hidden">
+    <div className="w-full flex items-center gap-2">
       {/* 드롭다운이 있는 경우 */}
       {dropdown && (
-        <div className="flex flex-col">
+        <div className="relative">
           <Chip
-            isSelected={false}
+            isSelected={selectedDropdownItem === selectedChip}
             dropdown={true}
             onClick={() => setDropdownOpen((prev) => !prev)}
           >
