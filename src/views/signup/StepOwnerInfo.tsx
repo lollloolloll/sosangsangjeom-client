@@ -1,6 +1,7 @@
 "use client";
 
 import { AnimatePresence } from "framer-motion";
+import StartImage from "@icons/signup_owner_Info.svg";
 import {
   OwnerFieldValues,
   stepOwnerFields,
@@ -44,11 +45,14 @@ export default function StepOwnerInfo() {
       {/* 사장님 회원정보 입력 단계 0 - 본인인증 시작 화면 */}
       {ownerInfoStep === 0 && (
         <>
-          <div className="flex-1">
+          <div className="flex flex-col gap-16">
             <SignupTitle
               subtitle="소상상점 시작을 위해"
               title="본인인증을 해주세요."
             />
+            <div className="flex justify-center">
+              <StartImage />
+            </div>
           </div>
 
           <div className="w-full fixed bottom-5 left-0 px-4">
