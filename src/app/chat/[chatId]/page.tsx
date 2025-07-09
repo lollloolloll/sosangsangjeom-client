@@ -68,7 +68,6 @@ export default function ChatRoomPage() {
   const handleCloseSideBar = () => {
     setIsSideBarOpen(false);
   };
-  console.log('sendButton:', SendButton); // 값 확인
 
   return (
     <div className="flex flex-col h-screen bg-gray-200">
@@ -128,12 +127,7 @@ export default function ChatRoomPage() {
             className="flex-1 border rounded-lg px-4 py-2"
             placeholder="메시지를 입력하세요..."
           />
-          <button
-            className="w-10.5 h-10.5 rounded-full flex items-center justify-center hover:bg-Chateau-Green-500"
-            onClick={handleSendMessage}
-          >
-            <SendButton width={42} height={42} />
-          </button>
+          <SendButton width={42} height={42} onClick={handleSendMessage} />
         </div>
       </div>
       <ChatRoomSidebar
