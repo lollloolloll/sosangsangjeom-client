@@ -127,7 +127,20 @@ export default function ChatRoomPage() {
             className="flex-1 border rounded-lg px-4 py-2"
             placeholder="메시지를 입력하세요..."
           />
-          <SendButton width={42} height={42} onClick={handleSendMessage} />
+          <button
+            type="button"
+            onClick={newMessage ? handleSendMessage : undefined}
+            disabled={!newMessage}
+            className={`w-10.5 h-10.5 rounded-full flex items-center justify-center transition
+    ${
+      newMessage
+        ? 'bg-Chateau-Green-400 cursor-pointer opacity-100'
+        : 'bg-gray-200 cursor-default opacity-40'
+    }
+  `}
+          >
+            <SendButton width={42} height={42} />
+          </button>
         </div>
       </div>
       <ChatRoomSidebar
