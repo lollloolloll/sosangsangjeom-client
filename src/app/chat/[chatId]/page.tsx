@@ -1,8 +1,9 @@
-"use client";
+'use client';
 
-import { useEffect, useState } from "react";
-import { useParams, useRouter } from "next/navigation";
-import Header from "@/widgets/header/ui/Header";
+import { useEffect, useState } from 'react';
+import { useParams, useRouter } from 'next/navigation';
+import SendButton from '@icons/36/sendButton.svg';
+import Header from '@/widgets/header/ui/Header';
 import {
   ChatRoomMessageItem,
   ChatRoomCollaboration,
@@ -10,15 +11,15 @@ import {
   ChatRoomSidebar,
   useInfiniteChatMessages,
   GetChatMessageData,
-} from "@/entities/chat/";
-import { mockPostChatMessages, mockGetChatRoomDetail } from "@/mocks/chatMock";
-import { usersMock } from "@/mocks";
+} from '@/entities/chat/';
+import { mockPostChatMessages, mockGetChatRoomDetail } from '@/mocks/chatMock';
+import { usersMock } from '@/mocks';
 
 export default function ChatRoomPage() {
   const params = useParams();
   const router = useRouter();
   const chatId = params.chatId as string;
-  const [newMessage, setNewMessage] = useState("");
+  const [newMessage, setNewMessage] = useState('');
   const [chatRoomData, setChatRoomData] = useState<ChatRoom | null>(null);
   const [isSideBarOpen, setIsSideBarOpen] = useState(false);
   const currentUserId = 1;
@@ -37,7 +38,7 @@ export default function ChatRoomPage() {
     if (!newMessage.trim()) return;
 
     const newMsgContent = newMessage;
-    setNewMessage("");
+    setNewMessage('');
 
     const request = {
       chatRoomId: parseInt(chatId),
@@ -50,9 +51,9 @@ export default function ChatRoomPage() {
 
     if (response.resultCode === 200000) {
       // TODO: 메시지 추가 로직 수정 필요
-      console.log("메시지 전송 성공");
+      console.log('메시지 전송 성공');
     } else {
-      console.error("메시지 전송 실패:", response.message);
+      console.error('메시지 전송 실패:', response.message);
     }
   };
 
@@ -67,15 +68,16 @@ export default function ChatRoomPage() {
   const handleCloseSideBar = () => {
     setIsSideBarOpen(false);
   };
+  console.log('sendButton:', SendButton); // 값 확인
 
   return (
     <div className="flex flex-col h-screen bg-gray-200">
       <Header
         variant="chatDetail"
-        title={chatRoomData?.title || "채팅방"}
+        title={chatRoomData?.title || '채팅방'}
         onBackClick={handleBackClick}
         onHamburgerClick={handleHamburgerClick}
-        className={"bg-white border-b border-gray-200 px-2"}
+        className={'bg-white border-b border-gray-200 px-2'}
       />
       <div>
         {chatRoomData?.agreements && (
@@ -105,7 +107,7 @@ export default function ChatRoomPage() {
               <ChatRoomMessageItem
                 key={message.id}
                 senderProfile={senderUser?.profileImageUrl || undefined}
-                senderName={senderUser?.name || "알 수 없음"}
+                senderName={senderUser?.name || '알 수 없음'}
                 lastMessage={message.content}
                 lastMessageTime={message.createdAt}
                 isMine={message.senderId === currentUserId}
@@ -127,22 +129,22 @@ export default function ChatRoomPage() {
             placeholder="메시지를 입력하세요..."
           />
           <button
+            className="w-10.5 h-10.5 rounded-full flex items-center justify-center hover:bg-Chateau-Green-500"
             onClick={handleSendMessage}
-            className="bg-Chateau-Green-400 text-white px-4 py-2 rounded-lg"
           >
-            전송
+            <SendButton width={42} height={42} />
           </button>
         </div>
       </div>
       <ChatRoomSidebar
         isOpen={isSideBarOpen}
         onClose={handleCloseSideBar}
-        chatRoomTitle={chatRoomData?.title || "채팅방"}
+        chatRoomTitle={chatRoomData?.title || '채팅방'}
         participantCount={chatRoomData?.chatMember?.length || 0}
         participantProfileImages={
           chatRoomData?.chatMember?.map((member) => {
             const user = usersMock.find((u) => u.id === member.userId);
-            return user?.profileImageUrl || "";
+            return user?.profileImageUrl || '';
           }) || []
         }
         participantNames={
