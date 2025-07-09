@@ -29,7 +29,7 @@ export default function NotificationsPage() {
           </div>
         )}
 
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-1">
           {data.map((notification) => (
             <AlertBox
               key={notification.id}
