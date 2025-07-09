@@ -38,7 +38,7 @@ export default function StepContent() {
   return (
     <div className="h-screen overflow-hidden relative">
       {/* 스크롤 가능한 영역 */}
-      <div className="flex flex-col overflow-y-auto scrollbar-hidden h-full gap-5 pb-52 pt-3">
+      <div className="flex flex-col overflow-y-auto scrollbar-hidden h-full gap-5 pb-96 pt-3">
         <InputField
           label="제목"
           value={title}
@@ -80,7 +80,7 @@ export default function StepContent() {
           />
 
           {pickerOpen && (
-            <div className="absolute top-[180px] left-0">
+            <div className="absolute top-48 left-0 z-50">
               <DateRangePicker
                 value={{
                   from: startDate ? new Date(startDate) : undefined,
@@ -90,12 +90,14 @@ export default function StepContent() {
                   if (range.from) {
                     updateField("startDate", range.from);
                   }
-                  if (range.to) {
+                  if (!range.to) {
+                    updateField("endDate", undefined);
+                  } else {
                     updateField("endDate", range.to);
                   }
-                  if (range.from && range.to) {
-                    setPickerOpen(false);
-                  }
+                }}
+                onCancel={() => {
+                  setPickerOpen(false);
                 }}
               />
             </div>

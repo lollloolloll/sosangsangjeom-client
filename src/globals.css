@@ -9,3 +9,11 @@
 .scrollbar-hidden::-webkit-scrollbar {
   display: none; /* Chrome, Safari, Opera */
 }
+
+.rdp-selected .rdp-day_button {
+  border: none !important;
+}
+
+.rdp-selected {
+  font-weight: normal !important;
+}
