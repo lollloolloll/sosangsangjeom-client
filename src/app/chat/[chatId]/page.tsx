@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import SendButton from '@icons/36/sendButton.svg';
 import Header from '@/widgets/header/ui/Header';
@@ -34,11 +34,44 @@ export default function ChatRoomPage() {
     }
   }, [chatId]);
 
+  const handleBackClick = () => {
+    router.back();
+  };
+
+  const handleHamburgerClick = () => {
+    setIsSideBarOpen(true);
+  };
+
+  const handleCloseSideBar = () => {
+    setIsSideBarOpen(false);
+  };
+
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
+
+  const handleInput = (e: React.FormEvent<HTMLTextAreaElement>) => {
+    const textarea = textareaRef.current;
+    if (textarea) {
+      textarea.style.height = 'auto';
+      textarea.style.height = textarea.scrollHeight + 'px';
+    }
+    setNewMessage(e.currentTarget.value);
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    if (e.key === 'Enter' && e.ctrlKey) {
+      e.preventDefault();
+      handleSendMessage();
+    }
+  };
+
   const handleSendMessage = async () => {
     if (!newMessage.trim()) return;
 
     const newMsgContent = newMessage;
     setNewMessage('');
+    if (textareaRef.current) {
+      textareaRef.current.style.height = 'auto';
+    }
 
     const request = {
       chatRoomId: parseInt(chatId),
@@ -55,18 +88,6 @@ export default function ChatRoomPage() {
     } else {
       console.error('메시지 전송 실패:', response.message);
     }
-  };
-
-  const handleBackClick = () => {
-    router.back();
-  };
-
-  const handleHamburgerClick = () => {
-    setIsSideBarOpen(true);
-  };
-
-  const handleCloseSideBar = () => {
-    setIsSideBarOpen(false);
   };
 
   return (
@@ -120,12 +141,14 @@ export default function ChatRoomPage() {
 
       <div className="border-t p-4 ">
         <div className="flex gap-2">
-          <input
-            type="text"
+          <textarea
+            ref={textareaRef}
             value={newMessage}
-            onChange={(e) => setNewMessage(e.target.value)}
-            className="flex-1 border rounded-lg px-4 py-2"
+            onInput={handleInput}
+            onKeyDown={handleKeyDown}
+            className="flex-1 border rounded-lg px-4 py-2 resize-none overflow-hidden min-h-10 max-h-50"
             placeholder="메시지를 입력하세요..."
+            rows={1}
           />
           <button
             type="button"
