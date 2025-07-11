@@ -1,10 +1,15 @@
 "use client";
 
+import { GetAgreementsUniqueData } from "@/entities/collaboration";
 import { StoreProfileCard } from "@/entities/store";
 import { copyToClipboard } from "@/shared";
 import { useRouter } from "next/navigation";
 
-export default function CollaborationOverviewTab() {
+interface Props {
+  collaboration: GetAgreementsUniqueData;
+}
+
+export default function CollaborationOverviewTab({ collaboration }: Props) {
   const router = useRouter();
 
   return (
@@ -18,7 +23,7 @@ export default function CollaborationOverviewTab() {
           category=""
           address=""
           isHost
-          onClick={() => router.push(`/store/${storeId}`)}
+          onClick={() => router.push(`/store/${collaboration.requestUserId}`)}
         />
       </div>
 
@@ -32,7 +37,7 @@ export default function CollaborationOverviewTab() {
             category=""
             address=""
             isHost
-            onClick={() => router.push(`/store/${storeId}`)}
+            onClick={() => router.push(`/store/${collaboration.requestUserId}`)}
           />
         </div>
       </div>

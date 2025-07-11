@@ -1,16 +1,14 @@
-import {
-  mockGetAgreements,
-  mockGetAgreementsUnique,
-} from "@/mocks/collaborationMock";
+import { mockGetAgreements } from "@/mocks/collaborationMock";
 import {
   GetAgreementsParams,
   GetAgreementsResponse,
+  GetAgreementsUniqueData,
   GetAgreementsUniqueParams,
-  GetAgreementsUniqueResponse,
   PostAgreementsRequest,
   PostAgreementsResponse,
 } from "../types";
 import api from "@/shared/api";
+import { ApiResponse } from "@/shared";
 
 /**
  * [GET] /info/agreements-category
@@ -67,23 +65,14 @@ export const getAgreementRequests = async (
 };
 
 /**
- * 협약 요청 단일 조회
- * GET: /agreements-requests/{id}
+ * [GET] /agreements/{id}
+ * 협업 요청 단일 조회
  */
 export const getAgreementUniqueRequests = async (
-  collaborationId: GetAgreementsUniqueParams
-): Promise<GetAgreementsUniqueResponse> => {
-  // const response = await axios.get<GetAgreementsUniqueResponse>(
-  //   "/agreements-requests",
-  //   {
-  //     params,
-  //   }
-  // );
-  // return response.data;
-
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      resolve(mockGetAgreementsUnique(collaborationId));
-    }, 300);
-  });
+  params: GetAgreementsUniqueParams
+): Promise<ApiResponse<GetAgreementsUniqueData>> => {
+  const response = await api.get<ApiResponse<GetAgreementsUniqueData>>(
+    `/agreements/${params.id}`
+  );
+  return response.data;
 };

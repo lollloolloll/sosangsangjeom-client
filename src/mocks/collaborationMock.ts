@@ -1,4 +1,5 @@
 import {
+  GetAgreementsUniqueData,
   GetAgreementsUniqueParams,
   PostAgreementsRequest,
   PostAgreementsResponse,
@@ -6,7 +7,6 @@ import {
 import {
   GetAgreementsParams,
   GetAgreementsResponse,
-  GetAgreementsUniqueResponse,
 } from "@/entities/collaboration";
 import {
   Agreements,
@@ -19,6 +19,7 @@ import {
   InfoAgreementsType,
 } from "@/entities/collaboration/types";
 import { STORE_BUSINESS_TYPE, STORE_STATE } from "@/entities/store";
+import { ApiResponse } from "@/shared";
 
 const participantTypes = Object.values(
   AGREEMENTS_PARTICIPANT_TYPE
@@ -217,7 +218,7 @@ export const mockGetAgreements = ({
  */
 export const mockGetAgreementsUnique = ({
   id,
-}: GetAgreementsUniqueParams): GetAgreementsUniqueResponse => {
+}: GetAgreementsUniqueParams): ApiResponse<GetAgreementsUniqueData> => {
   const agreement = agreementsMock.find((a) => a.id === id);
 
   if (!agreement) {

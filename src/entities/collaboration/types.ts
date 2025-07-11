@@ -1,5 +1,5 @@
 import { User } from "../user/types";
-import { Store, STORE_BUSINESS_TYPE, STORE_STATE } from "../store/types";
+import { Store } from "../store/types";
 import { ChatRoom } from "../chat/types";
 
 /* ============================================================================
@@ -263,78 +263,28 @@ export interface GetAgreementsResponse {
 }
 
 /**
- * [GET] /agreements-requests/{id}
- * 협약 요청 단일 조회
+ * [GET] /agreements/{id}
+ * 협업 요청 단일 조회
  */
 export interface GetAgreementsUniqueParams {
   id: number;
 }
 export interface GetAgreementsUniqueData {
-  id: number; // 협약 요청 아이디
-  title: string; // 협약 요청 제목
-  content: string; // 콘텐츠
+  id: number; // 협업 요청 아이디
+  infoAgreementsCategoryId: number; // 협업 카테고리 아이디
+  infoAgreementsTypeId: number; // 협업 타입 아이디
+  agreementsParticipantType: AGREEMENTS_PARTICIPANT_TYPE; // 협업 참여 인원 타입
+  participantCount: number; // 참가 인원
+  title: string; // 협업 요청 제목
   contentHtml: string; // 콘텐츠 Html
   startDate: string; // 시작일
   endDate: string; // 종료일
-  serviceType: null; // 협약 서비스 타입
-  agreementsType: AGREEMENTS_PARTICIPANT_TYPE; // 협업 타입
-  state: AGREEMENTS_PROGRESS_STATE; // 협약 요청 상태
-  goals: string[]; // 목표 성과
-  thumbnail: string; // 썸네일 URL
-  images: string[]; // 기타 이미지
-  participantCount: number; // 참가 인원
-  requestStoreId: number; // 생성 상점 아이디
+  images: string[]; // 이미지
+  progressState: AGREEMENTS_PROGRESS_STATE; // 협업 진행 상태
+  state: AGREEMENTS_STATE; // 상태
+  requestUserId: number; // 협업 요청 유저 아이디
+  isAgreedService: boolean; // 이용 동의 유무
   createdAt: string; // 생성일
   updatedAt: string; // 수정일
   deletedAt: string | null; // 삭제일
-  store: {
-    id: number; // 상점 아이디
-    storeId: number; // 상점 고유 아아디
-    crawlerUrl: string; // 크롤링 URL
-    name: string; // 상점명
-    businessType: STORE_BUSINESS_TYPE; // 비즈니스 타입
-    address: string; // 주소
-    phone: string; // 전화번호
-    thumbnail: string; // 썸네일 url
-    snsLinks: string[]; // SNS 링크
-    images: string[]; // 이미지 url
-    content: string; // 소개
-    reviewImages: string[]; // 리뷰 이미지
-    merchantNumber: string; // 사업자 번호
-    latitude: number; // 위도
-    longitude: number; // 경도
-    state: STORE_STATE; // 상점 상태
-    temperature: string; // 협업 온도
-    createdAt: string; // 생성일
-    updatedAt: string; // 수정일
-    deletedAt: string | null; // 삭제일
-  };
-  storeOnReview: [
-    {
-      id: number; // 상점 리뷰 아이디
-      count: number; // 숫자 (리뷰 카운트)
-      createdAt: string; // 생성일
-      storeReviewId: number; // 협약 요청 리뷰 아이디
-      storeId: number; // 리뷰 대상 상점 아이디
-      infoStoreReviewKeywordId: number; // 상점 카테고리 아이디
-      agreementsRequestId: number; // 협약 요청 아이디
-    }
-  ];
-  agreementsRequestParticipant: [
-    {
-      id: number; // 댓글 아이디
-      content: string; // 내용
-      state: STORE_STATE; // 상태 여부
-      agreementsRequestId: number; // 협약 요청 아이디
-      participantStoreId: number; // 참여 상점 아이디
-      createdAt: string; // 생성일
-      updatedAt: string; // 수정일
-      deletedAt: string; // 삭제일
-    }
-  ];
-}
-export interface GetAgreementsUniqueResponse {
-  data: GetAgreementsUniqueData;
-  resultCode: number;
-  message: string;
 }
