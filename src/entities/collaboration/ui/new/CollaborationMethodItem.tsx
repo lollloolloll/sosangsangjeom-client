@@ -1,8 +1,8 @@
 import Image, { StaticImageData } from "next/image";
-import Main2 from "@icons/main-2.png";
-import Main3 from "@icons/main-3.png";
-import Main4 from "@icons/main-4.png";
-import Main5 from "@icons/main-5.png";
+import Main2 from "@images/main-2.png";
+import Main3 from "@images/main-3.png";
+import Main4 from "@images/main-4.png";
+import Main5 from "@images/main-5.png";
 import MethodDetailOptionSelector, {
   IMethodDetailData,
 } from "./MethodDetailOptionSelector";
