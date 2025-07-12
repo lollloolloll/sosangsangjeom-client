@@ -1,4 +1,5 @@
 'use client';
+'use client';
 
 import { useEffect, useState, useRef } from 'react';
 import { useParams, useRouter } from 'next/navigation';
@@ -14,6 +15,7 @@ import {
 } from '@/entities/chat/';
 import { mockPostChatMessages, mockGetChatRoomDetail } from '@/mocks/chatMock';
 import { usersMock } from '@/mocks';
+
 
 export default function ChatRoomPage() {
   const params = useParams();
@@ -98,6 +100,7 @@ export default function ChatRoomPage() {
         onBackClick={handleBackClick}
         onHamburgerClick={handleHamburgerClick}
         className={'bg-white border-b border-gray-200 px-2'}
+
       />
       <div>
         {chatRoomData?.agreements && (
@@ -128,6 +131,7 @@ export default function ChatRoomPage() {
                 key={message.id}
                 senderProfile={senderUser?.profileImageUrl || undefined}
                 senderName={senderUser?.name || '알 수 없음'}
+                
                 lastMessage={message.content}
                 lastMessageTime={message.createdAt}
                 isMine={message.senderId === currentUserId}
@@ -170,10 +174,12 @@ export default function ChatRoomPage() {
         isOpen={isSideBarOpen}
         onClose={handleCloseSideBar}
         chatRoomTitle={chatRoomData?.title || '채팅방'}
+        
         participantCount={chatRoomData?.chatMember?.length || 0}
         participantProfileImages={
           chatRoomData?.chatMember?.map((member) => {
             const user = usersMock.find((u) => u.id === member.userId);
+            return user?.profileImageUrl || '';
             return user?.profileImageUrl || '';
           }) || []
         }
@@ -183,6 +189,17 @@ export default function ChatRoomPage() {
             return user?.name || `참가자 ${member.userId}`;
           }) || []
         }
+        participantList={
+          chatRoomData?.chatMember?.map((member) => {
+            const user = usersMock.find((u) => u.id === member.userId);
+            return {
+              userId: member.userId,
+              name: user?.name || `참가자 ${member.userId}`,
+              profileImageUrl: user?.profileImageUrl || undefined,
+            };
+          }) || []
+        }
+        currentUserId={currentUserId}
       />
     </div>
   );

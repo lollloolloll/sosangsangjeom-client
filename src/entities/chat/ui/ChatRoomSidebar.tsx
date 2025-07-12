@@ -1,10 +1,10 @@
-"use client";
+'use client';
 
-import ArrowIcon from "@icons/24/arrow.svg";
-import LogoutIcon from "@icons/36/logout.svg";
-import AlertIcon from "@icons/36/alert.svg";
-import { IconButton } from "@/shared";
-import { UserProfile } from "@/entities/user";
+import ArrowIcon from '@icons/24/arrow.svg';
+import LogoutIcon from '@icons/36/logout.svg';
+import AlertIcon from '@icons/36/alert.svg';
+import { IconButton } from '@/shared';
+import { UserProfile } from '@/entities/user';
 
 interface ChatRoomSidebarProps {
   isOpen: boolean;
@@ -13,6 +13,8 @@ interface ChatRoomSidebarProps {
   participantCount: number;
   participantProfileImages?: string[];
   participantNames?: string[];
+  participantList: { userId: number; name: string; profileImageUrl?: string }[];
+  currentUserId: number;
 }
 
 export default function ChatRoomSidebar({
@@ -20,15 +22,15 @@ export default function ChatRoomSidebar({
   onClose,
   chatRoomTitle,
   participantCount,
-  participantProfileImages = [],
-  participantNames = [],
+  participantList = [],
+  currentUserId,
 }: ChatRoomSidebarProps) {
   return (
     <>
       {/* 1. 뒷 배경 (Overlay) */}
       <div
         className={`fixed inset-0 bg-black bg-opacity-50 z-40 transition-opacity
-          ${isOpen ? "opacity-100" : "opacity-0 pointer-events-none"}`}
+          ${isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
         onClick={onClose}
       />
 
@@ -36,7 +38,7 @@ export default function ChatRoomSidebar({
       <aside
         className={`fixed top-0 right-0 h-full w-4/5 max-w-sm bg-white z-50
                     transform transition-transform duration-300 ease-in-out
-                    ${isOpen ? "translate-x-0" : "translate-x-full"}`}
+                    ${isOpen ? 'translate-x-0' : 'translate-x-full'}`}
       >
         {/* 헤더 */}
         <div className="flex justify-between items-center p-4 pl-4 pr-2">
@@ -56,12 +58,13 @@ export default function ChatRoomSidebar({
             참여 인원 ({participantCount}명)
           </p>
           <div className="flex flex-col">
-            {participantProfileImages?.map((image, index) => (
-              <div key={index} className="py-2">
+            {participantList?.map((member) => (
+              <div key={member.userId} className="py-2">
                 <UserProfile
-                  image={image}
-                  name={participantNames[index] || `참가자 ${index + 1}`}
+                  image={member.profileImageUrl}
+                  name={member.name}
                   size="chatSide"
+                  isMine={member.userId === currentUserId}
                 />
               </div>
             ))}
