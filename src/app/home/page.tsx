@@ -1,16 +1,18 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 import {
   CollaborationGalleryItem,
   getAgreementRequests,
   GetAgreementsData,
+  GetAgreementTypesData,
+  getAgreementTypesRequests,
 } from "@/entities/collaboration";
+import { HomeCategoryMenu, HomeNavLink } from "@/entities/home";
 import BannerList from "@/widgets/banner/ui/BannerList";
 import Header from "@/widgets/header/ui/Header";
 import { Button, FabButton } from "@/shared";
-import { useEffect, useState } from "react";
-import { HomeCategoryMenu, HomeNavLink } from "@/entities/home";
 
 // 추후 href 수정 예정
 const homeNavItems = [
@@ -24,18 +26,36 @@ const homeNavItems = [
 export default function Home() {
   const router = useRouter();
 
-  const [data, setData] = useState<GetAgreementsData[]>(); // 임시
+  const [collaborationList, setCollaborationList] =
+    useState<GetAgreementsData[]>(); // 협업 리스트
+  const [typeList, setTypeList] = useState<GetAgreementTypesData[]>(); // 협업 타입
+
+  useEffect(() => {
+    const fetchTypes = async () => {
+      try {
+        const { data } = await getAgreementTypesRequests({
+          page: 1,
+          take: 10,
+        });
+        setTypeList(Array.isArray(data) ? data : [data]);
+      } catch (error) {
+        console.error("타입 불러오기 실패:", error);
+      }
+    };
+
+    fetchTypes();
+  }, []);
 
   useEffect(() => {
     async function fetchCollaborationList() {
       try {
         const response = await getAgreementRequests({
-          keyword: undefined,
           page: 1,
           take: 10,
-          sort: "CREATED_AT:DESC",
         });
-        setData(response.data);
+        setCollaborationList(
+          Array.isArray(response.data) ? response.data : [response.data]
+        );
       } catch (error) {
         console.error("협업 요청 실패:", error);
       }
@@ -43,6 +63,19 @@ export default function Home() {
 
     fetchCollaborationList();
   }, []);
+
+  const splitMainTitle = (
+    full: string,
+    highlight: string
+  ): [string, string, string] => {
+    const index = full.indexOf(highlight);
+    if (index === -1) return ["", highlight, ""];
+    return [
+      full.slice(0, index),
+      highlight,
+      full.slice(index + highlight.length),
+    ];
+  };
 
   return (
     <div className="h-screen overflow-hidden">
@@ -74,58 +107,45 @@ export default function Home() {
           })}
         </div>
 
-        {/* 협업 추천 파트 */}
-        <div>
-          <HomeNavLink
-            highlightText="신메뉴 개발"
-            rightText="함께 해요"
-            onClick={() => {
-              router.push("/collaborations");
-            }}
-          />
-          <div className="w-full flex pl-4 gap-3 overflow-y-scroll scrollbar-hidden">
-            {data?.map((item) => (
-              <CollaborationGalleryItem
-                key={item.id}
-                thumbnailUrl={item.thumbnail}
-                title={item.title}
-                category={item.infoAgreementsCategory?.value || ""}
-                region={item.region}
-                storename={item.storename}
-                onClick={() => {
-                  router.push(`/collaborations/${item.id}`);
-                }}
-              />
-            ))}
-          </div>
-        </div>
+        {/* 협업 추천 섹션 */}
+        {typeList
+          ?.filter((type) => type.isMain)
+          .map((type) => {
+            const [leftText, highlightText, rightText] = splitMainTitle(
+              type.mainTitle,
+              type.mainTitleHighlightWord
+            );
 
-        {/* 협업 추천 파트 */}
-        <div>
-          <HomeNavLink
-            leftText="우리"
-            highlightText="상점 비는 시간 공유"
-            rightText="해요!"
-            onClick={() => {
-              router.push("/collaborations");
-            }}
-          />
-          <div className="w-full flex pl-4 gap-3 overflow-y-scroll scrollbar-hidden">
-            {data?.map((item) => (
-              <CollaborationGalleryItem
-                key={item.id}
-                thumbnailUrl={item.thumbnail}
-                title={item.title}
-                category={item.infoAgreementsCategory?.value || ""}
-                region={item.region}
-                storename={item.storename}
-                onClick={() => {
-                  router.push(`/collaborations/${item.id}`);
-                }}
-              />
-            ))}
-          </div>
-        </div>
+            const matchedCollaborations = collaborationList?.filter(
+              (item) => item.agreementsTypeId === type.id
+            );
+
+            if (!matchedCollaborations?.length) return null;
+
+            return (
+              <div key={type.id}>
+                <HomeNavLink
+                  leftText={leftText}
+                  highlightText={highlightText}
+                  rightText={rightText}
+                  onClick={() => router.push("/collaborations")}
+                />
+                <div className="w-full flex pl-4 gap-3 overflow-y-scroll scrollbar-hidden">
+                  {matchedCollaborations.map((item) => (
+                    <CollaborationGalleryItem
+                      key={item.id}
+                      thumbnailUrl={item.images[0]}
+                      title={item.title}
+                      category={type.value}
+                      region={""} // 임시
+                      storename={""} // 임시
+                      onClick={() => router.push(`/collaborations/${item.id}`)}
+                    />
+                  ))}
+                </div>
+              </div>
+            );
+          })}
 
         {/* 기획전 배너 */}
         <div className="flex flex-col py-2">
@@ -147,59 +167,7 @@ export default function Home() {
           />
         </div>
 
-        {/* 협업 추천 파트 */}
-        <div>
-          <HomeNavLink
-            highlightText="공동 구매"
-            rightText="함께 할 사장님들!"
-            onClick={() => {
-              router.push("/collaborations");
-            }}
-          />
-          <div className="w-full flex pl-4 gap-3 overflow-y-scroll scrollbar-hidden">
-            {data?.map((item) => (
-              <CollaborationGalleryItem
-                key={item.id}
-                thumbnailUrl={item.thumbnail}
-                title={item.title}
-                category={item.infoAgreementsCategory?.value || ""}
-                region={item.region}
-                storename={item.storename}
-                onClick={() => {
-                  router.push(`/collaborations/${item.id}`);
-                }}
-              />
-            ))}
-          </div>
-        </div>
-
-        {/* 협업 추천 파트 */}
-        <div>
-          <HomeNavLink
-            leftText="이웃 상점과"
-            highlightText="할인 파트너"
-            onClick={() => {
-              router.push("/collaborations");
-            }}
-          />
-          <div className="w-full flex pl-4 gap-3 overflow-y-scroll scrollbar-hidden">
-            {data?.map((item) => (
-              <CollaborationGalleryItem
-                key={item.id}
-                thumbnailUrl={item.thumbnail}
-                title={item.title}
-                category={item.infoAgreementsCategory?.value || ""}
-                region={item.region}
-                storename={item.storename}
-                onClick={() => {
-                  router.push(`/collaborations/${item.id}`);
-                }}
-              />
-            ))}
-          </div>
-        </div>
-
-        {/* 협업 만들기 파트 */}
+        {/* 협업 만들기 */}
         <div className="flex flex-col px-4 gap-2">
           <p className="text-title text-gray-900 font-bold p-4">
             원하는 모임을 찾지 못했나요?
@@ -220,6 +188,8 @@ export default function Home() {
           </div>
         </div>
       </div>
+
+      {/* FAB 버튼 */}
       <div className="absolute bottom-24 right-4 z-30">
         <FabButton onClick={() => router.push("/collaborations/new")} />
       </div>

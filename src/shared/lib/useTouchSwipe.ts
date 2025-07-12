@@ -4,6 +4,8 @@
  * - 사용자는 onSwipeLeft / onSwipeRight 콜백을 넘겨주면 됩니다.
  * - 최소 스와이프 거리(threshold)는 기본 50px로 설정되어 있습니다.
  */
+"use client";
+
 import { useRef } from "react";
 
 export function useTouchSwipe(

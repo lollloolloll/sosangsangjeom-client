@@ -1,61 +1,44 @@
 "use client";
 
-import { Avatar, copyToClipboard } from "@/shared";
+import { GetAgreementsUniqueData } from "@/entities/collaboration";
+import { StoreProfileCard } from "@/entities/store";
+import { copyToClipboard } from "@/shared";
+import { useRouter } from "next/navigation";
 
-export default function CollaborationOverviewTab() {
+interface Props {
+  collaboration: GetAgreementsUniqueData;
+}
+
+export default function CollaborationOverviewTab({ collaboration }: Props) {
+  const router = useRouter();
+
   return (
     <div className="w-full bg-white">
       {/* 주최자 정보 */}
       <div className="flex flex-col px-4 py-5 gap-6 border-b border-gray-300">
         <p className="text-title text-gray-900 font-bold py-1">주최자 정보</p>
-        {/* 상점 카드 */}
-        <div className="min-w-[12.5rem] flex items-center gap-4 p-4 rounded-lg bg-gray-200">
-          <Avatar type="user" size="md" />
-          <div className="flex flex-col gap-1">
-            <p className="text-headline font-bold text-gray-900">상점 이름</p>
-            <p className="text-body text-gray-700">
-              <span>도봉구</span>
-              <span>설명</span>
-            </p>
-          </div>
-        </div>
+        <StoreProfileCard
+          thumbnailUrl=""
+          storeName=""
+          category=""
+          address=""
+          isHost
+          onClick={() => router.push(`/store/${collaboration.requestUserId}`)}
+        />
       </div>
 
       {/* 참여 상점 */}
       <div className="flex flex-col pl-4 py-5 gap-6 border-b border-gray-300">
         <p className="text-title text-gray-900 font-bold py-1">참여 상점</p>
-        {/* 상점 카드 */}
         <div className="flex gap-2 w-full overflow-auto scrollbar-hidden">
-          <div className="min-w-[12.5rem] flex items-center gap-4 p-4 rounded-lg bg-gray-200">
-            <Avatar type="user" size="md" />
-            <div className="flex flex-col gap-1">
-              <p className="text-headline font-bold text-gray-900">상점 이름</p>
-              <p className="text-body text-gray-700">
-                <span>도봉구</span>
-                <span>설명</span>
-              </p>
-            </div>
-          </div>
-          <div className="min-w-[12.5rem] flex items-center gap-4 p-4 rounded-lg bg-gray-200">
-            <Avatar type="user" size="md" />
-            <div className="flex flex-col gap-1">
-              <p className="text-headline font-bold text-gray-900">상점 이름</p>
-              <p className="text-body text-gray-700">
-                <span>도봉구</span>
-                <span>설명</span>
-              </p>
-            </div>
-          </div>
-          <div className="min-w-[12.5rem] flex items-center gap-4 p-4 rounded-lg bg-gray-200">
-            <Avatar type="user" size="md" />
-            <div className="flex flex-col gap-1">
-              <p className="text-headline font-bold text-gray-900">상점 이름</p>
-              <p className="text-body text-gray-700">
-                <span>도봉구</span>
-                <span>설명</span>
-              </p>
-            </div>
-          </div>
+          <StoreProfileCard
+            thumbnailUrl=""
+            storeName=""
+            category=""
+            address=""
+            isHost
+            onClick={() => router.push(`/store/${collaboration.requestUserId}`)}
+          />
         </div>
       </div>
 

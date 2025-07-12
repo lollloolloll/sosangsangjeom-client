@@ -1,5 +1,5 @@
-import Participant1 from "@icons/collaboration_participant-1.png";
-import Participant2 from "@icons/collaboration_participant-2.png";
+import Participant1 from "@images/collaboration_participant-1.png";
+import Participant2 from "@images/collaboration_participant-2.png";
 import DecreaseIcon from "@icons/participant_decrease.svg";
 import IncreaseIcon from "@icons/participant_increase.svg";
 

@@ -3,18 +3,16 @@ import { useEffect, useState } from "react";
 import {
   CollaborationMethodItem,
   createCollaborationStore,
-  infoAgreementsCategory,
-  InfoAgreementsCategoryData,
-  infoAgreementsType,
-  InfoAgreementsTypeData,
+  AgreementCategoryData,
+  GetAgreementTypesData,
+  getAgreementTypesRequests,
 } from "@/entities/collaboration";
-import { IMethodDetailData } from "@/entities/collaboration/ui/new/MethodDetailOptionSelector";
 import { Button } from "@/shared";
 
 export default function StepMethod() {
-  const [typeList, setTypeList] = useState<InfoAgreementsTypeData[]>();
-  const [categoryList, setCategoryList] = useState<IMethodDetailData[]>([]);
-  const [selectedOption, setSelectedOption] = useState(0);
+  const [typeList, setTypeList] = useState<GetAgreementTypesData[]>(); // 협업 타입
+  const [categoryList, setCategoryList] = useState<AgreementCategoryData[]>([]); // 협업 타입의 하위 카테고리
+  const [selectedOption, setSelectedOption] = useState(0); // 선택된 하위 카테고리
   const [isLoading, setIsLoading] = useState(true);
 
   const nextStep = createCollaborationStore((s) => s.nextStep);
@@ -25,9 +23,16 @@ export default function StepMethod() {
   useEffect(() => {
     const fetchTypes = async () => {
       try {
-        const { data } = await infoAgreementsType();
-        setTypeList(data);
-        console.log(data);
+        const { data } = await getAgreementTypesRequests({
+          page: 1,
+          take: 10,
+        });
+        setTypeList(Array.isArray(data) ? data : [data]);
+
+        const categories = (Array.isArray(data) ? data : [data]).flatMap(
+          (type) => type.categories || []
+        );
+        setCategoryList(categories);
       } catch (error) {
         console.error("타입 불러오기 실패:", error);
       } finally {
@@ -35,26 +40,7 @@ export default function StepMethod() {
       }
     };
 
-    const fetchCategories = async () => {
-      try {
-        const { data } = await infoAgreementsCategory();
-
-        const list = data.map((item: InfoAgreementsCategoryData) => ({
-          id: item.id,
-          value: item.value,
-        }));
-
-        setCategoryList(list);
-        console.log(data);
-      } catch (error) {
-        console.error("카테고리 불러오기 실패:", error);
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
     fetchTypes();
-    fetchCategories();
   }, []);
 
   const handleMethodItemClick = (index: number) => {
