@@ -1,10 +1,9 @@
-'use client';
-'use client';
+"use client";
 
-import { useEffect, useState, useRef } from 'react';
-import { useParams, useRouter } from 'next/navigation';
-import SendButton from '@icons/36/sendButton.svg';
-import Header from '@/widgets/header/ui/Header';
+import { useEffect, useState, useRef } from "react";
+import { useParams, useRouter } from "next/navigation";
+import SendButton from "@icons/36/sendButton.svg";
+import Header from "@/widgets/header/ui/Header";
 import {
   ChatRoomMessageItem,
   ChatRoomCollaboration,
@@ -12,16 +11,15 @@ import {
   ChatRoomSidebar,
   useInfiniteChatMessages,
   GetChatMessageData,
-} from '@/entities/chat/';
-import { mockPostChatMessages, mockGetChatRoomDetail } from '@/mocks/chatMock';
-import { usersMock } from '@/mocks';
-
+} from "@/entities/chat/";
+import { mockPostChatMessages, mockGetChatRoomDetail } from "@/mocks/chatMock";
+import { usersMock } from "@/mocks";
 
 export default function ChatRoomPage() {
   const params = useParams();
   const router = useRouter();
   const chatId = params.chatId as string;
-  const [newMessage, setNewMessage] = useState('');
+  const [newMessage, setNewMessage] = useState("");
   const [chatRoomData, setChatRoomData] = useState<ChatRoom | null>(null);
   const [isSideBarOpen, setIsSideBarOpen] = useState(false);
   const currentUserId = 1;
@@ -53,14 +51,14 @@ export default function ChatRoomPage() {
   const handleInput = (e: React.FormEvent<HTMLTextAreaElement>) => {
     const textarea = textareaRef.current;
     if (textarea) {
-      textarea.style.height = 'auto';
-      textarea.style.height = textarea.scrollHeight + 'px';
+      textarea.style.height = "auto";
+      textarea.style.height = textarea.scrollHeight + "px";
     }
     setNewMessage(e.currentTarget.value);
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
-    if (e.key === 'Enter' && e.ctrlKey) {
+    if (e.key === "Enter" && e.ctrlKey) {
       e.preventDefault();
       handleSendMessage();
     }
@@ -70,9 +68,9 @@ export default function ChatRoomPage() {
     if (!newMessage.trim()) return;
 
     const newMsgContent = newMessage;
-    setNewMessage('');
+    setNewMessage("");
     if (textareaRef.current) {
-      textareaRef.current.style.height = 'auto';
+      textareaRef.current.style.height = "auto";
     }
 
     const request = {
@@ -86,9 +84,9 @@ export default function ChatRoomPage() {
 
     if (response.resultCode === 200000) {
       // TODO: 메시지 추가 로직 수정 필요
-      console.log('메시지 전송 성공');
+      console.log("메시지 전송 성공");
     } else {
-      console.error('메시지 전송 실패:', response.message);
+      console.error("메시지 전송 실패:", response.message);
     }
   };
 
@@ -96,11 +94,10 @@ export default function ChatRoomPage() {
     <div className="flex flex-col h-screen bg-gray-200">
       <Header
         variant="chatDetail"
-        title={chatRoomData?.title || '채팅방'}
+        title={chatRoomData?.title || "채팅방"}
         onBackClick={handleBackClick}
         onHamburgerClick={handleHamburgerClick}
-        className={'bg-white border-b border-gray-200 px-2'}
-
+        className={"bg-white border-b border-gray-200 px-2"}
       />
       <div>
         {chatRoomData?.agreements && (
@@ -130,8 +127,7 @@ export default function ChatRoomPage() {
               <ChatRoomMessageItem
                 key={message.id}
                 senderProfile={senderUser?.profileImageUrl || undefined}
-                senderName={senderUser?.name || '알 수 없음'}
-                
+                senderName={senderUser?.name || "알 수 없음"}
                 lastMessage={message.content}
                 lastMessageTime={message.createdAt}
                 isMine={message.senderId === currentUserId}
@@ -150,7 +146,7 @@ export default function ChatRoomPage() {
             value={newMessage}
             onInput={handleInput}
             onKeyDown={handleKeyDown}
-            className="flex-1 border rounded-lg px-4 py-2 resize-none overflow-hidden min-h-10 max-h-50"
+            className="flex-1 border rounded-lg px-4 py-2 resize-none min-h-10 max-h-32 overflow-y-auto"
             placeholder="메시지를 입력하세요..."
             rows={1}
           />
@@ -161,8 +157,8 @@ export default function ChatRoomPage() {
             className={`w-10.5 h-10.5 rounded-full flex items-center justify-center transition
     ${
       newMessage
-        ? 'bg-Chateau-Green-400 cursor-pointer opacity-100'
-        : 'bg-gray-200 cursor-default opacity-40'
+        ? "bg-Chateau-Green-400 cursor-pointer opacity-100"
+        : "bg-gray-200 cursor-default opacity-40"
     }
   `}
           >
@@ -173,14 +169,13 @@ export default function ChatRoomPage() {
       <ChatRoomSidebar
         isOpen={isSideBarOpen}
         onClose={handleCloseSideBar}
-        chatRoomTitle={chatRoomData?.title || '채팅방'}
-        
+        chatRoomTitle={chatRoomData?.title || "채팅방"}
         participantCount={chatRoomData?.chatMember?.length || 0}
         participantProfileImages={
           chatRoomData?.chatMember?.map((member) => {
             const user = usersMock.find((u) => u.id === member.userId);
-            return user?.profileImageUrl || '';
-            return user?.profileImageUrl || '';
+            return user?.profileImageUrl || "";
+            return user?.profileImageUrl || "";
           }) || []
         }
         participantNames={
