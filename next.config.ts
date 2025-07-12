@@ -7,10 +7,9 @@ const nextConfig: NextConfig = {
   },
   eslint: {},
 
-  webpack(config) {
+  webpack(config, options) {
     config.module.rules.push({
       test: /\.svg$/,
-      issuer: /\.[jt]sx?$/,
       use: ["@svgr/webpack"],
     });
 
