@@ -1,30 +1,28 @@
 import { mockGetAgreements } from "@/mocks/collaborationMock";
 import {
+  GetAgreementsData,
   GetAgreementsParams,
-  GetAgreementsResponse,
   GetAgreementsUniqueData,
   GetAgreementsUniqueParams,
+  GetAgreementTypesData,
+  GetAgreementTypesParams,
+  PostAgreementsData,
   PostAgreementsRequest,
-  PostAgreementsResponse,
 } from "../types";
 import api from "@/shared/api";
-import { ApiResponse } from "@/shared";
+import { ApiResponse, PaginatedApiResponse } from "@/shared";
 
 /**
- * [GET] /info/agreements-category
- * 협업 카테고리(메타데이터) 조회
+ * [GET] /agreements-types
+ * 협업 타입 목록 조회
  */
-export const infoAgreementsCategory = async () => {
-  const response = await api.get("/info/agreements-category");
-  return response.data;
-};
-
-/**
- * [GET] /info/agreements-type
- * 협업 타입(메타데이터) 조회
- */
-export const infoAgreementsType = async () => {
-  const response = await api.get("/info/agreements-type");
+export const getAgreementTypesRequests = async (
+  params: GetAgreementTypesParams
+): Promise<PaginatedApiResponse<GetAgreementTypesData>> => {
+  const response = await api.get<PaginatedApiResponse<GetAgreementTypesData>>(
+    "/agreements-types",
+    { params }
+  );
   return response.data;
 };
 
@@ -34,8 +32,8 @@ export const infoAgreementsType = async () => {
  */
 export const postAgreements = async (
   payload: PostAgreementsRequest
-): Promise<PostAgreementsResponse> => {
-  const response = await api.post<PostAgreementsResponse>(
+): Promise<ApiResponse<PostAgreementsData>> => {
+  const response = await api.post<ApiResponse<PostAgreementsData>>(
     "/agreements",
     payload
   );
@@ -43,25 +41,19 @@ export const postAgreements = async (
 };
 
 /**
+ * [GET] /agreements
  * 협약 요청 목록 조회
- * GET: /agreements-requests
  */
 export const getAgreementRequests = async (
   params: GetAgreementsParams
-): Promise<GetAgreementsResponse> => {
-  // const response = await axios.get<GetAgreementsResponse>(
-  //   "/agreements-requests",
-  //   {
-  //     params,
-  //   }
-  // );
-  // return response.data;
-
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      resolve(mockGetAgreements(params));
-    }, 300);
-  });
+): Promise<PaginatedApiResponse<GetAgreementsData>> => {
+  const response = await api.get<PaginatedApiResponse<GetAgreementsData>>(
+    "/agreements",
+    {
+      params,
+    }
+  );
+  return response.data;
 };
 
 /**

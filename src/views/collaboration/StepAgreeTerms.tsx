@@ -33,7 +33,7 @@ export default function StepAgreeTerms() {
   // 협업 생성 버튼 클릭 핸들러
   const handleSubmit = async () => {
     const payload: PostAgreementsRequest = {
-      infoAgreementsTypeId: method ?? 0,
+      agreementsTypeId: method,
       agreementsParticipantType:
         participantCount ?? 0 >= 3
           ? AGREEMENTS_PARTICIPANT_TYPE.GROUP
@@ -45,10 +45,8 @@ export default function StepAgreeTerms() {
       endDate: endDate ? endDate.toISOString() : "",
       images: imageUrl,
       isAgreedService: true,
-      infoAgreementsCategoryId: detailCategory ?? 0,
+      infoAgreementsCategoryId: detailCategory,
     };
-
-    console.log(payload);
 
     try {
       await postAgreements(payload);
