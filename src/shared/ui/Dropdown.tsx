@@ -1,5 +1,7 @@
-import { useEffect, useRef } from 'react';
-import DropdownItem from './DropdownItem';
+"use client";
+
+import { useEffect, useRef } from "react";
+import DropdownItem from "./DropdownItem";
 
 interface IDropdownProps<T extends string> {
   dropdownList: T[];
@@ -28,8 +30,8 @@ export default function Dropdown<T extends string>({
         onClose();
       }
     }
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [onClose]);
 
   return (

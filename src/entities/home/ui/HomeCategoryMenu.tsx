@@ -1,9 +1,9 @@
 import Image, { StaticImageData } from "next/image";
-import Main1 from "@icons/main-1.png";
-import Main2 from "@icons/main-2.png";
-import Main3 from "@icons/main-3.png";
-import Main4 from "@icons/main-4.png";
-import Main5 from "@icons/main-5.png";
+import Main1 from "@images/main-1.png";
+import Main2 from "@images/main-2.png";
+import Main3 from "@images/main-3.png";
+import Main4 from "@images/main-4.png";
+import Main5 from "@images/main-5.png";
 
 interface IHomeCategoryMenuProps {
   label: "전체 협업" | "함께 제작" | "함께 할인" | "공동구매" | "공간공유";

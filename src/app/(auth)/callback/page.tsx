@@ -3,7 +3,6 @@
 import { useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useAuthStore } from "@/entities/auth/model/authStore";
-import { storeRefreshToken } from "@/entities/auth";
 import { GetUserData, getUsersOwn, USER_ROLE } from "@/entities/user";
 import api from "@/shared/api";
 
@@ -38,12 +37,11 @@ const CallbackPage = () => {
           type: provider,
         });
 
-        const { accessToken, refreshToken } = res.data.data;
+        const { accessToken } = res.data.data;
 
         // 토큰 저장
         const setAccessToken = useAuthStore.getState().setAccessToken;
         setAccessToken(accessToken);
-        storeRefreshToken(refreshToken);
 
         // 사용자 정보 조회
         const userRes = await getUsersOwn();
