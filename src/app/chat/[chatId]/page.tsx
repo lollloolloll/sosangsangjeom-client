@@ -140,7 +140,7 @@ export default function ChatRoomPage() {
       </div>
 
       <div className="border-t p-4 ">
-        <div className="flex gap-2">
+        <div className="flex items-end gap-2">
           <textarea
             ref={textareaRef}
             value={newMessage}
