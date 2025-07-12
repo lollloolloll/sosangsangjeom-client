@@ -1,13 +1,11 @@
 import {
+  GetAgreementsData,
+  GetAgreementsUniqueData,
   GetAgreementsUniqueParams,
+  PostAgreementsData,
   PostAgreementsRequest,
-  PostAgreementsResponse,
 } from "./../entities/collaboration/types";
-import {
-  GetAgreementsParams,
-  GetAgreementsResponse,
-  GetAgreementsUniqueResponse,
-} from "@/entities/collaboration";
+import { GetAgreementsParams } from "@/entities/collaboration";
 import {
   Agreements,
   AGREEMENTS_PARTICIPANT_TYPE,
@@ -19,6 +17,7 @@ import {
   InfoAgreementsType,
 } from "@/entities/collaboration/types";
 import { STORE_BUSINESS_TYPE, STORE_STATE } from "@/entities/store";
+import { ApiResponse, PaginatedApiResponse } from "@/shared";
 
 const participantTypes = Object.values(
   AGREEMENTS_PARTICIPANT_TYPE
@@ -129,7 +128,7 @@ export const agreementsMock: Agreements[] = Array.from(
  */
 export const mockPostAgreements = (
   request: PostAgreementsRequest
-): PostAgreementsResponse => {
+): ApiResponse<PostAgreementsData> => {
   console.log("협업 요청 생성 완료", request);
 
   return {
@@ -148,7 +147,7 @@ export const mockGetAgreements = ({
   sort,
   page,
   take,
-}: GetAgreementsParams): GetAgreementsResponse => {
+}: GetAgreementsParams): PaginatedApiResponse<GetAgreementsData> => {
   let filtered = agreementsMock;
 
   // keyword 필터링
@@ -217,7 +216,7 @@ export const mockGetAgreements = ({
  */
 export const mockGetAgreementsUnique = ({
   id,
-}: GetAgreementsUniqueParams): GetAgreementsUniqueResponse => {
+}: GetAgreementsUniqueParams): ApiResponse<GetAgreementsUniqueData> => {
   const agreement = agreementsMock.find((a) => a.id === id);
 
   if (!agreement) {

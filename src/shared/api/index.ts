@@ -1,8 +1,4 @@
-import {
-  getRefreshToken,
-  removeRefreshToken,
-  useAuthStore,
-} from "@/entities/auth";
+import { useAuthStore } from "@/entities/auth";
 import axios from "axios";
 
 const api = axios.create({
@@ -10,32 +6,22 @@ const api = axios.create({
   baseURL: process.env.NEXT_PUBLIC_API_ENDPOINT,
 });
 
-// accessToken이 없을 경우 refreshToken으로 재발급
-async function tryRefreshToken(): Promise<string | null> {
-  const refreshToken = getRefreshToken();
-  if (!refreshToken) return null;
-
+// 개발용 임시
+async function tryAccessToken(): Promise<string | null> {
   try {
-    // 임시 작성
     const res = await axios.post(
-      `${process.env.NEXT_PUBLIC_API_ENDPOINT}/auth/refresh`,
-      {},
+      `${process.env.NEXT_PUBLIC_API_ENDPOINT}/auth`,
       {
-        headers: {
-          Authorization: `Bearer ${refreshToken}`,
-        },
+        oAuthId: "admin",
+        password: "th1tkd2tkd3wja4",
       }
     );
 
     const { accessToken } = res.data;
 
-    // accessToken 저장
-    useAuthStore.getState().setAccessToken(accessToken);
-
     return accessToken;
   } catch (error) {
     console.error("토큰 갱신 실패:", error);
-    removeRefreshToken();
     return null;
   }
 }
@@ -43,12 +29,7 @@ async function tryRefreshToken(): Promise<string | null> {
 // 요청 인터셉터
 api.interceptors.request.use(
   async (config) => {
-    let accessToken = useAuthStore.getState().accessToken;
-
-    // accessToken이 없다면 refresh 시도
-    if (!accessToken) {
-      accessToken = await tryRefreshToken();
-    }
+    let accessToken = await tryAccessToken();
 
     if (accessToken && config.headers) {
       config.headers.Authorization = `Bearer ${accessToken}`;

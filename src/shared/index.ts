@@ -37,4 +37,5 @@ export { default as TabList } from "./ui/TabList";
 export { default as Tag } from "./ui/Tag";
 export { default as Thumbnail } from "./ui/Thumbnail";
 export { default as ParticipantAvatars } from "./ui/ParticipantAvatars";
+export { default as ProfileAvatar } from "./ui/ProfileAvatar";
 export * from "./types";

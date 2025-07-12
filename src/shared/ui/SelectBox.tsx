@@ -1,3 +1,5 @@
+"use client";
+
 import ArrowIcon from "@icons/16/arrow-right.svg";
 import { useState } from "react";
 

@@ -1,8 +1,25 @@
-// 기본 api 응답
+// 임시. 추후 삭제 예정
 export interface BasicResponse {
   data: null;
   resultCode: number;
   message: string;
+}
+
+export interface ApiResponse<T> {
+  resultCode: number;
+  message: string;
+  data: T;
+}
+
+export interface ApiMeta {
+  currentPage: number;
+  currentTake: number;
+  totalPage: number;
+  totalCount: number;
+}
+
+export interface PaginatedApiResponse<T> extends ApiResponse<T> {
+  meta: ApiMeta;
 }
 
 // 이미지 업로드 시 사용하는 타입
