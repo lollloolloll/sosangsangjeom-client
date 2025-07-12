@@ -11,6 +11,17 @@ export interface ApiResponse<T> {
   data: T;
 }
 
+export interface ApiMeta {
+  currentPage: number;
+  currentTake: number;
+  totalPage: number;
+  totalCount: number;
+}
+
+export interface PaginatedApiResponse<T> extends ApiResponse<T> {
+  meta: ApiMeta;
+}
+
 // 이미지 업로드 시 사용하는 타입
 export interface UploadedImage {
   id: string; // 고유 ID
