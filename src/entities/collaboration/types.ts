@@ -223,7 +223,7 @@ export interface PostAgreementsRequest {
   endDate: string; // 종료일
   images?: string[]; // 이미지
   isAgreedService: boolean; // 이용 동의 유무
-  infoAgreementsCategoryId?: number; // 협업 카테고리 아이디
+  infoAgreementsCategoryId: number | null; // 협업 카테고리 아이디
 }
 export interface PostAgreementsData {
   id: number; // 협약 요청 아이디
@@ -254,7 +254,7 @@ export interface GetAgreementsData {
   state: AGREEMENTS_STATE; // 상태
   isAgreedService: boolean; // 이용 동의 유무
   agreementsTypeId: number; // 협업 타입 아이디
-  agreementsCategoryId: number; // 협업 카테고리 아이디
+  agreementsCategoryId: number | null; // 협업 카테고리 아이디
   requestUserId: number; // 협업 요청 유저 아이디
   createdAt: string; // 생성일
   updatedAt: string; // 수정일
@@ -283,8 +283,8 @@ export interface GetAgreementsUniqueData {
   progressState: AGREEMENTS_PROGRESS_STATE; // 협업 진행 상태
   state: AGREEMENTS_STATE; // 상태
   isAgreedService: boolean; // 이용 동의 유무
-  infoAgreementsTypeId: number; // 협업 타입 아이디
-  infoAgreementsCategoryId: number; // 협업 카테고리 아이디
+  agreementsTypeId: number; // 협업 타입 아이디
+  agreementsCategoryId: number | null; // 협업 카테고리 아이디
   requestUserId: number; // 협업 요청 유저 아이디
   createdAt: string; // 생성일
   updatedAt: string; // 수정일

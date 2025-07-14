@@ -1,4 +1,3 @@
-import { mockGetAgreements } from "@/mocks/collaborationMock";
 import {
   GetAgreementsData,
   GetAgreementsParams,
