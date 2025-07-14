@@ -3,32 +3,34 @@ import Image from "next/image";
 
 interface IProfileAvatarProps {
   url: string;
-  size?: "sm" | "md" | "lg";
+  size?: "xs" | "s" | "m" | "l";
   alt?: string;
   className?: string;
 }
 
 const sizeClasses = {
-  sm: "w-9 h-9", // 2.25rem
-  md: "w-[3.25rem] h-[3.25rem]", // 3.25rem
-  lg: "w-16 h-16", // 4rem
+  xs: "w-6", // 1.5rem
+  s: "w-8", // 2rem
+  m: "w-12", // 3rem
+  l: "w-16", // 4rem
 };
 
 export default function ProfileAvatar({
   url,
-  size = "md",
+  size = "m",
   alt = "프로필 이미지",
   className,
 }: IProfileAvatarProps) {
   return (
-    <Image
-      src={url}
-      alt={alt}
+    <div
       className={clsx(
-        "rounded-full object-cover",
+        "relative aspect-square overflow-hidden rounded-full bg-gray-300",
         sizeClasses[size],
+        "shadow-[inset_0_0_0_1px_rgba(255,255,255,0.5)]",
         className
       )}
-    />
+    >
+      <Image src={url} alt={alt} fill className="object-cover" sizes="100%" />
+    </div>
   );
 }
