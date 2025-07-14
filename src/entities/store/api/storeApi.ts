@@ -1,14 +1,12 @@
-import { mockGetStoresUnique } from "@/mocks/storeMock";
 import {
-  GetStoreData,
+  StoreData,
   GetStoreParams,
   GetStoreSearchParams,
   GetStoreSearchResponse,
   GetStoreUniqueParams,
-  GetStoreUniqueResponse,
 } from "../types";
 import api from "@/shared/api";
-import { PaginatedApiResponse } from "@/shared";
+import { ApiResponse, PaginatedApiResponse } from "@/shared";
 
 /**
  * [GET] /stores
@@ -16,29 +14,22 @@ import { PaginatedApiResponse } from "@/shared";
  */
 export const getStores = async (
   params: GetStoreParams
-): Promise<PaginatedApiResponse<GetStoreData[]>> => {
-  const response = await api.get<PaginatedApiResponse<GetStoreData[]>>(
-    "/stores",
-    { params }
-  );
+): Promise<PaginatedApiResponse<StoreData[]>> => {
+  const response = await api.get<PaginatedApiResponse<StoreData[]>>("/stores", {
+    params,
+  });
   return response.data;
 };
 
 /**
+ * [GET] /stores/{id}
  * 상점 단일 조회
- * /stores/{id}
  */
 export const getStoreUnique = async (
   storeId: GetStoreUniqueParams
-): Promise<GetStoreUniqueResponse> => {
-  // const response = await axios.get<GetStoreUniqueResponse>(`/stores/${storeId}`);
-  // return response.data;
-
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      resolve(mockGetStoresUnique(storeId));
-    }, 300);
-  });
+): Promise<ApiResponse<StoreData>> => {
+  const response = await api.get<ApiResponse<StoreData>>(`/stores/${storeId}`);
+  return response.data;
 };
 
 /**

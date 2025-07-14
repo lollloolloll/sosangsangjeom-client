@@ -2,11 +2,11 @@
 
 import Arrow from "@icons/16/arrow-right.svg";
 import { ReviewCard } from "@/entities/review";
-import { StoreCard, Store, StoreInsightCard } from "@/entities/store";
+import { StoreCard, StoreData, StoreInsightCard } from "@/entities/store";
 import { Chip } from "@/shared";
 
 type StoreOverviewTabProps = {
-  store: Store | null;
+  store: StoreData | null;
 };
 
 export default function StoreOverviewTab({ store }: StoreOverviewTabProps) {

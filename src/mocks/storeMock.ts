@@ -1,10 +1,6 @@
+import { Store, GetStoreParams } from "@/entities/store";
 import {
-  Store,
-  GetStoreParams,
-  GetStoreUniqueResponse,
-} from "@/entities/store";
-import {
-  GetStoreData,
+  StoreData,
   GetStoreUniqueParams,
   InfoStoreCategory,
   InfoStoreSummaryCategory,
@@ -14,7 +10,7 @@ import {
   STORE_STATE,
   StoreSummary,
 } from "@/entities/store/types";
-import { PaginatedApiResponse } from "@/shared";
+import { ApiResponse, PaginatedApiResponse } from "@/shared";
 
 const businessTypes = Object.values(
   STORE_BUSINESS_TYPE
@@ -177,7 +173,7 @@ export const mockGetStores = ({
   infoStoreCategoryId,
   page,
   take,
-}: GetStoreParams): PaginatedApiResponse<GetStoreData> => {
+}: GetStoreParams): PaginatedApiResponse<StoreData> => {
   let filtered = storesMock;
 
   // 키워드(상호명) 필터링
@@ -252,7 +248,7 @@ export const mockGetStores = ({
  */
 export const mockGetStoresUnique = ({
   id,
-}: GetStoreUniqueParams): GetStoreUniqueResponse => {
+}: GetStoreUniqueParams): ApiResponse<StoreData> => {
   const store = storesMock.find((s) => s.storeId === id);
 
   if (!store) {

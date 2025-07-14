@@ -158,7 +158,7 @@ export interface GetStoreParams {
     | "POPULARITY:DESC"; // 정렬
   storeTypeId?: number; // 상점 타입 ID
 }
-export interface GetStoreData {
+export interface StoreData {
   id: number; // 게시물 아이디
   storeId: number | null; // 상점 고유 아아디
   crawlerUrl: string | null; // 크롤링 URL
@@ -180,6 +180,7 @@ export interface GetStoreData {
   latitude: number | null; // 위도
   longitude: number | null; // 경도
   state: STORE_STATE; // 상태 여부
+  isBaged: boolean;
   createdAt: string; // 생성일
   updatedAt: string; // 수정일
   deletedAt: string | null; // 삭제일
@@ -191,11 +192,6 @@ export interface GetStoreData {
  */
 export interface GetStoreUniqueParams {
   id: number;
-}
-export interface GetStoreUniqueResponse {
-  data: Store;
-  resultCode: number;
-  message: string;
 }
 
 /**

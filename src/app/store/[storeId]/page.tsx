@@ -8,14 +8,14 @@ import {
   StoreReviewTab,
 } from "@/views/store";
 import Header from "@/widgets/header/ui/Header";
-import { getStoreUnique, Store } from "@/entities/store";
+import { getStoreUnique, StoreData } from "@/entities/store";
 import { Button, FavoriteButton, Thumbnail, TabList } from "@/shared";
 
 export default function StorePage() {
   const { storeId } = useParams() as { storeId: string };
   const router = useRouter();
 
-  const [store, setStore] = useState<Store | null>(null); // 상점 정보
+  const [store, setStore] = useState<StoreData | null>(null); // 상점 정보
   const [selectedTab, setSelectedTab] = useState(0); // 탭 인덱스
   const [isScrolled, setIsScrolled] = useState(false); // 스크롤 여부 - 헤더 변경을 위함
   const nameRef = useRef<HTMLDivElement>(null);
@@ -83,7 +83,7 @@ export default function StorePage() {
           />
         </div>
         <p className="text-callout text-gray-700">
-          {store?.address} · {store?.infoStoreCategory[0].value}
+          {store?.address} ·{/*{store?.infoStoreCategory[0].value}*/}
         </p>
       </div>
 
