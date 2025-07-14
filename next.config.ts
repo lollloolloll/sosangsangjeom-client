@@ -3,11 +3,11 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   output: "standalone",
   images: {
-    domains: ["placehold.co", "i.pravatar.cc"],
+    domains: ["placehold.co", "i.pravatar.cc", "file.sosangsangjeom.com"],
   },
   eslint: {},
 
-  webpack(config, options) {
+  webpack(config) {
     config.module.rules.push({
       test: /\.svg$/,
       use: ["@svgr/webpack"],

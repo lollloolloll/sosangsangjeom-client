@@ -2,7 +2,6 @@ import {
   StoreData,
   GetStoreParams,
   GetStoreSearchParams,
-  GetStoreSearchResponse,
   GetStoreUniqueParams,
 } from "../types";
 import api from "@/shared/api";
@@ -38,8 +37,8 @@ export const getStoreUnique = async (
  */
 export const getStoresSearch = async (
   params: GetStoreSearchParams
-): Promise<GetStoreSearchResponse> => {
-  const response = await api.get<GetStoreSearchResponse>(
+): Promise<ApiResponse<StoreData>> => {
+  const response = await api.get<ApiResponse<StoreData>>(
     "/stores/initial/search",
     {
       params,

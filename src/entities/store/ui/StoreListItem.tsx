@@ -1,10 +1,10 @@
 import { Avatar, Thumbnail } from "@/shared";
 
 interface IStoreListItemProps {
-  thumbnail?: string;
+  thumbnail: string | null;
   name: string;
   category: string;
-  address?: string;
+  address: string | null;
   onClick?: () => void;
 }
 

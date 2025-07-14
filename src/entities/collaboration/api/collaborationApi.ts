@@ -17,8 +17,8 @@ import { ApiResponse, PaginatedApiResponse } from "@/shared";
  */
 export const getAgreementTypesRequests = async (
   params: GetAgreementTypesParams
-): Promise<PaginatedApiResponse<GetAgreementTypesData>> => {
-  const response = await api.get<PaginatedApiResponse<GetAgreementTypesData>>(
+): Promise<PaginatedApiResponse<GetAgreementTypesData[]>> => {
+  const response = await api.get<PaginatedApiResponse<GetAgreementTypesData[]>>(
     "/agreements-types",
     { params }
   );
@@ -45,8 +45,8 @@ export const postAgreements = async (
  */
 export const getAgreementRequests = async (
   params: GetAgreementsParams
-): Promise<PaginatedApiResponse<GetAgreementsData>> => {
-  const response = await api.get<PaginatedApiResponse<GetAgreementsData>>(
+): Promise<PaginatedApiResponse<GetAgreementsData[]>> => {
+  const response = await api.get<PaginatedApiResponse<GetAgreementsData[]>>(
     "/agreements",
     {
       params,
