@@ -190,21 +190,21 @@ export interface AgreementCategoryData {
 export interface AgreementTypeData {
   id: number; // 협업 카테고리 아이디
   value: string; // 협업 카테고리 값
-  description: string; // 협업 카테고리 설명
-  iconUrl: string; // 협업 카테고리 아이콘 URL
+  description: string | null; // 협업 카테고리 설명
+  iconUrl: string | null; // 협업 카테고리 아이콘 URL
   isMain: boolean; //메인 카테고리 여부
-  mainTitle: string; // 메인 카테고리 제목
-  mainTitleHighlightWord: string; // 메인 카테고리 제목 강조 단어
+  mainTitle: string | null; // 메인 카테고리 제목
+  mainTitleHighlightWord: string | null; // 메인 카테고리 제목 강조 단어
   createdAt: string; // 생성일
 }
 export interface GetAgreementTypesData {
   id: number; // 협업 카테고리 아이디
   value: string; // 협업 카테고리 값
-  description: string; // 협업 카테고리 설명
-  iconUrl: string; // 협업 카테고리 아이콘 URL
+  description: string | null; // 협업 카테고리 설명
+  iconUrl: string | null; // 협업 카테고리 아이콘 URL
   isMain: boolean; //메인 카테고리 여부
-  mainTitle: string; // 메인 카테고리 제목
-  mainTitleHighlightWord: string; // 메인 카테고리 제목 강조 단어
+  mainTitle: string | null; // 메인 카테고리 제목
+  mainTitleHighlightWord: string | null; // 메인 카테고리 제목 강조 단어
   createdAt: string; // 생성일
   categories?: AgreementCategoryData[];
 }
