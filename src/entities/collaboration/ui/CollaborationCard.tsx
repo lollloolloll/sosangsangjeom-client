@@ -8,6 +8,7 @@ import {
 import { AGREEMENTS_PROGRESS_STATE } from "../types";
 import { AGREEMENTS_PROGRESS_STATE_META } from "../constants";
 import Image from "next/image";
+import Default_Thumb from "@images/collaboration_thumb.png";
 
 interface ICollaborationCardProps {
   storeThumbnailUrls?: string[];
@@ -94,7 +95,7 @@ export default function CollaborationCard({
           ) : (
             <div className="flex-shrink-0 w-32 h-32 ">
               <Image
-                src="/assets/images/collaboration_thumb.png"
+                src={Default_Thumb}
                 alt="기본 협업 썸네일"
                 width={128}
                 height={128}
