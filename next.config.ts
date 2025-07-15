@@ -3,7 +3,12 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   output: "standalone",
   images: {
-    domains: ["placehold.co", "i.pravatar.cc", "file.sosangsangjeom.com"],
+    domains: [
+      "placehold.co",
+      "i.pravatar.cc",
+      "file.sosangsangjeom.com",
+      "example.com",
+    ],
   },
   eslint: {},
 

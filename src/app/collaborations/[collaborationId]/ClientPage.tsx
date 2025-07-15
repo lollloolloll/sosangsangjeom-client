@@ -97,7 +97,7 @@ export default function CollaborationDetailPage({ initialData }: Props) {
           </span>
           <span className="text-gray-400"> · </span>
           <span className="flex items-center gap-[0.18rem]">
-            <User />
+            <User className="text-gray-500" />
             <span>2/{collaboration.participantCount}</span> {/* 임시 */}
           </span>
         </p>

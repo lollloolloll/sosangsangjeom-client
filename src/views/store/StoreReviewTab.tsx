@@ -1,7 +1,6 @@
 "use client";
 
 import Star from "@icons/review_star.svg";
-import { StoreCard } from "@/entities/store";
 import { ReviewCard, ReviewKeywordBar } from "@/entities/review";
 import { Chip } from "@/shared";
 
@@ -62,31 +61,6 @@ export default function StoreReviewTab() {
         date="3일전"
         isCollaboration={true}
       />
-
-      {/* 추천 상점 */}
-      <p className="px-4 mt-5 mb-3 text-title font-bold text-gray-900">
-        여긴 어때요?
-      </p>
-      <div className="px-4 flex gap-2 overflow-x-scroll scrollbar-hidden">
-        <StoreCard
-          name="상점1"
-          category="카페"
-          address="강남구"
-          onClick={() => {}}
-        />
-        <StoreCard
-          name="상점1"
-          category="카페"
-          address="강남구"
-          onClick={() => {}}
-        />
-        <StoreCard
-          name="상점1"
-          category="카페"
-          address="강남구"
-          onClick={() => {}}
-        />
-      </div>
     </div>
   );
 }
