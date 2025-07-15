@@ -94,7 +94,7 @@ export interface AgreementsParticipant {
   agreementsId: number; // 협업 아이디
   agreements: Agreements; // 협업
 
-  store?: Store | null; // 참여 상점 정보
+  participantStore?: Store | null; // 참여 상점 정보
 }
 
 // 협업 리뷰
@@ -263,13 +263,14 @@ export interface GetAgreementsData {
   isAgreedService: boolean; // 이용 동의 유무
   agreementsTypeId: number; // 협업 타입 아이디
   agreementsCategoryId: number; // 협업 카테고리 아이디
-  requestUserId: number; // 협업 요청 유저 아이디
+  requestStoreId: number; // 요청 상점 아이디
   createdAt: string; // 생성일
   updatedAt: string; // 수정일
   deletedAt: string | null; // 삭제일
-  agreementsCategory: AgreementCategoryData;
-  agreementsType: AgreementTypeData;
-  agreementsParticipant: undefined; // 임시 - 수정 필요
+  agreementsCategory: AgreementsCategory;
+  agreementsType: AgreementsType;
+  agreementsParticipant: AgreementsParticipant[];
+  requestStore: Store;
 }
 
 /**
