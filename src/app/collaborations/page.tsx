@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import Header from "@/widgets/header/ui/Header";
 import ChipList from "@/widgets/chipList/ui/ChipList";
 import {
-  AGREEMENTS_PROGRESS_STATE,
   CollaborationCard,
   useInfiniteCollaborationRequests,
 } from "@/entities/collaboration";
@@ -66,47 +65,49 @@ export default function CollaborationPage() {
         {/* 프로젝트 카드 목록 */}
         <div className="grid grid-cols-1">
           {/* gap-6 제거 또는 조절 고려 */}
-          {data.map((item, index) =>
-            item.progressState !== AGREEMENTS_PROGRESS_STATE.PENDING ? (
-              <React.Fragment key={item.id}>
-                <CollaborationCard
-                  storeThumbnailUrls={item.images}
-                  participantThumbnailUrls={[]} // 임시로 빈 배열
-                  state={item.progressState}
-                  category={
-                    item.agreementsCategory?.value
-                      ? [item.agreementsCategory.value]
-                      : undefined
-                  }
-                  storename={undefined}
-                  region={undefined}
-                  collaborationType={undefined}
-                  title={item.title}
-                  description={item.contentHtml}
-                  liked={false}
-                  participant={item.participantCount}
-                  onLikeToggle={() => {}}
-                  onButtonClick={() => {
-                    router.push(`/collaborations/${item.id}/apply`);
-                  }}
-                  onCardClick={() => {
-                    router.push(`/collaborations/${item.id}`);
-                  }}
-                />
-                {/* 조건부 렌더링: 마지막 아이템이 아닐 때만 hr 렌더링 */}
-                {index < data.length - 1 && (
-                  <div className="flex h-auto flex-col items-start justify-center self-stretch px-4">
-                    {" "}
-                    {/* px-4는 16px 패딩 */}
-                    {/* "line" 요소 역할의 div */}
-                    <div className="h-px w-[328.164px] flex-shrink-0 bg-[#E7E7E7]">
-                      {/* 내용 없음. 이 div 자체가 선.*/}
-                    </div>
+          {data.map((item, index) => (
+            <React.Fragment key={item.id}>
+              <CollaborationCard
+                storeThumbnailUrls={item.images}
+                participantThumbnailUrls={
+                  item.agreementsParticipant
+                    ?.map((p) => p.participantStore?.thumbnail)
+                    .filter(Boolean) as string[]
+                }
+                state={item.progressState}
+                category={
+                  item.agreementsCategory?.value
+                    ? [item.agreementsCategory.value]
+                    : undefined
+                }
+                storename={item.requestStore?.name}
+                region={item.requestStore?.address}
+                collaborationType={undefined}
+                title={item.title}
+                description={item.contentHtml}
+                liked={false}
+                participant={item.participantCount}
+                onLikeToggle={() => {}}
+                onButtonClick={() => {
+                  router.push(`/collaborations/${item.id}/apply`);
+                }}
+                onCardClick={() => {
+                  router.push(`/collaborations/${item.id}`);
+                }}
+              />
+              {/* 조건부 렌더링: 마지막 아이템이 아닐 때만 hr 렌더링 */}
+              {index < data.length - 1 && (
+                <div className="flex h-auto flex-col items-start justify-center self-stretch px-4">
+                  {" "}
+                  {/* px-4는 16px 패딩 */}
+                  {/* "line" 요소 역할의 div */}
+                  <div className="h-px w-[328.164px] flex-shrink-0 bg-[#E7E7E7]">
+                    {/* 내용 없음. 이 div 자체가 선.*/}
                   </div>
-                )}
-              </React.Fragment>
-            ) : null
-          )}
+                </div>
+              )}
+            </React.Fragment>
+          ))}
         </div>
 
         <div ref={triggerRef} className="h-10 flex justify-center items-center">
