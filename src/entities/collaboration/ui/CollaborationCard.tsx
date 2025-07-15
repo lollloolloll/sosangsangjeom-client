@@ -7,6 +7,7 @@ import {
 } from "@/shared";
 import { AGREEMENTS_PROGRESS_STATE } from "../types";
 import { AGREEMENTS_PROGRESS_STATE_META } from "../constants";
+import Image from "next/image";
 
 interface ICollaborationCardProps {
   storeThumbnailUrls?: string[];
@@ -79,16 +80,28 @@ export default function CollaborationCard({
       <div className="flex flex-col items-start gap-3 self-stretch flex-grow">
         {/* 썸네일 이미지 영역 */}
         <div className="flex items-start gap-2 overflow-x-scroll scrollbar-hidden w-full min-w-0 ">
-          {storeThumbnailUrls.map((url, index) => (
-            <div key={`${url}-${index}`} className="flex-shrink-0 w-32 h-32 ">
-              <Thumbnail
-                src={url}
-                alt={storename || `Store Thumbnail ${index + 1}`}
-                fullWidth
-                aspectRatio="1/1"
+          {storeThumbnailUrls.length > 0 ? (
+            storeThumbnailUrls.map((url, index) => (
+              <div key={`${url}-${index}`} className="flex-shrink-0 w-32 h-32 ">
+                <Thumbnail
+                  src={url}
+                  alt={storename || `Store Thumbnail ${index + 1}`}
+                  fullWidth
+                  aspectRatio="1/1"
+                />
+              </div>
+            ))
+          ) : (
+            <div className="flex-shrink-0 w-32 h-32 ">
+              <Image
+                src="/assets/images/collaboration_thumb.png"
+                alt="기본 협업 썸네일"
+                width={128}
+                height={128}
+                style={{ objectFit: "cover" }}
               />
             </div>
-          ))}
+          )}
         </div>
 
         <div className="flex flex-col items-start gap-2 self-stretch w-full">
