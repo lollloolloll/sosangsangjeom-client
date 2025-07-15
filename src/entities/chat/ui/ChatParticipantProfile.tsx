@@ -1,17 +1,19 @@
 import Image from "next/image";
 import { Avatar } from "@/shared";
 
-interface UserProfileProps {
+interface ChatParticipantProfileProps {
   image?: string;
   name: string;
   size?: "sm" | "md" | "lg" | "chatSide";
+  isMine?: boolean;
 }
 
 export default function UserProfile({
   image,
   name,
   size = "md",
-}: UserProfileProps) {
+  isMine,
+}: ChatParticipantProfileProps) {
   const sizeClasses = {
     sm: "max-w-8 max-h-8",
     md: "max-w-12 max-h-12",
@@ -40,6 +42,11 @@ export default function UserProfile({
         <Avatar type="user" size={size} />
       )}
       <span className="text-gray-700">{name}</span>
+      {isMine && (
+        <span className="px-3 bg-Chateau-Green-50 rounded-[16px] text-Chateau-Green-400 text-callout">
+          나
+        </span>
+      )}
     </div>
   );
 }

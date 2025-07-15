@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { useParams, useRouter } from "next/navigation";
+import SendButton from "@icons/36/sendButton.svg";
 import Header from "@/widgets/header/ui/Header";
 import {
   ChatRoomMessageItem,
@@ -33,11 +34,44 @@ export default function ChatRoomPage() {
     }
   }, [chatId]);
 
+  const handleBackClick = () => {
+    router.back();
+  };
+
+  const handleHamburgerClick = () => {
+    setIsSideBarOpen(true);
+  };
+
+  const handleCloseSideBar = () => {
+    setIsSideBarOpen(false);
+  };
+
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
+
+  const handleInput = (e: React.FormEvent<HTMLTextAreaElement>) => {
+    const textarea = textareaRef.current;
+    if (textarea) {
+      textarea.style.height = "auto";
+      textarea.style.height = textarea.scrollHeight + "px";
+    }
+    setNewMessage(e.currentTarget.value);
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    if (e.key === "Enter" && e.ctrlKey) {
+      e.preventDefault();
+      handleSendMessage();
+    }
+  };
+
   const handleSendMessage = async () => {
     if (!newMessage.trim()) return;
 
     const newMsgContent = newMessage;
     setNewMessage("");
+    if (textareaRef.current) {
+      textareaRef.current.style.height = "auto";
+    }
 
     const request = {
       chatRoomId: parseInt(chatId),
@@ -54,18 +88,6 @@ export default function ChatRoomPage() {
     } else {
       console.error("메시지 전송 실패:", response.message);
     }
-  };
-
-  const handleBackClick = () => {
-    router.back();
-  };
-
-  const handleHamburgerClick = () => {
-    setIsSideBarOpen(true);
-  };
-
-  const handleCloseSideBar = () => {
-    setIsSideBarOpen(false);
   };
 
   return (
@@ -118,19 +140,29 @@ export default function ChatRoomPage() {
       </div>
 
       <div className="border-t p-4 ">
-        <div className="flex gap-2">
-          <input
-            type="text"
+        <div className="flex items-end gap-2">
+          <textarea
+            ref={textareaRef}
             value={newMessage}
-            onChange={(e) => setNewMessage(e.target.value)}
-            className="flex-1 border rounded-lg px-4 py-2"
+            onInput={handleInput}
+            onKeyDown={handleKeyDown}
+            className="flex-1 border rounded-lg px-4 py-2 resize-none min-h-10 max-h-32 overflow-y-auto"
             placeholder="메시지를 입력하세요..."
+            rows={1}
           />
           <button
-            onClick={handleSendMessage}
-            className="bg-Chateau-Green-400 text-white px-4 py-2 rounded-lg"
+            type="button"
+            onClick={newMessage ? handleSendMessage : undefined}
+            disabled={!newMessage}
+            className={`w-10.5 h-10.5 rounded-full flex items-center justify-center transition
+    ${
+      newMessage
+        ? "bg-Chateau-Green-400 cursor-pointer opacity-100"
+        : "bg-gray-200 cursor-default opacity-40"
+    }
+  `}
           >
-            전송
+            <SendButton width={42} height={42} />
           </button>
         </div>
       </div>
@@ -143,6 +175,7 @@ export default function ChatRoomPage() {
           chatRoomData?.chatMember?.map((member) => {
             const user = usersMock.find((u) => u.id === member.userId);
             return user?.profileImageUrl || "";
+            return user?.profileImageUrl || "";
           }) || []
         }
         participantNames={
@@ -151,6 +184,17 @@ export default function ChatRoomPage() {
             return user?.name || `참가자 ${member.userId}`;
           }) || []
         }
+        participantList={
+          chatRoomData?.chatMember?.map((member) => {
+            const user = usersMock.find((u) => u.id === member.userId);
+            return {
+              userId: member.userId,
+              name: user?.name || `참가자 ${member.userId}`,
+              profileImageUrl: user?.profileImageUrl || undefined,
+            };
+          }) || []
+        }
+        currentUserId={currentUserId}
       />
     </div>
   );

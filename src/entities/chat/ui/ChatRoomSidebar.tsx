@@ -4,7 +4,7 @@ import ArrowIcon from "@icons/24/arrow.svg";
 import LogoutIcon from "@icons/36/logout.svg";
 import AlertIcon from "@icons/36/alert.svg";
 import { IconButton } from "@/shared";
-import { UserProfile } from "@/entities/user";
+import { ChatParticipantProfile } from "@/entities/chat";
 
 interface ChatRoomSidebarProps {
   isOpen: boolean;
@@ -13,6 +13,8 @@ interface ChatRoomSidebarProps {
   participantCount: number;
   participantProfileImages?: string[];
   participantNames?: string[];
+  participantList: { userId: number; name: string; profileImageUrl?: string }[];
+  currentUserId: number;
 }
 
 export default function ChatRoomSidebar({
@@ -20,8 +22,8 @@ export default function ChatRoomSidebar({
   onClose,
   chatRoomTitle,
   participantCount,
-  participantProfileImages = [],
-  participantNames = [],
+  participantList = [],
+  currentUserId,
 }: ChatRoomSidebarProps) {
   return (
     <>
@@ -56,12 +58,13 @@ export default function ChatRoomSidebar({
             참여 인원 ({participantCount}명)
           </p>
           <div className="flex flex-col">
-            {participantProfileImages?.map((image, index) => (
-              <div key={index} className="py-2">
-                <UserProfile
-                  image={image}
-                  name={participantNames[index] || `참가자 ${index + 1}`}
+            {participantList?.map((member) => (
+              <div key={member.userId} className="py-2">
+                <ChatParticipantProfile
+                  image={member.profileImageUrl}
+                  name={member.name}
                   size="chatSide"
+                  isMine={member.userId === currentUserId}
                 />
               </div>
             ))}
