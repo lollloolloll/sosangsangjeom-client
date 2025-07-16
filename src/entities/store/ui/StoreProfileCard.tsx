@@ -1,13 +1,12 @@
-import clsx from "clsx";
 import { ProfileAvatar } from "@/shared";
 
 interface IStoreProfileCardProps {
   thumbnailUrl: string;
   storeName: string;
   category: string;
-  address?: string;
+  address?: string | null;
   isHost?: boolean;
-  onClick?: () => void;
+  onClick: () => void;
 }
 
 export default function StoreProfileCard({
@@ -21,19 +20,14 @@ export default function StoreProfileCard({
   return (
     <button
       onClick={onClick}
-      className="w-full min-w-[12.5rem] flex items-center gap-4 p-4 rounded-lg bg-gray-200"
+      className="w-full max-h-[5.125rem] flex items-center gap-4 p-4 rounded-lg bg-gray-200"
     >
-      <ProfileAvatar url={thumbnailUrl} size="md" />
-      <div className="flex flex-col gap-1">
-        <p
-          className={clsx("text-headline text-gray-900", {
-            "font-bold": isHost,
-            "font-medium": !isHost,
-          })}
-        >
+      <ProfileAvatar url={thumbnailUrl} size="m" />
+      <div className="flex flex-col gap-1 text-left">
+        <p className="text-headline text-gray-900 font-bold whitespace-nowrap">
           {storeName}
         </p>
-        <p className="text-body text-gray-700">
+        <p className="text-body text-gray-700 whitespace-nowrap">
           {isHost && address && <span>{address} </span>}
           <span>{category}</span>
         </p>

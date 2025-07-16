@@ -104,6 +104,25 @@ export interface GetUserData {
   updatedAt: string; // 수정일
   deletedAt?: string | null; // 삭제일
 }
+export interface UserData {
+  id: number; // 유저 아이디
+  oAuthId: string; // 소셜 아이디
+  name: string; // 담당자 명
+  phoneNumber: string; // 전화번호
+  profileImageUrl: string; // 프로필 이미지 url
+  authType: USER_AUTH_TYPE; // 로그인 타입
+  role: USER_ROLE; // 유저 권한
+  address: string;
+  storeName: string;
+  os: USER_OS_TYPE; // 운영체제
+  isAgreedTermsOfService: boolean; // 개인정보수집 및 이용 동의 유무
+  state: USER_STATE; // 상태 여부
+  joinType: USER_JOIN_TYPE; // 가입 타입
+  lastLoginAt: string; // 최근 로그인 일자
+  createdAt: string; // 생성일
+  updatedAt: string; // 수정일
+  deletedAt: string | null; // 삭제일
+}
 export interface GetUserResponse {
   data: GetUserData;
   resultCode: number;

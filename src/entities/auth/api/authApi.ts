@@ -1,10 +1,10 @@
 import {
+  GetNaverSearchItem,
   GetNaverSearchParams,
-  GetNaverSearchResponse,
-  GetTermsResponse,
+  GetTermsData,
   PutInitialUserRequest,
 } from "../types";
-import { BasicResponse } from "@/shared";
+import { ApiResponse } from "@/shared";
 import api from "@/shared/api";
 
 /**
@@ -13,8 +13,8 @@ import api from "@/shared/api";
  */
 export const putInitialUser = async (
   payload: PutInitialUserRequest
-): Promise<BasicResponse> => {
-  const response = await api.put<BasicResponse>("/users/initial", payload);
+): Promise<ApiResponse<null>> => {
+  const response = await api.put<ApiResponse<null>>("/users/initial", payload);
   return response.data;
 };
 
@@ -24,8 +24,8 @@ export const putInitialUser = async (
  */
 export const getNaverSearch = async (
   params: GetNaverSearchParams
-): Promise<GetNaverSearchResponse> => {
-  const response = await api.get<GetNaverSearchResponse>(
+): Promise<ApiResponse<GetNaverSearchItem>> => {
+  const response = await api.get<ApiResponse<GetNaverSearchItem>>(
     "/naver-search/local",
     {
       params,
@@ -39,8 +39,8 @@ export const getNaverSearch = async (
  * [GET] /terms
  * 약관 조회
  */
-export const getTerms = async (): Promise<GetTermsResponse> => {
-  const response = await api.get<GetTermsResponse>("/terms");
+export const getTerms = async (): Promise<ApiResponse<GetTermsData[]>> => {
+  const response = await api.get<ApiResponse<GetTermsData[]>>("/terms");
   console.log(response);
   return response.data;
 };

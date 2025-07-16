@@ -11,10 +11,11 @@ import { FabButton, TabList } from "@/shared";
 
 export default function CollaborationPage() {
   const router = useRouter();
-  const { data, isLoading, triggerRef, scrollContainerRef } =
-    useInfiniteCollaborationRequests();
 
   const [selectedTab, setSelectedTab] = useState("전체");
+
+  const { data, isLoading, triggerRef, scrollContainerRef } =
+    useInfiniteCollaborationRequests();
 
   return (
     <div className="flex flex-col h-screen">
@@ -45,7 +46,7 @@ export default function CollaborationPage() {
             />
           </div>
           <div className=" flex-shrink-0">
-            <ChipList //chiplist 드롭다운 레이아웃 개선 필요(클릭 이벤트 정상 작동 css수정 필요)
+            <ChipList
               dropdown={["최신순", "인기순"]}
               chipList={[]}
               onChipClick={() => {
@@ -64,50 +65,51 @@ export default function CollaborationPage() {
       >
         {/* 프로젝트 카드 목록 */}
         <div className="grid grid-cols-1">
-          {/* gap-6 제거 또는 조절 고려 */}
-          {data.map((item, index) => (
-            <React.Fragment key={item.id}>
-              <CollaborationCard
-                storeThumbnailUrls={item.images}
-                participantThumbnailUrls={
-                  item.agreementsParticipant
-                    ?.map((p) => p.participantStore?.thumbnail)
-                    .filter(Boolean) as string[]
-                }
-                state={item.progressState}
-                category={
-                  item.agreementsCategory?.value
-                    ? [item.agreementsCategory.value]
-                    : undefined
-                }
-                storename={item.requestStore?.name}
-                region={item.requestStore?.address}
-                collaborationType={undefined}
-                title={item.title}
-                description={item.contentHtml}
-                liked={false}
-                participant={item.participantCount}
-                onLikeToggle={() => {}}
-                onButtonClick={() => {
-                  router.push(`/collaborations/${item.id}/apply`);
-                }}
-                onCardClick={() => {
-                  router.push(`/collaborations/${item.id}`);
-                }}
-              />
-              {/* 조건부 렌더링: 마지막 아이템이 아닐 때만 hr 렌더링 */}
-              {index < data.length - 1 && (
-                <div className="flex h-auto flex-col items-start justify-center self-stretch px-4">
-                  {" "}
-                  {/* px-4는 16px 패딩 */}
-                  {/* "line" 요소 역할의 div */}
-                  <div className="h-px w-[328.164px] flex-shrink-0 bg-[#E7E7E7]">
-                    {/* 내용 없음. 이 div 자체가 선.*/}
+          {data.map((item, index) =>
+            item.progressState !== AGREEMENTS_PROGRESS_STATE.PENDING ? (
+              <React.Fragment key={item.id}>
+                <CollaborationCard
+                  storeThumbnailUrls={item.images}
+                  participantThumbnailUrls={
+                    item.agreementsParticipant
+                      ?.map((p) => p.participantStore?.thumbnailUrl)
+                      .filter(Boolean) as string[]
+                  }
+                  state={item.progressState}
+                  storeCategory={
+                    item.agreementsCategory?.value
+                      ? [item.agreementsCategory.value]
+                      : undefined
+                  } // 임시
+                  storename={item.requestStore?.name} // 임시
+                  region={item.requestStore?.name} // 임시
+                  collaborationType={item.agreementsType.value}
+                  title={item.title}
+                  description={item.contentHtml}
+                  liked={false}
+                  participant={item.participantCount}
+                  onLikeToggle={() => {}}
+                  onButtonClick={() => {
+                    router.push(`/collaborations/${item.id}/apply`);
+                  }}
+                  onCardClick={() => {
+                    router.push(`/collaborations/${item.id}`);
+                  }}
+                />
+                {/* 조건부 렌더링: 마지막 아이템이 아닐 때만 hr 렌더링 */}
+                {index < data.length - 1 && (
+                  <div className="flex h-auto flex-col items-start justify-center self-stretch px-4">
+                    {" "}
+                    {/* px-4는 16px 패딩 */}
+                    {/* "line" 요소 역할의 div */}
+                    <div className="h-px w-full flex-shrink-0 bg-[#E7E7E7]">
+                      {/* 내용 없음. 이 div 자체가 선.*/}
+                    </div>
                   </div>
-                </div>
-              )}
-            </React.Fragment>
-          ))}
+                )}
+              </React.Fragment>
+            ) : null
+          )}
         </div>
 
         <div ref={triggerRef} className="h-10 flex justify-center items-center">

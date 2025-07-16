@@ -8,7 +8,7 @@ import {
   USER_ROLE,
   USER_STATE,
 } from "@/entities/user/types";
-import { BasicResponse } from "@/shared";
+import { ApiResponse } from "@/shared";
 
 const authTypes = Object.values(USER_AUTH_TYPE) as USER_AUTH_TYPE[];
 const roles = Object.values(USER_ROLE) as USER_ROLE[];
@@ -86,7 +86,9 @@ export const getUsersMock: GetUserData[] = Array.from(
  * [PUT] /users/initial
  * (소셜 게스트 전용) 초기 정보 업데이트
  */
-export const mockPutUsers = (request: PutInitialUserRequest): BasicResponse => {
+export const mockPutUsers = (
+  request: PutInitialUserRequest
+): ApiResponse<null> => {
   console.log("사용자 초기 정보 업데이트 완료", request);
 
   return {

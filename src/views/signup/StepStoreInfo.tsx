@@ -16,11 +16,7 @@ import {
   GetNaverSearchData,
   getNaverSearch,
 } from "@/entities/auth";
-import {
-  GetStoreSearchData,
-  getStoresSearch,
-  StoreListItem,
-} from "@/entities/store";
+import { getStoresSearch, StoreData, StoreListItem } from "@/entities/store";
 import { Button, FixedBottomSheetWithBackdrop, useDebounce } from "@/shared";
 import { useRouter } from "next/navigation";
 import { USER_JOIN_TYPE } from "@/entities/user";
@@ -37,8 +33,9 @@ export default function StepStoreInfo() {
   const [selectedStore, setSelectedStore] = useState<GetNaverSearchData | null>(
     null
   );
-  const [internalStoreData, setInternalStoreData] =
-    useState<GetStoreSearchData | null>(null);
+  const [internalStoreData, setInternalStoreData] = useState<StoreData | null>(
+    null
+  );
 
   const debouncedQuery = useDebounce(searchValue, 400);
 
@@ -116,7 +113,7 @@ export default function StepStoreInfo() {
         setInternalStoreData(internalResult.data);
         setStoreSource("INTERNAL");
         updateField("storeName", internalResult.data.name);
-        updateField("address", internalResult.data.address);
+        updateField("address", internalResult.data.address || "");
       } else {
         setInternalStoreData(null);
         setStoreSource("NAVER");
@@ -140,7 +137,7 @@ export default function StepStoreInfo() {
     if (storeInfoStep === 2) {
       if (storeSource === "INTERNAL" && internalStoreData) {
         updateField("storeName", internalStoreData.name);
-        updateField("address", internalStoreData.address);
+        updateField("address", internalStoreData.address || "");
       }
 
       if (storeSource === "NAVER" && selectedStore) {
