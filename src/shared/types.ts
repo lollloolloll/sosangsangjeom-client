@@ -1,10 +1,3 @@
-// 임시. 추후 삭제 예정
-export interface BasicResponse {
-  data: null;
-  resultCode: number;
-  message: string;
-}
-
 export interface ApiResponse<T> {
   resultCode: number;
   message: string;

@@ -1,68 +1,93 @@
 "use client";
 
 import Arrow from "@icons/16/arrow-right.svg";
+import Location from "@icons/16/location.svg";
 import { ReviewCard } from "@/entities/review";
-import { StoreCard, Store, StoreInsightCard } from "@/entities/store";
-import { Chip } from "@/shared";
+import { StoreData } from "@/entities/store";
+import { Chip, copyToClipboard } from "@/shared";
+import {
+  AGREEMENTS_PROGRESS_STATE,
+  CollaborationListItem,
+} from "@/entities/collaboration";
 
-type StoreOverviewTabProps = {
-  store: Store | null;
-};
+interface Props {
+  store: StoreData;
+}
 
-export default function StoreOverviewTab({ store }: StoreOverviewTabProps) {
+export default function StoreOverviewTab({ store }: Props) {
+  const externalLinks: { label: string; href: string }[] = [
+    store.instagramLink
+      ? { label: "인스타그램", href: store.instagramLink }
+      : null,
+    store.naverPlaceLink
+      ? { label: "네이버지도", href: store.naverPlaceLink }
+      : null,
+    store.homepageLink ? { label: "홈페이지", href: store.homepageLink } : null,
+    store.naverBlogLink ? { label: "블로그", href: store.naverBlogLink } : null,
+  ].filter((link): link is { label: string; href: string } => Boolean(link));
+
   return (
     <div className="w-full bg-white">
       {/* 기본 정보 */}
       <div className="flex flex-col gap-2 px-4 py-6 text-body text-gray-700 border-b border-gray-300">
-        <p>{store?.address}</p>
-        <p>{store?.address}</p>
-        <p>{store?.phone}</p>
-        <div className="flex gap-2 underline">
-          {/* 임시로 빌드 에러를 잡기 위해 수정 */}
-          {store?.etcLinks?.map((url, idx) => {
-            const label = url.includes("instagram")
-              ? "인스타그램"
-              : url.includes("naver")
-              ? "네이버지도"
-              : `링크${idx + 1}`;
-
-            return (
+        <p className="flex gap-3 items-center">
+          <Location />
+          <span>{store.address}</span>
+          <span
+            className="text-callout text-gray-500 underline"
+            onClick={() =>
+              copyToClipboard(store.address ? store.address : "주소")
+            }
+          >
+            복사
+          </span>
+        </p>
+        <p className="flex gap-3 items-center">
+          <Location />
+          <span>{store.businessHours}</span>
+        </p>
+        <p className="flex gap-3 items-center">
+          <Location />
+          <span>{store.phone}</span>
+        </p>
+        <div className="flex gap-[0.125rem] text-body text-gray-500 flex-wrap">
+          {externalLinks.map((link, index) => (
+            <div key={link.href} className="flex items-center gap-[0.125rem]">
+              {index > 0 && <span className="text-gray-400">·</span>}
               <a
-                key={idx}
-                href={url}
+                href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:underline"
+                className="underline"
               >
-                {label}
+                {link.label}
               </a>
-            );
-          })}
+            </div>
+          ))}
         </div>
-      </div>
-
-      {/* AI 요약 */}
-      <p className="px-4 mt-5 mb-3 text-title font-bold text-gray-900">
-        AI 가게 요약
-      </p>
-      <div className="flex gap-1 px-4 pt-3 pb-5 overflow-x-scroll scrollbar-hidden border-b border-gray-300">
-        <StoreInsightCard title="협업 관심도" percentage={1} count={24} />
-        <StoreInsightCard title="협업 만족도" percentage={3} count={24} />
-        <StoreInsightCard title="협업 만족도" percentage={3} count={24} />
-        <StoreInsightCard title="협업 만족도" percentage={3} count={24} />
       </div>
 
       {/* 소개 */}
       <p className="px-4 mt-5 mb-3 text-title font-bold text-gray-900">소개</p>
       <p className="line-clamp-3 px-4 mt-4 mb-8 text-body text-gray-600">
-        {store?.content}
+        {store.content}
       </p>
 
       {/* 협업 목록 */}
       <p className="px-4 pt-5 pb-3 text-title font-bold text-gray-900 border-t border-gray-300">
         진행 중인 협업
       </p>
-      <div className="flex flex-col gap-2"></div>
+      <div className="flex flex-col gap-2">
+        <CollaborationListItem
+          thumbnailUrl={"썸네일"}
+          title={"협업명"}
+          category={"협업 카테고리"}
+          progressState={AGREEMENTS_PROGRESS_STATE.PENDING}
+          participantThumbnailUrls={[""]}
+          participantCount={6}
+          onClick={() => {}}
+        />
+      </div>
       <button className="w-full flex flex-row items-center justify-center gap-1 p-4 pb-6 text-callout font-bold text-gray-500 border-b border-gray-300">
         협업 더보기
         <Arrow className="-rotate-90" />
@@ -86,34 +111,9 @@ export default function StoreOverviewTab({ store }: StoreOverviewTabProps) {
         isCollaboration={true}
       />
       <button className="w-full flex flex-row items-center justify-center gap-1 p-4 pb-6 text-callout font-bold text-gray-500 border-b border-gray-300">
-        협업 더보기
+        후기 더보기
         <Arrow className="-rotate-90" />
       </button>
-
-      {/* 추천 상점 */}
-      <p className="px-4 mt-5 mb-3 text-title font-bold text-gray-900">
-        여긴 어때요?
-      </p>
-      <div className="px-4 flex gap-2 overflow-x-scroll scrollbar-hidden">
-        <StoreCard
-          name="상점1"
-          category="카페"
-          address="강남구"
-          onClick={() => {}}
-        />
-        <StoreCard
-          name="상점1"
-          category="카페"
-          address="강남구"
-          onClick={() => {}}
-        />
-        <StoreCard
-          name="상점1"
-          category="카페"
-          address="강남구"
-          onClick={() => {}}
-        />
-      </div>
     </div>
   );
 }

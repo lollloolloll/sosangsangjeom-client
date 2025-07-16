@@ -2,7 +2,7 @@ import {
   AgreementsParticipant,
   AgreementsReview,
 } from "../collaboration/types";
-import { User } from "../user/types";
+import { User, UserData } from "../user/types";
 
 /* ============================================================================
  * ENUM TYPES (enum 정의)
@@ -145,25 +145,56 @@ export interface StoreLike {
  * 상점 목록 조회
  */
 export interface GetStoreParams {
-  name?: string; // 상점명
-  latitude?: number; // 위도
-  longitude?: number; // 경도
-  searchCategory?: "popular" | "collaboOpen" | "collaboRecommendation"; // 검색 카테고리
-  infoStoreCategoryId?: number; // 상점 카테고리
   page: number; // 요청할 페이지 (최소 1)
   take: number; // 요청할 데이터 수 (최소 1 | 최대 100)
+  name?: string; // 상점명
+  address?: string; // 주소
+  latitude?: number; // 위도
+  longitude?: number; // 경도
+  sort?:
+    | "CREATED_AT:DESC"
+    | "CREATED_AT:ASC"
+    | "RECOMMEND:DESC"
+    | "POPULARITY:DESC"; // 정렬
+  storeTypeId?: number; // 상점 타입 ID
 }
-export interface GetStoreResponse {
-  data: Store[];
-  meta: {
-    currentPage: number;
-    currentTake: number;
-    totalPage: number;
-    totalCount: number;
-  };
-  resultCode: number;
-  message: string;
+// 상점 공통 타입
+export interface StoreData {
+  id: number; // 게시물 아이디
+  storeId: number | null; // 상점 고유 아아디
+  crawlerUrl: string | null; // 크롤링 URL
+  name: string; // 상점명
+  businessType: STORE_BUSINESS_TYPE; // 비지니스 타입
+  address: string | null; // 주소
+  phone: string | null; // 전화번호
+  thumbnail: string | null; // 썸네일 url
+  businessHours: string | null; // 영업시간
+  homepageLink: string | null; // 홈페이지 링크
+  instagramLink: string | null; // 인스타그램 링크
+  naverBlogLink: string | null; // 네이버 블로그 링크
+  naverPlaceLink: string | null; // 네이버 플레이스 링크
+  etcLinks: string[] | null; // 기타 링크들
+  images: string[]; // 이미지 url
+  content: string | null; // 소개
+  reviewImages: string[]; // 리뷰 이미지
+  merchantNumber: string | null; // 사업자 번호
+  latitude: number | null; // 위도
+  longitude: number | null; // 경도
+  state: STORE_STATE; // 상태 여부
+  isBaged: boolean;
+  createdAt: string; // 생성일
+  updatedAt: string; // 수정일
+  deletedAt: string | null; // 삭제일
+  infoStoreCategory: []; // 임시
+  infoStoreType: []; // 임시
+  user: UserData[]; // 임시
 }
+
+// 협업 API에서 사용되는 상점 타입 - 카테고리, 타입 정보 삭제
+export type StoreWithoutInfoFields = Omit<
+  StoreData,
+  "infoStoreCategory" | "infoStoreType"
+>;
 
 /**
  * [GET] /stores/{id}
@@ -172,10 +203,8 @@ export interface GetStoreResponse {
 export interface GetStoreUniqueParams {
   id: number;
 }
-export interface GetStoreUniqueResponse {
-  data: Store;
-  resultCode: number;
-  message: string;
+export interface StoreUniqueData extends StoreData {
+  agreementsReviewTarget: []; // 협업 리뷰
 }
 
 /**
@@ -185,35 +214,4 @@ export interface GetStoreUniqueResponse {
 export interface GetStoreSearchParams {
   storeName: string; // 상점명
   address: string; // 상점 주소
-}
-export interface GetStoreSearchData {
-  id: number; // 게시물 아이디
-  storeId?: number | null; // 상점 공유 아이디
-  crawlerUrl?: string | null; // 크롤링 URL
-  name: string; // 상점명
-  businessType: STORE_BUSINESS_TYPE; // 비즈니스 타입
-  address: string; // 주소
-  phone?: string | null; // 전화번호
-  thumbnail?: string | null; // 썸네일 URL
-  businessHours?: string | null; // 영업시간
-  homepageLink?: string | null; // 홈페이지 링크
-  instagramLink?: string | null; // 인스타그램 링크
-  naverPlaceLink?: string | null; // 네이버 플레이스 링크
-  naverBlogLink?: string | null; // 네이버 블로그 링크
-  etcLinks?: string[] | null; // 기타 링크들
-  images: string[]; // 이미지 URL
-  content?: string | null; // 소개
-  reviewImages: string[]; // 리뷰 이미지
-  merchantNumber?: string | null; // 사업자 번호
-  latitude?: number | null; // 위도
-  longitude?: number | null; // 경도
-  state: STORE_STATE; // 상태 여부
-  createdAt: string; // 생성일
-  updatedAt: string; // 수정일
-  deletedAt?: string | null; // 삭제일
-}
-export interface GetStoreSearchResponse {
-  resultCode: number; // 반환 코드
-  message: string; // 결과 메시지
-  data: GetStoreSearchData;
 }

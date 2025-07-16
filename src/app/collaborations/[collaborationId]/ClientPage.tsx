@@ -1,5 +1,7 @@
 "use client";
 
+import Location from "@icons/16/location.svg";
+import User from "@icons/16/user.svg";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -59,8 +61,8 @@ export default function CollaborationDetailPage({ initialData }: Props) {
       {/* 상단 이미지 */}
       <div className="w-full max-w-md mx-auto">
         <Thumbnail
-          src={collaboration?.images[0]}
-          alt={collaboration?.title}
+          src={collaboration.images[0]}
+          alt={collaboration.title}
           fullWidth
           aspectRatio="16/9"
         />
@@ -75,26 +77,29 @@ export default function CollaborationDetailPage({ initialData }: Props) {
           <Tag
             variant="default"
             color={
-              collaboration?.progressState
-                ? AGREEMENTS_PROGRESS_STATE_META[collaboration.progressState]
-                    .color
-                : "gray"
+              AGREEMENTS_PROGRESS_STATE_META[collaboration.progressState].color
             }
           >
-            {collaboration?.progressState
-              ? AGREEMENTS_PROGRESS_STATE_META[collaboration.progressState]
-                  .label
-              : ""}
+            {AGREEMENTS_PROGRESS_STATE_META[collaboration.progressState].label}
+          </Tag>
+          <Tag variant="default" color="red">
+            협업 카테고리
           </Tag>
         </div>
         <p className="text-title text-gray-900 font-bold py-1">
-          {collaboration?.title}
+          {collaboration.title}
         </p>
-        <p className="text-body text-gray-700">{collaboration?.contentHtml}</p>
-        <p className="text-callout text-gray-500 pt-1">
-          {/* <span>{collaboration?.region}</span> */}
-          {" · "}
-          <span>2/{collaboration?.participantCount}</span>
+        <p className="text-body text-gray-700">{collaboration.contentHtml}</p>
+        <p className="text-callout text-gray-500 pt-1 flex gap-[0.125rem]">
+          <span className="flex items-center gap-[0.18rem]">
+            <Location />
+            {/* <span>{collaboration?.region}</span> */} {/* 임시 */}
+          </span>
+          <span className="text-gray-400"> · </span>
+          <span className="flex items-center gap-[0.18rem]">
+            <User className="text-gray-500" />
+            <span>2/{collaboration.participantCount}</span> {/* 임시 */}
+          </span>
         </p>
       </div>
 
@@ -116,6 +121,11 @@ export default function CollaborationDetailPage({ initialData }: Props) {
       ) : (
         <CollaborationOverviewTab collaboration={collaboration} />
       )}
+
+      {/* 협업 추천 */}
+      <div className="flex flex-col px-4 pt-5 pb-7 gap-7 border-b border-gray-300">
+        <p className="text-title text-gray-900 font-bold py-1">여긴 어때요?</p>
+      </div>
 
       {/* 하단 고정 버튼 */}
       {collaboration?.progressState === "RECRUITING" && (

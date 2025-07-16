@@ -22,11 +22,11 @@ export enum TERMS_STATE {
  * (소셜 게스트 전용) 초기 정보 업데이트
  */
 export interface PutInitialUserRequest {
-  name: string; // 담당자 명
-  phoneNumber: string; // 전화번호
-  address: string; // 상점 주소
-  storeName: string; // 상점 이름
-  joinType: USER_JOIN_TYPE; // 가입 타입
+  name: string | null; // 담당자 명
+  phoneNumber: string | null; // 전화번호
+  address: string | null; // 상점 주소
+  storeName: string | null; // 상점 이름
+  joinType: USER_JOIN_TYPE | null; // 가입 타입
   storeId?: number | null; // 상점 아이디
 }
 
@@ -41,25 +41,21 @@ export interface GetNaverSearchData {
   title: string; // 제목
   link: string; // 링크
   category: string; // 카테고리
-  description?: string; // 설명
-  telephone?: string; // 전화번호
-  address?: string; // 주소
-  roadAddress?: string; // 도로명 주소
+  description: string | null; // 설명
+  telephone: string | null; // 전화번호
+  address: string | null; // 주소
+  roadAddress: string | null; // 도로명 주소
   mapx: string; // 지도 X 좌표
   mapy: string; // 지도 Y 좌표
   isCollected: boolean; // 수집 여부
-  storeId?: number; // 상점 ID
+  storeId?: number | null; // 상점 ID
 }
-export interface GetNaverSearchResponse {
-  resultCode: number; // 반환 코드
-  message: string; // 반환 메시지
-  data: {
-    lastBuildDate: string; // 검색 결과 생성 날짜
-    total: number; // 검색 결과 총 개수
-    start: number; // 검색 시작 위치
-    display: number; // 검색된 항목 수
-    items: GetNaverSearchData[];
-  };
+export interface GetNaverSearchItem {
+  lastBuildDate: string; // 검색 결과 생성 날짜
+  total: number; // 검색 결과 총 개수
+  start: number; // 검색 시작 위치
+  display: number; // 검색된 항목 수
+  items: GetNaverSearchData[];
 }
 
 /**
@@ -70,14 +66,9 @@ export interface GetTermsData {
   id: number; // 약관 아이디
   state: TERMS_STATE; // 약관 상태
   type: TERMS_TYPE; // 약관 타입
-  url: string; // 약관 내용 (HTML URL)
-  content: string; // 약관 내용
+  url: string | null; // 약관 내용 (HTML URL)
+  content: string | null; // 약관 내용
   version: string; // 약관 버전
   createdAt: string; // 생성일
   updatedAt: string; // 수정일
-}
-export interface GetTermsResponse {
-  resultCode: number; // 반환 코드
-  message: string; // 반환 메시지
-  data: GetTermsData[];
 }

@@ -1,21 +1,22 @@
-'use client';
-import { useRouter } from 'next/navigation';
-import React, { useState } from 'react';
-import Header from '@/widgets/header/ui/Header';
-import ChipList from '@/widgets/chipList/ui/ChipList';
+"use client";
+import { useRouter } from "next/navigation";
+import React, { useState } from "react";
+import Header from "@/widgets/header/ui/Header";
+import ChipList from "@/widgets/chipList/ui/ChipList";
 import {
   AGREEMENTS_PROGRESS_STATE,
   CollaborationCard,
   useInfiniteCollaborationRequests,
-} from '@/entities/collaboration';
-import { FabButton, TabList } from '@/shared';
+} from "@/entities/collaboration";
+import { FabButton, TabList } from "@/shared";
 
 export default function CollaborationPage() {
   const router = useRouter();
+
+  const [selectedTab, setSelectedTab] = useState("전체");
+
   const { data, isLoading, triggerRef, scrollContainerRef } =
     useInfiniteCollaborationRequests();
-
-  const [selectedTab, setSelectedTab] = useState('전체');
 
   return (
     <div className="flex flex-col h-screen">
@@ -28,9 +29,9 @@ export default function CollaborationPage() {
         />
       </div>
       <TabList
-        tabs={['전체', '모집중', '진행중', '완료']}
+        tabs={["전체", "모집중", "진행중", "완료"]}
         onChange={(index) =>
-          setSelectedTab(['전체', '모집중', '진행중', '완료'][index])
+          setSelectedTab(["전체", "모집중", "진행중", "완료"][index])
         }
       />
       <div className="flex flex-col gap-4 px-4 py-4">
@@ -41,16 +42,16 @@ export default function CollaborationPage() {
         <div className="flex items-start gap-2 self-stretch">
           <div className="flex min-w-0">
             <ChipList
-              chipList={['공동할인', '공동매장', '공동체험']}
+              chipList={["공동할인", "공동매장", "공동체험"]}
               onChipClick={(chip) => console.log(chip)}
             />
           </div>
           <div className=" flex-shrink-0">
-            <ChipList //chiplist 드롭다운 레이아웃 개선 필요(클릭 이벤트 정상 작동 css수정 필요)
-              dropdown={['최신순', '인기순']}
+            <ChipList
+              dropdown={["최신순", "인기순"]}
               chipList={[]}
               onChipClick={() => {
-                console.log('드롭다운 칩클릭...!');
+                console.log("드롭다운 칩클릭...!");
               }}
               onDropdownItemClick={(dropdownItem) => console.log(dropdownItem)}
             />
@@ -65,25 +66,25 @@ export default function CollaborationPage() {
       >
         {/* 프로젝트 카드 목록 */}
         <div className="grid grid-cols-1">
-          {/* gap-6 제거 또는 조절 고려 */}
           {data.map((item, index) =>
-            item.state !== AGREEMENTS_PROGRESS_STATE.PENDING ? (
+            item.progressState !== AGREEMENTS_PROGRESS_STATE.PENDING ? (
               <React.Fragment key={item.id}>
                 <CollaborationCard
                   storeThumbnailUrls={item.images}
-                  participantThumbnailUrls={item.participantThumbnailUrls}
-                  state={item.state}
-                  category={
-                    item.infoAgreementsCategory?.value
-                      ? [item.infoAgreementsCategory.value]
-                      : undefined
-                  }
-                  storename={item.storename || undefined}
-                  region={item.region || undefined}
-                  collaborationType={item.collaborationType}
+                  participantThumbnailUrls={[
+                    "https://placehold.co/300x200/png",
+                    "https://placehold.co/300x200/png",
+                    "https://placehold.co/300x200/png",
+                    "https://placehold.co/300x200/png",
+                  ]} // 임시 - 참여 상점 썸네일
+                  state={item.progressState}
+                  storeCategory={"협업 요청 유저 상점 카테고리"} // 임시
+                  storename={"협업 요청 유저 상점 이름"} // 임시
+                  region={"협업 요청 유저 지역"} // 임시
+                  collaborationType={item.agreementsType.value}
                   title={item.title}
                   description={item.contentHtml}
-                  liked={false}
+                  liked={true}
                   participant={item.participantCount}
                   onLikeToggle={() => {}}
                   onButtonClick={() => {
@@ -96,10 +97,10 @@ export default function CollaborationPage() {
                 {/* 조건부 렌더링: 마지막 아이템이 아닐 때만 hr 렌더링 */}
                 {index < data.length - 1 && (
                   <div className="flex h-auto flex-col items-start justify-center self-stretch px-4">
-                    {' '}
+                    {" "}
                     {/* px-4는 16px 패딩 */}
                     {/* "line" 요소 역할의 div */}
-                    <div className="h-px w-[328.164px] flex-shrink-0 bg-[#E7E7E7]">
+                    <div className="h-px w-full flex-shrink-0 bg-[#E7E7E7]">
                       {/* 내용 없음. 이 div 자체가 선.*/}
                     </div>
                   </div>
@@ -114,7 +115,7 @@ export default function CollaborationPage() {
         </div>
       </div>
       <div className="absolute bottom-24 right-4 z-30">
-        <FabButton onClick={() => router.push('/collaborations/new')} />
+        <FabButton onClick={() => router.push("/collaborations/new")} />
       </div>
     </div>
   );

@@ -6,7 +6,7 @@ export const AGREEMENTS_PROGRESS_STATE_META: Record<
 > = {
   PENDING: { label: "대기", color: "gray" },
   RECRUITING: { label: "모집중", color: "green" },
-  STARTING: { label: "진행중", color: "gray" },
-  COMPLETED: { label: "완료", color: "gray" },
+  STARTING: { label: "모집완료", color: "gray" },
+  COMPLETED: { label: "종료", color: "gray" },
   REOPENED: { label: "재오픈", color: "gray" },
 };

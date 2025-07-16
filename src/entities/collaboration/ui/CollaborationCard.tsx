@@ -9,12 +9,12 @@ import { AGREEMENTS_PROGRESS_STATE } from "../types";
 import { AGREEMENTS_PROGRESS_STATE_META } from "../constants";
 
 interface ICollaborationCardProps {
-  storeThumbnailUrls?: string[];
-  participantThumbnailUrls?: string[];
-  category?: string[];
-  storename?: string;
-  region?: string;
-  collaborationType?: string[];
+  storeThumbnailUrls: string[];
+  participantThumbnailUrls: string[];
+  storeCategory: string;
+  storename: string;
+  region: string;
+  collaborationType: string;
   title: string;
   description: string;
   liked: boolean;
@@ -26,11 +26,11 @@ interface ICollaborationCardProps {
 }
 
 export default function CollaborationCard({
-  storeThumbnailUrls = [],
-  participantThumbnailUrls = [],
+  storeThumbnailUrls,
+  participantThumbnailUrls,
   state,
-  category = [],
-  storename = "",
+  storeCategory,
+  storename,
   region,
   collaborationType,
   title,
@@ -101,11 +101,9 @@ export default function CollaborationCard({
               >
                 {AGREEMENTS_PROGRESS_STATE_META[state].label}
               </Tag>
-              {collaborationType?.map((item, index) => (
-                <Tag key={index} variant="default" color="red">
-                  {item}
-                </Tag>
-              ))}
+              <Tag variant="default" color="red">
+                {collaborationType}
+              </Tag>
             </div>
           </div>
 
@@ -121,18 +119,15 @@ export default function CollaborationCard({
               <p className="text-callout text-gray-500">{description}</p>
             </div>
 
-            {/* 카테고리 영역 - category */}
+            {/* 주최 상점 정보 */}
             <div className="flex flex-col items-start gap-1 self-stretch mt-[0.75rem]">
               <div className="flex gap-0.5 flex-wrap  mb-1">
                 <span className="text-callout text-gray-700">
                   {region + " ·"}
                 </span>
-                {category.map((catName, index) => (
-                  <span className="text-callout text-gray-700" key={index}>
-                    {catName}
-                    {index < category.length - 1 ? " ·" : ""}{" "}
-                  </span>
-                ))}
+                <span className="text-callout text-gray-700">
+                  {storeCategory}
+                </span>
               </div>
 
               {/* 참여자 정보 영역 */}
