@@ -13,7 +13,7 @@ import Default_Thumb from "@images/collaboration_thumb.png";
 interface ICollaborationCardProps {
   storeThumbnailUrls: string[];
   participantThumbnailUrls: string[];
-  storeCategory: string;
+  storeCategory?: string[];
   storename: string;
   region: string;
   collaborationType: string;

@@ -8,6 +8,7 @@ import {
   useInfiniteCollaborationRequests,
 } from "@/entities/collaboration";
 import { FabButton, TabList } from "@/shared";
+import { AGREEMENTS_PROGRESS_STATE } from "@/entities/collaboration";
 
 export default function CollaborationPage() {
   const router = useRouter();
@@ -72,7 +73,7 @@ export default function CollaborationPage() {
                   storeThumbnailUrls={item.images}
                   participantThumbnailUrls={
                     item.agreementsParticipant
-                      ?.map((p) => p.participantStore?.thumbnailUrl)
+                      ?.map((p) => p.participantStore?.thumbnail)
                       .filter(Boolean) as string[]
                   }
                   state={item.progressState}
