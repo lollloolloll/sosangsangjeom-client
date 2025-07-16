@@ -2,7 +2,7 @@ import {
   AgreementsParticipant,
   AgreementsReview,
 } from "../collaboration/types";
-import { User } from "../user/types";
+import { User, UserData } from "../user/types";
 
 /* ============================================================================
  * ENUM TYPES (enum 정의)
@@ -158,6 +158,7 @@ export interface GetStoreParams {
     | "POPULARITY:DESC"; // 정렬
   storeTypeId?: number; // 상점 타입 ID
 }
+// 상점 공통 타입
 export interface StoreData {
   id: number; // 게시물 아이디
   storeId: number | null; // 상점 고유 아아디
@@ -184,7 +185,16 @@ export interface StoreData {
   createdAt: string; // 생성일
   updatedAt: string; // 수정일
   deletedAt: string | null; // 삭제일
+  infoStoreCategory: []; // 임시
+  infoStoreType: []; // 임시
+  user: UserData[]; // 임시
 }
+
+// 협업 API에서 사용되는 상점 타입 - 카테고리, 타입 정보 삭제
+export type StoreWithoutInfoFields = Omit<
+  StoreData,
+  "infoStoreCategory" | "infoStoreType"
+>;
 
 /**
  * [GET] /stores/{id}
@@ -192,6 +202,9 @@ export interface StoreData {
  */
 export interface GetStoreUniqueParams {
   id: number;
+}
+export interface StoreUniqueData extends StoreData {
+  agreementsReviewTarget: []; // 협업 리뷰
 }
 
 /**

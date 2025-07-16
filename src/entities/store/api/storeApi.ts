@@ -3,6 +3,7 @@ import {
   GetStoreParams,
   GetStoreSearchParams,
   GetStoreUniqueParams,
+  StoreUniqueData,
 } from "../types";
 import api from "@/shared/api";
 import { ApiResponse, PaginatedApiResponse } from "@/shared";
@@ -26,8 +27,10 @@ export const getStores = async (
  */
 export const getStoreUnique = async (
   storeId: GetStoreUniqueParams
-): Promise<ApiResponse<StoreData>> => {
-  const response = await api.get<ApiResponse<StoreData>>(`/stores/${storeId}`);
+): Promise<ApiResponse<StoreUniqueData>> => {
+  const response = await api.get<ApiResponse<StoreUniqueData>>(
+    `/stores/${storeId}`
+  );
   return response.data;
 };
 

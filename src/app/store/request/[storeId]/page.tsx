@@ -4,7 +4,7 @@ import Request from "@images/Store_request.png";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import Header from "@/widgets/header/ui/Header";
-import { getStoreUnique, StoreData } from "@/entities/store";
+import { getStoreUnique, StoreUniqueData } from "@/entities/store";
 import { Button, FavoriteButton, Thumbnail } from "@/shared";
 import Image from "next/image";
 
@@ -13,7 +13,7 @@ export default function StoreRequestPage() {
 
   const router = useRouter();
 
-  const [store, setStore] = useState<StoreData | null>(null); // 상점 정보
+  const [store, setStore] = useState<StoreUniqueData | null>(null); // 상점 정보
 
   useEffect(() => {
     const fetch = async () => {
