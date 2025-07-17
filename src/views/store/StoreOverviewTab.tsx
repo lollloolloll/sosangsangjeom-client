@@ -136,7 +136,6 @@ export default function StoreOverviewTab({ store, onClickReviewMore }: Props) {
               rating={review.score}
               content={review.value}
               date={getRelativeDate(review.createdAt)}
-              isCollaboration={true}
             />
           ))}
 

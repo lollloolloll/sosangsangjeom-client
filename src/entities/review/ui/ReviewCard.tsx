@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import Star from "@icons/review_star.svg";
-import { Avatar, Tag } from "@/shared";
+import { Avatar } from "@/shared";
 
 interface IReviewCardProps {
   profileImageUrl?: string;
@@ -11,7 +11,6 @@ interface IReviewCardProps {
   rating: number; // 1~5
   content: string;
   date: string;
-  isCollaboration: boolean;
 }
 
 export default function ReviewCard({
@@ -20,7 +19,6 @@ export default function ReviewCard({
   rating,
   content,
   date,
-  isCollaboration,
 }: IReviewCardProps) {
   const [showAll, setShowAll] = useState(false);
   const [isOverflowed, setIsOverflowed] = useState(false);
@@ -53,16 +51,6 @@ export default function ReviewCard({
         <div className="w-full flex flex-col gap-[0.125rem]">
           <div className="w-full flex flex-row items-center justify-between">
             <p className="text-body font-bold text-gray-700">{name}</p>
-            {/* 태그 */}
-            {isCollaboration ? (
-              <Tag variant="default" color="green">
-                협업후기
-              </Tag>
-            ) : (
-              <Tag variant="default" color="gray">
-                방문후기
-              </Tag>
-            )}
           </div>
           {/* 별점 */}
           <div className="flex gap-[2px]">
