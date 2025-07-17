@@ -24,7 +24,7 @@ export default function CollaborationOverviewTab({ collaboration }: Props) {
           category="주최측 상점 카테고리"
           address="주최측 상점 주소"
           isHost
-          onClick={() => router.push(`/store/${collaboration.requestUserId}`)}
+          onClick={() => router.push(`/store/${collaboration.requestStoreId}`)}
         />
       </div>
 
@@ -37,19 +37,25 @@ export default function CollaborationOverviewTab({ collaboration }: Props) {
             thumbnailUrl="https://placehold.co/300x200/png"
             storeName="참여 상점"
             category="참여 상점 카테고리"
-            onClick={() => router.push(`/store/${collaboration.requestUserId}`)}
+            onClick={() =>
+              router.push(`/store/${collaboration.requestStoreId}`)
+            }
           />
           <StoreProfileCard
             thumbnailUrl="https://placehold.co/300x200/png"
             storeName="참여 상점"
             category="참여 상점 카테고리"
-            onClick={() => router.push(`/store/${collaboration.requestUserId}`)}
+            onClick={() =>
+              router.push(`/store/${collaboration.requestStoreId}`)
+            }
           />
           <StoreProfileCard
             thumbnailUrl="https://placehold.co/300x200/png"
             storeName="참여 상점"
             category="참여 상점 카테고리"
-            onClick={() => router.push(`/store/${collaboration.requestUserId}`)}
+            onClick={() =>
+              router.push(`/store/${collaboration.requestStoreId}`)
+            }
           />
         </div>
       </div>

@@ -79,7 +79,7 @@ export default function StoreOverviewTab({ store }: Props) {
       </p>
       <div className="flex flex-col gap-2">
         <CollaborationListItem
-          thumbnailUrl={"썸네일"}
+          thumbnailUrl={"https://placehold.co/300x200/png"}
           title={"협업명"}
           category={"협업 카테고리"}
           progressState={AGREEMENTS_PROGRESS_STATE.PENDING}

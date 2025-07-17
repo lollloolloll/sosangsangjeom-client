@@ -26,10 +26,10 @@ export const getStores = async (
  * 상점 단일 조회
  */
 export const getStoreUnique = async (
-  storeId: GetStoreUniqueParams
+  params: GetStoreUniqueParams
 ): Promise<ApiResponse<StoreUniqueData>> => {
   const response = await api.get<ApiResponse<StoreUniqueData>>(
-    `/stores/${storeId}`
+    `/stores/${params.id}`
   );
   return response.data;
 };
