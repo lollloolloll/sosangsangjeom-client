@@ -56,18 +56,23 @@ export default function StoreDetailPage({ initialData }: Props) {
 
       {/* 상단 이미지 */}
       <div className="w-full max-w-md mx-auto overflow-x-auto scrollbar-hide">
-        <div className="flex gap-2 w-max">
-          {store.images.map((image, idx) => (
-            <div key={idx} className="flex-shrink-0 w-full max-w-md">
-              <Thumbnail
-                src={image}
-                alt={`${store.name} 이미지 ${idx + 1}`}
-                fullWidth
-                aspectRatio="16/9"
-              />
-            </div>
-          ))}
-        </div>
+        {store.images.length > 0 ? (
+          <div className="flex gap-2 w-max">
+            {store.images.map((image, idx) => (
+              <div key={idx} className="flex-shrink-0 w-full max-w-md">
+                <Thumbnail
+                  src={image}
+                  alt={`${store.name} 이미지 ${idx + 1}`}
+                  fullWidth
+                  aspectRatio="16/9"
+                />
+              </div>
+            ))}
+          </div>
+        ) : (
+          // 이미지가 없을 경우 공간 유지
+          <div className="w-full h-52" />
+        )}
       </div>
 
       {/* 대표 정보 */}
@@ -77,6 +82,7 @@ export default function StoreDetailPage({ initialData }: Props) {
       >
         <div className="flex flex-row justify-between py-1">
           <p className="text-title font-bold text-gray-900">{store.name}</p>
+          {/* 좋아요 정보 임시 */}
           <FavoriteButton
             isSelected={false}
             onToggle={() => {}}
@@ -105,7 +111,7 @@ export default function StoreDetailPage({ initialData }: Props) {
       {selectedTab === 2 && <StoreReviewTab />}
 
       {/* 추천 상점 */}
-      <p className="px-4 mt-5 mb-3 text-title font-bold text-gray-900">
+      <p className="px-4 pt-5 pb-3 text-title font-bold text-gray-900 border-t border-gray-300">
         여긴 어때요?
       </p>
       <div className="px-4 flex gap-2 overflow-x-scroll scrollbar-hidden">

@@ -2,19 +2,20 @@
 
 import Arrow from "@icons/16/arrow-right.svg";
 import Location from "@icons/16/location.svg";
+import { useRouter } from "next/navigation";
+
 import { ReviewCard } from "@/entities/review";
 import { StoreData } from "@/entities/store";
+import { CollaborationListItem } from "@/entities/collaboration";
 import { Chip, copyToClipboard } from "@/shared";
-import {
-  AGREEMENTS_PROGRESS_STATE,
-  CollaborationListItem,
-} from "@/entities/collaboration";
 
 interface Props {
   store: StoreData;
 }
 
 export default function StoreOverviewTab({ store }: Props) {
+  const router = useRouter();
+
   const externalLinks: { label: string; href: string }[] = [
     store.instagramLink
       ? { label: "인스타그램", href: store.instagramLink }
@@ -73,25 +74,38 @@ export default function StoreOverviewTab({ store }: Props) {
         {store.content}
       </p>
 
-      {/* 협업 목록 */}
+      {/* 협업 목록 - 3개까지만 보여줌
       <p className="px-4 pt-5 pb-3 text-title font-bold text-gray-900 border-t border-gray-300">
         진행 중인 협업
       </p>
+
       <div className="flex flex-col gap-2">
-        <CollaborationListItem
-          thumbnailUrl={"https://placehold.co/300x200/png"}
-          title={"협업명"}
-          category={"협업 카테고리"}
-          progressState={AGREEMENTS_PROGRESS_STATE.PENDING}
-          participantThumbnailUrls={[""]}
-          participantCount={6}
-          onClick={() => {}}
-        />
+        {store.agreements.slice(0, 3).map((agreement) => (
+          <CollaborationListItem
+            key={agreement.id}
+            thumbnailUrl={agreement.thumbnailUrl}
+            title={agreement.title}
+            category={agreement.category}
+            progressState={agreement.progressState}
+            participantThumbnailUrls={agreement.participantThumbnailUrls}
+            participantCount={agreement.participantCount}
+            onClick={() => {
+              // 예: 상세 페이지 이동
+              router.push(`/agreements/${agreement.id}`);
+            }}
+          />
+        ))}
       </div>
-      <button className="w-full flex flex-row items-center justify-center gap-1 p-4 pb-6 text-callout font-bold text-gray-500 border-b border-gray-300">
-        협업 더보기
-        <Arrow className="-rotate-90" />
-      </button>
+
+      {store.agreements.length > 3 && (
+        <button
+          className="w-full flex flex-row items-center justify-center gap-1 p-4 pb-6 text-callout font-bold text-gray-500 border-b border-gray-300"
+          onClick={() => router.push(`/${store.storeId}/collaborations/`)}
+        >
+          협업 더보기
+          <Arrow className="-rotate-90" />
+        </button>
+      )} */}
 
       {/* 후기 */}
       <p className="px-4 mt-5 mb-3 text-title font-bold text-gray-900">후기</p>
