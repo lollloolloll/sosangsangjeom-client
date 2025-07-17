@@ -4,6 +4,7 @@ import {
   GetStoreSearchParams,
   GetStoreUniqueParams,
   StoreUniqueData,
+  GetStorRecommendParams,
 } from "../types";
 import api from "@/shared/api";
 import { ApiResponse, PaginatedApiResponse } from "@/shared";
@@ -48,5 +49,21 @@ export const getStoresSearch = async (
     }
   );
   console.log(response);
+  return response.data;
+};
+
+/**
+ * [GET] /stores/recommend
+ * 상점 추천 목록 조회
+ */
+export const getStoresRecommend = async (
+  params: GetStorRecommendParams
+): Promise<PaginatedApiResponse<StoreData[]>> => {
+  const response = await api.get<PaginatedApiResponse<StoreData[]>>(
+    "/stores/recommend",
+    {
+      params,
+    }
+  );
   return response.data;
 };

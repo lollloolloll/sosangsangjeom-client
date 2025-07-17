@@ -8,14 +8,18 @@ import {
   StoreReviewTab,
 } from "@/views/store";
 import Header from "@/widgets/header/ui/Header";
-import { StoreCard, StoreData } from "@/entities/store";
+import { StoreCard, StoreData, StoreUniqueData } from "@/entities/store";
 import { Button, FavoriteButton, Thumbnail, TabList } from "@/shared";
 
 interface Props {
-  initialData: StoreData;
+  initialData: StoreUniqueData;
+  recommendedStores: StoreData[];
 }
 
-export default function StoreDetailPage({ initialData }: Props) {
+export default function StoreDetailPage({
+  initialData,
+  recommendedStores,
+}: Props) {
   const router = useRouter();
 
   const store = initialData;
@@ -102,38 +106,40 @@ export default function StoreDetailPage({ initialData }: Props) {
       />
 
       {/* 탭 - 홈 */}
-      {selectedTab === 0 && <StoreOverviewTab store={store} />}
+      {selectedTab === 0 && (
+        <StoreOverviewTab
+          store={store}
+          onClickReviewMore={() => setSelectedTab(2)}
+        />
+      )}
 
       {/* 탭 - 협업 */}
       {selectedTab === 1 && <StoreCollaborationTab store={store} />}
 
       {/* 탭 - 후기 */}
-      {selectedTab === 2 && <StoreReviewTab />}
+      {selectedTab === 2 && (
+        <StoreReviewTab reviews={store.agreementsReviewTarget} />
+      )}
 
       {/* 추천 상점 */}
       <p className="px-4 pt-5 pb-3 text-title font-bold text-gray-900 border-t border-gray-300">
         여긴 어때요?
       </p>
-      <div className="px-4 flex gap-2 overflow-x-scroll scrollbar-hidden">
-        <StoreCard
-          name="상점1"
-          category="카페"
-          address="강남구"
-          onClick={() => {}}
-        />
-        <StoreCard
-          name="상점1"
-          category="카페"
-          address="강남구"
-          onClick={() => {}}
-        />
-        <StoreCard
-          name="상점1"
-          category="카페"
-          address="강남구"
-          onClick={() => {}}
-        />
-      </div>
+      {recommendedStores.length > 0 ? (
+        <div className="px-4 flex gap-2 overflow-x-scroll scrollbar-hidden">
+          {recommendedStores.map((store) => (
+            <StoreCard
+              key={store.id}
+              name={store.name}
+              category={store.infoStoreCategory?.[0]?.value || "기타"}
+              address={store.address}
+              onClick={() => router.push(`/store/${store.id}`)}
+            />
+          ))}
+        </div>
+      ) : (
+        <div className="px-4 text-gray-400 text-sm">추천 상점이 없습니다.</div>
+      )}
       {/* 하단 고정 버튼 */}
       <div className="fixed bottom-4 left-1/2 -translate-x-1/2 px-4 w-full bg-gray-100">
         <Button variant="primary" size="lg" onClick={() => {}}>

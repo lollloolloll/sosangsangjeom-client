@@ -4,7 +4,7 @@ interface IStoreCardItemProps {
   thumbnail?: string;
   name: string;
   category: string;
-  address: string;
+  address: string | null;
   onClick: React.MouseEventHandler<HTMLButtonElement>;
 }
 
