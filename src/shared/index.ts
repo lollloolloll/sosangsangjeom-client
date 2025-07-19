@@ -4,6 +4,7 @@ export * from "./lib/daumPostcode/useDaumPostcode";
 export * from "./lib/daumPostcode/openDaumPostcode";
 export * from "./lib/daumPostcode/types";
 export * from "./lib/copyToClipboard";
+export * from "./lib/getRelativeDate";
 export * from "./lib/useDebounce";
 export * from "./lib/getRelativeDate";
 export * from "./lib/parseAddress";
