@@ -1,5 +1,5 @@
-import { useCallback, useState } from 'react';
-import { Chip, Dropdown } from '@/shared';
+import { useCallback, useState } from "react";
+import { Chip, Dropdown } from "@/shared";
 
 interface IChipListProps<T extends string> {
   dropdown?: T[];
