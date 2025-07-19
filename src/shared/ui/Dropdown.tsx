@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import DropdownItem from "./DropdownItem";
 
 interface IDropdownProps<T extends string> {
@@ -9,6 +10,8 @@ interface IDropdownProps<T extends string> {
   selectedItem?: T;
   isOpen: boolean;
   onClose: () => void;
+  // position을 필수로 받도록 변경합니다.
+  position: { top: number; left: number };
 }
 
 export default function Dropdown<T extends string>({
@@ -17,10 +20,17 @@ export default function Dropdown<T extends string>({
   selectedItem,
   isOpen,
   onClose,
+  position,
 }: IDropdownProps<T>) {
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const [isClient, setIsClient] = useState(false);
 
-  // 드롭다운 외부 클릭 시 닫기
+  // 1. 클라이언트 환경인지 확인 (SSR 오류 방지)
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
+  // 2. 드롭다운 외부 클릭 감지
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (
@@ -30,28 +40,46 @@ export default function Dropdown<T extends string>({
         onClose();
       }
     }
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, [onClose]);
+    // 드롭다운이 열려있을 때만 이벤트 리스너를 추가합니다.
+    if (isOpen) {
+      document.addEventListener("mousedown", handleClickOutside);
+    }
+    // 컴포넌트가 언마운트되거나, isOpen 상태가 바뀔 때 리스너를 정리합니다.
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [isOpen, onClose]);
 
-  return (
-    <>
-      {isOpen && (
-        <div
-          ref={dropdownRef}
-          className="absolute top-full p-1 min-w-36 rounded-lg border border-gray-300 bg-white shadow-lg shadow-black/10 z-30"
+  // 3. 렌더링 조건: 클라이언트가 아니고, 열려있지 않으면 아무것도 보여주지 않습니다.
+  if (!isClient || !isOpen) {
+    return null;
+  }
+
+  // 4. Portal을 통해 렌더링될 JSX
+  const dropdownContent = (
+    <div
+      ref={dropdownRef}
+      className="fixed p-1 min-w-36 rounded-lg border border-gray-300 bg-white shadow-lg z-50"
+      style={{
+        top: `${position.top}px`,
+        left: `${position.left}px`,
+      }}
+    >
+      {dropdownList.map((dropdownItem) => (
+        <DropdownItem
+          key={dropdownItem}
+          isSelected={dropdownItem === selectedItem}
+          onClick={() => onDropdownItemClick(dropdownItem)}
         >
-          {dropdownList.map((dropdownItem) => (
-            <DropdownItem
-              key={dropdownItem}
-              isSelected={dropdownItem === selectedItem}
-              onClick={() => onDropdownItemClick(dropdownItem)}
-            >
-              {dropdownItem}
-            </DropdownItem>
-          ))}
-        </div>
-      )}
-    </>
+          {dropdownItem}
+        </DropdownItem>
+      ))}
+    </div>
+  );
+
+  // 5. Portal을 사용하여 #portal-root에 렌더링합니다.
+  return createPortal(
+    dropdownContent,
+    document.getElementById("portal-root") as HTMLElement
   );
 }
