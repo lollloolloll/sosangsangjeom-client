@@ -8,6 +8,7 @@ const nextConfig: NextConfig = {
       "i.pravatar.cc",
       "file.sosangsangjeom.com",
       "example.com",
+      "octapi.lxzin.com",
     ],
   },
   eslint: {},
