@@ -9,11 +9,15 @@ import {
   useInfiniteCollaborationRequests,
 } from "@/entities/collaboration";
 import { Button, SearchInput } from "@/shared";
+import { useRef } from "react";
+import Script from "next/script";
 
 export default function MapPage() {
   const router = useRouter();
 
   const searchTerm = searchStore((s) => s.searchTerm);
+
+  const mapRef = useRef<HTMLDivElement>(null);
 
   const { data, isLoading, triggerRef, scrollContainerRef } =
     useInfiniteCollaborationRequests();
@@ -50,6 +54,22 @@ export default function MapPage() {
       </div>
 
       {/* 지도 */}
+      <>
+        <Script
+          src={`https://openapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=${process.env.NEXT_PUBLIC_NAVER_MAP_CLIENT_ID}`}
+          strategy="afterInteractive"
+          onLoad={() => {
+            if (!window.naver || !mapRef.current) return;
+
+            new window.naver.maps.Map(mapRef.current, {
+              center: new window.naver.maps.LatLng(37.5665, 126.978),
+              zoom: 14,
+            });
+          }}
+        />
+
+        <div ref={mapRef} style={{ width: "100%", height: "500px" }} />
+      </>
 
       <FloatingSheet
         location="사용자 위치"
@@ -59,11 +79,11 @@ export default function MapPage() {
         {data.map((item) => (
           <DetailedCollaborationItem
             key={item.id}
-            thumbnailUrl={item.thumbnail}
+            thumbnailUrl={""}
             title={item.title}
-            category={item.infoAgreementsCategory?.value || ""}
-            region={item.region}
-            storename={item.storename}
+            category={"item.agreementsCategory.value"}
+            region={""}
+            storename={""}
             liked={true}
             onLikeToggle={() => {}}
             onClick={() => {
