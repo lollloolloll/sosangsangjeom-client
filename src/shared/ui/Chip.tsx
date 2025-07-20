@@ -8,6 +8,7 @@ interface IChipProps {
   isSelected?: boolean;
   close?: boolean;
   dropdown?: boolean;
+  isDropdownOpen?: boolean;
   onClick: React.MouseEventHandler<HTMLButtonElement>;
   onCloseClick?: React.MouseEventHandler<HTMLSpanElement>;
 }
@@ -17,6 +18,7 @@ export default function Chip({
   isSelected,
   close,
   dropdown,
+  isDropdownOpen,
   onClick,
   onCloseClick,
 }: IChipProps) {
@@ -37,7 +39,7 @@ export default function Chip({
       onClick={onClick}
     >
       {children}
-      {dropdown ? <DownArrow /> : <UpArrow />}
+      {dropdown && (isDropdownOpen ? <UpArrow /> : <DownArrow />)}
       {close && (
         <span className="p-1" onClick={handleCloseClick}>
           <Close />

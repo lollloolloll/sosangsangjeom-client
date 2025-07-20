@@ -72,6 +72,7 @@ export default function ChipList<T extends string>({
           <Chip
             isSelected={selectedDropdownItem === selectedChip}
             dropdown={true}
+            isDropdownOpen={isDropdownOpen}
             onClick={handleDropdownToggle}
           >
             {selectedDropdownItem}
