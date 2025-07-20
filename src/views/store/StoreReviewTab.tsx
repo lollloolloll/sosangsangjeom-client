@@ -3,6 +3,8 @@
 import Star from "@icons/review_star.svg";
 import { ReviewCard, ReviewKeywordBar } from "@/entities/review";
 import { Chip } from "@/shared";
+import { AgreementsReview } from "@/entities/collaboration";
+import { getRelativeDate } from "@/shared/lib/getRelativeDate";
 
 const keywords = [
   { label: "친절해요", value: 70 },
@@ -11,7 +13,11 @@ const keywords = [
   { label: "퀄리티가 높아요", value: 20 },
 ];
 
-export default function StoreReviewTab() {
+interface Props {
+  reviews: AgreementsReview[];
+}
+
+export default function StoreReviewTab({ reviews }: Props) {
   return (
     <div className="w-full bg-gray-100">
       <p className="px-4 mt-6 mb-1 text-title font-bold text-gray-900">후기</p>
@@ -31,36 +37,28 @@ export default function StoreReviewTab() {
         ))}
       </div>
 
-      <div className="flex justify-between px-4 mb-2">
-        <div className="flex gap-2">
-          <Chip onClick={() => {}}>방문 후기</Chip>
-          <Chip onClick={() => {}}>협업 후기</Chip>
-        </div>
-        <Chip onClick={() => {}} dropdown>
-          최신순
-        </Chip>
-      </div>
-      <ReviewCard
-        name="김서연"
-        rating={3}
-        content="겨울 시즌 디저트 페어에 참여했는데, 정말 좋은 경험이었습니다. 다른 카페들과의 협업을 통해 새로운 아이디어도 없고, 고객들의 반응도 너무 좋았어요겨울 시즌 디저트 페어에 참여했는데, 정말 좋은 경험이었습니다. 다른 카페들과의 협업을 통해 새로운 아이디어도 없고, 고객들의 반응도 너무 좋았어요"
-        date="3일전"
-        isCollaboration={false}
-      />
-      <ReviewCard
-        name="김서연"
-        rating={3}
-        content="겨울 시즌 디저트 페어에 참여했는데, 정말 좋은 경험이었습니다. 다른 카페들과의 협업을 통해 새로운 아이디어도 없고, 고객들의 반응도 너무 좋았어요겨울 시즌 디저트 페어에 참여했는데, 정말 좋은 경험이었습니다. 다른 카페들과의 협업을 통해 새로운 아이디어도 없고, 고객들의 반응도 너무 좋았어요"
-        date="3일전"
-        isCollaboration={true}
-      />
-      <ReviewCard
-        name="김서연"
-        rating={3}
-        content="겨울 시즌 디저트 페어에 참여했는데, 정말 좋은 경험이었습니다. 다른 카페들과의 협업을 통해 새로운 아이디어도 없고, 고객들의 반응도 너무 좋았어요겨울 시즌 디저트 페어에 참여했는데, 정말 좋은 경험이었습니다. 다른 카페들과의 협업을 통해 새로운 아이디어도 없고, 고객들의 반응도 너무 좋았어요"
-        date="3일전"
-        isCollaboration={true}
-      />
+      <div className="flex justify-end px-4 mb-2"></div>
+      {reviews.length > 0 ? (
+        <>
+          <Chip onClick={() => {}} dropdown>
+            최신순
+          </Chip>
+
+          {reviews.map((review) => (
+            <ReviewCard
+              key={review.id}
+              name={review.writeStore.name}
+              rating={review.score}
+              content={review.value}
+              date={getRelativeDate(review.createdAt)}
+            />
+          ))}
+        </>
+      ) : (
+        <p className="px-4 pb-5 text-sm text-gray-700">
+          작성된 후기가 없습니다.
+        </p>
+      )}
     </div>
   );
 }

@@ -2,19 +2,22 @@
 
 import Arrow from "@icons/16/arrow-right.svg";
 import Location from "@icons/16/location.svg";
+import { useRouter } from "next/navigation";
+
 import { ReviewCard } from "@/entities/review";
-import { StoreData } from "@/entities/store";
+import { StoreUniqueData } from "@/entities/store";
+import { CollaborationListItem } from "@/entities/collaboration";
 import { Chip, copyToClipboard } from "@/shared";
-import {
-  AGREEMENTS_PROGRESS_STATE,
-  CollaborationListItem,
-} from "@/entities/collaboration";
+import { getRelativeDate } from "@/shared/lib/getRelativeDate";
 
 interface Props {
-  store: StoreData;
+  store: StoreUniqueData;
+  onClickReviewMore?: () => void;
 }
 
-export default function StoreOverviewTab({ store }: Props) {
+export default function StoreOverviewTab({ store, onClickReviewMore }: Props) {
+  const router = useRouter();
+
   const externalLinks: { label: string; href: string }[] = [
     store.instagramLink
       ? { label: "인스타그램", href: store.instagramLink }
@@ -73,47 +76,84 @@ export default function StoreOverviewTab({ store }: Props) {
         {store.content}
       </p>
 
-      {/* 협업 목록 */}
+      {/* 진행 중인 협업 목록 - 3개까지만 보여줌 */}
       <p className="px-4 pt-5 pb-3 text-title font-bold text-gray-900 border-t border-gray-300">
         진행 중인 협업
       </p>
-      <div className="flex flex-col gap-2">
-        <CollaborationListItem
-          thumbnailUrl={"썸네일"}
-          title={"협업명"}
-          category={"협업 카테고리"}
-          progressState={AGREEMENTS_PROGRESS_STATE.PENDING}
-          participantThumbnailUrls={[""]}
-          participantCount={6}
-          onClick={() => {}}
-        />
-      </div>
-      <button className="w-full flex flex-row items-center justify-center gap-1 p-4 pb-6 text-callout font-bold text-gray-500 border-b border-gray-300">
-        협업 더보기
-        <Arrow className="-rotate-90" />
-      </button>
+      {(store.agreements ?? []).length > 0 ? (
+        <div className="flex flex-col gap-2">
+          {store.agreements.slice(0, 3).map((agreement) => (
+            <CollaborationListItem
+              key={agreement.id}
+              thumbnailUrl={agreement.images[0]}
+              title={agreement.title}
+              category={agreement.agreementsCategory.value}
+              progressState={agreement.progressState}
+              participantThumbnailUrls={[
+                "https://placehold.co/300x200/png",
+                "https://placehold.co/300x200/png",
+                "https://placehold.co/300x200/png",
+                "https://placehold.co/300x200/png",
+              ]}
+              participantCount={agreement.participantCount}
+              onClick={() => {
+                router.push(`/agreements/${agreement.id}`);
+              }}
+            />
+          ))}
+        </div>
+      ) : (
+        <p className="px-4 py-4 text-sm text-gray-700">
+          진행중인 협업이 없습니다.
+        </p>
+      )}
+      {(store.agreements ?? []).length > 3 && (
+        <button
+          className="w-full flex flex-row items-center justify-center gap-1 p-4 pb-6 text-callout font-bold text-gray-500 border-b border-gray-300"
+          onClick={() => router.push(`/${store.storeId}/collaborations/`)}
+        >
+          협업 더보기
+          <Arrow className="-rotate-90" />
+        </button>
+      )}
 
       {/* 후기 */}
       <p className="px-4 mt-5 mb-3 text-title font-bold text-gray-900">후기</p>
-      <div className="flex gap-2 px-4 mt-1 mb-3">
-        <Chip onClick={() => {}} dropdown>
-          추천순
-        </Chip>
-        <Chip onClick={() => {}} dropdown>
-          전체
-        </Chip>
-      </div>
-      <ReviewCard
-        name="김서연"
-        rating={3}
-        content="겨울 시즌 디저트 페어에 참여했는데, 정말 좋은 경험이었습니다. 다른 카페들과의 협업을 통해 새로운 아이디어도 없고, 고객들의 반응도 너무 좋았어요겨울 시즌 디저트 페어에 참여했는데, 정말 좋은 경험이었습니다. 다른 카페들과의 협업을 통해 새로운 아이디어도 없고, 고객들의 반응도 너무 좋았어요"
-        date="3일전"
-        isCollaboration={true}
-      />
-      <button className="w-full flex flex-row items-center justify-center gap-1 p-4 pb-6 text-callout font-bold text-gray-500 border-b border-gray-300">
-        후기 더보기
-        <Arrow className="-rotate-90" />
-      </button>
+      {(store.agreementsReviewTarget ?? []).length > 0 ? (
+        <>
+          <div className="flex gap-2 px-4 mt-1 mb-3">
+            <Chip onClick={() => {}} dropdown>
+              추천순
+            </Chip>
+            <Chip onClick={() => {}} dropdown>
+              전체
+            </Chip>
+          </div>
+          {store.agreementsReviewTarget.slice(0, 3).map((review) => (
+            <ReviewCard
+              key={review.id}
+              name={review.writeStore.name}
+              rating={review.score}
+              content={review.value}
+              date={getRelativeDate(review.createdAt)}
+            />
+          ))}
+
+          {store.agreementsReviewTarget.length > 3 && (
+            <button
+              onClick={onClickReviewMore}
+              className="w-full flex flex-row items-center justify-center gap-1 p-4 pb-6 text-callout font-bold text-gray-500 border-b border-gray-300"
+            >
+              후기 더보기
+              <Arrow className="-rotate-90" />
+            </button>
+          )}
+        </>
+      ) : (
+        <p className="px-4 py-4 text-sm text-gray-700">
+          아직 작성된 후기가 없습니다.
+        </p>
+      )}
     </div>
   );
 }

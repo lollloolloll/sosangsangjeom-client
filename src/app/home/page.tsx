@@ -134,7 +134,7 @@ export default function Home() {
                   {matchedCollaborations.map((item) => (
                     <CollaborationGalleryItem
                       key={item.id}
-                      thumbnailUrl={item.images[0]}
+                      thumbnailUrl={"https://placehold.co/300x200/png"}
                       title={item.title}
                       category={type.value}
                       region={""} // 임시

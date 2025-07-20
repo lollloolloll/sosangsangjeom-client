@@ -16,7 +16,7 @@ import {
   GetNaverSearchData,
   getNaverSearch,
 } from "@/entities/auth";
-import { getStoresSearch, StoreData, StoreListItem } from "@/entities/store";
+import { getStoresSearch, GetStoreData, StoreListItem } from "@/entities/store";
 import { Button, FixedBottomSheetWithBackdrop, useDebounce } from "@/shared";
 import { useRouter } from "next/navigation";
 import { USER_JOIN_TYPE } from "@/entities/user";
@@ -33,9 +33,8 @@ export default function StepStoreInfo() {
   const [selectedStore, setSelectedStore] = useState<GetNaverSearchData | null>(
     null
   );
-  const [internalStoreData, setInternalStoreData] = useState<StoreData | null>(
-    null
-  );
+  const [internalStoreData, setInternalStoreData] =
+    useState<GetStoreData | null>(null);
 
   const debouncedQuery = useDebounce(searchValue, 400);
 

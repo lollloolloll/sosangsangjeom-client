@@ -1,6 +1,10 @@
 import { redirect } from "next/navigation";
 import StoreDetailPage from "./ClientPage";
-import { getStoreUnique, STORE_STATE } from "@/entities/store";
+import {
+  getStoresRecommend,
+  getStoreUnique,
+  STORE_STATE,
+} from "@/entities/store";
 
 interface Props {
   params: { storeId: string };
@@ -20,5 +24,13 @@ export default async function Page({ params }: Props) {
     redirect(`/store/request/${storeId}`);
   }
 
-  return <StoreDetailPage initialData={res.data} />;
+  // 추천 상점 정보 불러오기
+  const recommendRes = await getStoresRecommend({ page: 1, take: 10 });
+
+  return (
+    <StoreDetailPage
+      initialData={res.data}
+      recommendedStores={recommendRes.data}
+    />
+  );
 }

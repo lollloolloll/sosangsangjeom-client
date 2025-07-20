@@ -70,7 +70,12 @@ export default function CollaborationPage() {
             item.progressState !== AGREEMENTS_PROGRESS_STATE.PENDING ? (
               <React.Fragment key={item.id}>
                 <CollaborationCard
-                  storeThumbnailUrls={item.images}
+                  storeThumbnailUrls={[
+                    "https://placehold.co/300x200/png",
+                    "https://placehold.co/300x200/png",
+                    "https://placehold.co/300x200/png",
+                    "https://placehold.co/300x200/png",
+                  ]}
                   participantThumbnailUrls={[
                     "https://placehold.co/300x200/png",
                     "https://placehold.co/300x200/png",

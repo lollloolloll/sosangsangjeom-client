@@ -8,14 +8,18 @@ import {
   StoreReviewTab,
 } from "@/views/store";
 import Header from "@/widgets/header/ui/Header";
-import { StoreCard, StoreData } from "@/entities/store";
+import { StoreCard, Store, GetStoreUniqueData } from "@/entities/store";
 import { Button, FavoriteButton, Thumbnail, TabList } from "@/shared";
 
 interface Props {
-  initialData: StoreData;
+  initialData: GetStoreUniqueData;
+  recommendedStores: Store[];
 }
 
-export default function StoreDetailPage({ initialData }: Props) {
+export default function StoreDetailPage({
+  initialData,
+  recommendedStores,
+}: Props) {
   const router = useRouter();
 
   const store = initialData;
@@ -56,18 +60,23 @@ export default function StoreDetailPage({ initialData }: Props) {
 
       {/* 상단 이미지 */}
       <div className="w-full max-w-md mx-auto overflow-x-auto scrollbar-hide">
-        <div className="flex gap-2 w-max">
-          {store.images.map((image, idx) => (
-            <div key={idx} className="flex-shrink-0 w-full max-w-md">
-              <Thumbnail
-                src={image}
-                alt={`${store.name} 이미지 ${idx + 1}`}
-                fullWidth
-                aspectRatio="16/9"
-              />
-            </div>
-          ))}
-        </div>
+        {store.images.length > 0 ? (
+          <div className="flex gap-2 w-max">
+            {store.images.map((image, idx) => (
+              <div key={idx} className="flex-shrink-0 w-full max-w-md">
+                <Thumbnail
+                  src={image}
+                  alt={`${store.name} 이미지 ${idx + 1}`}
+                  fullWidth
+                  aspectRatio="16/9"
+                />
+              </div>
+            ))}
+          </div>
+        ) : (
+          // 이미지가 없을 경우 공간 유지
+          <div className="w-full h-52" />
+        )}
       </div>
 
       {/* 대표 정보 */}
@@ -77,6 +86,7 @@ export default function StoreDetailPage({ initialData }: Props) {
       >
         <div className="flex flex-row justify-between py-1">
           <p className="text-title font-bold text-gray-900">{store.name}</p>
+          {/* 좋아요 정보 임시 */}
           <FavoriteButton
             isSelected={false}
             onToggle={() => {}}
@@ -96,38 +106,40 @@ export default function StoreDetailPage({ initialData }: Props) {
       />
 
       {/* 탭 - 홈 */}
-      {selectedTab === 0 && <StoreOverviewTab store={store} />}
+      {selectedTab === 0 && (
+        <StoreOverviewTab
+          store={store}
+          onClickReviewMore={() => setSelectedTab(2)}
+        />
+      )}
 
       {/* 탭 - 협업 */}
       {selectedTab === 1 && <StoreCollaborationTab store={store} />}
 
       {/* 탭 - 후기 */}
-      {selectedTab === 2 && <StoreReviewTab />}
+      {selectedTab === 2 && (
+        <StoreReviewTab reviews={store.agreementsReviewTarget} />
+      )}
 
       {/* 추천 상점 */}
-      <p className="px-4 mt-5 mb-3 text-title font-bold text-gray-900">
+      <p className="px-4 pt-5 pb-3 text-title font-bold text-gray-900 border-t border-gray-300">
         여긴 어때요?
       </p>
-      <div className="px-4 flex gap-2 overflow-x-scroll scrollbar-hidden">
-        <StoreCard
-          name="상점1"
-          category="카페"
-          address="강남구"
-          onClick={() => {}}
-        />
-        <StoreCard
-          name="상점1"
-          category="카페"
-          address="강남구"
-          onClick={() => {}}
-        />
-        <StoreCard
-          name="상점1"
-          category="카페"
-          address="강남구"
-          onClick={() => {}}
-        />
-      </div>
+      {recommendedStores.length > 0 ? (
+        <div className="px-4 flex gap-2 overflow-x-scroll scrollbar-hidden">
+          {recommendedStores.map((store) => (
+            <StoreCard
+              key={store.id}
+              name={store.name}
+              category={store.infoStoreCategory?.[0]?.value || "기타"}
+              address={store.address}
+              onClick={() => router.push(`/store/${store.id}`)}
+            />
+          ))}
+        </div>
+      ) : (
+        <div className="px-4 text-gray-400 text-sm">추천 상점이 없습니다.</div>
+      )}
       {/* 하단 고정 버튼 */}
       <div className="fixed bottom-4 left-1/2 -translate-x-1/2 px-4 w-full bg-gray-100">
         <Button variant="primary" size="lg" onClick={() => {}}>

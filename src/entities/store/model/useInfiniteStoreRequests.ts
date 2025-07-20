@@ -1,4 +1,4 @@
-import { StoreData, GetStoreParams, getStores } from "@/entities/store";
+import { GetStoreData, GetStoreParams, getStores } from "@/entities/store";
 import { useInfiniteScroll } from "@/shared";
 
 // page, take는 내부에서 처리하므로 제외하고 나머지만 외부에서 받도록 정의
@@ -9,7 +9,7 @@ type StoreFilterParams = Omit<GetStoreParams, "page" | "take">;
  */
 export const useInfiniteStoreRequests = (filters?: StoreFilterParams) => {
   const { data, isLoading, isFetched, triggerRef, scrollContainerRef } =
-    useInfiniteScroll<StoreData>({
+    useInfiniteScroll<GetStoreData>({
       fetchFn: async (page, take) => {
         const response = await getStores({
           page,

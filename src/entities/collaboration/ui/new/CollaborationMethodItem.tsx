@@ -9,7 +9,7 @@ import MethodDetailOptionSelector, {
 
 interface ICollaborationMethodItemProps {
   typeValue: string;
-  description: string;
+  description: string | null;
   isSelected: boolean;
   onClick: React.MouseEventHandler<HTMLDivElement>;
 

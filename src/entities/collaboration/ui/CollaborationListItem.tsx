@@ -36,7 +36,7 @@ export default function CollaborationListItem({
   }
   return (
     <div
-      className="w-full flex items-center gap-4 py-4 border-b border-gray-300 bg-white cursor-pointer"
+      className="w-full flex items-center gap-4 px-4 pt-4 pb-5 border-b border-gray-300 bg-white cursor-pointer"
       onClick={onClick}
     >
       <Thumbnail

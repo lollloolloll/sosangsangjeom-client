@@ -61,7 +61,7 @@ export default function CollaborationDetailPage({ initialData }: Props) {
       {/* 상단 이미지 */}
       <div className="w-full max-w-md mx-auto">
         <Thumbnail
-          src={collaboration.images[0]}
+          src={"https://placehold.co/300x200/png"}
           alt={collaboration.title}
           fullWidth
           aspectRatio="16/9"

@@ -1,9 +1,11 @@
 import {
-  StoreData,
+  Store,
+  GetStoreData,
   GetStoreParams,
   GetStoreSearchParams,
   GetStoreUniqueParams,
-  StoreUniqueData,
+  GetStoreUniqueData,
+  GetStorRecommendParams,
 } from "../types";
 import api from "@/shared/api";
 import { ApiResponse, PaginatedApiResponse } from "@/shared";
@@ -14,10 +16,13 @@ import { ApiResponse, PaginatedApiResponse } from "@/shared";
  */
 export const getStores = async (
   params: GetStoreParams
-): Promise<PaginatedApiResponse<StoreData[]>> => {
-  const response = await api.get<PaginatedApiResponse<StoreData[]>>("/stores", {
-    params,
-  });
+): Promise<PaginatedApiResponse<GetStoreData[]>> => {
+  const response = await api.get<PaginatedApiResponse<GetStoreData[]>>(
+    "/stores",
+    {
+      params,
+    }
+  );
   return response.data;
 };
 
@@ -26,10 +31,10 @@ export const getStores = async (
  * 상점 단일 조회
  */
 export const getStoreUnique = async (
-  storeId: GetStoreUniqueParams
-): Promise<ApiResponse<StoreUniqueData>> => {
-  const response = await api.get<ApiResponse<StoreUniqueData>>(
-    `/stores/${storeId}`
+  params: GetStoreUniqueParams
+): Promise<ApiResponse<GetStoreUniqueData>> => {
+  const response = await api.get<ApiResponse<GetStoreUniqueData>>(
+    `/stores/${params.id}`
   );
   return response.data;
 };
@@ -40,13 +45,26 @@ export const getStoreUnique = async (
  */
 export const getStoresSearch = async (
   params: GetStoreSearchParams
-): Promise<ApiResponse<StoreData>> => {
-  const response = await api.get<ApiResponse<StoreData>>(
-    "/stores/initial/search",
+): Promise<ApiResponse<Store>> => {
+  const response = await api.get<ApiResponse<Store>>("/stores/initial/search", {
+    params,
+  });
+  console.log(response);
+  return response.data;
+};
+
+/**
+ * [GET] /stores/recommend
+ * 상점 추천 목록 조회
+ */
+export const getStoresRecommend = async (
+  params: GetStorRecommendParams
+): Promise<PaginatedApiResponse<Store[]>> => {
+  const response = await api.get<PaginatedApiResponse<Store[]>>(
+    "/stores/recommend",
     {
       params,
     }
   );
-  console.log(response);
   return response.data;
 };

@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import {
   CollaborationMethodItem,
   createCollaborationStore,
-  AgreementCategoryData,
+  AgreementCategory,
   GetAgreementTypesData,
   getAgreementTypesRequests,
 } from "@/entities/collaboration";
@@ -11,7 +11,7 @@ import { Button } from "@/shared";
 
 export default function StepMethod() {
   const [typeList, setTypeList] = useState<GetAgreementTypesData[]>(); // 협업 타입
-  const [categoryList, setCategoryList] = useState<AgreementCategoryData[]>([]); // 협업 타입의 하위 카테고리
+  const [categoryList, setCategoryList] = useState<AgreementCategory[]>([]); // 협업 타입의 하위 카테고리
   const [selectedOption, setSelectedOption] = useState(0); // 선택된 하위 카테고리
   const [isLoading, setIsLoading] = useState(true);
 
