@@ -1,4 +1,5 @@
 import DownArrow from "@icons/16/arrow-right.svg";
+import UpArrow from "@icons/16/arrow-down.svg";
 import Close from "@icons/16/close.svg";
 import { ReactNode } from "react";
 
@@ -7,6 +8,7 @@ interface IChipProps {
   isSelected?: boolean;
   close?: boolean;
   dropdown?: boolean;
+  isDropdownOpen?: boolean;
   onClick: React.MouseEventHandler<HTMLButtonElement>;
   onCloseClick?: React.MouseEventHandler<HTMLSpanElement>;
 }
@@ -16,6 +18,7 @@ export default function Chip({
   isSelected,
   close,
   dropdown,
+  isDropdownOpen,
   onClick,
   onCloseClick,
 }: IChipProps) {
@@ -36,7 +39,7 @@ export default function Chip({
       onClick={onClick}
     >
       {children}
-      {dropdown && <DownArrow />}
+      {dropdown && (isDropdownOpen ? <UpArrow /> : <DownArrow />)}
       {close && (
         <span className="p-1" onClick={handleCloseClick}>
           <Close />
