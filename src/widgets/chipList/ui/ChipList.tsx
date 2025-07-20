@@ -42,13 +42,6 @@ export default function ChipList<T extends string>({
           left: rect.left,
         });
         setDropdownOpen(true);
-        if (selectedChip === selectedDropdownItem) {
-          setSelectedChip(undefined);
-          onChipClick(undefined);
-        } else {
-          setSelectedChip(selectedDropdownItem);
-          onChipClick(selectedDropdownItem);
-        }
       }
     }
   };
