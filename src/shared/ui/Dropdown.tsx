@@ -10,7 +10,6 @@ interface IDropdownProps<T extends string> {
   selectedItem?: T;
   isOpen: boolean;
   onClose: () => void;
-  // position을 필수로 받도록 변경합니다.
   position: { top: number; left: number };
 }
 

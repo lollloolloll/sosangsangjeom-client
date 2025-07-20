@@ -30,8 +30,11 @@ export default function ChipList<T extends string>({
   const handleDropdownToggle = () => {
     if (isDropdownOpen) {
       setDropdownOpen(false);
+      if (selectedChip === selectedDropdownItem) {
+        setSelectedChip(undefined);
+        onChipClick(undefined);
+      }
     } else {
-      // 드롭다운을 열 때만 위치를 계산합니다.
       if (dropdownTriggerRef.current) {
         const rect = dropdownTriggerRef.current.getBoundingClientRect();
         setPosition({
@@ -39,6 +42,13 @@ export default function ChipList<T extends string>({
           left: rect.left,
         });
         setDropdownOpen(true);
+        if (selectedChip === selectedDropdownItem) {
+          setSelectedChip(undefined);
+          onChipClick(undefined);
+        } else {
+          setSelectedChip(selectedDropdownItem);
+          onChipClick(selectedDropdownItem);
+        }
       }
     }
   };
@@ -77,7 +87,6 @@ export default function ChipList<T extends string>({
           >
             {selectedDropdownItem}
           </Chip>
-          {/* position이 계산되었을 때만 Dropdown 컴포넌트를 렌더링합니다. */}
           {isDropdownOpen && position && (
             <Dropdown
               dropdownList={dropdown}
