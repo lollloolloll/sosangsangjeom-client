@@ -1,6 +1,9 @@
 import {
   GetAgreementsData,
   GetAgreementsParams,
+  GetAgreementsRecommendData,
+  GetAgreementsRecommendParams,
+  GetAgreementsStoreParams,
   GetAgreementsUniqueData,
   GetAgreementsUniqueParams,
   GetAgreementTypesData,
@@ -64,6 +67,37 @@ export const getAgreementUniqueRequests = async (
 ): Promise<ApiResponse<GetAgreementsUniqueData>> => {
   const response = await api.get<ApiResponse<GetAgreementsUniqueData>>(
     `/agreements/${params.id}`
+  );
+  return response.data;
+};
+
+/**
+ * [GET] /agreements/recommend
+ * 협업 요청 추천 목록 조회
+ */
+export const getAgreementsRecommendRequests = async (
+  params: GetAgreementsRecommendParams
+): Promise<PaginatedApiResponse<GetAgreementsRecommendData[]>> => {
+  const response = await api.get<
+    PaginatedApiResponse<GetAgreementsRecommendData[]>
+  >("/agreements/recommend", {
+    params,
+  });
+  return response.data;
+};
+
+/**
+ * [GET] /agreements/store/detail/{storeId}
+ * 협업 요청 상점 상세에서 조회
+ */
+export const getAgreementsStoreRequests = async (
+  params: GetAgreementsStoreParams
+): Promise<ApiResponse<GetAgreementsUniqueData>> => {
+  const response = await api.get<ApiResponse<GetAgreementsUniqueData>>(
+    `/agreements/store/detail/${params.storeId}`,
+    {
+      params,
+    }
   );
   return response.data;
 };

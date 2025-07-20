@@ -24,7 +24,7 @@ export default function CollaborationOverviewTab({ collaboration }: Props) {
           category="주최측 상점 카테고리"
           address="주최측 상점 주소"
           isHost
-          onClick={() => router.push(`/store/${collaboration.requestStoreId}`)}
+          onClick={() => router.push(`/store/${collaboration.requestStore.id}`)}
         />
       </div>
 

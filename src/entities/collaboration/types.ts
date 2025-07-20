@@ -268,3 +268,50 @@ export type GetAgreementsUniqueData = Pick<
     | "infoStoreType"
   >;
 };
+
+/**
+ * [GET] /agreements/recommend
+ * 협업 요청 추천 목록 조회
+ */
+export interface GetAgreementsRecommendParams {
+  page: number; // 요청할 페이지 (최소 1)
+  take: number; // 요청할 데이터 수 (최소 1 | 최대 100)  address?: string; // 주소
+  id?: number; // 협업 요청 ID
+  sort?: "CREATED_AT:DESC" | "CREATED_AT:ASC"; // 정렬
+}
+export type GetAgreementsRecommendData = Pick<
+  Agreement,
+  "id" | "title" | "images" | "agreementsParticipant"
+> & {
+  agreementsType: Pick<AgreementType, "id" | "value">;
+  agreementsCategory: Pick<AgreementCategory, "id" | "value">;
+  requestStore: Pick<Store, "id">;
+};
+
+/**
+ * [GET] /agreements/store/detail/{storeId}
+ * 협업 요청 상점 상세에서 조회
+ */
+export interface GetAgreementsStoreParams {
+  page: number; // 요청할 페이지 (최소 1)
+  take: number; // 요청할 데이터 수 (최소 1 | 최대 100)  address?: string; // 주소
+  storeId: number; // 협업 요청 상점 ID
+  progressState:
+    | "PENDING"
+    | "RECRUITING"
+    | "STARTING"
+    | "COMPLETED"
+    | "REOPENED"; // 협업 진행 상태
+  sort?: "CREATED_AT:DESC" | "CREATED_AT:ASC"; // 정렬
+}
+
+/**
+ * [GET] /agreements-reviews
+ * 협업 리뷰 목록 조회
+ */
+export interface GetAgreementsReviewsParams {
+  page: number; // 요청할 페이지 (최소 1)
+  take: number; // 요청할 데이터 수 (최소 1 | 최대 100)  address?: string; // 주소
+  targetStoreId: number; // 대상 상점 ID
+  sort?: "CREATED_AT:DESC" | "CREATED_AT:ASC"; // 정렬
+}
