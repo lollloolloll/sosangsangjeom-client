@@ -22,7 +22,6 @@ export default function ChipList<T extends string>({
   >(dropdown ? dropdown[0] : undefined);
 
   const dropdownTriggerRef = useRef<HTMLDivElement>(null);
-  // position 상태의 초기값을 null로 설정합니다.
   const [position, setPosition] = useState<{
     top: number;
     left: number;
@@ -36,7 +35,7 @@ export default function ChipList<T extends string>({
       if (dropdownTriggerRef.current) {
         const rect = dropdownTriggerRef.current.getBoundingClientRect();
         setPosition({
-          top: rect.bottom + 4, // 칩 바로 아래 + 4px 여백
+          top: rect.bottom,
           left: rect.left,
         });
         setDropdownOpen(true);
@@ -59,7 +58,7 @@ export default function ChipList<T extends string>({
         selectedChip === dropdownItem ? undefined : dropdownItem;
       setSelectedDropdownItem(dropdownItem);
       setSelectedChip(newSelectedChip);
-      onChipClick(newSelectedChip); // 선택된 칩 상태도 업데이트
+      onChipClick(newSelectedChip);
       onDropdownItemClick?.(dropdownItem);
       setDropdownOpen(false);
     },

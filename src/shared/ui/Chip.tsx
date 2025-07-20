@@ -1,4 +1,5 @@
 import DownArrow from "@icons/16/arrow-right.svg";
+import UpArrow from "@icons/16/arrow-down.svg";
 import Close from "@icons/16/close.svg";
 import { ReactNode } from "react";
 
@@ -36,7 +37,7 @@ export default function Chip({
       onClick={onClick}
     >
       {children}
-      {dropdown && <DownArrow />}
+      {dropdown ? <DownArrow /> : <UpArrow />}
       {close && (
         <span className="p-1" onClick={handleCloseClick}>
           <Close />
