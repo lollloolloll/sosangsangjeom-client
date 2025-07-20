@@ -1,5 +1,5 @@
 import { User } from "../user/types";
-import { StoreData, StoreWithoutInfoFields } from "../store/types";
+import { Store, GetStoreUniqueData } from "../store/types";
 
 /* ============================================================================
  * ENUM TYPES (enum 정의)
@@ -36,6 +36,38 @@ export enum AgreementsParticipantState {
  * ============================================================================
  */
 
+// 협업 공통
+export interface Agreement {
+  id: number; // 협업 요청 아이디
+  title: string; // 협업 요청 제목
+  contentHtml: string; // 콘텐츠 Html
+  startDate: string; // 시작일
+  endDate: string; // 종료일
+  agreementsParticipantType: AGREEMENTS_PARTICIPANT_TYPE; // 협업 참여 인원 타입
+  participantCount: number; // 참가 인원
+  images: string[]; // 이미지
+  progressState: AGREEMENTS_PROGRESS_STATE; // 협업 진행 상태
+  state: AGREEMENTS_STATE; // 상태
+  isAgreedService: boolean; // 이용 동의 유무
+  agreementsTypeId: number; // 협업 타입 아이디
+  agreementsCategoryId: number | null; // 협업 카테고리 아이디
+  requestStoreId: number; // 협업 요청 상점 아이디
+
+  infoAgreementsGoal: InfoAgreementsGoal[]; // 협업 목적
+  agreementsParticipant: AgreementsParticipant[]; // 협업 요청 참여자
+
+  agreementsReview: AgreementsReview[]; // 협업 리뷰
+
+  createdAt: string; // 생성일
+  updatedAt: string; // 수정일
+  deletedAt: string | null; // 삭제일
+
+  agreementsLike: AgreementsLike[]; // 좋아요
+  agreementsCategory: AgreementCategory; // 협업 카테고리
+  agreementsType: AgreementType; // 협업 타입
+  requestStore: Store; // 협업 주최 상점
+}
+
 // 협업 카테고리
 export interface AgreementCategory {
   id: number; // 협업 카테고리 아이디
@@ -55,31 +87,6 @@ export interface AgreementType {
   createdAt: string; // 생성일
 }
 
-// 협업 공통
-export interface AgreementBase {
-  id: number; // 협업 요청 아이디
-  title: string; // 협업 요청 제목
-  contentHtml: string; // 콘텐츠 Html
-  startDate: string; // 시작일
-  endDate: string; // 종료일
-  agreementsParticipantType: AGREEMENTS_PARTICIPANT_TYPE; // 협업 참여 인원 타입
-  participantCount: number; // 참가 인원
-  images: string[]; // 이미지
-  progressState: AGREEMENTS_PROGRESS_STATE; // 협업 진행 상태
-  state: AGREEMENTS_STATE; // 상태
-  isAgreedService: boolean; // 이용 동의 유무
-  agreementsTypeId: number; // 협업 타입 아이디
-  agreementsCategoryId: number | null; // 협업 카테고리 아이디
-  requestStoreId: number; // 협업 요청 상점 아이디
-  createdAt: string; // 생성일
-  updatedAt: string; // 수정일
-  deletedAt: string | null; // 삭제일
-  agreementsLike: AgreementsLike[]; // 좋아요
-  agreementsCategory: AgreementCategory; // 협업 카테고리
-  agreementsType: AgreementType; // 협업 타입
-  requestStore: StoreData; // 협업 주최 상점
-}
-
 // 협업 목적
 export interface InfoAgreementsGoal {
   id: number; // 협업 목적 아이디
@@ -95,11 +102,11 @@ export interface AgreementsParticipant {
   state: AgreementsParticipantState; // 참여자 상태
   agreementsId: number; // 협업 아이디
   participantStoreId: number | null; // 참여 상점 아이디
-  store: StoreData | null; // 참여 상점 정보
+  store: Store | null; // 참여 상점 정보
   createdAt: string; // 생성일
   updatedAt: string; // 수정일
   deletedAt: string | null; // 삭제일
-  participantStore: StoreWithoutInfoFields; // 협업 참여자 상점 정보
+  participantStore: GetStoreUniqueData; // 협업 참여자 상점 정보
 }
 
 // 협업 리뷰 타입
@@ -114,7 +121,7 @@ export interface AgreementsReview {
   createdAt: string; // 생성일
   updatedAt: string; // 수정일
   deletedAt: string | null; // 삭제일
-  writeStore: StoreWithoutInfoFields; // 작성 상점 정보
+  writeStore: GetStoreUniqueData; // 작성 상점 정보
 }
 
 // 협업 좋아요
@@ -183,12 +190,43 @@ export interface GetAgreementsParams {
   take: number; // 요청할 데이터 수 (최소 1 | 최대 100)
   agreementsCategoryId?: number; // 협업 카테고리 아이디
   agreementsTypeId?: number; // 협업 타입 아이디
+  progressState?:
+    | "PENDING"
+    | "RECRUITING"
+    | "STARTING"
+    | "COMPLETED"
+    | "REOPENED"; // 협업 진행 상태
   sort?: "CREATED_AT:DESC" | "CREATED_AT:ASC"; // 정렬 기준
   search?: string; // 검색어
 }
-export interface GetAgreementsData extends AgreementBase {
-  agreementsParticipant: AgreementsParticipant[]; // 협업 참여자 정보
-}
+export type GetAgreementsData = Pick<
+  Agreement,
+  | "id"
+  | "title"
+  | "contentHtml"
+  | "startDate"
+  | "endDate"
+  | "agreementsParticipantType"
+  | "participantCount"
+  | "images"
+  | "progressState"
+  | "state"
+  | "isAgreedService"
+  | "agreementsTypeId"
+  | "agreementsCategoryId"
+  | "requestStoreId"
+  | "createdAt"
+  | "updatedAt"
+  | "deletedAt"
+  | "agreementsParticipant"
+> & {
+  agreementsCategory: Pick<AgreementCategory, "id" | "value">;
+  agreementsType: Pick<AgreementType, "id" | "value">;
+  requestStore: Pick<
+    Store,
+    "id" | "name" | "thumbnail" | "infoStoreCategory" | "infoStoreType"
+  >;
+};
 
 /**
  * [GET] /agreements/{id}
@@ -197,7 +235,36 @@ export interface GetAgreementsData extends AgreementBase {
 export interface GetAgreementsUniqueParams {
   id: number;
 }
-export interface GetAgreementsUniqueData extends AgreementBase {
-  infoAgreementsGoal: InfoAgreementsGoal[]; // 협업 목표
-  agreementsReview: AgreementsReview[]; // 협업 리뷰
-}
+export type GetAgreementsUniqueData = Pick<
+  Agreement,
+  | "id"
+  | "title"
+  | "contentHtml"
+  | "images"
+  | "progressState"
+  | "infoAgreementsGoal"
+  | "agreementsParticipant"
+  | "agreementsReview"
+> & {
+  agreementsType: Pick<AgreementType, "id" | "value">;
+  agreementsCategory: Pick<AgreementCategory, "id" | "value">;
+  requestStore: Pick<
+    Store,
+    | "id"
+    | "name"
+    | "thumbnail"
+    | "address"
+    | "latitude"
+    | "longitude"
+    | "phone"
+    | "businessHours"
+    | "homepageLink"
+    | "instagramLink"
+    | "naverBlogLink"
+    | "naverPlaceLink"
+    | "etcLinks"
+    | "images"
+    | "infoStoreCategory"
+    | "infoStoreType"
+  >;
+};

@@ -8,12 +8,12 @@ import {
   StoreReviewTab,
 } from "@/views/store";
 import Header from "@/widgets/header/ui/Header";
-import { StoreCard, StoreData, StoreUniqueData } from "@/entities/store";
+import { StoreCard, Store, GetStoreUniqueData } from "@/entities/store";
 import { Button, FavoriteButton, Thumbnail, TabList } from "@/shared";
 
 interface Props {
-  initialData: StoreUniqueData;
-  recommendedStores: StoreData[];
+  initialData: GetStoreUniqueData;
+  recommendedStores: Store[];
 }
 
 export default function StoreDetailPage({

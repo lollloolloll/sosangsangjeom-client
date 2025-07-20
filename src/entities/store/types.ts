@@ -1,4 +1,8 @@
-import { AgreementBase, AgreementsReview } from "../collaboration";
+import {
+  Agreement,
+  AgreementsParticipant,
+  AgreementsReview,
+} from "../collaboration";
 import { User, UserData } from "../user/types";
 
 /* ============================================================================
@@ -22,8 +26,8 @@ export enum STORE_BUSINESS_TYPE {
  * ============================================================================
  */
 
-// 상점 공통
-export interface StoreData {
+// 상점
+export interface Store {
   id: number; // 게시물 아이디
   storeId: number | null; // 상점 고유 아아디
   crawlerUrl: string | null; // 크롤링 URL
@@ -49,9 +53,18 @@ export interface StoreData {
   createdAt: string; // 생성일
   updatedAt: string; // 수정일
   deletedAt: string | null; // 삭제일
-  infoStoreCategory: InfoStoreCategory[]; // 상점 카테고리
-  infoStoreType: InfoStoreType[]; //  상점 타입
-  user: UserData[];
+
+  user: UserData[]; // 유저
+
+  infoStoreCategory: InfoStoreCategory[]; // 상점 카테고리 묙룍
+  infoStoreType: InfoStoreType[]; //  상점 타입 목록
+
+  agreements: Agreement[]; // 협업 요청
+  agreementsParticipant: AgreementsParticipant[]; // 협업 참여자
+
+  storeLike: StoreLike[]; // 상점 좋아요
+  agreementsReviewWrite: AgreementsReview[]; // 협업 리뷰
+  agreementsReviewTarget: AgreementsReview[]; // 협업 리뷰
 }
 
 // 상점 타입
@@ -92,8 +105,7 @@ export interface StoreLike {
 export interface GetStoreParams {
   page: number; // 요청할 페이지 (최소 1)
   take: number; // 요청할 데이터 수 (최소 1 | 최대 100)
-  name?: string; // 상점명
-  address?: string; // 주소
+  search?: string; // 검색어 (상점명, 주소)
   latitude?: number; // 위도
   longitude?: number; // 경도
   sort?:
@@ -103,11 +115,19 @@ export interface GetStoreParams {
     | "POPULARITY:DESC"; // 정렬
   storeTypeId?: number; // 상점 타입 ID
 }
-
-// 협업 API에서 사용되는 상점 타입 - 카테고리, 타입 정보 삭제
-export type StoreWithoutInfoFields = Omit<
-  StoreData,
-  "infoStoreCategory" | "infoStoreType"
+export type GetStoreData = Pick<
+  Store,
+  | "id"
+  | "name"
+  | "address"
+  | "thumbnail"
+  | "latitude"
+  | "longitude"
+  | "state"
+  | "isBaged"
+  | "infoStoreCategory"
+  | "infoStoreType"
+  | "agreements"
 >;
 
 /**
@@ -115,11 +135,29 @@ export type StoreWithoutInfoFields = Omit<
  * 상점 단일 조회
  */
 export interface GetStoreUniqueParams {
-  id: number;
+  id: number; // 상점 ID
 }
-export interface StoreUniqueData extends StoreData {
-  agreements: AgreementBase[];
-  agreementsReviewTarget: AgreementsReview[]; // 협업 리뷰
+export type StoreDetail = Pick<
+  Store,
+  | "id"
+  | "name"
+  | "address"
+  | "thumbnail"
+  | "phone"
+  | "homepageLink"
+  | "instagramLink"
+  | "naverBlogLink"
+  | "naverPlaceLink"
+  | "etcLinks"
+  | "businessHours"
+  | "content"
+  | "infoStoreCategory"
+  | "infoStoreType"
+>;
+export interface GetStoreUniqueData extends StoreDetail {
+  _count: {
+    storeLike: number;
+  };
 }
 
 /**
