@@ -55,12 +55,15 @@ export default function ChipList<T extends string>({
 
   const handleDropdownItemClick = useCallback(
     (dropdownItem: T) => {
+      const newSelectedChip =
+        selectedChip === dropdownItem ? undefined : dropdownItem;
       setSelectedDropdownItem(dropdownItem);
-      onChipClick(dropdownItem); // 선택된 칩 상태도 업데이트
+      setSelectedChip(newSelectedChip);
+      onChipClick(newSelectedChip); // 선택된 칩 상태도 업데이트
       onDropdownItemClick?.(dropdownItem);
       setDropdownOpen(false);
     },
-    [onChipClick, onDropdownItemClick]
+    [onChipClick, onDropdownItemClick, selectedChip]
   );
 
   return (
