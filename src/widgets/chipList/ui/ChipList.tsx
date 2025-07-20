@@ -1,5 +1,6 @@
-import { useCallback, useState } from 'react';
-import { Chip, Dropdown } from '@/shared';
+"use client";
+import { useCallback, useState, useRef } from "react";
+import { Chip, Dropdown } from "@/shared";
 
 interface IChipListProps<T extends string> {
   dropdown?: T[];
@@ -14,57 +15,84 @@ export default function ChipList<T extends string>({
   onChipClick,
   onDropdownItemClick,
 }: IChipListProps<T>) {
-  const [selectedChip, setSelectedChip] = useState<T | undefined>(undefined); // 선택된 Chip
-  const [isDropdownOpen, setDropdownOpen] = useState<boolean>(false); // Dropdown 열림 여부
+  const [selectedChip, setSelectedChip] = useState<T | undefined>(undefined);
+  const [isDropdownOpen, setDropdownOpen] = useState<boolean>(false);
   const [selectedDropdownItem, setSelectedDropdownItem] = useState<
     T | undefined
-  >(dropdown ? dropdown[0] : undefined); // 선택된 DropdownItem
+  >(dropdown ? dropdown[0] : undefined);
+
+  const dropdownTriggerRef = useRef<HTMLDivElement>(null);
+  const [position, setPosition] = useState<{
+    top: number;
+    left: number;
+  } | null>(null);
+
+  const handleDropdownToggle = () => {
+    if (isDropdownOpen) {
+      setDropdownOpen(false);
+      if (selectedChip === selectedDropdownItem) {
+        setSelectedChip(undefined);
+        onChipClick(undefined);
+      }
+    } else {
+      if (dropdownTriggerRef.current) {
+        const rect = dropdownTriggerRef.current.getBoundingClientRect();
+        setPosition({
+          top: rect.bottom,
+          left: rect.left,
+        });
+        setDropdownOpen(true);
+      }
+    }
+  };
 
   const handleChipClick = useCallback(
     (chip: T) => {
-      setSelectedChip((prevSelectedChip) =>
-        prevSelectedChip === chip ? undefined : chip
-      );
-      onChipClick(selectedChip === chip ? undefined : chip);
+      const newSelectedChip = selectedChip === chip ? undefined : chip;
+      setSelectedChip(newSelectedChip);
+      onChipClick(newSelectedChip);
     },
     [onChipClick, selectedChip]
   );
 
   const handleDropdownItemClick = useCallback(
     (dropdownItem: T) => {
+      const newSelectedChip =
+        selectedChip === dropdownItem ? undefined : dropdownItem;
       setSelectedDropdownItem(dropdownItem);
-      handleChipClick(dropdownItem);
+      setSelectedChip(newSelectedChip);
+      onChipClick(newSelectedChip);
       onDropdownItemClick?.(dropdownItem);
       setDropdownOpen(false);
     },
-    [onDropdownItemClick, handleChipClick]
+    [onChipClick, onDropdownItemClick, selectedChip]
   );
 
   return (
-    <div className="w-full flex items-center gap-2">
-      {/* 드롭다운이 있는 경우 */}
+    <div className="flex items-center gap-2">
       {dropdown && (
-        <div className="relative">
+        <div className="relative" ref={dropdownTriggerRef}>
           <Chip
             isSelected={selectedDropdownItem === selectedChip}
             dropdown={true}
-            onClick={() => setDropdownOpen((prev) => !prev)}
+            isDropdownOpen={isDropdownOpen}
+            onClick={handleDropdownToggle}
           >
             {selectedDropdownItem}
           </Chip>
-          {isDropdownOpen && (
+          {isDropdownOpen && position && (
             <Dropdown
               dropdownList={dropdown}
               onDropdownItemClick={handleDropdownItemClick}
               selectedItem={selectedDropdownItem}
               isOpen={isDropdownOpen}
               onClose={() => setDropdownOpen(false)}
+              position={position}
             />
           )}
         </div>
       )}
-      {/* 일반 Chip 리스트 */}
-      <div className="w-full flex items-center gap-2">
+      <div className="flex items-center gap-2">
         {chipList.map((chip) => (
           <Chip
             key={chip}
