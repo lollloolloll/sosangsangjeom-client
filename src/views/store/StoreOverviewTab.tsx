@@ -48,7 +48,7 @@ export default function StoreOverviewTab({
         take: 10,
       }).then((res) => setReviews(res.data));
     }
-  }, [store, agreements, reviews]);
+  }, [store, agreements, reviews, setAgreements, setReviews]);
 
   if (!store) return null;
 
