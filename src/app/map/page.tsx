@@ -12,7 +12,7 @@ import { Button, SearchInput } from "@/shared";
 import { useEffect, useRef, useState } from "react";
 import Script from "next/script";
 
-function LocationSetter({ map }: { map: any }) {
+function LocationSetter({ map }: { map: naver.maps.Map }) {
   useEffect(() => {
     if (!map) return;
 
@@ -45,7 +45,7 @@ function LocationSetter({ map }: { map: any }) {
 export default function MapPage() {
   const router = useRouter();
 
-  const [map, setMap] = useState<any>(null); // 지도 객체
+  const [map, setMap] = useState<naver.maps.Map | null>(null); // 지도 객체
 
   const searchTerm = searchStore((s) => s.searchTerm);
 
@@ -105,7 +105,7 @@ export default function MapPage() {
         <div ref={mapRef} style={{ width: "100%", height: "500px" }} />
 
         {/* 현재 위치 중심 이동 */}
-        <LocationSetter map={map} />
+        {map && <LocationSetter map={map} />}
       </>
 
       <FloatingSheet
