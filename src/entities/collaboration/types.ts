@@ -224,7 +224,12 @@ export type GetAgreementsData = Pick<
   agreementsType: Pick<AgreementType, "id" | "value">;
   requestStore: Pick<
     Store,
-    "id" | "name" | "thumbnail" | "infoStoreCategory" | "infoStoreType"
+    | "id"
+    | "name"
+    | "thumbnail"
+    | "infoStoreCategory"
+    | "infoStoreType"
+    | "address"
   >;
 };
 
