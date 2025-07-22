@@ -36,7 +36,7 @@ export default function RecentViewedStores({
         {stores.map((store) => (
           <StoreRecommendedCard
             key={store.id}
-            thumbnail={store.thumbnail}
+            thumbnail={store.thumbnail || null}
             name={store.name}
             category={""} // 임시로 빌드 에러를 잡기 위해 수정
             address={store.address}
