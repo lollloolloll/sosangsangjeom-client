@@ -1,24 +1,40 @@
 import { usersMock } from "@/mocks/userMock";
 import { storesMock } from "@/mocks/storeMock";
-import {
-  agreementsMock,
-  infoAgreementsCategoriesMock,
-  infoAgreementsGoalsMock,
-  infoAgreementsParticipantInputsMock,
-  infoAgreementsTypesMock,
-} from "@/mocks/collaborationMock";
-import { StoreLike } from "@/entities/store";
+import { agreementsMock } from "@/mocks/collaborationMock";
+import { Store, StoreLike, GetStoreUniqueData } from "@/entities/store";
 import {
   AgreementsLike,
   AgreementsParticipant,
   AgreementsParticipantState,
   AgreementsReview,
 } from "@/entities/collaboration";
+import { UserData } from "@/entities/user/types";
 
 // ENUM
 const participantStates = Object.values(
   AgreementsParticipantState
 ) as AgreementsParticipantState[];
+
+const toGetStoreUniqueData = (store: Store): GetStoreUniqueData => ({
+  id: store.id,
+  name: store.name,
+  address: store.address,
+  thumbnail: store.thumbnail,
+  phone: store.phone,
+  images: store.images,
+  homepageLink: store.homepageLink,
+  instagramLink: store.instagramLink,
+  naverBlogLink: store.naverBlogLink,
+  naverPlaceLink: store.naverPlaceLink,
+  etcLinks: store.etcLinks,
+  businessHours: store.businessHours,
+  content: store.content,
+  infoStoreCategory: store.infoStoreCategory,
+  infoStoreType: store.infoStoreType,
+  _count: {
+    storeLike: store.storeLike?.length || 0,
+  },
+});
 
 // === 협업 좋아요 생성 및 연결 ===
 export const agreementsLikesMock: AgreementsLike[] = Array.from(
@@ -32,7 +48,6 @@ export const agreementsLikesMock: AgreementsLike[] = Array.from(
       userId: user.id,
       user,
       agreementsId: agreement.id,
-      agreements: agreement,
       createdAt: new Date().toISOString(),
     };
 
@@ -56,15 +71,15 @@ export const agreementsReviewsMock: AgreementsReview[] = Array.from(
       images: ["https://placehold.co/200x150/png"],
       score: (i % 5) + 1,
       agreementsId: agreement.id,
-      agreements: agreement,
       writeStoreId: store.id,
-      store,
+      writeStore: toGetStoreUniqueData(store),
+      targetStoreId: store.id,
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
       deletedAt: null,
     };
 
-    store.agreementsReview.push(review);
+    store.agreementsReviewWrite.push(review);
     agreement.agreementsReview.push(review);
 
     return review;
@@ -83,16 +98,16 @@ export const agreementsParticipantsMock: AgreementsParticipant[] = Array.from(
       questionAnswerValue: `참여 동기 ${i + 1}`,
       state: participantStates[i % participantStates.length],
       agreementsId: agreement.id,
-      agreements: agreement,
       participantStoreId: store.id,
       store,
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
       deletedAt: null,
+      participantStore: toGetStoreUniqueData(store),
     };
 
     agreement.agreementsParticipant.push(participant);
-    store.AgreementsParticipant.push(participant);
+    store.agreementsParticipant.push(participant);
 
     return participant;
   }
@@ -108,7 +123,6 @@ export const storeLikesMock: StoreLike[] = Array.from(
     return {
       id: i + 1,
       storeId: store.id,
-      store,
       userId: user.id,
       user,
       createdAt: new Date().toISOString(),
@@ -119,15 +133,16 @@ export const storeLikesMock: StoreLike[] = Array.from(
 // === 유저 ↔ 상점 연결 ===
 storesMock.forEach((store, i) => {
   const owner = usersMock[i % usersMock.length];
-  store.user = [owner];
+  store.user = [{ ...owner, authType: "EMAIL" } as unknown as UserData];
   owner.store.push(store);
 });
 
 // === 유저 ↔ 협업 요청 연결 ===
 agreementsMock.forEach((agreement, i) => {
   const author = usersMock[i % usersMock.length];
-  agreement.requestUserId = author.id;
-  agreement.user = author;
+  const store = storesMock[i % storesMock.length];
+  agreement.requestStoreId = store.id;
+  agreement.requestStore = store;
   author.agreements.push(agreement);
 });
 
@@ -137,7 +152,6 @@ storeLikesMock.forEach((like) => {
   const store = storesMock.find((s) => s.id === like.storeId)!;
 
   like.user = user;
-  like.store = store;
 
   user.storeLike.push(like);
   store.storeLike.push(like);
@@ -149,7 +163,6 @@ agreementsLikesMock.forEach((like) => {
   const agreement = agreementsMock.find((a) => a.id === like.agreementsId)!;
 
   like.user = user;
-  like.agreements = agreement;
 
   user.agreementsLike.push(like);
   agreement.agreementsLike.push(like);
@@ -160,10 +173,9 @@ agreementsReviewsMock.forEach((review) => {
   const store = storesMock.find((s) => s.id === review.writeStoreId)!;
   const agreement = agreementsMock.find((a) => a.id === review.agreementsId)!;
 
-  review.store = store;
-  review.agreements = agreement;
+  review.writeStore = toGetStoreUniqueData(store);
 
-  store.agreementsReview.push(review);
+  store.agreementsReviewWrite.push(review);
   agreement.agreementsReview.push(review);
 });
 
@@ -177,36 +189,8 @@ agreementsParticipantsMock.forEach((participant) => {
   )!;
 
   participant.store = store;
-  participant.agreements = agreement;
+  participant.participantStore = toGetStoreUniqueData(store);
 
-  store.AgreementsParticipant.push(participant);
+  store.agreementsParticipant.push(participant);
   agreement.agreementsParticipant.push(participant);
-});
-
-// === InfoAgreementsType ↔ Agreements 연결 ===
-infoAgreementsTypesMock.forEach((type) => {
-  type.agreements = agreementsMock.filter(
-    (a) => a.infoAgreementsTypeId === type.id
-  );
-});
-
-// === InfoAgreementsCategory ↔ Agreements 연결 ===
-infoAgreementsCategoriesMock.forEach((category) => {
-  category.agreements = agreementsMock.filter(
-    (a) => a.infoAgreementsCategoryId === category.id
-  );
-});
-
-// === InfoAgreementsGoal ↔ Agreements 연결 ===
-infoAgreementsGoalsMock.forEach((goal) => {
-  goal.agreements = agreementsMock.filter((a) =>
-    a.infoAgreementsGoal.some((g) => g.id === goal.id)
-  );
-});
-
-// === InfoAgreementsParticipantInput ↔ Agreements 연결 ===
-infoAgreementsParticipantInputsMock.forEach((input) => {
-  input.agreements = agreementsMock.filter((a) =>
-    a.infoAgreementsParticipantInput.some((inp) => inp.id === input.id)
-  );
 });
