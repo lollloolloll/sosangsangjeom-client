@@ -9,11 +9,47 @@ import {
   useInfiniteCollaborationRequests,
 } from "@/entities/collaboration";
 import { Button, SearchInput } from "@/shared";
+import { useEffect, useRef, useState } from "react";
+import Script from "next/script";
+
+function LocationSetter({ map }: { map: any }) {
+  useEffect(() => {
+    if (!map) return;
+
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        const { latitude, longitude } = position.coords;
+        const userLatLng = new window.naver.maps.LatLng(latitude, longitude);
+
+        map.setCenter(userLatLng);
+
+        new window.naver.maps.Marker({
+          position: userLatLng,
+          map,
+          title: "현재 위치",
+        });
+      },
+      (err) => {
+        console.error("위치 정보를 가져오는 데 실패했습니다:", err);
+      },
+      {
+        enableHighAccuracy: true,
+        timeout: 10000,
+      }
+    );
+  }, [map]);
+
+  return null;
+}
 
 export default function MapPage() {
   const router = useRouter();
 
+  const [map, setMap] = useState<any>(null); // 지도 객체
+
   const searchTerm = searchStore((s) => s.searchTerm);
+
+  const mapRef = useRef<HTMLDivElement>(null);
 
   const { data, isLoading, triggerRef, scrollContainerRef } =
     useInfiniteCollaborationRequests();
@@ -50,6 +86,27 @@ export default function MapPage() {
       </div>
 
       {/* 지도 */}
+      <>
+        <Script
+          src={`https://openapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=${process.env.NEXT_PUBLIC_NAVER_MAP_CLIENT_ID}`}
+          strategy="afterInteractive"
+          onLoad={() => {
+            if (!window.naver || !mapRef.current) return;
+
+            const mapInstance = new window.naver.maps.Map(mapRef.current, {
+              center: new window.naver.maps.LatLng(37.5665, 126.978),
+              zoom: 14,
+            });
+
+            setMap(mapInstance);
+          }}
+        />
+
+        <div ref={mapRef} style={{ width: "100%", height: "500px" }} />
+
+        {/* 현재 위치 중심 이동 */}
+        <LocationSetter map={map} />
+      </>
 
       <FloatingSheet
         location="사용자 위치"
@@ -59,11 +116,11 @@ export default function MapPage() {
         {data.map((item) => (
           <DetailedCollaborationItem
             key={item.id}
-            thumbnailUrl={item.thumbnail}
+            thumbnailUrl={""}
             title={item.title}
-            category={item.infoAgreementsCategory?.value || ""}
-            region={item.region}
-            storename={item.storename}
+            category={"item.agreementsCategory.value"}
+            region={""}
+            storename={""}
             liked={true}
             onLikeToggle={() => {}}
             onClick={() => {
