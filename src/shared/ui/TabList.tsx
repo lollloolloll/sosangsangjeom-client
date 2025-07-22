@@ -1,30 +1,23 @@
 "use client";
 
-import { useState } from "react";
 import clsx from "clsx";
 
 interface ITabListProps {
   tabs: string[];
-  onChange?: (index: number) => void;
+  selected: number;
+  onChange: (index: number) => void;
 }
 
-export default function TabList({ tabs, onChange }: ITabListProps) {
-  const [selectedIndex, setSelectedIndex] = useState(0);
-
-  const handleClick = (index: number) => {
-    setSelectedIndex(index);
-    onChange?.(index);
-  };
-
+export default function TabList({ tabs, selected, onChange }: ITabListProps) {
   return (
     <div className="flex min-h-12">
       {tabs.map((tab, index) => {
-        const isActive = selectedIndex === index;
+        const isActive = selected === index;
 
         return (
           <button
             key={index}
-            onClick={() => handleClick(index)}
+            onClick={() => onChange(index)}
             className={clsx(
               "flex-1 text-center border-b-2 text-body",
               isActive
