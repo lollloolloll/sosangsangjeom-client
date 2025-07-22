@@ -7,17 +7,24 @@ import {
 } from "./../entities/collaboration/types";
 import { GetAgreementsParams } from "@/entities/collaboration";
 import {
-  Agreements,
+  Agreement,
   AGREEMENTS_PARTICIPANT_TYPE,
   AGREEMENTS_PROGRESS_STATE,
   AGREEMENTS_STATE,
-  InfoAgreementsCategory,
+  AgreementCategory,
   InfoAgreementsGoal,
-  InfoAgreementsParticipantInput,
-  InfoAgreementsType,
+  AgreementType,
 } from "@/entities/collaboration/types";
 import { STORE_BUSINESS_TYPE, STORE_STATE } from "@/entities/store";
 import { ApiResponse, PaginatedApiResponse } from "@/shared";
+
+// 신청자 입력 mock (로컬 정의)
+export interface AgreementsParticipantInput {
+  id: number;
+  value: string;
+  agreements: Agreement[]; // Adjust type if Agreements is defined elsewhere
+  createdAt: string;
+}
 
 const participantTypes = Object.values(
   AGREEMENTS_PARTICIPANT_TYPE
@@ -28,26 +35,26 @@ const progressStates = Object.values(
 const agreementStates = Object.values(AGREEMENTS_STATE) as AGREEMENTS_STATE[];
 
 // 협업 타입 mock
-export const infoAgreementsTypesMock: InfoAgreementsType[] = [
+export const infoAgreementsTypesMock: AgreementType[] = [
   {
     id: 1,
-    value: "공동 프로모션",
+    value: "공동 프로मो션",
     description: "여러 상점이 함께하는 이벤트",
     createdAt: new Date().toISOString(),
-    categories: [],
-    agreements: [],
+    iconUrl: null,
+    isMain: false,
+    mainTitle: null,
+    mainTitleHighlightWord: null,
   },
 ];
 
 // 협업 카테고리 mock
-export const infoAgreementsCategoriesMock: InfoAgreementsCategory[] = [
+export const infoAgreementsCategoriesMock: AgreementCategory[] = [
   {
     id: 1,
     value: "SNS 이벤트",
     agreementsTypeId: 1,
-    agreementsType: infoAgreementsTypesMock[0],
     createdAt: new Date().toISOString(),
-    agreements: [],
   },
 ];
 
@@ -56,13 +63,13 @@ export const infoAgreementsGoalsMock: InfoAgreementsGoal[] = [
   {
     id: 1,
     value: "브랜드 인지도 향상",
-    agreements: [],
+    highlightWord: "브랜드 인지도",
     createdAt: new Date().toISOString(),
   },
 ];
 
 // 신청자 입력 mock
-export const infoAgreementsParticipantInputsMock: InfoAgreementsParticipantInput[] =
+export const infoAgreementsParticipantInputsMock: AgreementsParticipantInput[] =
   [
     {
       id: 1,
@@ -73,7 +80,7 @@ export const infoAgreementsParticipantInputsMock: InfoAgreementsParticipantInput
   ];
 
 // 협업 요청 mock
-export const agreementsMock: Agreements[] = Array.from(
+export const agreementsMock: Agreement[] = Array.from(
   { length: 100 },
   (_, i) => {
     const now = new Date();
@@ -95,17 +102,53 @@ export const agreementsMock: Agreements[] = Array.from(
       progressState: progressStates[i % progressStates.length],
       state: agreementStates[i % agreementStates.length],
       isAgreedService: true,
-      infoAgreementsTypeId: 1,
-      infoAgreementsCategoryId: 1,
-      requestUserId: i + 1,
+      agreementsTypeId: 1,
+      agreementsCategoryId: 1,
+      requestStoreId: i + 1,
 
-      infoAgreementsCategory: infoAgreementsCategoriesMock[0],
-      infoAgreementsType: infoAgreementsTypesMock[0],
-      user: null,
-      chatRoom: null,
+      agreementsCategory: infoAgreementsCategoriesMock[0],
+      agreementsType: infoAgreementsTypesMock[0],
+      requestStore: {
+        id: i + 1,
+        storeId: i + 1,
+        crawlerUrl: `https://example.com/store/${i + 1}`,
+        name: `상점 ${i + 1}`,
+        businessType: STORE_BUSINESS_TYPE.SMALL_BUSINESS,
+        address: "서울특별시 강남구 테헤란로 123",
+        phone: "010-1234-5678",
+        thumbnail: "https://placehold.co/100x100/png",
+        snsLinks: ["https://instagram.com/happy_store"],
+        images: ["https://placehold.co/300x200/png"],
+        content: "따뜻한 커뮤니티와 함께하는 행복상점입니다.",
+        reviewImages: ["https://placehold.co/100x100/png"],
+        merchantNumber: "123-45-67890",
+        latitude: 37.5665,
+        longitude: 126.978,
+        state: STORE_STATE.ENABLED,
+        temperature: "36.5",
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+        deletedAt: null,
+        businessHours: null,
+        homepageLink: null,
+        instagramLink: null,
+        naverBlogLink: null,
+        naverPlaceLink: null,
+        etcLinks: [],
+        infoStoreCategory: [],
+        infoStoreType: [],
+        isBaged: false,
+        user: [],
+        agreements: [],
+        agreementsParticipant: [],
+        storeReview: [],
+        storeLike: [],
+        storeBookmark: [],
+        agreementsReviewWrite: [],
+        agreementsReviewTarget: [],
+      },
 
       infoAgreementsGoal: [...infoAgreementsGoalsMock],
-      infoAgreementsParticipantInput: [...infoAgreementsParticipantInputsMock],
       agreementsParticipant: [],
       agreementsLike: [],
       agreementsReview: [],
@@ -143,11 +186,11 @@ export const mockPostAgreements = (
  * 협약 요청 목록 조회
  */
 export const mockGetAgreements = ({
-  keyword,
+  search: keyword,
   sort,
   page,
   take,
-}: GetAgreementsParams): PaginatedApiResponse<GetAgreementsData> => {
+}: GetAgreementsParams): PaginatedApiResponse<GetAgreementsData[]> => {
   let filtered = agreementsMock;
 
   // keyword 필터링
@@ -169,32 +212,41 @@ export const mockGetAgreements = ({
 
   const start = (page - 1) * take;
   const end = start + take;
-  const paginated = filtered.slice(start, end).map((item) => ({
+  const paginated: GetAgreementsData[] = filtered.slice(start, end).map((item) => ({
     id: item.id,
     title: item.title,
-    content: item.contentHtml,
     contentHtml: item.contentHtml,
     startDate: item.startDate,
     endDate: item.endDate,
-    serviceType: null,
-    agreementsType: item.agreementsParticipantType,
-    state: item.progressState,
-    goals: [],
-    thumbnail: "https://placehold.co/300x200/png",
-    images: item.images,
+    agreementsParticipantType: item.agreementsParticipantType,
     participantCount: item.participantCount,
-    requestStoreId: item.requestUserId, // 상점 아이디로 수정해야함
+    images: item.images,
+    progressState: item.progressState,
+    state: item.state,
+    isAgreedService: item.isAgreedService,
+    agreementsTypeId: item.agreementsTypeId,
+    agreementsCategoryId: item.agreementsCategoryId,
+    requestStoreId: item.requestStoreId,
     createdAt: item.createdAt,
     updatedAt: item.updatedAt,
     deletedAt: item.deletedAt ?? null,
-    infoAgreementsCategory: item.infoAgreementsCategory,
-    storename: item.title + "의 상점",
-    region: "서울",
-    participantThumbnailUrls: Array.from(
-      { length: Math.min(item.participantCount, 3) },
-      (_, i) => `https://placehold.co/300x200/png?text=P${i + 1}`
-    ),
-    collaborationType: ["새로 추가될 속성"],
+    agreementsParticipant: item.agreementsParticipant,
+    agreementsCategory: {
+      id: item.agreementsCategory.id,
+      value: item.agreementsCategory.value,
+    },
+    agreementsType: {
+      id: item.agreementsType.id,
+      value: item.agreementsType.value,
+    },
+    requestStore: {
+      id: item.requestStore.id,
+      name: item.requestStore.name,
+      thumbnail: item.requestStore.thumbnail,
+      infoStoreCategory: item.requestStore.infoStoreCategory,
+      infoStoreType: item.requestStore.infoStoreType,
+      address: item.requestStore.address,
+    },
   }));
 
   return {
@@ -227,72 +279,39 @@ export const mockGetAgreementsUnique = ({
     data: {
       id: agreement.id,
       title: agreement.title,
-      content: agreement.contentHtml,
       contentHtml: agreement.contentHtml,
-      startDate: agreement.startDate,
-      endDate: agreement.endDate,
-      serviceType: null,
-      agreementsType: agreement.agreementsParticipantType,
-      state: agreement.progressState,
-      goals: [],
-      thumbnail: "https://placehold.co/300x200/png",
       images: agreement.images,
+      progressState: agreement.progressState,
+      infoAgreementsGoal: agreement.infoAgreementsGoal,
+      agreementsParticipant: agreement.agreementsParticipant,
+      agreementsReview: agreement.agreementsReview,
       participantCount: agreement.participantCount,
-      requestStoreId: 100,
-      createdAt: agreement.createdAt,
-      updatedAt: agreement.updatedAt,
-      deletedAt: agreement.deletedAt ?? null,
-      store: {
-        id: 100,
-        storeId: 100,
-        crawlerUrl: "https://example.com/store/100",
-        name: "행복상점",
-        businessType: STORE_BUSINESS_TYPE.SMALL_BUSINESS,
-        address: "서울특별시 강남구 테헤란로 123",
-        phone: "010-1234-5678",
-        thumbnail: "https://placehold.co/100x100/png",
-        snsLinks: ["https://instagram.com/happy_store"],
-        images: [
-          "https://placehold.co/300x200/png",
-          "https://placehold.co/300x200/png?text=Interior",
-        ],
-        content: "따뜻한 커뮤니티와 함께하는 행복상점입니다.",
-        reviewImages: [
-          "https://placehold.co/100x100/png?text=Review1",
-          "https://placehold.co/100x100/png?text=Review2",
-        ],
-        merchantNumber: "123-45-67890",
-        latitude: 37.5665,
-        longitude: 126.978,
-        state: STORE_STATE.ENABLED,
-        temperature: "36.5",
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-        deletedAt: null,
+      agreementsType: {
+        id: agreement.agreementsType.id,
+        value: agreement.agreementsType.value,
       },
-      storeOnReview: [
-        {
-          id: 1,
-          count: 3,
-          createdAt: new Date().toISOString(),
-          storeReviewId: 10,
-          storeId: 100,
-          infoStoreReviewKeywordId: 101,
-          agreementsRequestId: agreement.id,
-        },
-      ],
-      agreementsRequestParticipant: [
-        {
-          id: 1,
-          content: "좋은 협업 기대합니다.",
-          state: STORE_STATE.ENABLED,
-          agreementsRequestId: agreement.id,
-          participantStoreId: 201,
-          createdAt: new Date().toISOString(),
-          updatedAt: new Date().toISOString(),
-          deletedAt: new Date().toISOString(),
-        },
-      ],
+      agreementsCategory: {
+        id: agreement.agreementsCategory.id,
+        value: agreement.agreementsCategory.value,
+      },
+      requestStore: {
+        id: agreement.requestStore.id,
+        name: agreement.requestStore.name,
+        thumbnail: agreement.requestStore.thumbnail,
+        address: agreement.requestStore.address,
+        latitude: agreement.requestStore.latitude,
+        longitude: agreement.requestStore.longitude,
+        phone: agreement.requestStore.phone,
+        businessHours: agreement.requestStore.businessHours,
+        homepageLink: agreement.requestStore.homepageLink,
+        instagramLink: agreement.requestStore.instagramLink,
+        naverBlogLink: agreement.requestStore.naverBlogLink,
+        naverPlaceLink: agreement.requestStore.naverPlaceLink,
+        etcLinks: agreement.requestStore.etcLinks,
+        images: agreement.requestStore.images,
+        infoStoreCategory: agreement.requestStore.infoStoreCategory,
+        infoStoreType: agreement.requestStore.infoStoreType,
+      },
     },
     resultCode: 999999,
     message: "협업 상세 조회 성공",
