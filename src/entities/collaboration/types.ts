@@ -332,6 +332,9 @@ export interface GetAgreementsReviewsData {
     thumbnail: string | null;
   };
   infoAgreementsReviewKeyword: null;
+  createdAt: string;
+  updatedAt?: string;
+  deletedAt?: string | null;
 }
 
 /**
