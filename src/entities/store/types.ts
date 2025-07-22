@@ -144,6 +144,7 @@ export type StoreDetail = Pick<
   | "address"
   | "thumbnail"
   | "phone"
+  | "images"
   | "homepageLink"
   | "instagramLink"
   | "naverBlogLink"
