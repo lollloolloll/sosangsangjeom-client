@@ -45,7 +45,7 @@ export default function StepAgreeTerms() {
       endDate: endDate ? endDate.toISOString() : "",
       images: imageUrl,
       isAgreedService: true,
-      infoAgreementsCategoryId: detailCategory,
+      infoAgreementsCategoryId: detailCategory ?? null,
     };
 
     try {
