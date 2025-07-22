@@ -107,8 +107,8 @@ export default function ChatRoomPage() {
             description={chatRoomData.agreements.contentHtml}
             collaborationType={
               [
-                chatRoomData.agreements.infoAgreementsType?.value,
-                chatRoomData.agreements.infoAgreementsCategory?.value,
+                chatRoomData.agreements.agreementsType?.value,
+                chatRoomData.agreements.agreementsCategory?.value,
               ].filter(Boolean) as string[]
             }
             state={chatRoomData.agreements.progressState}
