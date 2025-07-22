@@ -1,7 +1,7 @@
 import { Thumbnail } from "@/shared";
 
 interface IStoreRecommendedCardItemProps {
-  thumbnail?: string;
+  thumbnail: string | null;
   name: string;
   category: string;
   address: string | null;

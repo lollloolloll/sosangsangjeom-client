@@ -35,6 +35,7 @@ export default function StoreRecommendedTab() {
           {recommendedStores.map((store) => (
             <StoreRecommendedCard
               key={store.id}
+              thumbnail={"https://placehold.co/300x200/png"}
               name={store.name}
               category={"카테고리"}
               address={getShortAddress(store.address)}

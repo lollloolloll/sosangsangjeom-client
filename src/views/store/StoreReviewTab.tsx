@@ -4,16 +4,46 @@ import Star from "@icons/review_star.svg";
 import { ReviewCard, ReviewKeywordBar } from "@/entities/review";
 import { useStoreDetailStore } from "@/entities/store";
 import { getRelativeDate } from "@/shared";
+import { useEffect, useState } from "react";
+import { getAgreementsReviewsKeywordRequests } from "@/entities/collaboration";
 
-const keywords = [
-  { label: "친절해요", value: 70 },
-  { label: "아이디어가 좋아요", value: 50 },
-  { label: "채팅이 빨라요", value: 40 },
-  { label: "퀄리티가 높아요", value: 20 },
-];
+interface KeywordItem {
+  label: string;
+  value: number;
+  iconUrl: string | null;
+}
 
 export default function StoreReviewTab() {
-  const { reviews } = useStoreDetailStore();
+  const { store, reviews } = useStoreDetailStore();
+
+  const [keywords, setKeywords] = useState<KeywordItem[]>([]);
+  const [averageScore, setAverageScore] = useState<number | null>(null);
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  // 최초 1회 키워드 집계 데이터 호출
+  useEffect(() => {
+    if (!store?.id || isLoaded) return;
+
+    getAgreementsReviewsKeywordRequests({
+      targetId: store.id,
+      by: "targetStoreId",
+    }).then((res) => {
+      const keywordList: KeywordItem[] = res.data.groupedWithKeywords.map(
+        (kw) => ({
+          label: kw.infoAgreementsReviewKeyword.value,
+          value: kw._avg.score,
+          iconUrl: kw.infoAgreementsReviewKeyword.iconUrl,
+        })
+      );
+
+      // value 기준 내림차순 정렬
+      keywordList.sort((a, b) => b.value - a.value);
+
+      setKeywords(keywordList);
+      setAverageScore(res.data.overall._avg.score);
+      setIsLoaded(true);
+    });
+  }, [store, isLoaded]);
 
   if (!reviews?.length)
     return (
@@ -23,16 +53,21 @@ export default function StoreReviewTab() {
   return (
     <div className="w-full bg-gray-100">
       <p className="px-4 mt-6 mb-1 text-title font-bold text-gray-900">후기</p>
-      <div className="flex items-center gap-1 px-4 mt-1">
-        <Star className="text-Wild-Watermelon-500" />
-        <p className="text-title text-Wild-Watermelon-500">4.8</p>
-      </div>
+      {averageScore !== null && (
+        <div className="flex items-center gap-1 px-4 mt-1">
+          <Star className="text-Wild-Watermelon-500" />
+          <p className="text-title text-Wild-Watermelon-500">
+            {averageScore.toFixed(1)}
+          </p>
+        </div>
+      )}
 
       <div className="flex flex-col gap-[0.125rem] px-4 mt-4 mb-6">
         {keywords.map((item, idx) => (
           <ReviewKeywordBar
             key={item.label}
             label={item.label}
+            iconUrl={item.iconUrl}
             value={item.value}
             rank={idx}
           />

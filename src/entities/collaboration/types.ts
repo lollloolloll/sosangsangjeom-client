@@ -326,3 +326,36 @@ export interface GetAgreementsReviewsData {
   };
   infoAgreementsReviewKeyword: null;
 }
+
+/**
+ * [GET] /agreements-reviews/{id}
+ * 협업 리뷰 후기 키워드 집계
+ */
+export interface GetAgreementsReviewsKeywordParams {
+  by: "targetStoreId" | "agreementsId"; // 협업 또는 상점 집계
+  targetId: number; // 대상(협업, 상점) 아이디
+}
+export interface ReviewKeyword {
+  id: number;
+  value: string;
+  iconUrl: string | null;
+  createdAt: string;
+}
+
+export interface GroupedReviewKeyword {
+  _avg: {
+    score: number; // 평균 평점
+  };
+  infoAgreementsReviewKeywordId: number;
+  targetStoreId: number;
+  infoAgreementsReviewKeyword: ReviewKeyword;
+}
+
+export interface GetAgreementsReviewsKeywordData {
+  groupedWithKeywords: GroupedReviewKeyword[];
+  overall: {
+    _avg: {
+      score: number; // 전체 평균 평점
+    };
+  };
+}

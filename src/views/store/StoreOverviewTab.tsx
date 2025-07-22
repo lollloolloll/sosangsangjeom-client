@@ -37,10 +37,7 @@ export default function StoreOverviewTab({
         storeId: store.id,
         page: 1,
         take: 10,
-        progressState: [
-          AGREEMENTS_PROGRESS_STATE.STARTING,
-          AGREEMENTS_PROGRESS_STATE.COMPLETED,
-        ],
+        progressState: AGREEMENTS_PROGRESS_STATE.STARTING,
       }).then((res) => setAgreements(res.data));
     }
 

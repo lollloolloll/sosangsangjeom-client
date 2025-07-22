@@ -4,6 +4,8 @@ import {
   GetAgreementsRecommendData,
   GetAgreementsRecommendParams,
   GetAgreementsReviewsData,
+  GetAgreementsReviewsKeywordData,
+  GetAgreementsReviewsKeywordParams,
   GetAgreementsReviewsParams,
   GetAgreementsStoreParams,
   GetAgreementsUniqueData,
@@ -122,6 +124,23 @@ export const getAgreementsReviewsRequests = async (
   >("/agreements-reviews", {
     params,
   });
+  console.log(response.data);
+  return response.data;
+};
+
+/**
+ * [GET] /agreements-reviews/{id}
+ * 협업 리뷰 후기 키워드 집계
+ */
+export const getAgreementsReviewsKeywordRequests = async (
+  params: GetAgreementsReviewsKeywordParams
+): Promise<ApiResponse<GetAgreementsReviewsKeywordData>> => {
+  const response = await api.get<ApiResponse<GetAgreementsReviewsKeywordData>>(
+    `/agreements-reviews/${params.targetId}`,
+    {
+      params,
+    }
+  );
   console.log(response.data);
   return response.data;
 };
