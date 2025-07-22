@@ -1,14 +1,13 @@
-import { Store, GetStoreParams } from "@/entities/store";
 import {
-  StoreData,
+  Store,
+  GetStoreParams,
+  GetStoreData,
   GetStoreUniqueParams,
+  GetStoreUniqueData,
   InfoStoreCategory,
-  InfoStoreSummaryCategory,
-  InfoStoreSummaryType,
   InfoStoreType,
   STORE_BUSINESS_TYPE,
   STORE_STATE,
-  StoreSummary,
 } from "@/entities/store/types";
 import { ApiResponse, PaginatedApiResponse } from "@/shared";
 
@@ -25,7 +24,6 @@ export const infoStoreTypesMock: InfoStoreType[] = Array.from(
     value: `타입 ${i + 1}`,
     createdAt: new Date().toISOString(),
     categories: [],
-    Store: [],
   })
 );
 
@@ -40,44 +38,11 @@ infoStoreTypesMock.forEach((type) => {
       value: `카테고리 ${categoryId}`,
       storeTypeId: type.id,
       storeType: type,
-      stores: [],
       createdAt: new Date().toISOString(),
     };
     type.categories.push(category);
     infoStoreCategoriesMock.push(category);
     categoryId++;
-  }
-});
-
-// 상점 요약 타입
-export const infoStoreSummaryTypesMock: InfoStoreSummaryType[] = Array.from(
-  { length: 3 },
-  (_, i) => ({
-    id: i + 1,
-    value: `요약타입 ${i + 1}`,
-    createdAt: new Date().toISOString(),
-    storeSummary: [],
-    storeSummaryCategory: [],
-  })
-);
-
-// 상점 요약 카테고리
-export const infoStoreSummaryCategoriesMock: InfoStoreSummaryCategory[] = [];
-
-let summaryCategoryId = 1;
-infoStoreSummaryTypesMock.forEach((type) => {
-  for (let j = 0; j < 2; j++) {
-    const category = {
-      id: summaryCategoryId,
-      value: `요약 카테고리 ${summaryCategoryId}`,
-      storeSummaryTypeId: type.id,
-      storeSummaryType: type,
-      createdAt: new Date().toISOString(),
-      StoreSummary: [],
-    };
-    type.storeSummaryCategory.push(category);
-    infoStoreSummaryCategoriesMock.push(category);
-    summaryCategoryId++;
   }
 });
 
@@ -112,74 +77,42 @@ export const storesMock: Store[] = Array.from({ length: 100 }, (_, i) => {
     isBaged: i % 2 === 0,
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
-    deletedAt: undefined,
+    deletedAt: null,
 
     user: [],
 
     infoStoreCategory: [category],
     infoStoreType: [type],
 
-    AgreementsParticipant: [],
+    agreements: [],
+    agreementsParticipant: [],
 
-    storeSummary: [],
     storeLike: [],
-    agreementsReview: [],
+    agreementsReviewWrite: [],
+    agreementsReviewTarget: [],
   };
-
-  type.Store.push(store);
-  category.stores.push(store);
 
   return store;
 });
 
-// 상점 요약 정보
-export const storeSummariesMock: StoreSummary[] =
-  infoStoreSummaryCategoriesMock.map((cat, idx) => {
-    const storeId = (idx % storesMock.length) + 1;
-    const store = storesMock.find((s) => s.id === storeId)!;
-
-    const summary = {
-      id: idx + 1,
-      value: `요약 내용 ${idx + 1}`,
-      storeId,
-      storeSummaryTypeId: cat.storeSummaryTypeId,
-      storeSummaryCategoryId: cat.id,
-      store,
-      storeSummaryCategory: cat,
-      storeSummaryType: cat.storeSummaryType,
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-    };
-
-    cat.StoreSummary.push(summary);
-    cat.storeSummaryType.storeSummary.push(summary);
-    return summary;
-  });
-
-/* ============================================================================
+/* =========================================================================
  * MOCK API HANDLER
- * ============================================================================
- */
+ * ========================================================================= */
 
 /**
  * [GET] /stores
  * 상점 목록 조회
  */
-export const mockGetStores = ({
-  name,
-  latitude,
-  longitude,
-  searchCategory,
-  infoStoreCategoryId,
-  page,
-  take,
-}: GetStoreParams): PaginatedApiResponse<StoreData> => {
+export const mockGetStores = (
+  params: GetStoreParams
+): PaginatedApiResponse<GetStoreData> => {
+  const { search, latitude, longitude, page, take, storeTypeId, sort } = params;
   let filtered = storesMock;
 
   // 키워드(상호명) 필터링
-  if (name) {
+  if (search) {
     filtered = filtered.filter((store) =>
-      store.name.toLowerCase().includes(name.toLowerCase())
+      store.name.toLowerCase().includes(search.toLowerCase())
     );
   }
 
@@ -191,35 +124,31 @@ export const mockGetStores = ({
   }
 
   // 카테고리 필터링
-  if (infoStoreCategoryId) {
+  if (storeTypeId) {
     filtered = filtered.filter((store) =>
-      store.infoStoreCategory.some((cat) => cat.id === infoStoreCategoryId)
+      store.infoStoreCategory.some((cat) => cat.storeTypeId === storeTypeId)
     );
   }
 
   // 검색 카테고리별 정렬
-  switch (searchCategory) {
-    case "popular":
+  switch (sort) {
+    case "POPULARITY:DESC":
       filtered = filtered.sort(
         (a, b) => (b.storeLike?.length ?? 0) - (a.storeLike?.length ?? 0)
       );
       break;
 
-    case "collaboOpen":
-      filtered = filtered
-        .filter((store) => store.state === stateTypes[0])
-        .sort(
-          (a, b) =>
-            new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
-        );
+    case "CREATED_AT:DESC":
+      filtered = filtered.sort(
+        (a, b) =>
+          new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+      );
       break;
 
-    case "collaboRecommendation":
+    case "RECOMMEND:DESC":
       filtered = filtered.sort((a, b) => {
-        const aCount =
-          a.storeSummary?.reduce((sum, s) => sum + (s.value ? 1 : 0), 0) ?? 0;
-        const bCount =
-          b.storeSummary?.reduce((sum, s) => sum + (s.value ? 1 : 0), 0) ?? 0;
+        const aCount = a.agreements?.length || 0;
+        const bCount = b.agreements?.length || 0;
         return bCount - aCount;
       });
       break;
@@ -229,8 +158,23 @@ export const mockGetStores = ({
   const end = start + take;
   const paginated = filtered.slice(start, end);
 
+  // GetStoreData는 배열 타입이므로 그대로 반환
+  const data: GetStoreData = paginated.map((store) => ({
+    id: store.id,
+    name: store.name,
+    address: store.address,
+    thumbnail: store.thumbnail,
+    latitude: store.latitude,
+    longitude: store.longitude,
+    state: store.state,
+    isBaged: store.isBaged,
+    infoStoreCategory: store.infoStoreCategory,
+    infoStoreType: store.infoStoreType,
+    agreements: store.agreements,
+  }));
+
   return {
-    data: paginated,
+    data: data,
     meta: {
       currentPage: page,
       currentTake: take,
@@ -246,18 +190,61 @@ export const mockGetStores = ({
  * [GET] /stores/{id}
  * 상점 단일 조회
  */
-export const mockGetStoresUnique = ({
-  id,
-}: GetStoreUniqueParams): ApiResponse<StoreData> => {
-  const store = storesMock.find((s) => s.storeId === id);
+export const mockGetStoresUnique = (
+  params: GetStoreUniqueParams
+): ApiResponse<GetStoreUniqueData> => {
+  const { id } = params;
+  const store = storesMock.find((s) => s.id === id);
 
   if (!store) {
     throw new Error("Store not found");
   }
 
+  const data: GetStoreUniqueData = {
+    id: store.id,
+    name: store.name,
+    address: store.address,
+    thumbnail: store.thumbnail,
+    phone: store.phone,
+    images: store.images,
+    homepageLink: store.homepageLink,
+    instagramLink: store.instagramLink,
+    naverBlogLink: store.naverBlogLink,
+    naverPlaceLink: store.naverPlaceLink,
+    etcLinks: store.etcLinks,
+    businessHours: store.businessHours,
+    content: store.content,
+    infoStoreCategory: store.infoStoreCategory,
+    infoStoreType: store.infoStoreType,
+    _count: {
+      storeLike: store.storeLike?.length || 0,
+    },
+  };
+
   return {
-    data: store,
+    data: data,
     resultCode: 999999,
     message: "상점 상세 조회 성공",
   };
+};
+
+export const mockGetStoreUniqueData: GetStoreUniqueData = {
+  id: storesMock[0].id,
+  name: storesMock[0].name,
+  address: storesMock[0].address,
+  thumbnail: storesMock[0].thumbnail,
+  phone: storesMock[0].phone,
+  images: storesMock[0].images,
+  homepageLink: storesMock[0].homepageLink,
+  instagramLink: storesMock[0].instagramLink,
+  naverBlogLink: storesMock[0].naverBlogLink,
+  naverPlaceLink: storesMock[0].naverPlaceLink,
+  etcLinks: storesMock[0].etcLinks,
+  businessHours: storesMock[0].businessHours,
+  content: storesMock[0].content,
+  infoStoreCategory: storesMock[0].infoStoreCategory,
+  infoStoreType: storesMock[0].infoStoreType,
+  _count: {
+    storeLike: storesMock[0].storeLike?.length || 0,
+  },
 };
