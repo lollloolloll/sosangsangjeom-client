@@ -2,9 +2,8 @@
 
 import Star from "@icons/review_star.svg";
 import { ReviewCard, ReviewKeywordBar } from "@/entities/review";
-import { Chip } from "@/shared";
-import { AgreementsReview } from "@/entities/collaboration";
-import { getRelativeDate } from "@/shared/lib/getRelativeDate";
+import { useStoreDetailStore } from "@/entities/store";
+import { getRelativeDate } from "@/shared";
 
 const keywords = [
   { label: "친절해요", value: 70 },
@@ -13,11 +12,14 @@ const keywords = [
   { label: "퀄리티가 높아요", value: 20 },
 ];
 
-interface Props {
-  reviews: AgreementsReview[];
-}
+export default function StoreReviewTab() {
+  const { reviews } = useStoreDetailStore();
 
-export default function StoreReviewTab({ reviews }: Props) {
+  if (!reviews?.length)
+    return (
+      <p className="px-4 py-4 text-sm text-gray-700">작성된 후기가 없습니다.</p>
+    );
+
   return (
     <div className="w-full bg-gray-100">
       <p className="px-4 mt-6 mb-1 text-title font-bold text-gray-900">후기</p>
@@ -36,29 +38,16 @@ export default function StoreReviewTab({ reviews }: Props) {
           />
         ))}
       </div>
-
       <div className="flex justify-end px-4 mb-2"></div>
-      {reviews.length > 0 ? (
-        <>
-          <Chip onClick={() => {}} dropdown>
-            최신순
-          </Chip>
-
-          {reviews.map((review) => (
-            <ReviewCard
-              key={review.id}
-              name={review.writeStore.name}
-              rating={review.score}
-              content={review.value}
-              date={getRelativeDate(review.createdAt)}
-            />
-          ))}
-        </>
-      ) : (
-        <p className="px-4 pb-5 text-sm text-gray-700">
-          작성된 후기가 없습니다.
-        </p>
-      )}
+      {reviews.map((review) => (
+        <ReviewCard
+          key={review.id}
+          name={review.writeStore.name}
+          rating={review.score}
+          content={review.value}
+          date={getRelativeDate(review.createdAt)}
+        />
+      ))}
     </div>
   );
 }
