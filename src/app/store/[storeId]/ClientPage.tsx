@@ -48,7 +48,16 @@ export default function StoreDetailPage({ initialData }: Props) {
       clearRecommendedStores();
       setStore(initialData);
     }
-  }, [storeId, initialData]);
+  }, [
+    storeId,
+    initialData,
+    store,
+    clearStore,
+    clearAgreements,
+    clearReviews,
+    clearRecommendedStores,
+    setStore,
+  ]);
 
   // Scroll 감지
   useEffect(() => {

@@ -1,6 +1,6 @@
-import { redirect } from "next/navigation";
+// import { redirect } from "next/navigation";
 import StoreDetailPage from "./ClientPage";
-import { getStoreUnique, STORE_STATE } from "@/entities/store";
+import { getStoreUnique /*STORE_STATE*/ } from "@/entities/store";
 
 interface Props {
   params: { storeId: string };
