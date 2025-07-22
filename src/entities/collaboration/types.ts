@@ -191,11 +191,11 @@ export interface GetAgreementsParams {
   agreementsCategoryId?: number; // 협업 카테고리 아이디
   agreementsTypeId?: number; // 협업 타입 아이디
   progressState?:
-    | "PENDING"
-    | "RECRUITING"
-    | "STARTING"
-    | "COMPLETED"
-    | "REOPENED"; // 협업 진행 상태
+    | AGREEMENTS_PROGRESS_STATE.PENDING
+    | AGREEMENTS_PROGRESS_STATE.RECRUITING
+    | AGREEMENTS_PROGRESS_STATE.STARTING
+    | AGREEMENTS_PROGRESS_STATE.COMPLETED
+    | AGREEMENTS_PROGRESS_STATE.REOPENED; // 협업 진행 상태
   sort?: "CREATED_AT:DESC" | "CREATED_AT:ASC"; // 정렬 기준
   search?: string; // 검색어
 }
@@ -276,7 +276,7 @@ export type GetAgreementsUniqueData = Pick<
 export interface GetAgreementsRecommendParams {
   page: number; // 요청할 페이지 (최소 1)
   take: number; // 요청할 데이터 수 (최소 1 | 최대 100)  address?: string; // 주소
-  id?: number; // 협업 요청 ID
+  id: number; // 협업 요청 ID
   sort?: "CREATED_AT:DESC" | "CREATED_AT:ASC"; // 정렬
 }
 export type GetAgreementsRecommendData = Pick<
@@ -297,11 +297,11 @@ export interface GetAgreementsStoreParams {
   take: number; // 요청할 데이터 수 (최소 1 | 최대 100)  address?: string; // 주소
   storeId: number; // 협업 요청 상점 ID
   progressState:
-    | "PENDING"
-    | "RECRUITING"
-    | "STARTING"
-    | "COMPLETED"
-    | "REOPENED"; // 협업 진행 상태
+    | AGREEMENTS_PROGRESS_STATE.PENDING
+    | AGREEMENTS_PROGRESS_STATE.RECRUITING
+    | AGREEMENTS_PROGRESS_STATE.STARTING
+    | AGREEMENTS_PROGRESS_STATE.COMPLETED
+    | AGREEMENTS_PROGRESS_STATE.REOPENED; // 협업 진행 상태
   sort?: "CREATED_AT:DESC" | "CREATED_AT:ASC"; // 정렬
 }
 
@@ -314,4 +314,15 @@ export interface GetAgreementsReviewsParams {
   take: number; // 요청할 데이터 수 (최소 1 | 최대 100)  address?: string; // 주소
   targetStoreId: number; // 대상 상점 ID
   sort?: "CREATED_AT:DESC" | "CREATED_AT:ASC"; // 정렬
+}
+export interface GetAgreementsReviewsData {
+  id: number;
+  value: string;
+  score: number;
+  writeStore: {
+    id: number;
+    name: string;
+    thumbnail: string | null;
+  };
+  infoAgreementsReviewKeyword: null;
 }
