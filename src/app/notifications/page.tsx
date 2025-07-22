@@ -1,5 +1,5 @@
 "use client";
-import React from "react";
+import React, { useState } from "react";
 import Header from "@/widgets/header/ui/Header";
 import {
   useInfiniteNotificationsRequests,
@@ -10,13 +10,20 @@ import { TabList } from "@/shared";
 export default function NotificationsPage() {
   const { data, isLoading, isEmpty, triggerRef, scrollContainerRef } =
     useInfiniteNotificationsRequests();
+  const [selectedTab, setSelectedTab] = useState("전체");
 
   return (
     <div className="flex flex-col h-screen">
       <div className="pl-4 pr-2 flex items-center space-x-2">
         <Header variant="alert" title="알림" onSettingClick={() => {}} />
       </div>
-      {/* <TabList tabs={['전체', '공지', '꿀팁', '활동']} onChange={() => {}} /> */}
+      <TabList
+        tabs={["전체", "공지", "꿀팁", "활동"]}
+        selected={["전체", "공지", "꿀팁", "활동"].indexOf(selectedTab)}
+        onChange={(index) =>
+          setSelectedTab(["전체", "공지", "꿀팁", "활동"][index])
+        }
+      />
 
       {/* 메인 컨텐츠 영역 (스크롤 가능) */}
       <div
