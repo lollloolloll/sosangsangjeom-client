@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import {
   StoreOverviewTab,
@@ -24,19 +24,31 @@ interface Props {
 
 export default function StoreDetailPage({ initialData }: Props) {
   const router = useRouter();
+  const { storeId } = useParams();
 
   const [selectedTab, setSelectedTab] = useState(0); // 탭 인덱스
   const [isScrolled, setIsScrolled] = useState(false); // 스크롤 여부 - 헤더 변경을 위함
   const nameRef = useRef<HTMLDivElement>(null);
 
-  const { store, setStore } = useStoreDetailStore();
+  const {
+    store,
+    setStore,
+    clearStore,
+    clearAgreements,
+    clearReviews,
+    clearRecommendedStores,
+  } = useStoreDetailStore();
 
-  // 최초 진입 시 상점 기본 정보를 store에 저장
+  // store가 없거나, 다른 상점으로 이동한 경우 초기화 후 설정
   useEffect(() => {
-    if (!store || store.id !== initialData.id) {
+    if (!store || store.id !== Number(storeId)) {
+      clearStore();
+      clearAgreements();
+      clearReviews();
+      clearRecommendedStores();
       setStore(initialData);
     }
-  }, [initialData, store, setStore]);
+  }, [storeId, initialData]);
 
   // Scroll 감지
   useEffect(() => {
