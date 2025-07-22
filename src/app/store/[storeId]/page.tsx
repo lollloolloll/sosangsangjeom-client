@@ -2,12 +2,13 @@
 import StoreDetailPage from "./ClientPage";
 import { getStoreUnique /*STORE_STATE*/ } from "@/entities/store";
 
-interface Props {
-  params: { storeId: string };
-}
+// interface Props {
+//   params: { storeId: string };
+// }
 
-export default async function Page({ params }: Props) {
-  const { storeId } = params;
+//eslint-disable-next-line @typescript-eslint/no-explicit-any
+export default async function Page(props: any) {
+  const { storeId } = props.params as { storeId: string };
 
   const res = await getStoreUnique({
     id: Number(storeId),
