@@ -251,6 +251,7 @@ export type GetAgreementsUniqueData = Pick<
   | "agreementsParticipant"
   | "agreementsReview"
   | "participantCount"
+  | "requestStoreId"
 > & {
   agreementsType: Pick<AgreementType, "id" | "value">;
   agreementsCategory: Pick<AgreementCategory, "id" | "value">;
