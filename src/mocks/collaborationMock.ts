@@ -38,7 +38,7 @@ const agreementStates = Object.values(AGREEMENTS_STATE) as AGREEMENTS_STATE[];
 export const infoAgreementsTypesMock: AgreementType[] = [
   {
     id: 1,
-    value: "공동 프로मो션",
+    value: "공동 프로모션",
     description: "여러 상점이 함께하는 이벤트",
     createdAt: new Date().toISOString(),
     iconUrl: null,
@@ -212,42 +212,44 @@ export const mockGetAgreements = ({
 
   const start = (page - 1) * take;
   const end = start + take;
-  const paginated: GetAgreementsData[] = filtered.slice(start, end).map((item) => ({
-    id: item.id,
-    title: item.title,
-    contentHtml: item.contentHtml,
-    startDate: item.startDate,
-    endDate: item.endDate,
-    agreementsParticipantType: item.agreementsParticipantType,
-    participantCount: item.participantCount,
-    images: item.images,
-    progressState: item.progressState,
-    state: item.state,
-    isAgreedService: item.isAgreedService,
-    agreementsTypeId: item.agreementsTypeId,
-    agreementsCategoryId: item.agreementsCategoryId,
-    requestStoreId: item.requestStoreId,
-    createdAt: item.createdAt,
-    updatedAt: item.updatedAt,
-    deletedAt: item.deletedAt ?? null,
-    agreementsParticipant: item.agreementsParticipant,
-    agreementsCategory: {
-      id: item.agreementsCategory.id,
-      value: item.agreementsCategory.value,
-    },
-    agreementsType: {
-      id: item.agreementsType.id,
-      value: item.agreementsType.value,
-    },
-    requestStore: {
-      id: item.requestStore.id,
-      name: item.requestStore.name,
-      thumbnail: item.requestStore.thumbnail,
-      infoStoreCategory: item.requestStore.infoStoreCategory,
-      infoStoreType: item.requestStore.infoStoreType,
-      address: item.requestStore.address,
-    },
-  }));
+  const paginated: GetAgreementsData[] = filtered
+    .slice(start, end)
+    .map((item) => ({
+      id: item.id,
+      title: item.title,
+      contentHtml: item.contentHtml,
+      startDate: item.startDate,
+      endDate: item.endDate,
+      agreementsParticipantType: item.agreementsParticipantType,
+      participantCount: item.participantCount,
+      images: item.images,
+      progressState: item.progressState,
+      state: item.state,
+      isAgreedService: item.isAgreedService,
+      agreementsTypeId: item.agreementsTypeId,
+      agreementsCategoryId: item.agreementsCategoryId,
+      requestStoreId: item.requestStoreId,
+      createdAt: item.createdAt,
+      updatedAt: item.updatedAt,
+      deletedAt: item.deletedAt ?? null,
+      agreementsParticipant: item.agreementsParticipant,
+      agreementsCategory: {
+        id: item.agreementsCategory.id,
+        value: item.agreementsCategory.value,
+      },
+      agreementsType: {
+        id: item.agreementsType.id,
+        value: item.agreementsType.value,
+      },
+      requestStore: {
+        id: item.requestStore.id,
+        name: item.requestStore.name,
+        thumbnail: item.requestStore.thumbnail,
+        infoStoreCategory: item.requestStore.infoStoreCategory,
+        infoStoreType: item.requestStore.infoStoreType,
+        address: item.requestStore.address,
+      },
+    }));
 
   return {
     data: paginated,
@@ -286,6 +288,7 @@ export const mockGetAgreementsUnique = ({
       agreementsParticipant: agreement.agreementsParticipant,
       agreementsReview: agreement.agreementsReview,
       participantCount: agreement.participantCount,
+      requestStoreId: agreement.requestStoreId,
       agreementsType: {
         id: agreement.agreementsType.id,
         value: agreement.agreementsType.value,
