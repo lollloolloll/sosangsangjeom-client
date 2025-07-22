@@ -9,7 +9,7 @@ export const useInfiniteCollaborationRequests = (keyword?: string) => {
     useInfiniteScroll<GetAgreementsData>({
       fetchFn: async (page, take) => {
         const response = await getAgreementRequests({
-          keyword,
+          search: keyword,
           page,
           take,
           sort: "CREATED_AT:DESC",
