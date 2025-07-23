@@ -111,7 +111,7 @@ export const Default: Story = {
     title: "방학동 감성카페 × 꽃집 콜라보",
     description: "커피 주문 시 드라이플라워 무료 제공",
     region: "서울",
-    storeCategory: "카페",
+    storeCategory: ["카페"],
     collaborationType: "이벤트",
     liked: true,
     participant: 12,
