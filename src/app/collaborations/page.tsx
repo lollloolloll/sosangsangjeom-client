@@ -72,11 +72,9 @@ export default function CollaborationPage() {
               <React.Fragment key={item.id}>
                 <CollaborationCard
                   storeThumbnailUrls={item.images}
-                  participantThumbnailUrls={
-                    item.agreementsParticipant
-                      ?.map((p) => p.participantStore?.thumbnail)
-                      .filter(Boolean) as string[]
-                  }
+                  participantThumbnailUrls={item.agreementsParticipant?.map(
+                    (p) => p.participantStore?.thumbnail
+                  )}
                   state={item.progressState}
                   storeCategory={
                     item.agreementsCategory?.value
