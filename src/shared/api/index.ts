@@ -1,4 +1,4 @@
-import { useAuthStore } from "@/entities/auth";
+// import { useAuthStore } from "@/entities/auth";
 import axios from "axios";
 
 const api = axios.create({
@@ -29,7 +29,7 @@ async function tryAccessToken(): Promise<string | null> {
 // 요청 인터셉터
 api.interceptors.request.use(
   async (config) => {
-    let accessToken = await tryAccessToken();
+    const accessToken = await tryAccessToken();
 
     if (accessToken && config.headers) {
       config.headers.Authorization = `Bearer ${accessToken}`;

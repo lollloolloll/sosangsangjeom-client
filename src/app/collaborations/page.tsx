@@ -4,11 +4,11 @@ import React, { useState } from "react";
 import Header from "@/widgets/header/ui/Header";
 import ChipList from "@/widgets/chipList/ui/ChipList";
 import {
-  AGREEMENTS_PROGRESS_STATE,
   CollaborationCard,
   useInfiniteCollaborationRequests,
 } from "@/entities/collaboration";
 import { FabButton, TabList } from "@/shared";
+import { AGREEMENTS_PROGRESS_STATE } from "@/entities/collaboration";
 
 export default function CollaborationPage() {
   const router = useRouter();
@@ -70,26 +70,24 @@ export default function CollaborationPage() {
             item.progressState !== AGREEMENTS_PROGRESS_STATE.PENDING ? (
               <React.Fragment key={item.id}>
                 <CollaborationCard
-                  storeThumbnailUrls={[
-                    "https://placehold.co/300x200/png",
-                    "https://placehold.co/300x200/png",
-                    "https://placehold.co/300x200/png",
-                    "https://placehold.co/300x200/png",
-                  ]}
-                  participantThumbnailUrls={[
-                    "https://placehold.co/300x200/png",
-                    "https://placehold.co/300x200/png",
-                    "https://placehold.co/300x200/png",
-                    "https://placehold.co/300x200/png",
-                  ]} // 임시 - 참여 상점 썸네일
+                  storeThumbnailUrls={item.images}
+                  participantThumbnailUrls={
+                    item.agreementsParticipant
+                      ?.map((p) => p.participantStore?.thumbnail)
+                      .filter(Boolean) as string[]
+                  }
                   state={item.progressState}
-                  storeCategory={"협업 요청 유저 상점 카테고리"} // 임시
-                  storename={"협업 요청 유저 상점 이름"} // 임시
-                  region={"협업 요청 유저 지역"} // 임시
+                  storeCategory={
+                    item.agreementsCategory?.value
+                      ? [item.agreementsCategory.value]
+                      : undefined
+                  } // 임시
+                  storename={item.requestStore?.name} // 임시
+                  region={item.requestStore?.name} // 임시
                   collaborationType={item.agreementsType.value}
                   title={item.title}
                   description={item.contentHtml}
-                  liked={true}
+                  liked={false}
                   participant={item.participantCount}
                   onLikeToggle={() => {}}
                   onButtonClick={() => {
