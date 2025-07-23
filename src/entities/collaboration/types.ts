@@ -49,30 +49,50 @@ export interface Agreement {
   progressState: AGREEMENTS_PROGRESS_STATE; // 협업 진행 상태
   state: AGREEMENTS_STATE; // 상태
   isAgreedService: boolean; // 이용 동의 유무
+  agreementsTypeId: number; // 협업 타입 아이디
+  agreementsCategoryId: number | null; // 협업 카테고리 아이디
+  requestStoreId: number; // 협업 요청 상점 아이디
 
-  agreementsTypeId: number | null; // 협업 타입 아이디
-  agreementsCategoryId?: number | null; // 협업 카테고리 아이디
-  requestStoreId?: number | null; // 요청 상점 아이디
-
-  createdAt: string; // 생성일
-  updatedAt: string; // 수정일
-  deletedAt?: string | null; // 삭제일
-
-  agreementsLike: AgreementsLike[]; // 협업 요청 좋아요
-  agreementsCategory?: AgreementsCategory | null; // 협업 카테고리
-  agreementsType?: AgreementsType | null; // 협업 타입
+  infoAgreementsGoal: InfoAgreementsGoal[]; // 협업 목적
   agreementsParticipant: AgreementsParticipant[]; // 협업 요청 참여자
 
   agreementsReview: AgreementsReview[]; // 협업 리뷰
 
-  agreementsLikesMockgreementsTypeId: number; // 협업 타입 아이디
-  requestUserId: number; // 협업 요청 사용자 아이디
+  createdAt: string; // 생성일
+  updatedAt: string; // 수정일
+  deletedAt: string | null; // 삭제일
 
-  user?: User | null; // 협업 요청 사용자 정보
-  chatRoom?: ChatRoom | null; // 채팅방 정보
+  agreementsLike: AgreementsLike[]; // 좋아요
+  agreementsCategory: AgreementCategory; // 협업 카테고리
+  agreementsType: AgreementType; // 협업 타입
+  requestStore: Store; // 협업 주최 상점
+}
 
-  agreementsGoal: AgreementsGoal[]; // 협업 목적
-  agreementsParticipantInput: AgreementsParticipantInput[]; // 신청자 입력 값
+// 협업 카테고리
+export interface AgreementCategory {
+  id: number; // 협업 카테고리 아이디
+  value: string; // 협업 카테고리 값
+  agreementsTypeId: number; // 협업 타입 아이디
+  createdAt: string; // 생성일
+}
+// 협업 타입
+export interface AgreementType {
+  id: number; // 협업 카테고리 아이디
+  value: string; // 협업 카테고리 값
+  description: string | null; // 협업 카테고리 설명
+  iconUrl: string | null; // 협업 카테고리 아이콘 URL
+  isMain: boolean; //메인 카테고리 여부
+  mainTitle: string | null; // 메인 카테고리 제목
+  mainTitleHighlightWord: string | null; // 메인 카테고리 제목 강조 단어
+  createdAt: string; // 생성일
+}
+
+// 협업 목적
+export interface InfoAgreementsGoal {
+  id: number; // 협업 목적 아이디
+  value: string; // 협업 목적 값
+  highlightWord: string | null; // 협업 목적 강조 단어
+  createdAt: string; // 생성일
 }
 
 // 협업 참여자
@@ -80,17 +100,13 @@ export interface AgreementsParticipant {
   id: number; // 협업 참여자 아이디
   questionAnswerValue: string | null; // 질문 답변 값
   state: AgreementsParticipantState; // 참여자 상태
-
-  participantStoreId?: number | null; // 참여 상점 아이디
-
+  agreementsId: number; // 협업 아이디
+  participantStoreId: number | null; // 참여 상점 아이디
+  store: Store | null; // 참여 상점 정보
   createdAt: string; // 생성일
   updatedAt: string; // 수정일
-  deletedAt?: string | null; // 삭제일
-
-  agreementsId: number; // 협업 아이디
-  agreements: Agreements; // 협업
-
-  participantStore?: Store | null; // 참여 상점 정보
+  deletedAt: string | null; // 삭제일
+  participantStore: GetStoreUniqueData; // 협업 참여자 상점 정보
 }
 
 // 협업 리뷰 타입
@@ -104,52 +120,8 @@ export interface AgreementsReview {
   targetStoreId: number;
   createdAt: string; // 생성일
   updatedAt: string; // 수정일
-  deletedAt?: string | null; // 삭제일
-}
-
-// 협업 타입
-export interface AgreementsType {
-  id: number; // 협업 카테고리 아이디
-  value: string; // 협업 카테고리 값
-  description?: string | null; // 협업 카테고리 설명
-  iconUrl?: string | null; // 협업 카테고리 아이콘 URL
-  isMain: boolean; //메인 카테고리 여부
-  mainTitle?: string | null; // 메인 카테고리 제목
-  mainTitleHighlightWord?: string | null; //메인 카테고리 제목 강조
-  createdAt: string; // 생성일
-  categories: AgreementsCategory[]; // 협업 카테고리
-  agreements: Agreements[]; // 협업
-}
-
-// 협업 카테고리
-export interface AgreementsCategory {
-  id: number; // 협업 카테고리 아이디
-  value: string; // 협업 카테고리 값
-
-  agreementsTypeId: number; // 협업 타입 아이디
-  agreementsType: AgreementsType; // 협업 타입
-  agreements: Agreements[]; // 협업
-
-  createdAt: string; // 생성일
-}
-
-// 협업 목적
-export interface AgreementsGoal {
-  id: number; // 협업 목적 아이디
-  value: string; // 협업 목적 값
-
-  agreements: Agreements[]; // 협업
-
-  createdAt: string; // 생성일
-}
-
-// 신청자 입력 값
-export interface AgreementsParticipantInput {
-  id: number; // 신청자 입력 값 아이디
-  value: string; // 입력 값 값
-  createdAt: string; // 생성일
-
-  agreements: Agreements[]; // 신청자 입력 값
+  deletedAt: string | null; // 삭제일
+  writeStore: GetStoreUniqueData; // 작성 상점 정보
 }
 
 // 협업 좋아요
@@ -203,7 +175,7 @@ export interface PostAgreementsRequest {
   endDate: string; // 종료일
   images?: string[]; // 이미지
   isAgreedService: boolean; // 이용 동의 유무
-  agreementsCategoryId: number | null; // 협업 카테고리 아이디
+  infoAgreementsCategoryId: number | null; // 협업 카테고리 아이디
 }
 export interface PostAgreementsData {
   id: number; // 협약 요청 아이디
