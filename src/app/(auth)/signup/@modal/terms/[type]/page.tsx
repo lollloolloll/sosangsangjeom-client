@@ -15,7 +15,9 @@ export default function TermsModalPage() {
     const fetchTerms = async () => {
       const res = await getTerms();
       const selected = res.data.find((term) => term.type === type);
-      if (selected) setUrl(selected.url);
+      if (selected && typeof selected.url === "string") {
+        setUrl(selected.url);
+      }
       console.log(selected);
     };
     fetchTerms();

@@ -2,27 +2,23 @@
 
 import {
   AGREEMENTS_PROGRESS_STATE,
+  CollaborationHistoryCard,
   CollaborationListItem,
 } from "@/entities/collaboration";
-import CollaborationHistoryCard from "@/entities/collaboration/ui/CollaborationHistoryCard";
-import { StoreUniqueData } from "@/entities/store";
+import { useStoreDetailStore } from "@/entities/store";
 
-interface Props {
-  store: StoreUniqueData;
-}
-
-export default function StoreCollaborationTab({ store }: Props) {
-  const agreements = store.agreements ?? [];
+export default function StoreCollaborationTab() {
+  const { agreements } = useStoreDetailStore();
 
   // 진행 중인 협업 (모집 중 또는 진행 중)
-  const ongoingAgreements = agreements.filter(
+  const ongoingAgreements = (agreements ?? []).filter(
     (a) =>
       a.progressState === AGREEMENTS_PROGRESS_STATE.RECRUITING ||
       a.progressState === AGREEMENTS_PROGRESS_STATE.STARTING
   );
 
   // 완료된 협업
-  const completedAgreements = agreements.filter(
+  const completedAgreements = (agreements ?? []).filter(
     (a) => a.progressState === AGREEMENTS_PROGRESS_STATE.COMPLETED
   );
 
@@ -51,8 +47,8 @@ export default function StoreCollaborationTab({ store }: Props) {
           />
         ))}
         {ongoingAgreements.length === 0 && (
-          <p className="px-4 pt-3 pb-5 text-sm text-gray-700">
-            진행 중인 협업이 없습니다.
+          <p className="px-4 py-4 text-sm text-gray-700">
+            진행중인 협업이 없습니다.
           </p>
         )}
       </div>

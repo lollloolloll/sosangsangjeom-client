@@ -36,8 +36,8 @@ export const useRecentViewedStores = () => {
     const compact = {
       id: store.id,
       name: store.name,
-      thumbnail: store.thumbnail,
-      address: store.address,
+      thumbnail: store.thumbnail || undefined,
+      address: store.address || "",
     };
     const updated = [compact, ...stores.filter((s) => s.id !== store.id)].slice(
       0,

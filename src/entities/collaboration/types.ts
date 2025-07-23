@@ -219,11 +219,11 @@ export interface GetAgreementsParams {
   agreementsCategoryId?: number; // 협업 카테고리 아이디
   agreementsTypeId?: number; // 협업 타입 아이디
   progressState?:
-    | "PENDING"
-    | "RECRUITING"
-    | "STARTING"
-    | "COMPLETED"
-    | "REOPENED"; // 협업 진행 상태
+    | AGREEMENTS_PROGRESS_STATE.PENDING
+    | AGREEMENTS_PROGRESS_STATE.RECRUITING
+    | AGREEMENTS_PROGRESS_STATE.STARTING
+    | AGREEMENTS_PROGRESS_STATE.COMPLETED
+    | AGREEMENTS_PROGRESS_STATE.REOPENED; // 협업 진행 상태
   sort?: "CREATED_AT:DESC" | "CREATED_AT:ASC"; // 정렬 기준
   search?: string; // 검색어
 }
@@ -252,7 +252,12 @@ export type GetAgreementsData = Pick<
   agreementsType: Pick<AgreementType, "id" | "value">;
   requestStore: Pick<
     Store,
-    "id" | "name" | "thumbnail" | "infoStoreCategory" | "infoStoreType"
+    | "id"
+    | "name"
+    | "thumbnail"
+    | "infoStoreCategory"
+    | "infoStoreType"
+    | "address"
   >;
 };
 
@@ -273,6 +278,8 @@ export type GetAgreementsUniqueData = Pick<
   | "infoAgreementsGoal"
   | "agreementsParticipant"
   | "agreementsReview"
+  | "participantCount"
+  | "requestStoreId"
 > & {
   agreementsType: Pick<AgreementType, "id" | "value">;
   agreementsCategory: Pick<AgreementCategory, "id" | "value">;
@@ -304,7 +311,7 @@ export type GetAgreementsUniqueData = Pick<
 export interface GetAgreementsRecommendParams {
   page: number; // 요청할 페이지 (최소 1)
   take: number; // 요청할 데이터 수 (최소 1 | 최대 100)  address?: string; // 주소
-  id?: number; // 협업 요청 ID
+  id: number; // 협업 요청 ID
   sort?: "CREATED_AT:DESC" | "CREATED_AT:ASC"; // 정렬
 }
 export type GetAgreementsRecommendData = Pick<
@@ -325,11 +332,11 @@ export interface GetAgreementsStoreParams {
   take: number; // 요청할 데이터 수 (최소 1 | 최대 100)  address?: string; // 주소
   storeId: number; // 협업 요청 상점 ID
   progressState:
-    | "PENDING"
-    | "RECRUITING"
-    | "STARTING"
-    | "COMPLETED"
-    | "REOPENED"; // 협업 진행 상태
+    | AGREEMENTS_PROGRESS_STATE.PENDING
+    | AGREEMENTS_PROGRESS_STATE.RECRUITING
+    | AGREEMENTS_PROGRESS_STATE.STARTING
+    | AGREEMENTS_PROGRESS_STATE.COMPLETED
+    | AGREEMENTS_PROGRESS_STATE.REOPENED; // 협업 진행 상태
   sort?: "CREATED_AT:DESC" | "CREATED_AT:ASC"; // 정렬
 }
 
@@ -342,4 +349,51 @@ export interface GetAgreementsReviewsParams {
   take: number; // 요청할 데이터 수 (최소 1 | 최대 100)  address?: string; // 주소
   targetStoreId: number; // 대상 상점 ID
   sort?: "CREATED_AT:DESC" | "CREATED_AT:ASC"; // 정렬
+}
+export interface GetAgreementsReviewsData {
+  id: number;
+  value: string;
+  score: number;
+  writeStore: {
+    id: number;
+    name: string;
+    thumbnail: string | null;
+  };
+  infoAgreementsReviewKeyword: null;
+  createdAt: string;
+  updatedAt?: string;
+  deletedAt?: string | null;
+}
+
+/**
+ * [GET] /agreements-reviews/{id}
+ * 협업 리뷰 후기 키워드 집계
+ */
+export interface GetAgreementsReviewsKeywordParams {
+  by: "targetStoreId" | "agreementsId"; // 협업 또는 상점 집계
+  targetId: number; // 대상(협업, 상점) 아이디
+}
+export interface ReviewKeyword {
+  id: number;
+  value: string;
+  iconUrl: string | null;
+  createdAt: string;
+}
+
+export interface GroupedReviewKeyword {
+  _avg: {
+    score: number; // 평균 평점
+  };
+  infoAgreementsReviewKeywordId: number;
+  targetStoreId: number;
+  infoAgreementsReviewKeyword: ReviewKeyword;
+}
+
+export interface GetAgreementsReviewsKeywordData {
+  groupedWithKeywords: GroupedReviewKeyword[];
+  overall: {
+    _avg: {
+      score: number; // 전체 평균 평점
+    };
+  };
 }

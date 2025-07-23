@@ -23,6 +23,7 @@ export const getStores = async (
       params,
     }
   );
+  console.log(response.data);
   return response.data;
 };
 
@@ -36,6 +37,7 @@ export const getStoreUnique = async (
   const response = await api.get<ApiResponse<GetStoreUniqueData>>(
     `/stores/${params.id}`
   );
+  console.log(response.data);
   return response.data;
 };
 
@@ -66,5 +68,6 @@ export const getStoresRecommend = async (
       params,
     }
   );
+  console.log(response.data);
   return response.data;
 };

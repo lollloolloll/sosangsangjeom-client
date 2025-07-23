@@ -1,32 +1,63 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import {
   StoreOverviewTab,
   StoreCollaborationTab,
   StoreReviewTab,
+  StoreRecommendedTab,
 } from "@/views/store";
 import Header from "@/widgets/header/ui/Header";
-import { StoreCard, Store, GetStoreUniqueData } from "@/entities/store";
-import { Button, FavoriteButton, Thumbnail, TabList } from "@/shared";
+import { GetStoreUniqueData, useStoreDetailStore } from "@/entities/store";
+import {
+  Button,
+  FavoriteButton,
+  Thumbnail,
+  TabList,
+  getShortAddress,
+} from "@/shared";
 
 interface Props {
   initialData: GetStoreUniqueData;
-  recommendedStores: Store[];
 }
 
-export default function StoreDetailPage({
-  initialData,
-  recommendedStores,
-}: Props) {
+export default function StoreDetailPage({ initialData }: Props) {
   const router = useRouter();
-
-  const store = initialData;
+  const { storeId } = useParams();
 
   const [selectedTab, setSelectedTab] = useState(0); // 탭 인덱스
   const [isScrolled, setIsScrolled] = useState(false); // 스크롤 여부 - 헤더 변경을 위함
   const nameRef = useRef<HTMLDivElement>(null);
+
+  const {
+    store,
+    setStore,
+    clearStore,
+    clearAgreements,
+    clearReviews,
+    clearRecommendedStores,
+  } = useStoreDetailStore();
+
+  // store가 없거나, 다른 상점으로 이동한 경우 초기화 후 설정
+  useEffect(() => {
+    if (!store || store.id !== Number(storeId)) {
+      clearStore();
+      clearAgreements();
+      clearReviews();
+      clearRecommendedStores();
+      setStore(initialData);
+    }
+  }, [
+    storeId,
+    initialData,
+    store,
+    clearStore,
+    clearAgreements,
+    clearReviews,
+    clearRecommendedStores,
+    setStore,
+  ]);
 
   // Scroll 감지
   useEffect(() => {
@@ -41,6 +72,11 @@ export default function StoreDetailPage({
 
     return () => observer.disconnect();
   }, []);
+
+  if (!store) return null;
+
+  // 주소 정리
+  const shortAddress = getShortAddress(store.address);
 
   return (
     <div className="h-screen overflow-auto w-full bg-gray-100 pb-24">
@@ -86,62 +122,46 @@ export default function StoreDetailPage({
       >
         <div className="flex flex-row justify-between py-1">
           <p className="text-title font-bold text-gray-900">{store.name}</p>
-          {/* 좋아요 정보 임시 */}
+          {/* 상점 좋아요 */}
           <FavoriteButton
             isSelected={false}
             onToggle={() => {}}
             showCount
-            count={12}
+            count={store._count.storeLike}
           />
         </div>
         <p className="text-callout text-gray-700">
-          {store.address} ·{/*{store.infoStoreCategory[0].value}*/}
+          {shortAddress} · {store.infoStoreType[0]?.value}{" "}
+          {store.infoStoreCategory[0]?.value}
         </p>
       </div>
 
       {/* 탭 */}
       <TabList
         tabs={["홈", "협업", "후기"]}
+        selected={selectedTab}
         onChange={(index) => setSelectedTab(index)}
       />
 
       {/* 탭 - 홈 */}
       {selectedTab === 0 && (
         <StoreOverviewTab
-          store={store}
+          onClickAgreementMore={() => setSelectedTab(1)}
           onClickReviewMore={() => setSelectedTab(2)}
         />
       )}
 
       {/* 탭 - 협업 */}
-      {selectedTab === 1 && <StoreCollaborationTab store={store} />}
+      {selectedTab === 1 && <StoreCollaborationTab />}
 
       {/* 탭 - 후기 */}
-      {selectedTab === 2 && (
-        <StoreReviewTab reviews={store.agreementsReviewTarget} />
-      )}
+      {selectedTab === 2 && <StoreReviewTab />}
 
       {/* 추천 상점 */}
-      <p className="px-4 pt-5 pb-3 text-title font-bold text-gray-900 border-t border-gray-300">
-        여긴 어때요?
-      </p>
-      {recommendedStores.length > 0 ? (
-        <div className="px-4 flex gap-2 overflow-x-scroll scrollbar-hidden">
-          {recommendedStores.map((store) => (
-            <StoreCard
-              key={store.id}
-              name={store.name}
-              category={store.infoStoreCategory?.[0]?.value || "기타"}
-              address={store.address}
-              onClick={() => router.push(`/store/${store.id}`)}
-            />
-          ))}
-        </div>
-      ) : (
-        <div className="px-4 text-gray-400 text-sm">추천 상점이 없습니다.</div>
-      )}
+      <StoreRecommendedTab />
+
       {/* 하단 고정 버튼 */}
-      <div className="fixed bottom-4 left-1/2 -translate-x-1/2 px-4 w-full bg-gray-100">
+      <div className="fixed bottom-0 left-0 right-0 px-4 bg-gray-100 pb-[calc(1rem+env(safe-area-inset-bottom))] !border-transparent">
         <Button variant="primary" size="lg" onClick={() => {}}>
           채팅하기
         </Button>

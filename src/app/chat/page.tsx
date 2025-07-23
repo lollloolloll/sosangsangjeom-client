@@ -100,6 +100,7 @@ export default function ChatPage() {
         />
         <TabList
           tabs={["개인", "협업"]}
+          selected={selectedChatType === ChatType.PERSONAL ? 0 : 1}
           onChange={(index) => {
             setSelectedChatType(
               index === 0 ? ChatType.PERSONAL : ChatType.GROUP

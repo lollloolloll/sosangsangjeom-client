@@ -128,7 +128,7 @@ export type GetStoreData = Pick<
   | "infoStoreCategory"
   | "infoStoreType"
   | "agreements"
->;
+>[];
 
 /**
  * [GET] /stores/{id}
@@ -144,6 +144,7 @@ export type StoreDetail = Pick<
   | "address"
   | "thumbnail"
   | "phone"
+  | "images"
   | "homepageLink"
   | "instagramLink"
   | "naverBlogLink"
