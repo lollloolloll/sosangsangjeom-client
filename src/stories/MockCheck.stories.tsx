@@ -36,8 +36,11 @@ function UserMockCheck() {
                 <p>상점명: {store.name}</p>
                 <p>주소: {store.address ?? "없음"}</p>
                 <p>전화: {store.phone ?? "없음"}</p>
-                <p>상점 요약 정보 수: {store.storeSummary.length}</p>
-                <p>상점 협업 리뷰 수: {store.agreementsReview.length}</p>
+                <p>
+                  상점 협업 리뷰 수:{" "}
+                  {(store.agreementsReviewWrite?.length ?? 0) +
+                    (store.agreementsReviewTarget?.length ?? 0)}
+                </p>
                 <p>상점 좋아요 수: {store.storeLike.length}</p>
                 <br />
               </div>
@@ -77,7 +80,6 @@ function UserMockCheck() {
               <div key={like.id}>
                 <p>좋아요 ID: {like.id}</p>
                 <p>협업 ID: {like.agreementsId}</p>
-                <p>협업 제목: {like.agreements.title}</p>
                 <p>좋아요 날짜: {like.createdAt}</p>
                 <br />
               </div>
@@ -95,7 +97,7 @@ function UserMockCheck() {
             {user.storeLike.map((like) => (
               <div key={like.id}>
                 <p>좋아요 ID: {like.id}</p>
-                <p>상점명: {like.store.name}</p>
+                <p>상점 ID: {like.storeId}</p>
                 <p>좋아요 날짜: {like.createdAt}</p>
                 <br />
               </div>

@@ -1,15 +1,15 @@
 "use client";
 
 import Star from "@icons/review_star.svg";
-import { StoreCard } from "@/entities/store";
+import { StoreRecommendedCard } from "@/entities/store";
 import { ReviewCard, ReviewKeywordBar } from "@/entities/review";
 import { Chip } from "@/shared";
 
 const keywords = [
-  { label: "친절해요", value: 70 },
-  { label: "아이디어가 좋아요", value: 50 },
-  { label: "채팅이 빨라요", value: 40 },
-  { label: "퀄리티가 높아요", value: 20 },
+  { label: "친절해요", value: 70, iconUrl: null },
+  { label: "아이디어가 좋아요", value: 50, iconUrl: null },
+  { label: "채팅이 빨라요", value: 40, iconUrl: null },
+  { label: "퀄리티가 높아요", value: 20, iconUrl: null },
 ];
 
 export default function CollaborationReviewTab() {
@@ -30,6 +30,7 @@ export default function CollaborationReviewTab() {
               label={item.label}
               value={item.value}
               rank={idx}
+              iconUrl={item.iconUrl}
             />
           ))}
         </div>
@@ -64,19 +65,22 @@ export default function CollaborationReviewTab() {
         여긴 어때요?
       </p>
       <div className="px-4 flex gap-2 overflow-x-scroll scrollbar-hidden">
-        <StoreCard
+        <StoreRecommendedCard
+          thumbnail={"https://placehold.co/300x200/png"}
           name="상점1"
           category="카페"
           address="강남구"
           onClick={() => {}}
         />
-        <StoreCard
+        <StoreRecommendedCard
+          thumbnail={"https://placehold.co/300x200/png"}
           name="상점1"
           category="카페"
           address="강남구"
           onClick={() => {}}
         />
-        <StoreCard
+        <StoreRecommendedCard
+          thumbnail={"https://placehold.co/300x200/png"}
           name="상점1"
           category="카페"
           address="강남구"

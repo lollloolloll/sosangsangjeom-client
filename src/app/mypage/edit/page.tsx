@@ -29,6 +29,7 @@ export default function EditPage() {
 
       <TabList
         tabs={["필수정보", "영업시간/휴무일", "부가정보"]}
+        selected={selectedTab}
         onChange={(index) => setSelectedTab(index)}
       />
 

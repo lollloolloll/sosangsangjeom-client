@@ -30,6 +30,7 @@ export default function CollaborationPage() {
       </div>
       <TabList
         tabs={["전체", "모집중", "진행중", "완료"]}
+        selected={["전체", "모집중", "진행중", "완료"].indexOf(selectedTab)}
         onChange={(index) =>
           setSelectedTab(["전체", "모집중", "진행중", "완료"][index])
         }

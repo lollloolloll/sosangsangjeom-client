@@ -3,6 +3,10 @@ import {
   GetAgreementsParams,
   GetAgreementsRecommendData,
   GetAgreementsRecommendParams,
+  GetAgreementsReviewsData,
+  GetAgreementsReviewsKeywordData,
+  GetAgreementsReviewsKeywordParams,
+  GetAgreementsReviewsParams,
   GetAgreementsStoreParams,
   GetAgreementsUniqueData,
   GetAgreementsUniqueParams,
@@ -25,6 +29,7 @@ export const getAgreementTypesRequests = async (
     "/agreements-types",
     { params }
   );
+  console.log(response.data);
   return response.data;
 };
 
@@ -39,6 +44,7 @@ export const postAgreements = async (
     "/agreements",
     payload
   );
+  console.log(response.data);
   return response.data;
 };
 
@@ -55,6 +61,7 @@ export const getAgreementRequests = async (
       params,
     }
   );
+  console.log(response.data);
   return response.data;
 };
 
@@ -68,6 +75,7 @@ export const getAgreementUniqueRequests = async (
   const response = await api.get<ApiResponse<GetAgreementsUniqueData>>(
     `/agreements/${params.id}`
   );
+  console.log(response.data);
   return response.data;
 };
 
@@ -83,6 +91,7 @@ export const getAgreementsRecommendRequests = async (
   >("/agreements/recommend", {
     params,
   });
+  console.log(response.data);
   return response.data;
 };
 
@@ -92,12 +101,46 @@ export const getAgreementsRecommendRequests = async (
  */
 export const getAgreementsStoreRequests = async (
   params: GetAgreementsStoreParams
-): Promise<ApiResponse<GetAgreementsUniqueData>> => {
-  const response = await api.get<ApiResponse<GetAgreementsUniqueData>>(
+): Promise<ApiResponse<GetAgreementsUniqueData[]>> => {
+  const response = await api.get<ApiResponse<GetAgreementsUniqueData[]>>(
     `/agreements/store/detail/${params.storeId}`,
     {
       params,
     }
   );
+  console.log(response.data);
+  return response.data;
+};
+
+/**
+ * [GET] /agreements-reviews
+ * 협업 리뷰 목록 조회
+ */
+export const getAgreementsReviewsRequests = async (
+  params: GetAgreementsReviewsParams
+): Promise<PaginatedApiResponse<GetAgreementsReviewsData[]>> => {
+  const response = await api.get<
+    PaginatedApiResponse<GetAgreementsReviewsData[]>
+  >("/agreements-reviews", {
+    params,
+  });
+  console.log(response.data);
+  return response.data;
+};
+
+/**
+ * [GET] /agreements-reviews/{id}
+ * 협업 리뷰 후기 키워드 집계
+ */
+export const getAgreementsReviewsKeywordRequests = async (
+  params: GetAgreementsReviewsKeywordParams
+): Promise<ApiResponse<GetAgreementsReviewsKeywordData>> => {
+  const response = await api.get<ApiResponse<GetAgreementsReviewsKeywordData>>(
+    `/agreements-reviews/${params.targetId}`,
+    {
+      params,
+    }
+  );
+  console.log(response.data);
   return response.data;
 };

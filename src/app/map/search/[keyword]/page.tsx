@@ -87,11 +87,11 @@ export default function SearchResultPage() {
               {topItems.map((item) => (
                 <DetailedCollaborationItem
                   key={item.id}
-                  thumbnailUrl={item.thumbnail}
+                  thumbnailUrl={item.requestStore.thumbnail || undefined}
                   title={item.title}
-                  category={item.infoAgreementsCategory?.value || ""}
-                  region={item.region}
-                  storename={item.storename}
+                  category={item.agreementsCategory?.value || ""}
+                  region={item.requestStore.address || ""}
+                  storename={item.requestStore.name || ""}
                   liked={true}
                   onLikeToggle={() => {}}
                   onClick={() => {
@@ -127,11 +127,11 @@ export default function SearchResultPage() {
               {restItems.map((item) => (
                 <DetailedCollaborationItem
                   key={item.id}
-                  thumbnailUrl={item.thumbnail}
+                  thumbnailUrl={item.requestStore.thumbnail || undefined}
                   title={item.title}
-                  category={item.infoAgreementsCategory?.value || ""}
-                  region={item.region}
-                  storename={item.storename}
+                  category={item.agreementsCategory?.value || ""}
+                  region={item.requestStore.address || ""}
+                  storename={item.requestStore.name}
                   liked={true}
                   onLikeToggle={() => {}}
                   onClick={() => {

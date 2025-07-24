@@ -1,20 +1,20 @@
 import { Thumbnail } from "@/shared";
 
-interface IStoreCardItemProps {
-  thumbnail?: string;
+interface IStoreRecommendedCardItemProps {
+  thumbnail: string | null;
   name: string;
   category: string;
   address: string | null;
   onClick: React.MouseEventHandler<HTMLButtonElement>;
 }
 
-export default function StoreCard({
+export default function StoreRecommendedCard({
   thumbnail,
   name,
   category,
   address,
   onClick,
-}: IStoreCardItemProps) {
+}: IStoreRecommendedCardItemProps) {
   return (
     <button
       className="min-w-40 max-w-40 flex flex-col items-start gap-1 py-2"

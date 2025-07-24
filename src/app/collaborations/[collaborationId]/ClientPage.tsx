@@ -108,6 +108,7 @@ export default function CollaborationDetailPage({ initialData }: Props) {
         <>
           <TabList
             tabs={["협업 한마디", "정보"]}
+            selected={selectedTab}
             onChange={(index) => setSelectedTab(index)}
           />
           {/* 탭 - 협업 한마디 */}

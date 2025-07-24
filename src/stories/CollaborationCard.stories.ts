@@ -55,10 +55,10 @@ const meta = {
       description: "참여 상점 썸네일 이미지 URL 배열",
       defaultValue: [],
     },
-    category: {
-      control: "object",
-      description: "협업 카테고리 문자열 배열",
-      defaultValue: [],
+    storeCategory: {
+      control: "text",
+      description: "상점 카테고리",
+      defaultValue: "카페",
     },
     region: {
       control: "text",
@@ -111,7 +111,8 @@ export const Default: Story = {
     title: "방학동 감성카페 × 꽃집 콜라보",
     description: "커피 주문 시 드라이플라워 무료 제공",
     region: "서울",
-    category: ["카페", "꽃집", "이벤트"],
+    storeCategory: "카페",
+    collaborationType: "이벤트",
     liked: true,
     participant: 12,
     onLikeToggle: fn(),

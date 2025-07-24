@@ -1,4 +1,4 @@
-import { Agreements } from "../collaboration/types";
+import { Agreement } from "../collaboration/types";
 import { User } from "../user/types";
 
 /* ============================================================================
@@ -26,7 +26,7 @@ export interface ChatRoom {
   chatMessage: ChatMessage[]; // 채팅 메세지
 
   agreementsId?: number | null; // 협약 아이디
-  agreements?: Agreements | null; // 협약 정보
+  agreements?: Agreement | null; // 협약 정보
 
   createdAt: string; // 생성일
   updatedAt: string; // 수정일

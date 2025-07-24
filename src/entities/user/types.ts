@@ -1,5 +1,5 @@
 import { Store, StoreLike } from "../store/types";
-import { Agreements, AgreementsLike } from "../collaboration/types";
+import { Agreement, AgreementsLike } from "../collaboration/types";
 import { ChatMessage, ChatMember } from "../chat/types";
 import { Post, PostComment } from "../post/types";
 
@@ -71,7 +71,7 @@ export interface User {
   store: Store[]; // 상점
   storeLike: StoreLike[]; // 상점 좋아요
   agreementsLike: AgreementsLike[]; // 협업 요청 좋아요
-  agreements: Agreements[]; // 협업 요청
+  agreements: Agreement[]; // 협업 요청
 }
 
 /* ============================================================================

@@ -9,6 +9,8 @@ export { default as CollaborationMethodItem } from "./ui/new/CollaborationMethod
 export { default as CollaborationNoticeItem } from "./ui/new/CollaborationNoticeItem";
 export { default as CollaborationParticipantCard } from "./ui/new/CollaborationParticipantCard";
 export { default as CollaborationCard } from "./ui/CollaborationCard";
+export { default as CollaborationHistoryCard } from "./ui/CollaborationHistoryCard";
+export { default as CollaborationRecommendedCard } from "./ui/CollaborationRecommendedCard";
 export { default as CollaborationGalleryItem } from "./ui/CollaborationGalleryItem";
 export { default as CollaborationListItem } from "./ui/CollaborationListItem";
 export { default as DetailedCollaborationItem } from "./ui/DetailedCollaborationItem";

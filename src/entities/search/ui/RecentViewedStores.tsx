@@ -1,5 +1,5 @@
 import { useRouter } from "next/navigation";
-import { StoreCard } from "@/entities/store";
+import { StoreRecommendedCard } from "@/entities/store";
 
 interface StoreCompact {
   id: number;
@@ -34,9 +34,9 @@ export default function RecentViewedStores({
 
       <div className="flex gap-2 overflow-y-scroll scrollbar-hidden">
         {stores.map((store) => (
-          <StoreCard
+          <StoreRecommendedCard
             key={store.id}
-            thumbnail={store.thumbnail}
+            thumbnail={store.thumbnail || null}
             name={store.name}
             category={""} // 임시로 빌드 에러를 잡기 위해 수정
             address={store.address}
