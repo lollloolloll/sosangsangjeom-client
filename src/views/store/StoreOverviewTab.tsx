@@ -67,26 +67,36 @@ export default function StoreOverviewTab({
     <div className="w-full bg-white">
       {/* 기본 정보 */}
       <div className="flex flex-col gap-2 px-4 py-6 text-body text-gray-700 border-b border-gray-300">
-        <p className="flex gap-3 items-center">
-          <Location />
-          <span>{store.address}</span>
-          <span
-            className="text-callout text-gray-500 underline"
-            onClick={() =>
-              copyToClipboard(store.address ? store.address : "주소")
-            }
-          >
-            복사
-          </span>
-        </p>
-        <p className="flex gap-3 items-center">
-          <Location />
-          <span>{store.businessHours}</span>
-        </p>
-        <p className="flex gap-3 items-center">
-          <Location />
-          <span>{store.phone}</span>
-        </p>
+        {/* 주소 */}
+        {store.address && (
+          <p className="flex gap-3 items-center">
+            <Location />
+            <span>{store.address}</span>
+            <span
+              className="text-callout text-gray-500 underline"
+              onClick={() =>
+                copyToClipboard(store.address ? store.address : "주소")
+              }
+            >
+              복사
+            </span>
+          </p>
+        )}
+        {/* 영업시간 */}
+        {store.businessHours && (
+          <p className="flex gap-3 items-center">
+            <Location />
+            <span>{store.businessHours}</span>
+          </p>
+        )}
+        {/* 전화번호 */}
+        {store.phone && (
+          <p className="flex gap-3 items-center">
+            <Location />
+            <span>{store.phone}</span>
+          </p>
+        )}
+        {/* 링크 */}
         <div className="flex gap-[0.125rem] text-body text-gray-500 flex-wrap">
           {externalLinks.map((link, index) => (
             <div key={link.href} className="flex items-center gap-[0.125rem]">
@@ -123,13 +133,11 @@ export default function StoreOverviewTab({
               title={agreement.title}
               category={agreement.agreementsCategory.value}
               progressState={agreement.progressState}
-              participantThumbnailUrls={[
-                "https://placehold.co/300x200/png",
-                "https://placehold.co/300x200/png",
-                "https://placehold.co/300x200/png",
-                "https://placehold.co/300x200/png",
-              ]}
-              participantCount={agreement.participantCount}
+              participantThumbnailUrls={agreement.agreementsParticipant.map(
+                (p) =>
+                  p.participantStore.thumbnail || "https://placehold.co/40x40"
+              )}
+              participantCount={agreement.agreementsParticipant.length}
               onClick={() => {
                 router.push(`/agreements/${agreement.id}`);
               }}
