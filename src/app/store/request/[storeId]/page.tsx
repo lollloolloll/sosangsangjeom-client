@@ -1,6 +1,6 @@
 "use client";
 
-import Request from "@images/Store_request.png";
+import Request from "@images/store_request.png";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import Header from "@/widgets/header/ui/Header";
