@@ -1,5 +1,5 @@
 import Image from "next/image";
-import DefaultUserThumb from "@icons/16/userThumb.svg";
+import DefaultUserThumb from "@icons/24/userThumb.svg";
 
 export interface ParticipantAvatarsProps {
   thumbnailUrls: (string | null | undefined)[];
@@ -15,42 +15,43 @@ export default function ParticipantAvatars({
   const visibleThumbnails = thumbnailUrls.slice(0, maxVisible);
   const visibleCount = visibleThumbnails.length;
 
+  if (visibleThumbnails.length === 0) {
+    return null;
+  }
+
   return (
     <div className="flex items-center">
-      {visibleThumbnails.length > 0 && (
-        <div className="flex items-center">
-          <div className="flex -space-x-2">
-            {visibleThumbnails.map((url, index) => (
-              <div
-                key={`participant-thumb-${index}`}
-                className={`
-                  relative flex justify-center items-center 
-                  w-[1.5rem] h-[1.5rem]                      
-                  rounded-full border border-white shadow-sm overflow-hidden
-                `}
-                style={{ zIndex: visibleThumbnails.length - index }}
-              >
-                {url ? (
-                  <Image
-                    src={url}
-                    alt={`참여자 썸네일 ${index + 1}`}
-                    fill
-                    className="object-cover"
-                    sizes="1.5rem"
-                  />
-                ) : (
-                  <DefaultUserThumb width="80%" height="80%" />
-                )}
+      <div className="flex -space-x-2">
+        {visibleThumbnails.map((url, index) => (
+          <div
+            key={`participant-thumb-${index}`}
+            className="relative w-6 h-6 rounded-full border border-white shadow-sm overflow-hidden"
+            style={{ zIndex: visibleThumbnails.length - index }}
+          >
+            {url ? (
+              <Image
+                src={url}
+                alt={`참여자 썸네일 ${index + 1}`}
+                fill
+                className="object-cover"
+                sizes="24px"
+              />
+            ) : (
+              <div className="absolute inset-0 flex items-center justify-center bg-gray-300">
+                <DefaultUserThumb
+                  alt="기본 사용자 아바타"
+                  className="w-auto h-auto object-cover"
+                  aria-label={`기본 사용자 아바타 ${index + 1}`}
+                />
               </div>
-            ))}
+            )}
           </div>
-          {totalCount > visibleCount && (
-            <p className="ml-1 text-callout text-gray-700">
-              +{totalCount - visibleCount}
-              <span>명</span>
-            </p>
-          )}
-        </div>
+        ))}
+      </div>
+      {totalCount > visibleCount && (
+        <span className="ml-2 text-sm text-gray-700">
+          +{totalCount - visibleCount}명
+        </span>
       )}
     </div>
   );
