@@ -36,13 +36,11 @@ export default function StoreCollaborationTab() {
             title={agreement.title}
             category={agreement.agreementsCategory.value}
             progressState={agreement.progressState}
-            participantThumbnailUrls={[
-              "https://placehold.co/300x200/png",
-              "https://placehold.co/300x200/png",
-              "https://placehold.co/300x200/png",
-              "https://placehold.co/300x200/png",
-            ]}
-            participantCount={agreement.participantCount}
+            participantThumbnailUrls={agreement.agreementsParticipant.map(
+              (p) =>
+                p.participantStore.thumbnail || "https://placehold.co/40x40"
+            )}
+            participantCount={agreement.agreementsParticipant.length}
             onClick={() => {}}
           />
         ))}

@@ -131,8 +131,16 @@ export default function StoreDetailPage({ initialData }: Props) {
           />
         </div>
         <p className="text-callout text-gray-700">
-          {shortAddress} · {store.infoStoreType[0]?.value}{" "}
-          {store.infoStoreCategory[0]?.value}
+          {shortAddress}
+          {store.infoStoreType[0] && (
+            <>
+              {" · "}
+              {store.infoStoreType[0]?.value}
+            </>
+          )}
+          {store.infoStoreCategory[0]?.value && (
+            <> {store.infoStoreCategory[0]?.value}</>
+          )}
         </p>
       </div>
 
