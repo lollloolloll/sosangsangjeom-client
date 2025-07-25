@@ -87,7 +87,7 @@ export default function CollaborationPage() {
                   title={item.title}
                   description={item.contentHtml}
                   liked={false}
-                  participant={item.participantCount}
+                  participant={item.agreementsParticipant.length}
                   onLikeToggle={() => {}}
                   onButtonClick={() => {
                     router.push(`/collaborations/${item.id}/apply`);
