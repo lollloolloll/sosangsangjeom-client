@@ -63,7 +63,9 @@ export default function CollaborationOverviewTab({ collaboration }: Props) {
 
       {/* 협업 방식 */}
       <div className="flex flex-col px-4 pt-5 pb-7 gap-7 border-b border-gray-300">
-        <p className="text-title text-gray-900 font-bold py-1">협업 방식</p>
+        <p className="text-title text-gray-900 font-bold py-1">
+          {collaboration.agreementsType.value}
+        </p>
         <div className="min-w-[12.5rem] flex items-center gap-4 p-4 rounded-lg bg-gray-200">
           <div className="flex flex-col gap-1">
             {/* 임시 */}
