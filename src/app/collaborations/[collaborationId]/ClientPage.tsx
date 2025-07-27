@@ -24,6 +24,8 @@ export default function CollaborationDetailPage({ initialData }: Props) {
 
   const collaboration = initialData;
 
+  console.log("collaboration===", collaboration);
+
   const [selectedTab, setSelectedTab] = useState(0); // 탭 인덱스
   const [isScrolled, setIsScrolled] = useState(false); // 스크롤 여부 - 헤더 변경을 위함
   const nameRef = useRef<HTMLDivElement>(null);
@@ -61,7 +63,7 @@ export default function CollaborationDetailPage({ initialData }: Props) {
       {/* 상단 이미지 */}
       <div className="w-full max-w-md mx-auto">
         <Thumbnail
-          src={"https://placehold.co/300x200/png"}
+          src={initialData.images[0]}
           alt={collaboration.title}
           fullWidth
           aspectRatio="16/9"
@@ -93,12 +95,15 @@ export default function CollaborationDetailPage({ initialData }: Props) {
         <p className="text-callout text-gray-500 pt-1 flex gap-[0.125rem]">
           <span className="flex items-center gap-[0.18rem]">
             <Location />
-            {/* <span>{collaboration?.region}</span> */} {/* 임시 */}
+            <span>{collaboration?.requestStore.address}</span>
           </span>
           <span className="text-gray-400"> · </span>
           <span className="flex items-center gap-[0.18rem]">
             <User className="text-gray-500" />
-            <span>2/{collaboration.participantCount}</span> {/* 임시 */}
+            <span>
+              {collaboration.agreementsParticipant.length}/
+              {collaboration.participantCount}
+            </span>
           </span>
         </p>
       </div>
