@@ -19,7 +19,7 @@ export default function CollaborationOverviewTab({ collaboration }: Props) {
         <p className="text-title text-gray-900 font-bold py-1">주최자 정보</p>
         {/* 임시 */}
         <StoreProfileCard
-          thumbnailUrl="https://placehold.co/300x200/png"
+          thumbnailUrl={collaboration.requestStore.thumbnail ?? undefined}
           storeName="주최측 상점"
           category="주최측 상점 카테고리"
           address="주최측 상점 주소"
