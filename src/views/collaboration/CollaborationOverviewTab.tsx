@@ -1,7 +1,9 @@
 "use client";
 
-import { GetAgreementsUniqueData } from "@/entities/collaboration";
-import { AGREEMENT_CATEGORIES_META } from "@/entities/collaboration/constants";
+import {
+  GetAgreementsUniqueData,
+  AGREEMENT_CATEGORIES_META,
+} from "@/entities/collaboration";
 import { StoreProfileCard } from "@/entities/store";
 import { copyToClipboard } from "@/shared";
 import { useRouter } from "next/navigation";
