@@ -1,9 +1,6 @@
 "use client";
 
-import {
-  GetAgreementsUniqueData,
-  AGREEMENT_CATEGORIES_META,
-} from "@/entities/collaboration";
+import { GetAgreementsUniqueData } from "@/entities/collaboration";
 import { StoreProfileCard } from "@/entities/store";
 import { copyToClipboard } from "@/shared";
 import { useRouter } from "next/navigation";
@@ -14,9 +11,6 @@ interface Props {
 
 export default function CollaborationOverviewTab({ collaboration }: Props) {
   const router = useRouter();
-  const agreementCategoryData =
-    AGREEMENT_CATEGORIES_META[collaboration.agreementsCategory?.id];
-
   return (
     <div className="w-full bg-white">
       {/* 주최자 정보 */}
@@ -73,10 +67,10 @@ export default function CollaborationOverviewTab({ collaboration }: Props) {
           <div className="flex flex-col gap-1">
             {/* 임시 */}
             <p className="text-headline font-bold text-gray-900">
-              {agreementCategoryData?.label ?? "알 수 없는 방식"}
+              {collaboration.agreementsCategory?.value ?? "알 수 없는 방식"}
             </p>
             <p className="text-callout text-gray-700">
-              {agreementCategoryData?.description ?? ""}
+              {collaboration.agreementsType?.value ?? "알 수 없는 카테고리"}
             </p>
           </div>
         </div>
