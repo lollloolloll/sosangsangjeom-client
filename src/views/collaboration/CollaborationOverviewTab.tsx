@@ -1,6 +1,7 @@
 "use client";
 
 import { GetAgreementsUniqueData } from "@/entities/collaboration";
+import { AGREEMENT_CATEGORIES_META } from "@/entities/collaboration/constants";
 import { StoreProfileCard } from "@/entities/store";
 import { copyToClipboard } from "@/shared";
 import { useRouter } from "next/navigation";
@@ -11,6 +12,8 @@ interface Props {
 
 export default function CollaborationOverviewTab({ collaboration }: Props) {
   const router = useRouter();
+  const agreementCategoryData =
+    AGREEMENT_CATEGORIES_META[collaboration.agreementsCategory?.id];
 
   return (
     <div className="w-full bg-white">
@@ -63,14 +66,16 @@ export default function CollaborationOverviewTab({ collaboration }: Props) {
 
       {/* 협업 방식 */}
       <div className="flex flex-col px-4 pt-5 pb-7 gap-7 border-b border-gray-300">
-        <p className="text-title text-gray-900 font-bold py-1">
-          {collaboration.agreementsType.value}
-        </p>
+        <p className="text-title text-gray-900 font-bold py-1">협업 방식</p>
         <div className="min-w-[12.5rem] flex items-center gap-4 p-4 rounded-lg bg-gray-200">
           <div className="flex flex-col gap-1">
             {/* 임시 */}
-            <p className="text-headline font-bold text-gray-900">협업 타입</p>
-            <p className="text-callout text-gray-700">협업 타입에 대한 설명</p>
+            <p className="text-headline font-bold text-gray-900">
+              {agreementCategoryData?.label ?? "알 수 없는 방식"}
+            </p>
+            <p className="text-callout text-gray-700">
+              {agreementCategoryData?.description ?? ""}
+            </p>
           </div>
         </div>
       </div>
