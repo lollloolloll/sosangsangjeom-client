@@ -20,9 +20,11 @@ export default function CollaborationOverviewTab({ collaboration }: Props) {
         {/* 임시 */}
         <StoreProfileCard
           thumbnailUrl={collaboration.requestStore.thumbnail ?? undefined}
-          storeName="주최측 상점"
-          category="주최측 상점 카테고리"
-          address="주최측 상점 주소"
+          storeName={collaboration.requestStore.name}
+          category={
+            collaboration.requestStore.infoStoreCategory?.[0]?.value ?? ""
+          }
+          address={collaboration.requestStore.address}
           isHost
           onClick={() => router.push(`/store/${collaboration.requestStore.id}`)}
         />
@@ -32,31 +34,22 @@ export default function CollaborationOverviewTab({ collaboration }: Props) {
       <div className="flex flex-col pl-4 py-5 gap-6 border-b border-gray-300">
         <p className="text-title text-gray-900 font-bold py-1">참여 상점</p>
         <div className="flex gap-2 w-full overflow-auto scrollbar-hidden pr-4">
-          {/* 임시 */}
-          <StoreProfileCard
-            thumbnailUrl="https://placehold.co/300x200/png"
-            storeName="참여 상점"
-            category="참여 상점 카테고리"
-            onClick={() =>
-              router.push(`/store/${collaboration.requestStoreId}`)
-            }
-          />
-          <StoreProfileCard
-            thumbnailUrl="https://placehold.co/300x200/png"
-            storeName="참여 상점"
-            category="참여 상점 카테고리"
-            onClick={() =>
-              router.push(`/store/${collaboration.requestStoreId}`)
-            }
-          />
-          <StoreProfileCard
-            thumbnailUrl="https://placehold.co/300x200/png"
-            storeName="참여 상점"
-            category="참여 상점 카테고리"
-            onClick={() =>
-              router.push(`/store/${collaboration.requestStoreId}`)
-            }
-          />
+          {collaboration.agreementsParticipant?.map((participant, index) => (
+            <StoreProfileCard
+              key={participant.participantStore?.id || index}
+              thumbnailUrl={
+                participant.participantStore?.thumbnail ?? undefined
+              }
+              storeName={participant.participantStore?.name || "참여 상점"}
+              category={
+                participant.participantStore?.infoStoreCategory?.[0]?.value ||
+                "카테고리 없음"
+              }
+              onClick={() =>
+                router.push(`/store/${participant.participantStore?.id}`)
+              }
+            />
+          ))}
         </div>
       </div>
 
@@ -126,7 +119,7 @@ export default function CollaborationOverviewTab({ collaboration }: Props) {
           </p>
           <p className="flex gap-3">
             <span>📞</span>
-            <span>02-4534-1235</span>
+            <span>{collaboration.requestStore.phone}</span>
           </p>
           {/* <div className="flex gap-2 underline">
             {store?.snsLinks?.map((url, idx) => {
