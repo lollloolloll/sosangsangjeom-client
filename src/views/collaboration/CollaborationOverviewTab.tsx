@@ -42,7 +42,7 @@ export default function CollaborationOverviewTab({ collaboration }: Props) {
               storeName={participant.participantStore?.name || "참여 상점"}
               category={
                 participant.participantStore?.infoStoreCategory?.[0]?.value ||
-                "카테고리 없음"
+                ""
               }
               onClick={() =>
                 router.push(`/store/${participant.participantStore?.id}`)
@@ -67,10 +67,10 @@ export default function CollaborationOverviewTab({ collaboration }: Props) {
           <div className="flex flex-col gap-1">
             {/* 임시 */}
             <p className="text-headline font-bold text-gray-900">
-              {collaboration.agreementsCategory?.value ?? "알 수 없는 방식"}
+              {collaboration.agreementsType?.value ?? ""}
             </p>
             <p className="text-callout text-gray-700">
-              {collaboration.agreementsType?.value ?? "알 수 없는 카테고리"}
+              {collaboration.agreementsType?.description ?? ""}
             </p>
           </div>
         </div>
@@ -106,24 +106,34 @@ export default function CollaborationOverviewTab({ collaboration }: Props) {
         </p>
         <div className="flex flex-col justify-center gap-2 text-body text-gray-700">
           {/* 임시 */}
-          <p className="flex gap-3 items-center">
-            <span>📍</span>
-            <span>서울특별시 마포구 성미산로 116, 1층</span>
-            <span
-              className="text-callout text-gray-500 underline"
-              onClick={() => copyToClipboard("주소")}
-            >
-              복사
-            </span>
-          </p>
-          <p className="flex gap-3">
-            <span>🕒</span>
-            <span>11:00 ~ 21:00</span>
-          </p>
-          <p className="flex gap-3">
-            <span>📞</span>
-            <span>{collaboration.requestStore.phone}</span>
-          </p>
+          {collaboration.requestStore.address && (
+            <p className="flex gap-3 items-center">
+              <span>📍</span>
+              <span>{collaboration.requestStore.address}</span>
+              <span
+                className="text-callout text-gray-500 underline"
+                onClick={() =>
+                  copyToClipboard(collaboration.requestStore.address || "")
+                }
+              >
+                복사
+              </span>
+            </p>
+          )}
+
+          {collaboration.requestStore.businessHours && (
+            <p className="flex gap-3">
+              <span>🕒</span>
+              <span>{collaboration.requestStore.businessHours}</span>
+            </p>
+          )}
+
+          {collaboration.requestStore.phone && (
+            <p className="flex gap-3">
+              <span>📞</span>
+              <span>{collaboration.requestStore.phone}</span>
+            </p>
+          )}
           {/* <div className="flex gap-2 underline">
             {store?.snsLinks?.map((url, idx) => {
               const label = url.includes("instagram")
