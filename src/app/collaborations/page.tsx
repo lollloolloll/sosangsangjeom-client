@@ -82,7 +82,7 @@ export default function CollaborationPage() {
                       : undefined
                   } // 임시
                   storename={item.requestStore?.name} // 임시
-                  region={item.requestStore?.name} // 임시
+                  region={item.requestStore?.address || ""} // 임시
                   collaborationType={item.agreementsType.value}
                   title={item.title}
                   description={item.contentHtml}

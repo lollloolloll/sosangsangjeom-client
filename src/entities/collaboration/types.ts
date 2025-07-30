@@ -253,7 +253,7 @@ export type GetAgreementsUniqueData = Pick<
   | "participantCount"
   | "requestStoreId"
 > & {
-  agreementsType: Pick<AgreementType, "id" | "value" | "description">;
+  agreementsType: Pick<AgreementType, "id" | "value">;
   agreementsCategory: Pick<AgreementCategory, "id" | "value">;
   requestStore: Pick<
     Store,
@@ -290,7 +290,7 @@ export type GetAgreementsRecommendData = Pick<
   Agreement,
   "id" | "title" | "images" | "agreementsParticipant"
 > & {
-  agreementsType: Pick<AgreementType, "id" | "value" | "description">;
+  agreementsType: Pick<AgreementType, "id" | "value">;
   agreementsCategory: Pick<AgreementCategory, "id" | "value">;
   requestStore: Pick<Store, "id">;
 };
