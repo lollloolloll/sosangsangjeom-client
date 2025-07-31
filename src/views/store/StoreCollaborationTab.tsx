@@ -34,7 +34,7 @@ export default function StoreCollaborationTab() {
             key={agreement.id}
             thumbnailUrl={agreement.images[0]}
             title={agreement.title}
-            category={agreement.agreementsCategory.value}
+            category={agreement.agreementsCategory?.value}
             progressState={agreement.progressState}
             participantThumbnailUrls={agreement.agreementsParticipant.map(
               (p) =>

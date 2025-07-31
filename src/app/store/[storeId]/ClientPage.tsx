@@ -151,7 +151,7 @@ export default function StoreDetailPage({ initialData }: Props) {
 
       {/* 탭 */}
       <TabList
-        tabs={["홈", "협업", "후기"]}
+        tabs={["홈", "패키지", "후기"]}
         selected={selectedTab}
         onChange={(index) => setSelectedTab(index)}
       />
@@ -164,7 +164,7 @@ export default function StoreDetailPage({ initialData }: Props) {
         />
       )}
 
-      {/* 탭 - 협업 */}
+      {/* 탭 - 패키지 */}
       {selectedTab === 1 && <StoreCollaborationTab />}
 
       {/* 탭 - 후기 */}

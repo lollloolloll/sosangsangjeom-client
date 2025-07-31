@@ -248,7 +248,7 @@ export default function MapPage() {
           <SearchInput
             value=""
             onChange={() => {}}
-            placeholder="지역, 업종으로 검색하세요"
+            placeholder="상점명, 지역으로 검색하세요"
           />
           {/* 클릭 오버레이 */}
           <div
