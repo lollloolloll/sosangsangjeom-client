@@ -105,7 +105,7 @@ export default function MapPage() {
     if (saved) {
       const parsed = JSON.parse(saved);
       const now = Date.now();
-      const delta = now - parsed.timestsamp;
+      const delta = now - parsed.timestamp;
 
       // 1분 이내면 복원
       if (delta < 1 * 60 * 1000) {
