@@ -205,7 +205,7 @@ export default function Header(props: IHeaderProps) {
             />
           </div>
 
-          <p className="text-center text-headline text-gray-700 ">
+          <p className="text-center text-headline text-gray-700 truncate w-full">
             {props.storeName}
           </p>
 
