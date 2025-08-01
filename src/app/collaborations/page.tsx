@@ -1,26 +1,36 @@
 "use client";
 import { useRouter } from "next/navigation";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Header from "@/widgets/header/ui/Header";
 import ChipList from "@/widgets/chipList/ui/ChipList";
 import {
   CollaborationCard,
+  GetAgreementTypesData,
   getAgreementTypesRequests,
   useInfiniteCollaborationRequests,
+  AGREEMENTS_PROGRESS_STATE,
 } from "@/entities/collaboration";
 import { FabButton, TabList } from "@/shared";
-import { AGREEMENTS_PROGRESS_STATE } from "@/entities/collaboration";
 
 export default function CollaborationPage() {
   const router = useRouter();
 
   const [selectedTab, setSelectedTab] = useState("전체");
+  const [agreementTypes, setAgreementTypes] = useState<GetAgreementTypesData[]>(
+    []
+  );
 
   const { data, isLoading, triggerRef, scrollContainerRef } =
     useInfiniteCollaborationRequests();
 
-  const res = getAgreementTypesRequests({ page: 1, take: 10 });
-  console.log(res);
+  useEffect(() => {
+    getAgreementTypesRequests({
+      page: 1,
+      take: 10,
+    }).then((res) => {
+      setAgreementTypes(res.data);
+    });
+  }, []);
 
   return (
     <div className="flex flex-col h-screen">
@@ -47,7 +57,7 @@ export default function CollaborationPage() {
         <div className="flex items-start gap-2 overflow-x-auto whitespace-nowrap">
           <div className="flex-shrink-0">
             <ChipList
-              chipList={["공동할인", "공동매장", "공동체험"]}
+              chipList={agreementTypes.map((item) => item.value)}
               onChipClick={(chip) => console.log(chip)}
             />
           </div>
