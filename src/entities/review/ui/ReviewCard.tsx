@@ -31,6 +31,27 @@ export default function ReviewCard({
       setIsOverflowed(isOverflowing);
     }
   }, [content]);
+  const formatTimeAgo = (date: string) => {
+    const dateString = new Date(date);
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const targetDate = new Date(
+      dateString.getFullYear(),
+      dateString.getMonth(),
+      dateString.getDate()
+    );
+
+    const diffTime = today.getTime() - targetDate.getTime();
+    const diffDays = diffTime / (1000 * 60 * 60 * 24);
+
+    if (diffDays === 0) {
+      return "오늘";
+    }
+    if (diffDays > 0 && diffDays <= 7) {
+      return `${diffDays}일 전`;
+    }
+    return `${dateString.getMonth() + 1}월 ${dateString.getDate()}일`;
+  };
 
   return (
     <div className="flex flex-col gap-3 px-4 pt-4 pb-6 border-b border-gray-300">
@@ -91,7 +112,7 @@ export default function ReviewCard({
         )}
       </div>
 
-      <p className="text-callout text-gray-500">{date}</p>
+      <p className="text-callout text-gray-500">{formatTimeAgo(date)}</p>
     </div>
   );
 }
