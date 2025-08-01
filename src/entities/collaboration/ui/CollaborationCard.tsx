@@ -135,12 +135,9 @@ export default function CollaborationCard({
 
             {/* 주최 상점 정보 */}
             <div className="flex flex-col items-start gap-1 self-stretch mt-[0.75rem]">
-              <div className="flex gap-0.5 flex-wrap  mb-1">
+              <div className="flex gap-0.5 flex-wrap mb-1">
                 <span className="text-callout text-gray-700">
-                  {region + " ·"}
-                </span>
-                <span className="text-callout text-gray-700">
-                  {storeCategory}
+                  {[region, storeCategory].filter(Boolean).join(" · ")}
                 </span>
               </div>
 
