@@ -94,9 +94,9 @@ export default function CollaborationPage() {
                     item.agreementsCategory?.value
                       ? [item.agreementsCategory.value]
                       : undefined
-                  } // 임시
-                  storename={item.requestStore?.name} // 임시
-                  region={item.requestStore?.address || ""} // 임시
+                  }
+                  storename={item.requestStore?.name}
+                  region={item.requestStore?.address || ""}
                   collaborationType={item.agreementsType.value}
                   title={item.title}
                   description={item.contentHtml}

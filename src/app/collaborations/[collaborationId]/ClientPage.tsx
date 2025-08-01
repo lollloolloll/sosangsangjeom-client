@@ -85,7 +85,7 @@ export default function CollaborationDetailPage({ initialData }: Props) {
             {AGREEMENTS_PROGRESS_STATE_META[collaboration.progressState].label}
           </Tag>
           <Tag variant="default" color="red">
-            협업 카테고리
+            {collaboration.agreementsType.value}
           </Tag>
         </div>
         <p className="text-title text-gray-900 font-bold py-1">
