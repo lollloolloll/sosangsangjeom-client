@@ -22,6 +22,7 @@ interface ICollaborationCardProps {
   liked: boolean;
   participant: number;
   state: AGREEMENTS_PROGRESS_STATE;
+  review?: string[];
   onLikeToggle: () => void;
   onButtonClick: () => void;
   onCardClick: () => void;
@@ -39,6 +40,7 @@ export default function CollaborationCard({
   description,
   liked,
   participant,
+  review,
   onLikeToggle,
   onButtonClick,
   onCardClick,
@@ -154,10 +156,7 @@ export default function CollaborationCard({
       {/* --- 리뷰 섹션 추가 --- */}
       {showReviewSection && (
         <div className="flex justify-center items-center gap-2.5 self-stretch  p-4 border border-gray-200 rounded-lg bg-gray-50">
-          <p className=" text-gray-500 text-callout">
-            와인과 디저트의 환상적인 저화를 경험할 수 있는 특별한 기회였습니다.
-            많은 고객분들이 만족하셨고, 다음 협업도 기대됩니다
-          </p>
+          <p className=" text-gray-500 text-callout">{review}</p>
         </div>
       )}
       {/* 신청하기 버튼 */}

@@ -102,6 +102,7 @@ export default function CollaborationPage() {
                   description={item.contentHtml}
                   liked={false}
                   participant={item.agreementsParticipant.length}
+                  review={item.agreementsReview.map((review) => review.value)}
                   onLikeToggle={() => {}}
                   onButtonClick={() => {
                     router.push(`/collaborations/${item.id}/apply`);
