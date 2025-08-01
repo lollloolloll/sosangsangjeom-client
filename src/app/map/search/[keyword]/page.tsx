@@ -87,12 +87,13 @@ export default function SearchResultPage() {
               {topItems.map((item) => (
                 <DetailedCollaborationItem
                   key={item.id}
-                  thumbnailUrl={item.requestStore.thumbnail || undefined}
+                  thumbnailUrl={item.requestStore.thumbnail}
                   title={item.title}
-                  category={item.agreementsCategory?.value || ""}
-                  region={item.requestStore.address || ""}
-                  storename={item.requestStore.name || ""}
-                  liked={true}
+                  category={item.agreementsCategory?.value}
+                  region={item.requestStore.address}
+                  storename={item.requestStore.name}
+                  isLiked={false}
+                  likedCount={agreement._count.agreementsLike}
                   onLikeToggle={() => {}}
                   onClick={() => {
                     router.push(`/collaborations/${item.id}`);
@@ -127,12 +128,13 @@ export default function SearchResultPage() {
               {restItems.map((item) => (
                 <DetailedCollaborationItem
                   key={item.id}
-                  thumbnailUrl={item.requestStore.thumbnail || undefined}
+                  thumbnailUrl={item.requestStore.thumbnail}
                   title={item.title}
-                  category={item.agreementsCategory?.value || ""}
-                  region={item.requestStore.address || ""}
+                  category={item.agreementsCategory?.value}
+                  region={item.requestStore.address}
                   storename={item.requestStore.name}
-                  liked={true}
+                  isLiked={false}
+                  likedCount={agreement._count.agreementsLike}
                   onLikeToggle={() => {}}
                   onClick={() => {
                     router.push(`/collaborations/${item.id}`);

@@ -2,6 +2,7 @@ import {
   Agreement,
   AgreementsParticipant,
   AgreementsReview,
+  GetStoreAgreementsData,
 } from "../collaboration";
 import { User, UserData } from "../user/types";
 
@@ -115,20 +116,25 @@ export interface GetStoreParams {
     | "POPULARITY:DESC"; // 정렬
   storeTypeId?: number; // 상점 타입 ID
 }
-export type GetStoreData = Pick<
-  Store,
-  | "id"
-  | "name"
-  | "address"
-  | "thumbnail"
-  | "latitude"
-  | "longitude"
-  | "state"
-  | "isBaged"
-  | "infoStoreCategory"
-  | "infoStoreType"
-  | "agreements"
->[];
+export type GetStoreData = Omit<
+  Pick<
+    Store,
+    | "id"
+    | "name"
+    | "address"
+    | "thumbnail"
+    | "latitude"
+    | "longitude"
+    | "state"
+    | "isBaged"
+    | "infoStoreCategory"
+    | "infoStoreType"
+    | "agreements"
+  >,
+  "agreements"
+> & {
+  agreements: GetStoreAgreementsData[];
+};
 
 /**
  * [GET] /stores/{id}

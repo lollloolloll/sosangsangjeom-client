@@ -7,7 +7,8 @@ import WriteIcon from "@icons/24/write.svg";
 import SettingIcon from "@icons/24/setting.svg";
 import Hamburger from "@icons/24/hamburger.svg";
 import Logo from "@icons/gnb/collaboration_color.svg";
-import { IconButton, Chip, SearchInput } from "@/shared";
+import ChipList from "@/widgets/chipList/ui/ChipList";
+import { IconButton, SearchInput } from "@/shared";
 
 interface BaseHeaderProps {
   variant:
@@ -34,7 +35,7 @@ interface FloatingHeaderProps extends BaseHeaderProps {
   variant: "floating";
   location: string;
   className?: string;
-  onSortClick: React.MouseEventHandler<HTMLButtonElement>;
+  onSortClick: (chip: string | undefined) => void;
 }
 
 interface BackHeaderProps extends BaseHeaderProps {
@@ -135,9 +136,17 @@ export default function Header(props: IHeaderProps) {
               {props.location}
             </p>
           </div>
-          <Chip onClick={props.onSortClick} dropdown>
-            추천순
-          </Chip>
+          <ChipList
+            dropdown={["최신순", "인기순"]}
+            chipList={[]}
+            onChipClick={(chip, e) => {
+              e?.stopPropagation();
+              props.onSortClick(chip);
+            }}
+            onDropdownItemClick={(item) => {
+              console.log("드롭다운에서 선택됨:", item);
+            }}
+          />
         </div>
       );
 

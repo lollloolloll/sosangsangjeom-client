@@ -5,7 +5,7 @@ import { Chip, Dropdown } from "@/shared";
 interface IChipListProps<T extends string> {
   dropdown?: T[];
   chipList: T[];
-  onChipClick: (chip: T | undefined) => void;
+  onChipClick: (chip: T | undefined, e?: React.MouseEvent) => void;
   onDropdownItemClick?: (dropdownItem: T) => void;
 }
 
@@ -47,10 +47,10 @@ export default function ChipList<T extends string>({
   };
 
   const handleChipClick = useCallback(
-    (chip: T) => {
+    (chip: T, e?: React.MouseEvent) => {
       const newSelectedChip = selectedChip === chip ? undefined : chip;
       setSelectedChip(newSelectedChip);
-      onChipClick(newSelectedChip);
+      onChipClick(newSelectedChip, e);
     },
     [onChipClick, selectedChip]
   );
@@ -98,7 +98,10 @@ export default function ChipList<T extends string>({
             key={chip}
             isSelected={chip === selectedChip}
             dropdown={false}
-            onClick={() => handleChipClick(chip)}
+            onClick={(e) => {
+              e.stopPropagation();
+              handleChipClick(chip, e);
+            }}
           >
             {chip}
           </Chip>

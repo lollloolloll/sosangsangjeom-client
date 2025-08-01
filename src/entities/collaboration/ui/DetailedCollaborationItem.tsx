@@ -2,14 +2,15 @@ import { Thumbnail, FavoriteButton } from "@/shared";
 import BadgeVerified from "@icons/badge-verified.svg";
 
 interface IDetailedCollaborationItem {
-  thumbnailUrl?: string;
+  thumbnailUrl: string | null;
   title: string;
   category: string;
-  region: string;
+  region: string | null;
   storename: string;
-  liked: boolean;
+  isLiked: boolean;
+  likedCount: number;
   onLikeToggle: () => void;
-  onClick: () => void;
+  onClick: (e) => void;
 }
 
 export default function DetailedCollaborationItem({
@@ -18,7 +19,8 @@ export default function DetailedCollaborationItem({
   category,
   region,
   storename,
-  liked,
+  isLiked,
+  likedCount,
   onLikeToggle,
   onClick,
 }: IDetailedCollaborationItem) {
@@ -45,9 +47,9 @@ export default function DetailedCollaborationItem({
             <BadgeVerified />
           </div>
           <FavoriteButton
-            isSelected={liked}
+            isSelected={isLiked}
             onToggle={onLikeToggle}
-            count={12}
+            count={likedCount}
             showCount
           />
         </div>
