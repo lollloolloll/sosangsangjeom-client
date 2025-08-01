@@ -4,6 +4,11 @@ import Star from "@icons/review_star.svg";
 import { StoreRecommendedCard } from "@/entities/store";
 import { ReviewCard, ReviewKeywordBar } from "@/entities/review";
 import { Chip } from "@/shared";
+import { GetAgreementsUniqueData } from "@/entities/collaboration";
+
+interface Props {
+  collaboration: GetAgreementsUniqueData;
+}
 
 function emojiToDataUrl(emoji: string): string {
   const svg = `
@@ -23,7 +28,7 @@ const keywords = [
   { label: "퀄리티가 높아요", value: 20, iconUrl: emojiToDataUrl("💯") },
 ];
 
-export default function CollaborationReviewTab() {
+export default function CollaborationReviewTab({ collaboration }: Props) {
   return (
     <div className="w-full bg-gray-100 pt-2">
       <div className="flex flex-col px-4 pt-4 pb-6 gap-4">
@@ -52,24 +57,15 @@ export default function CollaborationReviewTab() {
           최신순
         </Chip>
       </div>
-      <ReviewCard
-        name="김서연"
-        rating={3}
-        content="겨울 시즌 디저트 페어에 참여했는데, 정말 좋은 경험이었습니다. 다른 카페들과의 협업을 통해 새로운 아이디어도 없고, 고객들의 반응도 너무 좋았어요겨울 시즌 디저트 페어에 참여했는데, 정말 좋은 경험이었습니다. 다른 카페들과의 협업을 통해 새로운 아이디어도 없고, 고객들의 반응도 너무 좋았어요"
-        date="3일전"
-      />
-      <ReviewCard
-        name="김서연"
-        rating={3}
-        content="겨울 시즌 디저트 페어에 참여했는데, 정말 좋은 경험이었습니다. 다른 카페들과의 협업을 통해 새로운 아이디어도 없고, 고객들의 반응도 너무 좋았어요겨울 시즌 디저트 페어에 참여했는데, 정말 좋은 경험이었습니다. 다른 카페들과의 협업을 통해 새로운 아이디어도 없고, 고객들의 반응도 너무 좋았어요"
-        date="3일전"
-      />
-      <ReviewCard
-        name="김서연"
-        rating={3}
-        content="겨울 시즌 디저트 페어에 참여했는데, 정말 좋은 경험이었습니다. 다른 카페들과의 협업을 통해 새로운 아이디어도 없고, 고객들의 반응도 너무 좋았어요겨울 시즌 디저트 페어에 참여했는데, 정말 좋은 경험이었습니다. 다른 카페들과의 협업을 통해 새로운 아이디어도 없고, 고객들의 반응도 너무 좋았어요"
-        date="3일전"
-      />
+      {collaboration.agreementsReview.map((review) => (
+        <ReviewCard
+          key={review.id}
+          name={review.writeStore.name}
+          rating={review.score}
+          content={review.value}
+          date={review.createdAt}
+        />
+      ))}
 
       {/* 추천 상점 */}
       <p className="px-4 mt-5 mb-3 text-title font-bold text-gray-900">

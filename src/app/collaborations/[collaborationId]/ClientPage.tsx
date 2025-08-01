@@ -117,7 +117,9 @@ export default function CollaborationDetailPage({ initialData }: Props) {
             onChange={(index) => setSelectedTab(index)}
           />
           {/* 탭 - 협업 한마디 */}
-          {selectedTab === 0 && <CollaborationReviewTab />}
+          {selectedTab === 0 && (
+            <CollaborationReviewTab collaboration={collaboration} />
+          )}
 
           {/* 탭 - 정보 */}
           {selectedTab === 1 && (
