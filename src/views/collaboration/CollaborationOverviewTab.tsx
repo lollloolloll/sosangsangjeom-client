@@ -79,23 +79,16 @@ export default function CollaborationOverviewTab({ collaboration }: Props) {
       {/* 혜택 */}
       <div className="flex flex-col px-4 pt-5 pb-7 gap-7 border-b border-gray-300">
         <p className="text-title text-gray-900 font-bold py-1">혜택</p>
-        {/* 임시 */}
+
         <div className="flex flex-col gap-2">
-          <div className="max-w-fit px-2 py-1 rounded-[0.25rem] bg-gray-200">
-            <p className="text-callout text-gray-700">
-              지역 내 브랜드 인지도가 높아져요
-            </p>
-          </div>
-          <div className="max-w-fit px-2 py-1 rounded-[0.25rem] bg-gray-200">
-            <p className="text-callout text-gray-700">
-              매출이 증가할 수 있어요
-            </p>
-          </div>
-          <div className="max-w-fit px-2 py-1 rounded-[0.25rem] bg-gray-200">
-            <p className="text-callout text-gray-700">
-              새로운 고객층을 확보할 수 있어요
-            </p>
-          </div>
+          {collaboration.infoAgreementsGoal?.map((goal) => (
+            <div
+              key={goal.id}
+              className="max-w-fit px-2 py-1 rounded-[0.25rem] bg-gray-200"
+            >
+              <p className="text-callout text-gray-700">{goal.value} </p>
+            </div>
+          ))}
         </div>
       </div>
 

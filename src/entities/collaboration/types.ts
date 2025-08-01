@@ -220,6 +220,7 @@ export type GetAgreementsData = Pick<
   | "deletedAt"
   | "agreementsParticipant"
   | "agreementsReview"
+  | "infoAgreementsGoal"
 > & {
   agreementsCategory: Pick<AgreementCategory, "id" | "value">;
   agreementsType: Pick<AgreementType, "id" | "value" | "description">;
