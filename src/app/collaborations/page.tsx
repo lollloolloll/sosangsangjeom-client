@@ -5,6 +5,7 @@ import Header from "@/widgets/header/ui/Header";
 import ChipList from "@/widgets/chipList/ui/ChipList";
 import {
   CollaborationCard,
+  getAgreementTypesRequests,
   useInfiniteCollaborationRequests,
 } from "@/entities/collaboration";
 import { FabButton, TabList } from "@/shared";
@@ -17,6 +18,9 @@ export default function CollaborationPage() {
 
   const { data, isLoading, triggerRef, scrollContainerRef } =
     useInfiniteCollaborationRequests();
+
+  const res = getAgreementTypesRequests({ page: 1, take: 10 });
+  console.log(res);
 
   return (
     <div className="flex flex-col h-screen">
