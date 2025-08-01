@@ -7,8 +7,9 @@ import Header from "@/widgets/header/ui/Header";
 interface FloatingSheetProps {
   children: React.ReactNode;
   location: string;
-  onHeaderSortClick: React.MouseEventHandler<HTMLButtonElement>;
+  onHeaderSortClick: (chip: string | undefined) => void;
   scrollRef?: RefObject<HTMLDivElement>;
+  onPositionChange?: (position: "hidden" | "partial" | "full") => void;
 }
 
 export default function FloatingSheet({
@@ -16,6 +17,7 @@ export default function FloatingSheet({
   location,
   onHeaderSortClick,
   scrollRef,
+  onPositionChange,
 }: FloatingSheetProps) {
   const sheetRef = useRef<HTMLDivElement>(null);
   const startY = useRef<number | null>(null);
@@ -110,6 +112,10 @@ export default function FloatingSheet({
     }
   };
 
+  useEffect(() => {
+    onPositionChange?.(position);
+  }, [position, onPositionChange]);
+
   return (
     <>
       {/* backdrop (full 상태일 때만) */}
@@ -127,11 +133,12 @@ export default function FloatingSheet({
         // 모바일 터치 인터랙션
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
-        // PC 클릭 인터랙션
-        onClick={handleClickToggle}
       >
         {/* grab bar */}
-        <div className="w-full flex justify-center py-2 cursor-grab">
+        <div
+          className="w-full flex justify-center py-2 cursor-grab"
+          onClick={handleClickToggle}
+        >
           <div className="w-8 h-1 rounded-xl bg-gray-400" />
         </div>
 

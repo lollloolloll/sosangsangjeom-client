@@ -369,3 +369,29 @@ export interface GetAgreementsReviewsKeywordData {
     };
   };
 }
+
+/**
+ * [GET] /stores
+ * 상점 목록 조회 - agreements
+ */
+export type GetStoreAgreementsData = Pick<Agreement, "id" | "title"> & {
+  agreementsType: Pick<
+    AgreementType,
+    | "id"
+    | "value"
+    | "description"
+    | "iconUrl"
+    | "isMain"
+    | "mainTitle"
+    | "mainTitleHighlightWord"
+    | "createdAt"
+  >;
+  agreementsCategory: Pick<
+    AgreementCategory,
+    "id" | "value" | "agreementsTypeId" | "createdAt"
+  >;
+  requestStore: Pick<Store, "id" | "address" | "isBaged">;
+  _count: {
+    agreementsLike: number;
+  };
+};

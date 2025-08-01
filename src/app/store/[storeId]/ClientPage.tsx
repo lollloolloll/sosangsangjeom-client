@@ -111,7 +111,12 @@ export default function StoreDetailPage({ initialData }: Props) {
           </div>
         ) : (
           // 이미지가 없을 경우 공간 유지
-          <div className="w-full h-52" />
+          <Thumbnail
+            src={store.thumbnail}
+            alt={`${store.name} 이미지`}
+            fullWidth
+            aspectRatio="16/9"
+          />
         )}
       </div>
 
