@@ -5,11 +5,22 @@ import { StoreRecommendedCard } from "@/entities/store";
 import { ReviewCard, ReviewKeywordBar } from "@/entities/review";
 import { Chip } from "@/shared";
 
+function emojiToDataUrl(emoji: string): string {
+  const svg = `
+    <svg xmlns='http://www.w3.org/2000/svg' width='20' height='20'>
+      <text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-size='16'>
+        ${emoji}
+      </text>
+    </svg>
+  `;
+  return `data:image/svg+xml,${encodeURIComponent(svg)}`;
+}
+
 const keywords = [
-  { label: "친절해요", value: 70, iconUrl: null },
-  { label: "아이디어가 좋아요", value: 50, iconUrl: null },
-  { label: "채팅이 빨라요", value: 40, iconUrl: null },
-  { label: "퀄리티가 높아요", value: 20, iconUrl: null },
+  { label: "친절해요", value: 70, iconUrl: emojiToDataUrl("😊") },
+  { label: "아이디어가 좋아요", value: 50, iconUrl: emojiToDataUrl("💡") },
+  { label: "채팅이 빨라요", value: 40, iconUrl: emojiToDataUrl("💬") },
+  { label: "퀄리티가 높아요", value: 20, iconUrl: emojiToDataUrl("💯") },
 ];
 
 export default function CollaborationReviewTab() {
