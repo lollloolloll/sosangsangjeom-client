@@ -20,8 +20,12 @@ export default function CollaborationPage() {
     []
   );
 
-  const { data, isLoading, triggerRef, scrollContainerRef } =
+  const { data, isLoading, isFetched, triggerRef, scrollContainerRef } =
     useInfiniteCollaborationRequests();
+
+  const isInitialLoading = isLoading && !isFetched;
+  const isFetchingNextPage = isLoading && data.length > 0;
+  const isEmpty = isFetched && data.length === 0;
 
   useEffect(() => {
     getAgreementTypesRequests({
@@ -79,57 +83,75 @@ export default function CollaborationPage() {
         ref={scrollContainerRef} // 스크롤 컨테이너 ref 연결
         className="relative flex-grow overflow-y-auto " // 남은 공간 채우고 스크롤 적용
       >
-        {/* 프로젝트 카드 목록 */}
-        <div className="grid grid-cols-1">
-          {data.map((item, index) =>
-            item.progressState !== AGREEMENTS_PROGRESS_STATE.PENDING ? (
-              <React.Fragment key={item.id}>
-                <CollaborationCard
-                  storeThumbnailUrls={item.images}
-                  participantThumbnailUrls={item.agreementsParticipant?.map(
-                    (p) => p.participantStore?.thumbnail
-                  )}
-                  state={item.progressState}
-                  storeCategory={
-                    item.agreementsCategory?.value
-                      ? [item.agreementsCategory.value]
-                      : undefined
-                  }
-                  storename={item.requestStore?.name}
-                  region={item.requestStore?.address || ""}
-                  collaborationType={item.agreementsType.value}
-                  title={item.title}
-                  description={item.contentHtml}
-                  liked={false}
-                  participant={item.agreementsParticipant.length}
-                  review={item.agreementsReview.map((review) => review.value)}
-                  onLikeToggle={() => {}}
-                  onButtonClick={() => {
-                    router.push(`/collaborations/${item.id}/apply`);
-                  }}
-                  onCardClick={() => {
-                    router.push(`/collaborations/${item.id}`);
-                  }}
-                />
-                {/* 조건부 렌더링: 마지막 아이템이 아닐 때만 hr 렌더링 */}
-                {index < data.length - 1 && (
-                  <div className="flex h-auto flex-col items-start justify-center self-stretch px-4">
-                    {" "}
-                    {/* px-4는 16px 패딩 */}
-                    {/* "line" 요소 역할의 div */}
-                    <div className="h-px w-full flex-shrink-0 bg-[#E7E7E7]">
-                      {/* 내용 없음. 이 div 자체가 선.*/}
-                    </div>
-                  </div>
-                )}
-              </React.Fragment>
-            ) : null
-          )}
-        </div>
-
-        <div ref={triggerRef} className="h-10 flex justify-center items-center">
-          {isLoading && <p>불러오는 중...</p>}
-        </div>
+        {isInitialLoading && (
+          <div className="h-10 flex justify-center items-center">
+            <p>불러오는 중...</p>
+          </div>
+        )}
+        {isEmpty && (
+          <div className="flex flex-col justify-center items-center h-64">
+            <p className="text-body text-gray-700">생성된 협업이 없어요.</p>
+          </div>
+        )}
+        {!isEmpty && (
+          <>
+            {/* 프로젝트 카드 목록 */}
+            <div className="grid grid-cols-1">
+              {data.map((item, index) =>
+                item.progressState !== AGREEMENTS_PROGRESS_STATE.PENDING ? (
+                  <React.Fragment key={item.id}>
+                    <CollaborationCard
+                      storeThumbnailUrls={item.images}
+                      participantThumbnailUrls={item.agreementsParticipant?.map(
+                        (p) => p.participantStore?.thumbnail
+                      )}
+                      state={item.progressState}
+                      storeCategory={
+                        item.agreementsCategory?.value
+                          ? [item.agreementsCategory.value]
+                          : undefined
+                      }
+                      storename={item.requestStore?.name}
+                      region={item.requestStore?.address || ""}
+                      collaborationType={item.agreementsType.value}
+                      title={item.title}
+                      description={item.contentHtml}
+                      liked={false}
+                      participant={item.agreementsParticipant.length}
+                      review={item.agreementsReview.map(
+                        (review) => review.value
+                      )}
+                      onLikeToggle={() => {}}
+                      onButtonClick={() => {
+                        router.push(`/collaborations/${item.id}/apply`);
+                      }}
+                      onCardClick={() => {
+                        router.push(`/collaborations/${item.id}`);
+                      }}
+                    />
+                    {/* 조건부 렌더링: 마지막 아이템이 아닐 때만 hr 렌더링 */}
+                    {index < data.length - 1 && (
+                      <div className="flex h-auto flex-col items-start justify-center self-stretch px-4">
+                        {" "}
+                        {/* px-4는 16px 패딩 */}
+                        {/* "line" 요소 역할의 div */}
+                        <div className="h-px w-full flex-shrink-0 bg-[#E7E7E7]">
+                          {/* 내용 없음. 이 div 자체가 선.*/}
+                        </div>
+                      </div>
+                    )}
+                  </React.Fragment>
+                ) : null
+              )}
+            </div>
+            <div ref={triggerRef} className="h-10 w-full" />
+            {isFetchingNextPage && (
+              <div className="flex justify-center items-center p-4">
+                <p>불러오는 중...</p>
+              </div>
+            )}
+          </>
+        )}
       </div>
       <div className="absolute bottom-24 right-4 z-30">
         <FabButton onClick={() => router.push("/collaborations/new")} />

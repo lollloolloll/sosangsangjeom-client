@@ -22,12 +22,10 @@ export const useInfiniteCollaborationRequests = (keyword?: string) => {
       },
     });
 
-  const isEmpty = isFetched && data.length === 0;
-
   return {
     data,
     isLoading,
-    isEmpty,
+    isFetched,
     triggerRef,
     scrollContainerRef,
   };
