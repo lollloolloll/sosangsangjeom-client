@@ -18,7 +18,7 @@ export default function CollaborationPage() {
     string,
     AGREEMENTS_PROGRESS_STATE | undefined
   > = {
-    전체: undefined, // '전체'는 progressState 파라미터를 보내지 않도록 undefined로 설정
+    전체: undefined, 
     모집중: AGREEMENTS_PROGRESS_STATE.RECRUITING,
     진행중: AGREEMENTS_PROGRESS_STATE.STARTING,
     완료: AGREEMENTS_PROGRESS_STATE.COMPLETED,
@@ -26,7 +26,7 @@ export default function CollaborationPage() {
 
   const SORT_MAP: Record<string, "CREATED_AT:DESC" | "CREATED_AT:ASC"> = {
     최신순: "CREATED_AT:DESC",
-    인기순: "CREATED_AT:ASC", // TODO: '인기순'에 대한 정확한 API 파라미터 확인 필요 (임시로 ASC 설정)
+    인기순: "CREATED_AT:ASC",
   };
 
   const [selectedTab, setSelectedTab] = useState("전체");

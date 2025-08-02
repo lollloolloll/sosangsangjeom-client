@@ -5,10 +5,9 @@ import {
   CollaborationCard,
   useInfiniteCollaborationRequests,
   AGREEMENTS_PROGRESS_STATE,
-  CollaborationFilters, // 훅에서 정의한 필터 타입
+  CollaborationFilters,
 } from "@/entities/collaboration";
 
-// 부모로부터 필터 값을 props로 받습니다.
 interface CollaborationListProps {
   filters: CollaborationFilters;
 }
@@ -16,8 +15,6 @@ interface CollaborationListProps {
 export function CollaborationList({ filters }: CollaborationListProps) {
   const router = useRouter();
 
-  // 이제 이 훅은 CollaborationList 컴포넌트의 생명주기를 따릅니다.
-  // 이 컴포넌트가 리마운트되면 훅도 새로 실행됩니다.
   const { data, isLoading, isFetched, triggerRef, scrollContainerRef } =
     useInfiniteCollaborationRequests(filters);
 
