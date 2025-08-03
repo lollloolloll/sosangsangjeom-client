@@ -11,20 +11,28 @@ import {
 import Header from "@/widgets/header/ui/Header";
 import {
   AGREEMENTS_PROGRESS_STATE_META,
+  AgreementsParticipant,
+  CollaborationRecommendedCard,
+  GetAgreementsRecommendData,
   GetAgreementsUniqueData,
 } from "@/entities/collaboration";
 import { Button, Thumbnail, TabList, Tag } from "@/shared";
 
 interface Props {
   initialData: GetAgreementsUniqueData;
+  recommendedData: GetAgreementsRecommendData[];
 }
 
-export default function CollaborationDetailPage({ initialData }: Props) {
+export default function CollaborationDetailPage({
+  initialData,
+  recommendedData,
+}: Props) {
   const router = useRouter();
 
   const collaboration = initialData;
 
   console.log("collaboration===", collaboration);
+  console.log("추천데이터===", recommendedData);
 
   const [selectedTab, setSelectedTab] = useState(0); // 탭 인덱스
   const [isScrolled, setIsScrolled] = useState(false); // 스크롤 여부 - 헤더 변경을 위함
@@ -131,8 +139,35 @@ export default function CollaborationDetailPage({ initialData }: Props) {
       )}
 
       {/* 협업 추천 */}
-      <div className="flex flex-col px-4 pt-5 pb-7 gap-7 border-b border-gray-300">
+      <div className="flex flex-col px-4 pt-5 pb-7 gap-3 border-b border-gray-300">
         <p className="text-title text-gray-900 font-bold py-1">여긴 어때요?</p>
+        <div className="flex gap-4 overflow-x-auto pb-2">
+          {recommendedData && recommendedData.length > 0 ? (
+            recommendedData.map((rec) => (
+              <CollaborationRecommendedCard
+                key={rec.id}
+                thumbnail={rec.images?.[0]}
+                title={rec.title}
+                requestStoreAddress={""} // API 응답에 주소 정보가 없으므로 임시 처리
+                requestStoreCategory={rec.agreementsCategory?.value || ""}
+                participantThumbnailUrls={
+                  rec.agreementsParticipant
+                    .map(
+                      (p: AgreementsParticipant) =>
+                        p.participantStore?.thumbnail
+                    )
+                    .filter(Boolean) as string[]
+                }
+                participantCount={rec.agreementsParticipant.length}
+                onClick={() => router.push(`/collaborations/${rec.id}`)}
+              />
+            ))
+          ) : (
+            <p className="text-gray-500 text-callout">
+              추천할 만한 다른 협업이 없어요.
+            </p>
+          )}
+        </div>
       </div>
 
       {/* 하단 고정 버튼 */}
