@@ -18,7 +18,7 @@ export default function CollaborationPage() {
     string,
     AGREEMENTS_PROGRESS_STATE | undefined
   > = {
-    전체: undefined, 
+    전체: undefined,
     모집중: AGREEMENTS_PROGRESS_STATE.RECRUITING,
     진행중: AGREEMENTS_PROGRESS_STATE.STARTING,
     완료: AGREEMENTS_PROGRESS_STATE.COMPLETED,
@@ -28,17 +28,18 @@ export default function CollaborationPage() {
     최신순: "CREATED_AT:DESC",
     인기순: "CREATED_AT:ASC",
   };
-
+  const [agreementTypes, setAgreementTypes] = useState<GetAgreementTypesData[]>(
+    []
+  );
   const [selectedTab, setSelectedTab] = useState("전체");
   const [selectedAgreementTypeId, setSelectedAgreementTypeId] = useState<
     number | undefined
   >(undefined);
   const [selectedSort, setSelectedSort] = useState("최신순");
 
-  const [agreementTypes, setAgreementTypes] = useState<GetAgreementTypesData[]>(
-    []
-  );
-
+  const [isSearchMode, setIsSearchMode] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [submittedSearchQuery, setSubmittedSearchQuery] = useState("");
   useEffect(() => {
     getAgreementTypesRequests({
       page: 1,
@@ -62,19 +63,49 @@ export default function CollaborationPage() {
     );
   };
 
+  const handleSearchKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.nativeEvent.isComposing) return;
+
+    if (e.key === "Enter") {
+      setSubmittedSearchQuery(searchQuery);
+      setIsSearchMode(false);
+    }
+  };
+
+  const handleSearchClick = () => {
+    setIsSearchMode(true);
+    setSearchQuery(submittedSearchQuery);
+  };
+
+  const handleCloseSearch = () => {
+    setIsSearchMode(false);
+    setSearchQuery("");
+  };
+
   const filterKey = `${selectedTab}-${
     selectedAgreementTypeId || "all"
-  }-${selectedSort}`;
+  }-${selectedSort}-${submittedSearchQuery}`;
 
   return (
     <div className="flex flex-col h-screen">
       <div className="pl-4 pr-2 flex items-center space-x-2">
-        <Header
-          variant="default"
-          title="우리동네 협업"
-          onSearchClick={() => {}}
-          onChatClick={() => {}}
-        />
+        {isSearchMode ? (
+          <Header
+            variant="search"
+            searchValue={searchQuery}
+            onChangeSearch={setSearchQuery}
+            onKeyDown={handleSearchKeyDown}
+            onCloseClick={handleCloseSearch}
+            placeholder="검색어를 입력하세요"
+          />
+        ) : (
+          <Header
+            variant="default"
+            title="우리동네 협업"
+            onSearchClick={handleSearchClick}
+            onChatClick={() => router.push("/chat")}
+          />
+        )}
       </div>
       <TabList
         tabs={["전체", "모집중", "진행중", "완료"]}
@@ -118,6 +149,7 @@ export default function CollaborationPage() {
           progressState: TAB_TO_PROGRESS_STATE[selectedTab],
           agreementsTypeId: selectedAgreementTypeId,
           sort: SORT_MAP[selectedSort],
+          search: submittedSearchQuery,
         }}
       />
 
