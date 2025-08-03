@@ -138,6 +138,27 @@ export default function CollaborationOverviewTab({ collaboration }: Props) {
                 <span>{collaboration.requestStore.phone}</span>
               </p>
             )}
+            {/* <div className="flex gap-2 underline">
+            {store?.snsLinks?.map((url, idx) => {
+              const label = url.includes("instagram")
+                ? "인스타그램"
+                : url.includes("naver")
+                ? "네이버지도"
+                : `링크${idx + 1}`;
+
+              return (
+                <a
+                  key={idx}
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex gap-3 hover:underline"
+                >
+                  <span>🌐</sapn> <span>{label}</span>
+                </a>
+              );
+            })}
+          </div> */}
           </div>
         </div>
       )}
