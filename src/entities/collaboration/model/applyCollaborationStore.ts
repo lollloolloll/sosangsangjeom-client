@@ -42,6 +42,7 @@ interface ApplyCollaborationState {
   ) => void;
   nextStep: () => void; // 다음 단계로 진행하는 함수
   prevStep: () => void; // 이전 단계로 돌아가는 함수
+  reset: () => void; // 상태 초기화 함수
 }
 
 export const applyCollaborationStore = create<ApplyCollaborationState>(
@@ -92,6 +93,15 @@ export const applyCollaborationStore = create<ApplyCollaborationState>(
           };
         }
         return state;
+      });
+    },
+
+    reset: () => {
+      set({
+        step: "agreeTerms",
+        terms: false,
+        answer: "",
+        isNextDisabled: true,
       });
     },
   })
