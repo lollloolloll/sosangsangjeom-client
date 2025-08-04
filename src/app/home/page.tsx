@@ -17,7 +17,7 @@ import { Button, FabButton } from "@/shared";
 // 추후 href 수정 예정
 const homeNavItems = [
   { label: "전체 협업", href: "/collaborations" },
-  { label: "함께 제작", href: "/collaborations" },
+  { label: "소상팩", href: "/collaborations" },
   { label: "함께 할인", href: "/collaborations" },
   { label: "공동구매", href: "/collaborations" },
   { label: "공간공유", href: "/collaborations" },
@@ -110,6 +110,7 @@ export default function Home() {
         {/* 협업 추천 섹션 */}
         {typeList
           ?.filter((type) => type.isMain)
+          .slice(0, 2)
           .map((type) => {
             const [leftText, highlightText, rightText] = splitMainTitle(
               type.mainTitle,
@@ -166,6 +167,47 @@ export default function Home() {
             ]}
           />
         </div>
+
+        {/* 협업 추천 섹션 */}
+        {typeList
+          ?.filter((type) => type.isMain)
+          .slice(2)
+          .map((type) => {
+            const [leftText, highlightText, rightText] = splitMainTitle(
+              type.mainTitle,
+              type.mainTitleHighlightWord
+            );
+
+            const matchedCollaborations = collaborationList?.filter(
+              (item) => item.agreementsTypeId === type.id
+            );
+
+            if (!matchedCollaborations?.length) return null;
+
+            return (
+              <div key={type.id}>
+                <HomeNavLink
+                  leftText={leftText}
+                  highlightText={highlightText}
+                  rightText={rightText}
+                  onClick={() => router.push("/collaborations")}
+                />
+                <div className="w-full flex pl-4 gap-3 overflow-y-scroll scrollbar-hidden">
+                  {matchedCollaborations.map((item) => (
+                    <CollaborationGalleryItem
+                      key={item.id}
+                      thumbnailUrl={item.images[0]}
+                      title={item.title}
+                      category={type.value}
+                      region={item.requestStore.name}
+                      storename={item.requestStore.name}
+                      onClick={() => router.push(`/collaborations/${item.id}`)}
+                    />
+                  ))}
+                </div>
+              </div>
+            );
+          })}
 
         {/* 협업 만들기 */}
         <div className="flex flex-col px-4 gap-2">
