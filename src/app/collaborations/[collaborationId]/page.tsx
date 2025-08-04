@@ -16,7 +16,7 @@ export default async function Page(props: any) {
   const recommendedDataPromise = getAgreementsRecommendRequests({
     id: numericId,
     page: 1,
-    take: 5,
+    take: 10,
   });
   const [mainDataRes, recommendedDataRes] = await Promise.all([
     mainDataPromise,
