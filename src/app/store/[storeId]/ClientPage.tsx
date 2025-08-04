@@ -9,7 +9,12 @@ import {
   StoreRecommendedTab,
 } from "@/views/store";
 import Header from "@/widgets/header/ui/Header";
-import { GetStoreUniqueData, useStoreDetailStore } from "@/entities/store";
+import {
+  getStoreLikes,
+  GetStoreUniqueData,
+  postStoreLikes,
+  useStoreDetailStore,
+} from "@/entities/store";
 import {
   Button,
   FavoriteButton,
@@ -28,6 +33,7 @@ export default function StoreDetailPage({ initialData }: Props) {
 
   const [selectedTab, setSelectedTab] = useState(0); // 탭 인덱스
   const [isScrolled, setIsScrolled] = useState(false); // 스크롤 여부 - 헤더 변경을 위함
+  const [isLiked, setIsLiked] = useState(false); // 상점 좋아요 여부
   const nameRef = useRef<HTMLDivElement>(null);
 
   const {
@@ -59,6 +65,17 @@ export default function StoreDetailPage({ initialData }: Props) {
     setStore,
   ]);
 
+  // 상점 좋아요 여부 판단
+  useEffect(() => {
+    const fetchUserLikes = async () => {
+      const res = await getStoreLikes();
+      const likedStoreIds = res.data.map((item) => item.storeId);
+      setIsLiked(likedStoreIds.includes(Number(storeId)));
+    };
+
+    fetchUserLikes();
+  }, [storeId]);
+
   // Scroll 감지
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -75,6 +92,36 @@ export default function StoreDetailPage({ initialData }: Props) {
 
   if (!store) return null;
 
+  // 상점 좋아요 버튼 클릭 이벤트
+  const handleToggleLike = async () => {
+    try {
+      if (isLiked) {
+        // await deleteStoreLike(Number(storeId));
+        // setStore({
+        //   ...store,
+        //   _count: {
+        //     ...store._count,
+        //     storeLike: store._count.storeLike - 1,
+        //   },
+        // });
+        setIsLiked(false);
+      } else {
+        await postStoreLikes({ storeId: Number(storeId) });
+        //
+        setStore({
+          ...store,
+          _count: {
+            ...store._count,
+            storeLike: store._count.storeLike + 1,
+          },
+        });
+        setIsLiked(true);
+      }
+    } catch (err) {
+      console.error("좋아요 토글 실패", err);
+    }
+  };
+
   // 주소 정리
   const shortAddress = getShortAddress(store.address);
 
@@ -89,7 +136,7 @@ export default function StoreDetailPage({ initialData }: Props) {
           onBackClick={() => {
             router.back();
           }}
-          onHeartClick={() => {}}
+          onHeartClick={handleToggleLike}
           onShareClick={() => {}}
         />
       </div>
@@ -129,8 +176,8 @@ export default function StoreDetailPage({ initialData }: Props) {
           <p className="text-title font-bold text-gray-900">{store.name}</p>
           {/* 상점 좋아요 */}
           <FavoriteButton
-            isSelected={false}
-            onToggle={() => {}}
+            isSelected={isLiked}
+            onToggle={handleToggleLike}
             showCount
             count={store._count.storeLike}
           />

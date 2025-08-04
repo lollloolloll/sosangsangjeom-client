@@ -191,3 +191,27 @@ export interface GetStorRecommendParams {
     | "RECOMMEND:DESC"
     | "POPULARITY:DESC"; // 정렬
 }
+
+/**
+ * [POST] /store-likes
+ * 상점 좋아요 생성
+ */
+export interface PostStoreLikesRequest {
+  storeId: number; // 상점 아이디
+}
+
+export interface PostStoreLikesData {
+  id: number;
+}
+
+/**
+ * [GET] /store-likes
+ * 상점 좋아요 목록 조회
+ */
+export interface GetStoreLikesParams {
+  sort?: "CREATED_AT:DESC" | "CREATED_AT:ASC"; // 정렬
+}
+
+export interface GetStoreLikesData {
+  storeId: number;
+}
