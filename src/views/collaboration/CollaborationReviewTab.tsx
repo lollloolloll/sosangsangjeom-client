@@ -2,8 +2,13 @@
 
 import Star from "@icons/review_star.svg";
 import { ReviewCard, ReviewKeywordBar } from "@/entities/review";
-import { Chip } from "@/shared";
-import { GetAgreementsUniqueData } from "@/entities/collaboration";
+import {
+  GetAgreementsUniqueData,
+  GetAgreementsReviewsParams,
+} from "@/entities/collaboration";
+import { getAgreementsReviewsRequests } from "@/entities/collaboration/api/collaborationApi";
+import ChipList from "@/widgets/chipList/ui/ChipList";
+import { useState, useEffect } from "react";
 
 interface Props {
   collaboration: GetAgreementsUniqueData;
@@ -28,6 +33,35 @@ const keywords = [
 ];
 
 export default function CollaborationReviewTab({ collaboration }: Props) {
+  const [selectedSort, setSelectedSort] = useState<
+    "CREATED_AT:DESC" | "CREATED_AT:ASC"
+  >("CREATED_AT:DESC");
+
+  const SORT_MAP: Record<string, "CREATED_AT:DESC" | "CREATED_AT:ASC"> = {
+    최신순: "CREATED_AT:DESC",
+    인기순: "CREATED_AT:ASC",
+  };
+
+  useEffect(() => {
+    const fetchReviews = async () => {
+      const params: GetAgreementsReviewsParams = {
+        page: 1,
+        take: 10,
+        targetStoreId: collaboration.requestStoreId, // Assuming this is the correct ID to use
+        sort: selectedSort,
+      };
+      try {
+        const response = await getAgreementsReviewsRequests(params);
+        console.log("Fetched reviews:", response.data);
+        // You might want to update the collaboration.agreementsReview here or manage it in state
+      } catch (error) {
+        console.error("Failed to fetch reviews:", error);
+      }
+    };
+
+    fetchReviews();
+  }, [selectedSort, collaboration.requestStoreId]);
+
   return (
     <div className="w-full bg-gray-100 pt-2">
       <div className="flex flex-col px-4 pt-4 pb-6 gap-4">
@@ -52,9 +86,16 @@ export default function CollaborationReviewTab({ collaboration }: Props) {
       </div>
 
       <div className="w-full flex justify-end px-4 mb-2">
-        <Chip onClick={() => {}} dropdown>
-          최신순
-        </Chip>
+        <ChipList
+          dropdown={["최신순", "인기순"]}
+          chipList={[]}
+          onChipClick={() => {}} // Added to satisfy the IChipListProps interface
+          onDropdownItemClick={(dropdownItem) => {
+            if (dropdownItem) {
+              setSelectedSort(SORT_MAP[dropdownItem]);
+            }
+          }}
+        />
       </div>
       {collaboration.agreementsReview.map((review) => (
         <ReviewCard
