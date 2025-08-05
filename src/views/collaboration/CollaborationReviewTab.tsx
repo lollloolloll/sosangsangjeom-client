@@ -55,13 +55,12 @@ export default function CollaborationReviewTab({ collaboration }: Props) {
       const params: GetAgreementsReviewsParams = {
         page: 1,
         take: 10,
-        targetStoreId: collaboration.requestStore.id, // Assuming this is the correct ID to use
+        targetStoreId: collaboration.requestStore.id,
         sort: selectedSort,
       };
       try {
         const response = await getAgreementsReviewsRequests(params);
         console.log("Fetched reviews:", response.data);
-        // You might want to update the collaboration.agreementsReview here or manage it in state
       } catch (error) {
         console.error("Failed to fetch reviews:", error);
       }
@@ -97,7 +96,7 @@ export default function CollaborationReviewTab({ collaboration }: Props) {
         <ChipList
           dropdown={["최신순", "추천순", "인기순"]}
           chipList={[]}
-          onChipClick={() => {}} // Added to satisfy the IChipListProps interface
+          onChipClick={() => {}}
           onDropdownItemClick={(dropdownItem) => {
             if (dropdownItem) {
               setSelectedSort(SORT_MAP[dropdownItem]);
