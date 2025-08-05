@@ -130,7 +130,13 @@ export default function CollaborationCard({
                 <h2 className="text-title font-bold text-gray-900 tracking-tight">
                   {title}
                 </h2>
-                <FavoriteButton isSelected={liked} onToggle={onLikeToggle} />
+                <FavoriteButton
+                  isSelected={liked}
+                  onToggle={(e) => {
+                    e.stopPropagation();
+                    onLikeToggle();
+                  }}
+                />
               </div>
               <p className="text-callout text-gray-500">{description}</p>
             </div>
