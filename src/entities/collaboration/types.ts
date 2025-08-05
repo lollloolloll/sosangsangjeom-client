@@ -227,6 +227,7 @@ export type GetAgreementsData = Pick<
   | "agreementsParticipant"
   | "agreementsReview"
   | "infoAgreementsGoal"
+  | "agreementsLike"
 > & {
   agreementsCategory: Pick<AgreementCategory, "id" | "value">;
   agreementsType: Pick<AgreementType, "id" | "value" | "description">;
@@ -409,3 +410,36 @@ export type GetStoreAgreementsData = Pick<Agreement, "id" | "title"> & {
     agreementsLike: number;
   };
 };
+
+/**
+ * [GET] /agreements/likes
+ * 협업 좋아요 조회
+ */
+export interface GetAgreementsLikesParams {
+  sort?: "CREATED_AT:DESC" | "CREATED_AT:ASC";
+}
+export interface GetAgreementsLikesData {
+  id: number[] | null; // 협업 좋아요 아이디
+}
+
+/**
+ * [POST] /agreements/likes
+ * 협업 좋아요 생성
+ */
+export interface PostAgreementsLikesParams {
+  agreementsId: number; // 협업 아이디
+}
+export interface PostAgreementsLikesData {
+  id: number | null; // 협업 좋아요 아이디
+}
+
+/**
+ * [DELETE] /agreements/like
+ * 협업 좋아요 삭제
+ */
+export interface DeleteAgreementsLikesParams {
+  agreementsId: number; // 협업 아이디
+}
+export interface DeleteAgreementsLikesData {
+  id: number | null; // 협업 좋아요 아이디
+}
