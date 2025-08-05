@@ -6,9 +6,8 @@ import {
   useInfiniteCollaborationRequests,
   AGREEMENTS_PROGRESS_STATE,
   CollaborationFilters,
-  deleteAgreementsLikes,
-  postAgreementsLikes,
   GetAgreementsData,
+  useCollaborationLike,
 } from "@/entities/collaboration";
 
 interface CollaborationListProps {
@@ -33,7 +32,7 @@ export function CollaborationList({ filters }: CollaborationListProps) {
   const [collaborations, setCollaborations] = useState<CollaborationWithLike[]>(
     []
   );
-  const [isLiking, setIsLiking] = useState(false);
+  const { toggleLike, isLiking } = useCollaborationLike();
 
   useEffect(() => {
     const processedData = fetchedData.map((item) => ({
@@ -47,16 +46,12 @@ export function CollaborationList({ filters }: CollaborationListProps) {
     collaborationId: number,
     currentLikedStatus: boolean
   ) => {
-    if (isLiking) return;
+    // API 호출 로직이 훅으로 대체됨
+    if (isLiking) return; // 중복 클릭 방지
+    const success = await toggleLike(collaborationId, currentLikedStatus);
 
-    setIsLiking(true);
-    try {
-      if (currentLikedStatus) {
-        await deleteAgreementsLikes({ agreementsId: collaborationId });
-      } else {
-        await postAgreementsLikes({ agreementsId: collaborationId });
-      }
-
+    // UI 업데이트 로직은 그대로 유지 (API 호출 성공 시에만)
+    if (success) {
       setCollaborations((prev) =>
         prev.map((collab) =>
           collab.id === collaborationId
@@ -64,12 +59,6 @@ export function CollaborationList({ filters }: CollaborationListProps) {
             : collab
         )
       );
-    } catch (error) {
-      console.error("좋아요 처리 중 오류가 발생했습니다.", error);
-      alert("요청 처리 중 오류가 발생했습니다. 다시 시도해주세요.");
-      // 여기서 원래 상태로 되돌리는 로직을 추가할 수도 있습니다.
-    } finally {
-      setIsLiking(false);
     }
   };
 

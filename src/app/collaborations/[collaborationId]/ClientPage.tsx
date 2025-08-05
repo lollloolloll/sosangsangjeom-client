@@ -15,6 +15,7 @@ import {
   CollaborationRecommendedCard,
   GetAgreementsRecommendData,
   GetAgreementsUniqueData,
+  useCollaborationLike,
 } from "@/entities/collaboration";
 import { Button, Thumbnail, TabList, Tag } from "@/shared";
 
@@ -22,6 +23,9 @@ interface Props {
   initialData: GetAgreementsUniqueData;
   recommendedData: GetAgreementsRecommendData[];
 }
+type CollaborationDetailWithLike = GetAgreementsUniqueData & {
+  isLiked: boolean;
+};
 
 export default function CollaborationDetailPage({
   initialData,
@@ -29,8 +33,14 @@ export default function CollaborationDetailPage({
 }: Props) {
   const router = useRouter();
 
-  const collaboration = initialData;
-
+  const [collaboration, setCollaboration] =
+    useState<CollaborationDetailWithLike>(() => ({
+      ...initialData,
+      // 서버에서 받은 agreementsLike 배열로 isLiked 초기 상태를 설정합니다.
+      isLiked:
+        initialData.agreementsLike && initialData.agreementsLike.length > 0,
+    }));
+  const { toggleLike, isLiking } = useCollaborationLike();
   console.log("collaboration===", collaboration);
   console.log("추천데이터===", recommendedData);
 
@@ -51,19 +61,32 @@ export default function CollaborationDetailPage({
 
     return () => observer.disconnect();
   }, []);
+  const handleHeartClick = async () => {
+    if (isLiking) return; // 중복 클릭 방지
 
+    const success = await toggleLike(collaboration.id, collaboration.isLiked);
+
+    // 성공 시 UI 즉시 업데이트 (Optimistic Update)
+    if (success) {
+      setCollaboration((prev) => ({
+        ...prev,
+        isLiked: !prev.isLiked,
+      }));
+    }
+  };
   return (
     <div className="h-screen overflow-auto w-full bg-gray-100 pb-24">
       {/* 헤더 */}
       <div className="fixed top-0 left-0 right-0 z-20">
         <Header
-          variant="storeDetail"
+          variant="agreementDetail"
           storeName={isScrolled ? "협업 상세" : ""}
           className={isScrolled ? "bg-gray-100 px-2" : "px-2"}
           onBackClick={() => {
             router.back();
           }}
-          onHeartClick={() => {}}
+          onHeartClick={handleHeartClick}
+          isLiked={collaboration.isLiked}
           onShareClick={() => {}}
         />
       </div>
