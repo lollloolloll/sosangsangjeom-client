@@ -122,6 +122,12 @@ export interface AgreementsReview {
   updatedAt: string; // 수정일
   deletedAt: string | null; // 삭제일
   writeStore: GetStoreUniqueData; // 작성 상점 정보
+  infoAgreementsReviewKeyword: {
+    id: number;
+    value: string;
+    iconUrl?: string | null;
+    createdAt?: string;
+  }; // 협업 리뷰 키워드
 }
 
 // 협업 좋아요
@@ -233,6 +239,7 @@ export type GetAgreementsData = Pick<
     | "infoStoreType"
     | "address"
   >;
+  agreementsReview: GetAgreementsReviewsData[];
 };
 
 /**
@@ -333,7 +340,12 @@ export interface GetAgreementsReviewsData {
     name: string;
     thumbnail: string | null;
   };
-  infoAgreementsReviewKeyword: null;
+  infoAgreementsReviewKeyword: {
+    id: number;
+    value: string;
+    iconUrl?: string | null;
+    createdAt?: string;
+  };
   createdAt: string;
   updatedAt?: string;
   deletedAt?: string | null;
