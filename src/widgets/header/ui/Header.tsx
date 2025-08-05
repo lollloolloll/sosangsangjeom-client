@@ -297,40 +297,32 @@ export default function Header(props: IHeaderProps) {
         </div>
       );
     case "agreementDetail": {
+      // ★ 1. 스크롤 관련 변수와 로직을 모두 제거합니다.
       const isLiked = props.isLiked;
-      const isScrolled = !!props.storeName;
 
+      // ★ 2. 하트 아이콘의 색상을 isLiked 상태에만 의존하도록 단순화합니다.
       const heartColor = isLiked
-        ? "text-red-500 fill-red-500"
-        : isScrolled
-        ? "text-gray-500" // 좋아요 안 눌렀고, 스크롤 했을 때: 비어있는 회색 하트
-        : "text-gray-100"; // 좋아요 안 눌렀고, 스크롤 안 했을 때: 비어있는 흰색 하트
+        ? "text-red-500 fill-red-500" // 좋아요 눌렀을 때
+        : "text-gray-500"; // 좋아요 안 눌렀을 때 (항상 회색)
 
-      // ★ 3. 공유 아이콘에 적용할 스타일 클래스를 계산합니다.
-      const shareColor = isScrolled ? "text-gray-500" : "text-gray-100";
+      // ★ 3. 다른 아이콘들의 색상도 회색으로 고정합니다.
+      const iconColor = "text-gray-500";
 
       return (
         <div
           className={`grid grid-cols-3 items-center w-full min-h-14 ${props.className}`}
-          style={
-            !isScrolled
-              ? {
-                  background:
-                    "linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.00) 100%)",
-                }
-              : undefined
-          }
+          // ★ 4. 동적으로 배경을 바꾸는 style 속성을 완전히 제거합니다.
         >
-          {/* 뒤로가기 버튼도 계산된 색상을 사용할 수 있습니다. */}
           <div className="flex justify-start">
             <IconButton
               icon={BackIcon}
               onClick={props.onBackClick}
-              iconColor={shareColor} // shareColor 재사용
+              iconColor={iconColor} // 고정된 색상 사용
             />
           </div>
 
           <p className="text-center text-headline text-gray-700 truncate w-full">
+            {/* 이제 항상 고정된 제목을 보여줍니다. */}
             {props.storeName}
           </p>
 
@@ -343,7 +335,7 @@ export default function Header(props: IHeaderProps) {
             <IconButton
               icon={ShareIcon}
               onClick={props.onShareClick}
-              iconColor={shareColor} // 계산된 공유 색상 적용
+              iconColor={iconColor} // 고정된 색상 사용
             />
           </div>
         </div>

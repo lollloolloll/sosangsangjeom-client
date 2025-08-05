@@ -41,12 +41,12 @@ export default function CollaborationDetailPage({
         initialData.agreementsLike && initialData.agreementsLike.length > 0,
     }));
   const { toggleLike, isLiking } = useCollaborationLike();
+  const [selectedTab, setSelectedTab] = useState(0); // 탭 인덱스
+  const [isScrolled, setIsScrolled] = useState(false); // 스크롤 상태 추가
+  const nameRef = useRef<HTMLDivElement>(null);
+
   console.log("collaboration===", collaboration);
   console.log("추천데이터===", recommendedData);
-
-  const [selectedTab, setSelectedTab] = useState(0); // 탭 인덱스
-  const [isScrolled, setIsScrolled] = useState(false); // 스크롤 여부 - 헤더 변경을 위함
-  const nameRef = useRef<HTMLDivElement>(null);
 
   // Scroll 감지
   useEffect(() => {
@@ -61,6 +61,7 @@ export default function CollaborationDetailPage({
 
     return () => observer.disconnect();
   }, []);
+
   const handleHeartClick = async () => {
     if (isLiking) return; // 중복 클릭 방지
 
