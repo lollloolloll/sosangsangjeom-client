@@ -94,7 +94,6 @@ export function CollaborationList({ filters }: CollaborationListProps) {
         </div>
       )}
 
-      {/* 7. 렌더링 시 'data'가 아닌 내부 상태 'collaborations'를 사용합니다. */}
       {!isEmpty && (
         <>
           <div className="grid grid-cols-1">
@@ -117,11 +116,9 @@ export function CollaborationList({ filters }: CollaborationListProps) {
                     collaborationType={item.agreementsType.value}
                     title={item.title}
                     description={item.contentHtml}
-                    // 8. 가공된 isLiked 상태를 props로 전달합니다.
                     liked={item.isLiked}
                     participant={item.agreementsParticipant.length}
                     review={item.agreementsReview.map((review) => review.value)}
-                    // 9. 핸들러에 올바른 ID와 현재 좋아요 상태를 전달합니다.
                     onLikeToggle={() => handleLikeToggle(item.id, item.isLiked)}
                     onButtonClick={() => {
                       router.push(`/collaborations/${item.id}/apply`);
