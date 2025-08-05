@@ -26,7 +26,7 @@ export default function ReviewKeywordBar({
   rank,
 }: ReviewKeywordBarProps) {
   const backgroundClass = getColorClassByRank(rank);
-  const widthPercent = `${(value / 5) * 100}%`;
+  const widthPercent = `${value}%`;
 
   return (
     <div className="w-full bg-gray-200 rounded-lg overflow-hidden min-h-12">
