@@ -20,7 +20,8 @@ interface BaseHeaderProps {
     | "chat"
     | "my"
     | "chatDetail"
-    | "alert";
+    | "alert"
+    | "agreementDetail";
 }
 
 interface DefaultHeaderProps extends BaseHeaderProps {
@@ -92,6 +93,15 @@ interface AlertHeaderProps extends BaseHeaderProps {
   className?: string;
   onSettingClick: () => void;
 }
+interface AgreementDetailHeaderProps extends BaseHeaderProps {
+  variant: "agreementDetail";
+  className?: string;
+  storeName?: string;
+  isLiked?: boolean;
+  onBackClick: () => void;
+  onHeartClick: () => void;
+  onShareClick: () => void;
+}
 
 type IHeaderProps =
   | DefaultHeaderProps
@@ -103,7 +113,8 @@ type IHeaderProps =
   | StoreDetailHeaderProps
   | MyHeaderProps
   | ChatDetailHeaderProps
-  | AlertHeaderProps;
+  | AlertHeaderProps
+  | AgreementDetailHeaderProps;
 
 export default function Header(props: IHeaderProps) {
   switch (props.variant) {
@@ -285,6 +296,59 @@ export default function Header(props: IHeaderProps) {
           </div>
         </div>
       );
+    case "agreementDetail": {
+      const isLiked = props.isLiked;
+      const isScrolled = !!props.storeName;
+
+      const heartColor = isLiked
+        ? "text-red-500 fill-red-500"
+        : isScrolled
+        ? "text-gray-500" // 좋아요 안 눌렀고, 스크롤 했을 때: 비어있는 회색 하트
+        : "text-gray-100"; // 좋아요 안 눌렀고, 스크롤 안 했을 때: 비어있는 흰색 하트
+
+      // ★ 3. 공유 아이콘에 적용할 스타일 클래스를 계산합니다.
+      const shareColor = isScrolled ? "text-gray-500" : "text-gray-100";
+
+      return (
+        <div
+          className={`grid grid-cols-3 items-center w-full min-h-14 ${props.className}`}
+          style={
+            !isScrolled
+              ? {
+                  background:
+                    "linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.00) 100%)",
+                }
+              : undefined
+          }
+        >
+          {/* 뒤로가기 버튼도 계산된 색상을 사용할 수 있습니다. */}
+          <div className="flex justify-start">
+            <IconButton
+              icon={BackIcon}
+              onClick={props.onBackClick}
+              iconColor={shareColor} // shareColor 재사용
+            />
+          </div>
+
+          <p className="text-center text-headline text-gray-700 truncate w-full">
+            {props.storeName}
+          </p>
+
+          <div className="flex justify-end gap-2">
+            <IconButton
+              icon={HeartIcon}
+              onClick={props.onHeartClick}
+              iconColor={heartColor} // 계산된 하트 색상 적용
+            />
+            <IconButton
+              icon={ShareIcon}
+              onClick={props.onShareClick}
+              iconColor={shareColor} // 계산된 공유 색상 적용
+            />
+          </div>
+        </div>
+      );
+    }
 
     default:
       return null;
