@@ -28,6 +28,7 @@ export default function CollaborationPage() {
     최신순: "CREATED_AT:DESC",
     인기순: "CREATED_AT:ASC",
   };
+
   const [agreementTypes, setAgreementTypes] = useState<GetAgreementTypesData[]>(
     []
   );
@@ -40,8 +41,10 @@ export default function CollaborationPage() {
   const [isSearchMode, setIsSearchMode] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [submittedSearchQuery, setSubmittedSearchQuery] = useState("");
+
   const [isScrolled, setIsScrolled] = useState(false);
   const headerAndFilterRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
     getAgreementTypesRequests({
       page: 1,
@@ -50,34 +53,36 @@ export default function CollaborationPage() {
       setAgreementTypes(res.data);
     });
   }, []);
+
+  // 스크롤 감지 로직 (ESLint 경고 수정됨)
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
-        // 관찰 대상(headerAndFilterRef)이 뷰포트를 벗어나면 isScrolled를 true로 설정
         setIsScrolled(!entry.isIntersecting);
       },
-      // 1px만 벗어나도 감지하도록 rootMargin 설정
       { rootMargin: "-1px 0px 0px 0px", threshold: 0 }
     );
 
-    if (headerAndFilterRef.current) {
-      observer.observe(headerAndFilterRef.current);
+    // ESLint 경고 해결: effect 내부에서 ref.current를 변수에 할당하여 사용
+    const element = headerAndFilterRef.current;
+
+    if (element) {
+      observer.observe(element);
     }
 
     return () => {
-      // 컴포넌트 언마운트 시 observer 정리
-      if (headerAndFilterRef.current) {
-        observer.unobserve(headerAndFilterRef.current);
+      // cleanup 함수에서도 동일한 변수 사용
+      if (element) {
+        observer.unobserve(element);
       }
     };
-  }, []);
+  }, []); // 의존성 배열은 비어있는 것이 맞습니다.
 
   const handleAgreementTypeClick = (chipValue: string | undefined) => {
     if (!chipValue) {
       setSelectedAgreementTypeId(undefined);
       return;
     }
-
     const selectedType = agreementTypes.find(
       (type) => type.value === chipValue
     );
@@ -88,7 +93,6 @@ export default function CollaborationPage() {
 
   const handleSearchKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.nativeEvent.isComposing) return;
-
     if (e.key === "Enter") {
       setSubmittedSearchQuery(searchQuery);
       setIsSearchMode(false);
@@ -110,9 +114,8 @@ export default function CollaborationPage() {
   }-${selectedSort}-${submittedSearchQuery}`;
 
   return (
-    // 전체 레이아웃을 h-screen으로 유지하고, 스크롤은 내부에서 처리합니다.
     <div className="flex flex-col h-screen bg-gray-100">
-      {/* --- 1. 스크롤 시 나타나는 고정 헤더 --- */}
+      {/* 1. 스크롤 시 나타나는 고정 헤더 */}
       {isScrolled && (
         <div className="fixed top-0 left-0 right-0 z-20 bg-white shadow-sm">
           <div className="pl-4 pr-2">
@@ -137,9 +140,9 @@ export default function CollaborationPage() {
         </div>
       )}
 
-      {/* --- 2. 실제 스크롤되는 콘텐츠 영역 --- */}
+      {/* 2. 실제 스크롤되는 콘텐츠 영역 */}
       <div className="flex-1 overflow-y-auto">
-        {/* --- 2a. 기존 헤더와 필터 영역 (관찰 대상) --- */}
+        {/* 2a. 기존 헤더와 필터 영역 (관찰 대상) */}
         <div ref={headerAndFilterRef} className="bg-white">
           <div className="pl-4 pr-2 flex items-center space-x-2">
             {isSearchMode ? (
@@ -197,7 +200,7 @@ export default function CollaborationPage() {
           </div>
         </div>
 
-        {/* --- 2b. 협업 목록 --- */}
+        {/* 2b. 협업 목록 */}
         <div className="pt-2">
           <CollaborationList
             key={filterKey}
@@ -211,7 +214,7 @@ export default function CollaborationPage() {
         </div>
       </div>
 
-      {/* --- 3. FAB 버튼 (기존과 동일) --- */}
+      {/* 3. FAB 버튼 */}
       <div className="absolute bottom-24 right-4 z-30">
         <FabButton onClick={() => router.push("/collaborations/new")} />
       </div>
