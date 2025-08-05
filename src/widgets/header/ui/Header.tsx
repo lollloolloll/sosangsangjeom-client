@@ -1,5 +1,5 @@
 import SearchIcon from "@icons/24/search.svg";
-import ChatIcon from "@icons/24/chat.svg";
+// import ChatIcon from "@icons/24/chat.svg";
 import BackIcon from "@icons/24/back.svg";
 import ShareIcon from "@icons/24/share.svg";
 import HeartIcon from "@icons/24/heart.svg";
@@ -120,7 +120,7 @@ export default function Header(props: IHeaderProps) {
           </div>
           <div className="flex items-center">
             <IconButton icon={SearchIcon} onClick={props.onSearchClick} />
-            <IconButton icon={ChatIcon} onClick={props.onChatClick} />
+            {/* <IconButton icon={ChatIcon} onClick={props.onChatClick} /> */}
           </div>
         </div>
       );
