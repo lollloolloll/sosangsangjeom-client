@@ -65,7 +65,6 @@ export default function CollaborationReviewTab({ collaboration }: Props) {
       try {
         const response = await getAgreementsReviewsRequests(params);
         setReviews(response.data);
-        console.log("Fetched reviews:", response.data);
       } catch (error) {
         console.error("Failed to fetch reviews:", error);
       }
@@ -126,7 +125,6 @@ export default function CollaborationReviewTab({ collaboration }: Props) {
     const totalScore = reviews.reduce((sum, review) => sum + review.score, 0);
     return (totalScore / reviews.length).toFixed(1); // 소수점 첫째 자리까지 표시
   }, [reviews]);
-  console.log("계산된 키워드 데이터:", processedKeywords);
   return (
     <div className="w-full bg-gray-100 pt-2">
       <div className="flex flex-col px-4 pt-4 pb-6 gap-4">
