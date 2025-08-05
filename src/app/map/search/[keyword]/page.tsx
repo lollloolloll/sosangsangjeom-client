@@ -93,7 +93,7 @@ export default function SearchResultPage() {
                   region={item.requestStore.address}
                   storename={item.requestStore.name}
                   isLiked={false}
-                  likedCount={agreement._count.agreementsLike}
+                  likedCount={0}
                   onLikeToggle={() => {}}
                   onClick={() => {
                     router.push(`/collaborations/${item.id}`);
@@ -134,7 +134,7 @@ export default function SearchResultPage() {
                   region={item.requestStore.address}
                   storename={item.requestStore.name}
                   isLiked={false}
-                  likedCount={agreement._count.agreementsLike}
+                  likedCount={0}
                   onLikeToggle={() => {}}
                   onClick={() => {
                     router.push(`/collaborations/${item.id}`);

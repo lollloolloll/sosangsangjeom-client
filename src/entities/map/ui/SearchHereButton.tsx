@@ -9,7 +9,7 @@ interface ISearchHereButtonProps {
   setCenterMarker: Dispatch<SetStateAction<naver.maps.Marker | null>>;
   setIsMapMoved: Dispatch<SetStateAction<boolean>>;
   onSearch: (map: naver.maps.Map) => void;
-  userMarkerRef: naver.maps.Marker;
+  userMarkerRef: React.MutableRefObject<naver.maps.Marker | null>;
 }
 
 export default function SearchHereButton({
