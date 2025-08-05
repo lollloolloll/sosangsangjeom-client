@@ -1,10 +1,12 @@
 import {
   GetNaverSearchItem,
   GetNaverSearchParams,
+  GetOnboardingsData,
+  GetOnboardingsParams,
   GetTermsData,
   PutInitialUserRequest,
 } from "../types";
-import { ApiResponse } from "@/shared";
+import { ApiResponse, PaginatedApiResponse } from "@/shared";
 import api from "@/shared/api";
 
 /**
@@ -41,6 +43,23 @@ export const getNaverSearch = async (
  */
 export const getTerms = async (): Promise<ApiResponse<GetTermsData[]>> => {
   const response = await api.get<ApiResponse<GetTermsData[]>>("/terms");
+  console.log(response);
+  return response.data;
+};
+
+/**
+ * [GET] /onboardings
+ * 온보딩 목록조회
+ */
+export const getOnboardings = async (
+  params: GetOnboardingsParams
+): Promise<PaginatedApiResponse<GetOnboardingsData[]>> => {
+  const response = await api.get<PaginatedApiResponse<GetOnboardingsData[]>>(
+    "/onboardings",
+    {
+      params,
+    }
+  );
   console.log(response);
   return response.data;
 };
