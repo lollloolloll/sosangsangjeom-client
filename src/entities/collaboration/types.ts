@@ -322,7 +322,7 @@ export interface GetAgreementsReviewsParams {
   page: number; // 요청할 페이지 (최소 1)
   take: number; // 요청할 데이터 수 (최소 1 | 최대 100)  address?: string; // 주소
   targetStoreId: number; // 대상 상점 ID
-  sort?: "CREATED_AT:DESC" | "CREATED_AT:ASC"; // 정렬
+  sort?: "CREATED_AT:DESC" | "RECOMMEND:DESC" | "POPULARITY:DESC"; // 정렬
 }
 export interface GetAgreementsReviewsData {
   id: number;

@@ -34,20 +34,28 @@ const keywords = [
 
 export default function CollaborationReviewTab({ collaboration }: Props) {
   const [selectedSort, setSelectedSort] = useState<
-    "CREATED_AT:DESC" | "CREATED_AT:ASC"
+    "CREATED_AT:DESC" | "RECOMMEND:DESC" | "POPULARITY:DESC"
   >("CREATED_AT:DESC");
 
-  const SORT_MAP: Record<string, "CREATED_AT:DESC" | "CREATED_AT:ASC"> = {
+  const SORT_MAP: Record<
+    string,
+    "CREATED_AT:DESC" | "RECOMMEND:DESC" | "POPULARITY:DESC"
+  > = {
     최신순: "CREATED_AT:DESC",
-    인기순: "CREATED_AT:ASC",
+    추천순: "RECOMMEND:DESC",
+    인기순: "POPULARITY:DESC",
   };
 
   useEffect(() => {
     const fetchReviews = async () => {
+      console.log(
+        "Requesting reviews for store ID:",
+        collaboration.requestStore.id
+      );
       const params: GetAgreementsReviewsParams = {
         page: 1,
         take: 10,
-        targetStoreId: collaboration.requestStoreId, // Assuming this is the correct ID to use
+        targetStoreId: collaboration.requestStore.id, // Assuming this is the correct ID to use
         sort: selectedSort,
       };
       try {
@@ -60,7 +68,7 @@ export default function CollaborationReviewTab({ collaboration }: Props) {
     };
 
     fetchReviews();
-  }, [selectedSort, collaboration.requestStoreId]);
+  }, [selectedSort, collaboration]);
 
   return (
     <div className="w-full bg-gray-100 pt-2">
@@ -87,7 +95,7 @@ export default function CollaborationReviewTab({ collaboration }: Props) {
 
       <div className="w-full flex justify-end px-4 mb-2">
         <ChipList
-          dropdown={["최신순", "인기순"]}
+          dropdown={["최신순", "추천순", "인기순"]}
           chipList={[]}
           onChipClick={() => {}} // Added to satisfy the IChipListProps interface
           onDropdownItemClick={(dropdownItem) => {
