@@ -17,7 +17,7 @@ async function tryAccessToken(): Promise<string | null> {
       }
     );
 
-    const { accessToken } = res.data;
+    const { accessToken } = res.data.data;
 
     return accessToken;
   } catch (error) {
