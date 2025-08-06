@@ -83,7 +83,8 @@ export const Default: Story = {
               region="지역"
               category={item.category}
               storename="상점명"
-              liked={item.liked}
+              isLiked={item.liked}
+              likedCount={0}
               onLikeToggle={() =>
                 setItems((prev) =>
                   prev.map((v, i) =>

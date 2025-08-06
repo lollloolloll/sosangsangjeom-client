@@ -1,7 +1,7 @@
 "use client";
 import { useRouter } from "next/navigation";
 import React, { useState, useEffect, useRef } from "react";
-import { CollaborationList } from "@/views/collaboration/CollaborationList";
+import { CollaborationList } from "@/views/collaboration";
 import Header from "@/widgets/header/ui/Header";
 import ChipList from "@/widgets/chipList/ui/ChipList";
 import {

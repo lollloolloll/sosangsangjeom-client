@@ -34,7 +34,7 @@ const meta = {
   argTypes: {
     label: {
       control: "radio",
-      options: ["홈", "지도", "협업", "알림", "MY"],
+      options: ["홈", "지도", "패키지", "알림", "MY"],
       description: "네비게이션 아이템 텍스트 (아이콘 자동 매핑됨)",
     },
     isSelected: {
@@ -70,7 +70,7 @@ export const Default: Story = {
 
 export const IsSelected: Story = {
   args: {
-    label: "협업",
+    label: "패키지",
     isSelected: true,
     onClick: fn(),
   },

@@ -1,5 +1,4 @@
-// import axios from "axios";
-import { mockImageUploadResponse } from "@/mocks/imageMock";
+import api from ".";
 
 /**
  * 이미지 파일들을 서버에 업로드
@@ -13,12 +12,10 @@ export const PostUploadImages = async (files: File[]): Promise<string[]> => {
     formData.append("images", file);
   });
 
-  // const { data } = await axios.post("/uploads/images", formData, {
-  //   headers: {
-  //     "Content-Type": "multipart/form-data",
-  //   },
-  // });
-  // return data.data;
-
-  return mockImageUploadResponse(files);
+  const { data } = await api.post("/uploads/images", formData, {
+    headers: {
+      "Content-Type": "multipart/form-data",
+    },
+  });
+  return data.data;
 };

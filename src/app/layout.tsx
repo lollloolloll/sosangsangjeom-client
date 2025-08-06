@@ -18,7 +18,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ko" className={`${pretendard.variable} ${nps.variable}`}>
-      <body className="font-pretendard h-screen overflow-hidden bg-gray-100">
+      <body className="mx-auto max-w-[390px] min-h-screen font-pretendard h-screen overflow-hidden bg-gray-100">
         <SplashProvider>
           <LayoutWithNav>{children}</LayoutWithNav>
         </SplashProvider>
