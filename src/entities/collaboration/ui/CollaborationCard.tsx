@@ -7,11 +7,13 @@ import {
 } from "@/shared";
 import { AGREEMENTS_PROGRESS_STATE } from "../types";
 import { AGREEMENTS_PROGRESS_STATE_META } from "../constants";
+import Image from "next/image";
+import Default_Thumb from "@images/collaboration_thumb.png";
 
 interface ICollaborationCardProps {
   storeThumbnailUrls: string[];
-  participantThumbnailUrls: string[];
-  storeCategory: string;
+  participantThumbnailUrls: (string | null | undefined)[];
+  storeCategory?: string[];
   storename: string;
   region: string;
   collaborationType: string;
@@ -20,6 +22,7 @@ interface ICollaborationCardProps {
   liked: boolean;
   participant: number;
   state: AGREEMENTS_PROGRESS_STATE;
+  review?: string[];
   onLikeToggle: () => void;
   onButtonClick: () => void;
   onCardClick: () => void;
@@ -37,6 +40,7 @@ export default function CollaborationCard({
   description,
   liked,
   participant,
+  review,
   onLikeToggle,
   onButtonClick,
   onCardClick,
@@ -79,16 +83,28 @@ export default function CollaborationCard({
       <div className="flex flex-col items-start gap-3 self-stretch flex-grow">
         {/* 썸네일 이미지 영역 */}
         <div className="flex items-start gap-2 overflow-x-scroll scrollbar-hidden w-full min-w-0 ">
-          {storeThumbnailUrls.map((url, index) => (
-            <div key={`${url}-${index}`} className="flex-shrink-0 w-32 h-32 ">
-              <Thumbnail
-                src={url}
-                alt={storename || `Store Thumbnail ${index + 1}`}
-                fullWidth
-                aspectRatio="1/1"
+          {storeThumbnailUrls.length > 0 ? (
+            storeThumbnailUrls.map((url, index) => (
+              <div key={`${url}-${index}`} className="flex-shrink-0 w-32 h-32 ">
+                <Thumbnail
+                  src={url}
+                  alt={storename || `Store Thumbnail ${index + 1}`}
+                  fullWidth
+                  aspectRatio="1/1"
+                />
+              </div>
+            ))
+          ) : (
+            <div className="flex-shrink-0 w-32 h-32 ">
+              <Image
+                src={Default_Thumb}
+                alt="기본 협업 썸네일"
+                width={128}
+                height={128}
+                style={{ objectFit: "cover" }}
               />
             </div>
-          ))}
+          )}
         </div>
 
         <div className="flex flex-col items-start gap-2 self-stretch w-full">
@@ -114,19 +130,22 @@ export default function CollaborationCard({
                 <h2 className="text-title font-bold text-gray-900 tracking-tight">
                   {title}
                 </h2>
-                <FavoriteButton isSelected={liked} onToggle={onLikeToggle} />
+                <FavoriteButton
+                  isSelected={liked}
+                  onToggle={(e) => {
+                    e.stopPropagation();
+                    onLikeToggle();
+                  }}
+                />
               </div>
               <p className="text-callout text-gray-500">{description}</p>
             </div>
 
             {/* 주최 상점 정보 */}
             <div className="flex flex-col items-start gap-1 self-stretch mt-[0.75rem]">
-              <div className="flex gap-0.5 flex-wrap  mb-1">
+              <div className="flex gap-0.5 flex-wrap mb-1">
                 <span className="text-callout text-gray-700">
-                  {region + " ·"}
-                </span>
-                <span className="text-callout text-gray-700">
-                  {storeCategory}
+                  {[region, storeCategory].filter(Boolean).join(" · ")}
                 </span>
               </div>
 
@@ -143,10 +162,7 @@ export default function CollaborationCard({
       {/* --- 리뷰 섹션 추가 --- */}
       {showReviewSection && (
         <div className="flex justify-center items-center gap-2.5 self-stretch  p-4 border border-gray-200 rounded-lg bg-gray-50">
-          <p className=" text-gray-500 text-callout">
-            와인과 디저트의 환상적인 저화를 경험할 수 있는 특별한 기회였습니다.
-            많은 고객분들이 만족하셨고, 다음 협업도 기대됩니다
-          </p>
+          <p className=" text-gray-500 text-callout">{review}</p>
         </div>
       )}
       {/* 신청하기 버튼 */}

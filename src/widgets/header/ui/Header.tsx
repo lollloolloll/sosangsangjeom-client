@@ -1,5 +1,5 @@
 import SearchIcon from "@icons/24/search.svg";
-import ChatIcon from "@icons/24/chat.svg";
+// import ChatIcon from "@icons/24/chat.svg";
 import BackIcon from "@icons/24/back.svg";
 import ShareIcon from "@icons/24/share.svg";
 import HeartIcon from "@icons/24/heart.svg";
@@ -20,7 +20,8 @@ interface BaseHeaderProps {
     | "chat"
     | "my"
     | "chatDetail"
-    | "alert";
+    | "alert"
+    | "agreementDetail";
 }
 
 interface DefaultHeaderProps extends BaseHeaderProps {
@@ -92,6 +93,15 @@ interface AlertHeaderProps extends BaseHeaderProps {
   className?: string;
   onSettingClick: () => void;
 }
+interface AgreementDetailHeaderProps extends BaseHeaderProps {
+  variant: "agreementDetail";
+  className?: string;
+  storeName?: string;
+  isLiked?: boolean;
+  onBackClick: () => void;
+  onHeartClick: () => void;
+  onShareClick: () => void;
+}
 
 type IHeaderProps =
   | DefaultHeaderProps
@@ -103,7 +113,8 @@ type IHeaderProps =
   | StoreDetailHeaderProps
   | MyHeaderProps
   | ChatDetailHeaderProps
-  | AlertHeaderProps;
+  | AlertHeaderProps
+  | AgreementDetailHeaderProps;
 
 export default function Header(props: IHeaderProps) {
   switch (props.variant) {
@@ -120,7 +131,7 @@ export default function Header(props: IHeaderProps) {
           </div>
           <div className="flex items-center">
             <IconButton icon={SearchIcon} onClick={props.onSearchClick} />
-            <IconButton icon={ChatIcon} onClick={props.onChatClick} />
+            {/* <IconButton icon={ChatIcon} onClick={props.onChatClick} /> */}
           </div>
         </div>
       );
@@ -285,6 +296,51 @@ export default function Header(props: IHeaderProps) {
           </div>
         </div>
       );
+    case "agreementDetail": {
+      // ★ 1. 스크롤 관련 변수와 로직을 모두 제거합니다.
+      const isLiked = props.isLiked;
+
+      // ★ 2. 하트 아이콘의 색상을 isLiked 상태에만 의존하도록 단순화합니다.
+      const heartColor = isLiked
+        ? "text-red-500 fill-red-500" // 좋아요 눌렀을 때
+        : "text-gray-500"; // 좋아요 안 눌렀을 때 (항상 회색)
+
+      // ★ 3. 다른 아이콘들의 색상도 회색으로 고정합니다.
+      const iconColor = "text-gray-500";
+
+      return (
+        <div
+          className={`grid grid-cols-3 items-center w-full min-h-14 ${props.className}`}
+          // ★ 4. 동적으로 배경을 바꾸는 style 속성을 완전히 제거합니다.
+        >
+          <div className="flex justify-start">
+            <IconButton
+              icon={BackIcon}
+              onClick={props.onBackClick}
+              iconColor={iconColor} // 고정된 색상 사용
+            />
+          </div>
+
+          <p className="text-center text-headline text-gray-700 truncate w-full">
+            {/* 이제 항상 고정된 제목을 보여줍니다. */}
+            {props.storeName}
+          </p>
+
+          <div className="flex justify-end gap-2">
+            <IconButton
+              icon={HeartIcon}
+              onClick={props.onHeartClick}
+              iconColor={heartColor} // 계산된 하트 색상 적용
+            />
+            <IconButton
+              icon={ShareIcon}
+              onClick={props.onShareClick}
+              iconColor={iconColor} // 고정된 색상 사용
+            />
+          </div>
+        </div>
+      );
+    }
 
     default:
       return null;

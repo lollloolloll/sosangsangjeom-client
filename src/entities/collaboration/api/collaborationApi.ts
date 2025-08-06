@@ -16,6 +16,12 @@ import {
   PostAgreementsParticipantsData,
   PostAgreementsParticipantsRequest,
   PostAgreementsRequest,
+  GetAgreementsLikesData,
+  GetAgreementsLikesParams,
+  PostAgreementsLikesData,
+  PostAgreementsLikesParams,
+  DeleteAgreementsLikesData,
+  DeleteAgreementsLikesParams,
 } from "../types";
 import api from "@/shared/api";
 import { ApiResponse, PaginatedApiResponse } from "@/shared";
@@ -29,6 +35,51 @@ export const getAgreementTypesRequests = async (
 ): Promise<PaginatedApiResponse<GetAgreementTypesData[]>> => {
   const response = await api.get<PaginatedApiResponse<GetAgreementTypesData[]>>(
     "/agreements-types",
+    { params }
+  );
+  console.log(response.data);
+  return response.data;
+};
+
+/**
+ * [GET] /agreements-likes
+ * 협업 좋아요 조회
+ */
+export const getAgreementsLikesRequests = async (
+  params: GetAgreementsLikesParams
+): Promise<ApiResponse<GetAgreementsLikesData>> => {
+  const response = await api.get<ApiResponse<GetAgreementsLikesData>>(
+    "/agreements-likes",
+    { params }
+  );
+  console.log(response.data);
+  return response.data;
+};
+
+/**
+ * [POST] /agreements-likes
+ * 협업 좋아요 생성
+ */
+export const postAgreementsLikes = async (
+  payload: PostAgreementsLikesParams
+): Promise<ApiResponse<PostAgreementsLikesData>> => {
+  const response = await api.post<ApiResponse<PostAgreementsLikesData>>(
+    "/agreements-likes",
+    payload
+  );
+  console.log(response.data);
+  return response.data;
+};
+
+/**
+ * [DELETE] /agreements-likes
+ * 협업 좋아요 삭제
+ */
+export const deleteAgreementsLikes = async (
+  params: DeleteAgreementsLikesParams
+): Promise<ApiResponse<DeleteAgreementsLikesData>> => {
+  const response = await api.delete<ApiResponse<DeleteAgreementsLikesData>>(
+    "/agreements-likes",
     { params }
   );
   console.log(response.data);

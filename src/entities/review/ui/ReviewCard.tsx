@@ -10,7 +10,7 @@ interface IReviewCardProps {
   name: string;
   rating: number; // 1~5
   content: string;
-  date: string;
+  date?: string;
 }
 
 export default function ReviewCard({
@@ -31,6 +31,46 @@ export default function ReviewCard({
       setIsOverflowed(isOverflowing);
     }
   }, [content]);
+
+  const formatTimeAgo = (dateString: string) => {
+    if (!dateString || dateString.trim() === "") return null;
+
+    try {
+      const date = new Date(dateString);
+
+      // 유효하지 않은 날짜인 경우
+      if (isNaN(date.getTime())) return null;
+
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const targetDate = new Date(
+        date.getFullYear(),
+        date.getMonth(),
+        date.getDate()
+      );
+
+      const diffTime = today.getTime() - targetDate.getTime();
+      const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+
+      if (diffDays === 0) {
+        return "오늘";
+      }
+      if (diffDays > 0 && diffDays <= 7) {
+        return `${diffDays}일 전`;
+      }
+      return `${date.getMonth() + 1}월 ${date.getDate()}일`;
+    } catch {
+      return null;
+    }
+  };
+
+  const formattedDate = date ? formatTimeAgo(date) : null;
+
+  const handleContentClick = () => {
+    if (!showAll && isOverflowed) {
+      setShowAll(true);
+    }
+  };
 
   return (
     <div className="flex flex-col gap-3 px-4 pt-4 pb-6 border-b border-gray-300">
@@ -68,14 +108,7 @@ export default function ReviewCard({
       </div>
 
       {/* 내용 */}
-      <div
-        className="cursor-pointer select-none"
-        onClick={() => {
-          if (!showAll && isOverflowed) {
-            setShowAll(true);
-          }
-        }}
-      >
+      <div className="cursor-pointer select-none" onClick={handleContentClick}>
         <p
           ref={contentRef}
           className={`text-callout text-gray-700 whitespace-pre-wrap ${
@@ -87,11 +120,14 @@ export default function ReviewCard({
 
         {/* "더보기"는 시각적으로만 보여줌 */}
         {!showAll && isOverflowed && (
-          <span className="text-callout text-gray-500">더보기</span>
+          <span className="text-callout text-gray-500 ">더보기</span>
         )}
       </div>
 
-      <p className="text-callout text-gray-500">{date}</p>
+      {/* 날짜가 있을 때만 표시 */}
+      {formattedDate && (
+        <p className="text-callout text-gray-500">{formattedDate}</p>
+      )}
     </div>
   );
 }

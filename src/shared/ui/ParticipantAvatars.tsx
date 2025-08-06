@@ -1,7 +1,8 @@
 import Image from "next/image";
+import DefaultUserThumb from "@icons/24/userThumb.svg";
 
 export interface ParticipantAvatarsProps {
-  thumbnailUrls: string[];
+  thumbnailUrls: (string | null | undefined)[];
   totalCount: number;
   maxVisible?: number;
 }
@@ -11,54 +12,48 @@ export default function ParticipantAvatars({
   totalCount,
   maxVisible = 3,
 }: ParticipantAvatarsProps) {
-  const visibleThumbnails = thumbnailUrls.slice(0, maxVisible);
+  const countToShow = Math.min(totalCount, maxVisible);
+  const hiddenCount = totalCount - countToShow;
+
+  if (totalCount === 0) {
+    return null;
+  }
 
   return (
     <div className="flex items-center">
-      {thumbnailUrls.length > 0 && (
-        <div className="flex items-center">
-          <div className="flex -space-x-2">
-            {visibleThumbnails.map((url, index) => (
-              <div
-                key={`participant-thumb-${index}`}
-                className={`
-                 relative rounded-full border border-white shadow-sm overflow-hidden
-                 ${
-                   index === 0
-                     ? "w-[1.375rem] h-[1.375rem]"
-                     : "w-[1.25rem] h-[1.25rem]"
-                 }
-               `}
-                //  z-index를 부모에 적용하여 겹치는 순서 제어
-                style={{ zIndex: visibleThumbnails.length - index }}
-              >
+      <div className="flex -space-x-2">
+        {Array.from({ length: countToShow }).map((_, index) => {
+          const url = thumbnailUrls[index];
+
+          return (
+            <div
+              key={`participant-thumb-${index}`}
+              className="relative w-6 h-6 rounded-full border border-white overflow-hidden"
+              style={{ zIndex: countToShow - index }}
+            >
+              {url ? (
                 <Image
                   src={url}
-                  alt={`Participant ${index + 1}`}
+                  alt={`참여자 썸네일 ${index + 1}`}
                   fill
                   className="object-cover"
-                  // 이미지 최적화를 위해 sizes 명시 (선택사항이지만 권장)
-                  sizes={index === 0 ? "1.375rem" : "1.25rem"}
-                  onError={(e) => {
-                    // 에러 발생 시 부모 배경을 회색으로 처리
-                    const parent = e.currentTarget.parentElement;
-                    if (parent) {
-                      parent.classList.add("bg-gray-200");
-                    }
-                    // 이미지 태그 자체는 숨김
-                    e.currentTarget.style.display = "none";
-                  }}
+                  sizes="24px"
                 />
-              </div>
-            ))}
-          </div>
-          {thumbnailUrls.length > 0 && totalCount > maxVisible && (
-            <p className="ml-1 text-callout text-gray-700">
-              +{totalCount - maxVisible}
-              <span>명</span>
-            </p>
-          )}
-        </div>
+              ) : (
+                <div className="absolute inset-0 flex items-center justify-center bg-gray-300">
+                  <DefaultUserThumb
+                    alt="기본 사용자 아바타"
+                    className="w-auto h-auto object-cover"
+                    aria-label={`기본 사용자 아바타 ${index + 1}`}
+                  />
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+      {hiddenCount > 0 && (
+        <span className="ml-2 text-sm text-gray-700">+{hiddenCount}명</span>
       )}
     </div>
   );

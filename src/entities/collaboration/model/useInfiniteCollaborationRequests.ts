@@ -1,33 +1,40 @@
 import {
   getAgreementRequests,
   GetAgreementsData,
+  GetAgreementsParams,
 } from "@/entities/collaboration";
 import { useInfiniteScroll } from "@/shared";
 
-export const useInfiniteCollaborationRequests = (keyword?: string) => {
+export interface CollaborationFilters {
+  progressState?: GetAgreementsParams["progressState"];
+  agreementsTypeId?: number;
+  sort?: GetAgreementsParams["sort"];
+  search?: string;
+}
+
+export const useInfiniteCollaborationRequests = (
+  filters: CollaborationFilters
+) => {
   const { data, isLoading, isFetched, triggerRef, scrollContainerRef } =
     useInfiniteScroll<GetAgreementsData>({
       fetchFn: async (page, take) => {
         const response = await getAgreementRequests({
-          search: keyword,
+          ...filters,
           page,
           take,
-          sort: "CREATED_AT:DESC",
         });
 
         return {
-          items: response.data ?? [],
+          items: Array.isArray(response.data) ? response.data : [],
           totalPage: response.meta.totalPage,
         };
       },
     });
 
-  const isEmpty = isFetched && data.length === 0;
-
   return {
     data,
     isLoading,
-    isEmpty,
+    isFetched,
     triggerRef,
     scrollContainerRef,
   };

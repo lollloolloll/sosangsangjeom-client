@@ -18,7 +18,6 @@ async function tryAccessToken(): Promise<string | null> {
     );
 
     const { accessToken } = res.data.data;
-    console.log("엑세스 토큰", accessToken);
 
     return accessToken;
   } catch (error) {

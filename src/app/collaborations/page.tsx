@@ -1,125 +1,220 @@
 "use client";
 import { useRouter } from "next/navigation";
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
+import { CollaborationList } from "@/views/collaboration/CollaborationList";
 import Header from "@/widgets/header/ui/Header";
 import ChipList from "@/widgets/chipList/ui/ChipList";
 import {
+  GetAgreementTypesData,
+  getAgreementTypesRequests,
   AGREEMENTS_PROGRESS_STATE,
-  CollaborationCard,
-  useInfiniteCollaborationRequests,
 } from "@/entities/collaboration";
 import { FabButton, TabList } from "@/shared";
 
 export default function CollaborationPage() {
   const router = useRouter();
 
-  const [selectedTab, setSelectedTab] = useState("전체");
+  const TAB_TO_PROGRESS_STATE: Record<
+    string,
+    AGREEMENTS_PROGRESS_STATE | undefined
+  > = {
+    전체: undefined,
+    모집중: AGREEMENTS_PROGRESS_STATE.RECRUITING,
+    진행중: AGREEMENTS_PROGRESS_STATE.STARTING,
+    완료: AGREEMENTS_PROGRESS_STATE.COMPLETED,
+  };
 
-  const { data, isLoading, triggerRef, scrollContainerRef } =
-    useInfiniteCollaborationRequests();
+  const SORT_MAP: Record<string, "CREATED_AT:DESC" | "CREATED_AT:ASC"> = {
+    최신순: "CREATED_AT:DESC",
+    인기순: "CREATED_AT:ASC",
+  };
+
+  const [agreementTypes, setAgreementTypes] = useState<GetAgreementTypesData[]>(
+    []
+  );
+  const [selectedTab, setSelectedTab] = useState("전체");
+  const [selectedAgreementTypeId, setSelectedAgreementTypeId] = useState<
+    number | undefined
+  >(undefined);
+  const [selectedSort, setSelectedSort] = useState("최신순");
+
+  const [isSearchMode, setIsSearchMode] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [submittedSearchQuery, setSubmittedSearchQuery] = useState("");
+
+  const [isScrolled, setIsScrolled] = useState(false);
+  const headerAndFilterRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    getAgreementTypesRequests({
+      page: 1,
+      take: 10,
+    }).then((res) => {
+      setAgreementTypes(res.data);
+    });
+  }, []);
+
+  // 스크롤 감지 로직 (ESLint 경고 수정됨)
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsScrolled(!entry.isIntersecting);
+      },
+      { rootMargin: "-1px 0px 0px 0px", threshold: 0 }
+    );
+
+    // ESLint 경고 해결: effect 내부에서 ref.current를 변수에 할당하여 사용
+    const element = headerAndFilterRef.current;
+
+    if (element) {
+      observer.observe(element);
+    }
+
+    return () => {
+      // cleanup 함수에서도 동일한 변수 사용
+      if (element) {
+        observer.unobserve(element);
+      }
+    };
+  }, []); // 의존성 배열은 비어있는 것이 맞습니다.
+
+  const handleAgreementTypeClick = (chipValue: string | undefined) => {
+    if (!chipValue) {
+      setSelectedAgreementTypeId(undefined);
+      return;
+    }
+    const selectedType = agreementTypes.find(
+      (type) => type.value === chipValue
+    );
+    setSelectedAgreementTypeId(
+      selectedType?.id === 0 ? undefined : selectedType?.id
+    );
+  };
+
+  const handleSearchKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.nativeEvent.isComposing) return;
+    if (e.key === "Enter") {
+      setSubmittedSearchQuery(searchQuery);
+      setIsSearchMode(false);
+    }
+  };
+
+  const handleSearchClick = () => {
+    setIsSearchMode(true);
+    setSearchQuery(submittedSearchQuery);
+  };
+
+  const handleCloseSearch = () => {
+    setIsSearchMode(false);
+    setSearchQuery("");
+  };
+
+  const filterKey = `${selectedTab}-${
+    selectedAgreementTypeId || "all"
+  }-${selectedSort}-${submittedSearchQuery}`;
 
   return (
-    <div className="flex flex-col h-screen">
-      <div className="pl-4 pr-2 flex items-center space-x-2">
-        <Header
-          variant="default"
-          title="우리동네 협업"
-          onSearchClick={() => {}}
-          onChatClick={() => {}}
-        />
-      </div>
-      <TabList
-        tabs={["전체", "모집중", "진행중", "완료"]}
-        selected={["전체", "모집중", "진행중", "완료"].indexOf(selectedTab)}
-        onChange={(index) =>
-          setSelectedTab(["전체", "모집중", "진행중", "완료"][index])
-        }
-      />
-      <div className="flex flex-col gap-4 px-4 py-4">
-        <p className="text-title text-gray-900">
-          {selectedTab}
-          <span> 협업</span>
-        </p>
-        <div className="flex items-start gap-2 overflow-x-auto whitespace-nowrap">
-          <div className="flex-shrink-0">
-            <ChipList
-              chipList={["공동할인", "공동매장", "공동체험"]}
-              onChipClick={(chip) => console.log(chip)}
-            />
-          </div>
-          <div className=" flex-shrink-0">
-            <ChipList
-              dropdown={["최신순", "인기순"]}
-              chipList={[]}
-              onChipClick={() => {
-                console.log("드롭다운 칩클릭...!");
-              }}
-              onDropdownItemClick={(dropdownItem) => console.log(dropdownItem)}
-            />
+    <div className="flex flex-col h-screen bg-gray-100">
+      {/* 1. 스크롤 시 나타나는 고정 헤더 */}
+      {isScrolled && (
+        <div className="fixed top-0 left-0 right-0 z-20 bg-white shadow-sm">
+          <div className="pl-4 pr-2">
+            {isSearchMode ? (
+              <Header
+                variant="search"
+                searchValue={searchQuery}
+                onChangeSearch={setSearchQuery}
+                onKeyDown={handleSearchKeyDown}
+                onCloseClick={handleCloseSearch}
+                placeholder="검색어를 입력하세요"
+              />
+            ) : (
+              <Header
+                variant="default"
+                title="우리동네 협업"
+                onSearchClick={handleSearchClick}
+                onChatClick={() => router.push("/chat")}
+              />
+            )}
           </div>
         </div>
-      </div>
+      )}
 
-      {/* 메인 컨텐츠 영역 (스크롤 가능) */}
-      <div
-        ref={scrollContainerRef} // 스크롤 컨테이너 ref 연결
-        className="relative flex-grow overflow-y-auto " // 남은 공간 채우고 스크롤 적용
-      >
-        {/* 프로젝트 카드 목록 */}
-        <div className="grid grid-cols-1">
-          {data.map((item, index) =>
-            item.progressState !== AGREEMENTS_PROGRESS_STATE.PENDING ? (
-              <React.Fragment key={item.id}>
-                <CollaborationCard
-                  storeThumbnailUrls={[
-                    "https://placehold.co/300x200/png",
-                    "https://placehold.co/300x200/png",
-                    "https://placehold.co/300x200/png",
-                    "https://placehold.co/300x200/png",
-                  ]}
-                  participantThumbnailUrls={[
-                    "https://placehold.co/300x200/png",
-                    "https://placehold.co/300x200/png",
-                    "https://placehold.co/300x200/png",
-                    "https://placehold.co/300x200/png",
-                  ]} // 임시 - 참여 상점 썸네일
-                  state={item.progressState}
-                  storeCategory={"협업 요청 유저 상점 카테고리"} // 임시
-                  storename={"협업 요청 유저 상점 이름"} // 임시
-                  region={"협업 요청 유저 지역"} // 임시
-                  collaborationType={item.agreementsType.value}
-                  title={item.title}
-                  description={item.contentHtml}
-                  liked={true}
-                  participant={item.participantCount}
-                  onLikeToggle={() => {}}
-                  onButtonClick={() => {
-                    router.push(`/collaborations/${item.id}/apply`);
-                  }}
-                  onCardClick={() => {
-                    router.push(`/collaborations/${item.id}`);
-                  }}
+      {/* 2. 실제 스크롤되는 콘텐츠 영역 */}
+      <div className="flex-1 overflow-y-auto">
+        {/* 2a. 기존 헤더와 필터 영역 (관찰 대상) */}
+        <div ref={headerAndFilterRef} className="bg-white">
+          <div className="pl-4 pr-2 flex items-center space-x-2">
+            {isSearchMode ? (
+              <Header
+                variant="search"
+                searchValue={searchQuery}
+                onChangeSearch={setSearchQuery}
+                onKeyDown={handleSearchKeyDown}
+                onCloseClick={handleCloseSearch}
+                placeholder="검색어를 입력하세요"
+              />
+            ) : (
+              <Header
+                variant="default"
+                title="우리동네 협업"
+                onSearchClick={handleSearchClick}
+                onChatClick={() => router.push("/chat")}
+              />
+            )}
+          </div>
+          <TabList
+            tabs={["전체", "모집중", "진행중", "완료"]}
+            selected={["전체", "모집중", "진행중", "완료"].indexOf(selectedTab)}
+            onChange={(index) =>
+              setSelectedTab(["전체", "모집중", "진행중", "완료"][index])
+            }
+          />
+          <div className="flex flex-col gap-4 px-4 py-4">
+            <p className="text-title text-gray-900">
+              {selectedTab}
+              <span> 협업</span>
+            </p>
+            <div className="flex items-start gap-2 overflow-x-auto whitespace-nowrap pb-1">
+              <div className="flex-shrink-0">
+                <ChipList
+                  chipList={agreementTypes.map((item) => item.value)}
+                  onChipClick={handleAgreementTypeClick}
                 />
-                {/* 조건부 렌더링: 마지막 아이템이 아닐 때만 hr 렌더링 */}
-                {index < data.length - 1 && (
-                  <div className="flex h-auto flex-col items-start justify-center self-stretch px-4">
-                    {" "}
-                    {/* px-4는 16px 패딩 */}
-                    {/* "line" 요소 역할의 div */}
-                    <div className="h-px w-full flex-shrink-0 bg-[#E7E7E7]">
-                      {/* 내용 없음. 이 div 자체가 선.*/}
-                    </div>
-                  </div>
-                )}
-              </React.Fragment>
-            ) : null
-          )}
+              </div>
+              <div className=" flex-shrink-0">
+                <ChipList
+                  dropdown={["최신순", "인기순"]}
+                  chipList={[]}
+                  onChipClick={(dropdownItem) => {
+                    if (dropdownItem) {
+                      setSelectedSort(dropdownItem);
+                    }
+                  }}
+                  onDropdownItemClick={(dropdownItem) =>
+                    setSelectedSort(dropdownItem)
+                  }
+                />
+              </div>
+            </div>
+          </div>
         </div>
 
-        <div ref={triggerRef} className="h-10 flex justify-center items-center">
-          {isLoading && <p>불러오는 중...</p>}
+        {/* 2b. 협업 목록 */}
+        <div className="pt-2">
+          <CollaborationList
+            key={filterKey}
+            filters={{
+              progressState: TAB_TO_PROGRESS_STATE[selectedTab],
+              agreementsTypeId: selectedAgreementTypeId,
+              sort: SORT_MAP[selectedSort],
+              search: submittedSearchQuery,
+            }}
+          />
         </div>
       </div>
+
+      {/* 3. FAB 버튼 */}
       <div className="absolute bottom-24 right-4 z-30">
         <FabButton onClick={() => router.push("/collaborations/new")} />
       </div>
