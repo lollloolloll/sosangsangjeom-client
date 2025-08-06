@@ -122,6 +122,12 @@ export interface AgreementsReview {
   updatedAt: string; // 수정일
   deletedAt: string | null; // 삭제일
   writeStore: GetStoreUniqueData; // 작성 상점 정보
+  infoAgreementsReviewKeyword: {
+    id: number;
+    value: string;
+    iconUrl?: string | null;
+    createdAt?: string;
+  }; // 협업 리뷰 키워드
 }
 
 // 협업 좋아요
@@ -219,9 +225,12 @@ export type GetAgreementsData = Pick<
   | "updatedAt"
   | "deletedAt"
   | "agreementsParticipant"
+  | "agreementsReview"
+  | "infoAgreementsGoal"
+  | "agreementsLike"
 > & {
   agreementsCategory: Pick<AgreementCategory, "id" | "value">;
-  agreementsType: Pick<AgreementType, "id" | "value">;
+  agreementsType: Pick<AgreementType, "id" | "value" | "description">;
   requestStore: Pick<
     Store,
     | "id"
@@ -231,6 +240,7 @@ export type GetAgreementsData = Pick<
     | "infoStoreType"
     | "address"
   >;
+  agreementsReview: GetAgreementsReviewsData[];
 };
 
 /**
@@ -252,8 +262,9 @@ export type GetAgreementsUniqueData = Pick<
   | "agreementsReview"
   | "participantCount"
   | "requestStoreId"
+  | "agreementsLike"
 > & {
-  agreementsType: Pick<AgreementType, "id" | "value">;
+  agreementsType: Pick<AgreementType, "id" | "value" | "description">;
   agreementsCategory: Pick<AgreementCategory, "id" | "value">;
   requestStore: Pick<
     Store,
@@ -320,7 +331,7 @@ export interface GetAgreementsReviewsParams {
   page: number; // 요청할 페이지 (최소 1)
   take: number; // 요청할 데이터 수 (최소 1 | 최대 100)  address?: string; // 주소
   targetStoreId: number; // 대상 상점 ID
-  sort?: "CREATED_AT:DESC" | "CREATED_AT:ASC"; // 정렬
+  sort?: "CREATED_AT:DESC" | "RECOMMEND:DESC" | "POPULARITY:DESC"; // 정렬
 }
 export interface GetAgreementsReviewsData {
   id: number;
@@ -331,7 +342,12 @@ export interface GetAgreementsReviewsData {
     name: string;
     thumbnail: string | null;
   };
-  infoAgreementsReviewKeyword: null;
+  infoAgreementsReviewKeyword: {
+    id: number;
+    value: string;
+    iconUrl?: string | null;
+    createdAt?: string;
+  };
   createdAt: string;
   updatedAt?: string;
   deletedAt?: string | null;
@@ -395,3 +411,36 @@ export type GetStoreAgreementsData = Pick<Agreement, "id" | "title"> & {
     agreementsLike: number;
   };
 };
+
+/**
+ * [GET] /agreements/likes
+ * 협업 좋아요 조회
+ */
+export interface GetAgreementsLikesParams {
+  sort?: "CREATED_AT:DESC" | "CREATED_AT:ASC";
+}
+export interface GetAgreementsLikesData {
+  id: number[] | null; // 협업 좋아요 아이디
+}
+
+/**
+ * [POST] /agreements/likes
+ * 협업 좋아요 생성
+ */
+export interface PostAgreementsLikesParams {
+  agreementsId: number; // 협업 아이디
+}
+export interface PostAgreementsLikesData {
+  id: number | null; // 협업 좋아요 아이디
+}
+
+/**
+ * [DELETE] /agreements/like
+ * 협업 좋아요 삭제
+ */
+export interface DeleteAgreementsLikesParams {
+  agreementsId: number; // 협업 아이디
+}
+export interface DeleteAgreementsLikesData {
+  id: number | null; // 협업 좋아요 아이디
+}

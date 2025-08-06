@@ -34,8 +34,10 @@ export default function CollaborationRecommendedCard({
         <p className="w-full text-left text-body font-bold text-gray-900">
           {title}
         </p>
-        <p className="w-full text-left text-callout text-gray-500">
-          {requestStoreAddress} · {requestStoreCategory}
+        <p className="w-full text-left text-callout text-gray-700">
+          {[requestStoreAddress, requestStoreCategory]
+            .filter(Boolean)
+            .join("·")}
         </p>
       </div>
       <ParticipantAvatars

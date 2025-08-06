@@ -3,6 +3,7 @@ export * from "./api/collaborationApi";
 export * from "./model/applyCollaborationStore";
 export * from "./model/createCollaborationStore";
 export * from "./model/useInfiniteCollaborationRequests";
+export * from "./model/useCollaborationLike";
 
 export { default as CollaborationCreateTitle } from "./ui/new/CollaborationCreateTitle";
 export { default as CollaborationMethodItem } from "./ui/new/CollaborationMethodItem";

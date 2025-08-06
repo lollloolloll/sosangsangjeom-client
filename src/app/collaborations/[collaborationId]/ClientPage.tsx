@@ -11,22 +11,42 @@ import {
 import Header from "@/widgets/header/ui/Header";
 import {
   AGREEMENTS_PROGRESS_STATE_META,
+  AgreementsParticipant,
+  CollaborationRecommendedCard,
+  GetAgreementsRecommendData,
   GetAgreementsUniqueData,
+  useCollaborationLike,
 } from "@/entities/collaboration";
 import { Button, Thumbnail, TabList, Tag } from "@/shared";
 
 interface Props {
   initialData: GetAgreementsUniqueData;
+  recommendedData: GetAgreementsRecommendData[];
 }
+type CollaborationDetailWithLike = GetAgreementsUniqueData & {
+  isLiked: boolean;
+};
 
-export default function CollaborationDetailPage({ initialData }: Props) {
+export default function CollaborationDetailPage({
+  initialData,
+  recommendedData,
+}: Props) {
   const router = useRouter();
 
-  const collaboration = initialData;
-
+  const [collaboration, setCollaboration] =
+    useState<CollaborationDetailWithLike>(() => ({
+      ...initialData,
+      // 서버에서 받은 agreementsLike 배열로 isLiked 초기 상태를 설정합니다.
+      isLiked:
+        initialData.agreementsLike && initialData.agreementsLike.length > 0,
+    }));
+  const { toggleLike, isLiking } = useCollaborationLike();
   const [selectedTab, setSelectedTab] = useState(0); // 탭 인덱스
-  const [isScrolled, setIsScrolled] = useState(false); // 스크롤 여부 - 헤더 변경을 위함
+  const [isScrolled, setIsScrolled] = useState(false); // 스크롤 상태 추가
   const nameRef = useRef<HTMLDivElement>(null);
+
+  console.log("collaboration===", collaboration);
+  console.log("추천데이터===", recommendedData);
 
   // Scroll 감지
   useEffect(() => {
@@ -42,26 +62,51 @@ export default function CollaborationDetailPage({ initialData }: Props) {
     return () => observer.disconnect();
   }, []);
 
+  const handleHeartClick = async () => {
+    if (isLiking) return; // 중복 클릭 방지
+
+    const success = await toggleLike(collaboration.id, collaboration.isLiked);
+
+    // 성공 시 UI 즉시 업데이트 (Optimistic Update)
+    if (success) {
+      setCollaboration((prev) => ({
+        ...prev,
+        isLiked: !prev.isLiked,
+      }));
+    }
+  };
   return (
     <div className="h-screen overflow-auto w-full bg-gray-100 pb-24">
       {/* 헤더 */}
       <div className="fixed top-0 left-0 right-0 z-20">
         <Header
-          variant="storeDetail"
+          variant="agreementDetail"
           storeName={isScrolled ? "협업 상세" : ""}
           className={isScrolled ? "bg-gray-100 px-2" : "px-2"}
           onBackClick={() => {
             router.back();
           }}
-          onHeartClick={() => {}}
-          onShareClick={() => {}}
+          onHeartClick={handleHeartClick}
+          isLiked={collaboration.isLiked}
+          onShareClick={() => {
+            const shareUrl = window.location.href;
+            navigator.clipboard
+              .writeText(shareUrl)
+              .then(() => {
+                alert("링크가 클립보드에 복사되었습니다.");
+              })
+              .catch((err) => {
+                console.error("클립보드 복사 실패:", err);
+                alert("복사에 실패했습니다");
+              });
+          }}
         />
       </div>
 
       {/* 상단 이미지 */}
       <div className="w-full max-w-md mx-auto">
         <Thumbnail
-          src={"https://placehold.co/300x200/png"}
+          src={initialData.images[0]}
           alt={collaboration.title}
           fullWidth
           aspectRatio="16/9"
@@ -83,7 +128,7 @@ export default function CollaborationDetailPage({ initialData }: Props) {
             {AGREEMENTS_PROGRESS_STATE_META[collaboration.progressState].label}
           </Tag>
           <Tag variant="default" color="red">
-            협업 카테고리
+            {collaboration.agreementsType.value}
           </Tag>
         </div>
         <p className="text-title text-gray-900 font-bold py-1">
@@ -93,12 +138,15 @@ export default function CollaborationDetailPage({ initialData }: Props) {
         <p className="text-callout text-gray-500 pt-1 flex gap-[0.125rem]">
           <span className="flex items-center gap-[0.18rem]">
             <Location />
-            {/* <span>{collaboration?.region}</span> */} {/* 임시 */}
+            <span>{collaboration?.requestStore.address}</span>
           </span>
           <span className="text-gray-400"> · </span>
           <span className="flex items-center gap-[0.18rem]">
             <User className="text-gray-500" />
-            <span>2/{collaboration.participantCount}</span> {/* 임시 */}
+            <span>
+              {collaboration.agreementsParticipant.length}/
+              {collaboration.participantCount}
+            </span>
           </span>
         </p>
       </div>
@@ -112,7 +160,9 @@ export default function CollaborationDetailPage({ initialData }: Props) {
             onChange={(index) => setSelectedTab(index)}
           />
           {/* 탭 - 협업 한마디 */}
-          {selectedTab === 0 && <CollaborationReviewTab />}
+          {selectedTab === 0 && (
+            <CollaborationReviewTab collaboration={collaboration} />
+          )}
 
           {/* 탭 - 정보 */}
           {selectedTab === 1 && (
@@ -124,8 +174,35 @@ export default function CollaborationDetailPage({ initialData }: Props) {
       )}
 
       {/* 협업 추천 */}
-      <div className="flex flex-col px-4 pt-5 pb-7 gap-7 border-b border-gray-300">
+      <div className="flex flex-col px-4 pt-5 pb-7 gap-3 border-b border-gray-300">
         <p className="text-title text-gray-900 font-bold py-1">여긴 어때요?</p>
+        <div className="flex gap-4 overflow-x-auto pb-2">
+          {recommendedData && recommendedData.length > 0 ? (
+            recommendedData.map((rec) => (
+              <CollaborationRecommendedCard
+                key={rec.id}
+                thumbnail={rec.images?.[0]}
+                title={rec.title}
+                requestStoreAddress={""} // API 응답에 주소 정보가 없으므로 임시 처리
+                requestStoreCategory={rec.agreementsCategory?.value || ""}
+                participantThumbnailUrls={
+                  rec.agreementsParticipant
+                    .map(
+                      (p: AgreementsParticipant) =>
+                        p.participantStore?.thumbnail
+                    )
+                    .filter(Boolean) as string[]
+                }
+                participantCount={rec.agreementsParticipant.length}
+                onClick={() => router.push(`/collaborations/${rec.id}`)}
+              />
+            ))
+          ) : (
+            <p className="text-gray-500 text-callout">
+              추천할 만한 다른 협업이 없어요.
+            </p>
+          )}
+        </div>
       </div>
 
       {/* 하단 고정 버튼 */}

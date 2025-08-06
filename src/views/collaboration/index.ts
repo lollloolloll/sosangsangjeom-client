@@ -4,6 +4,7 @@ export { default as ApplyStepComplete } from "./ApplyStepComplete";
 
 export { default as CollaborationOverviewTab } from "./CollaborationOverviewTab";
 export { default as CollaborationReviewTab } from "./CollaborationReviewTab";
+export { default as CollaborationList } from "./CollaborationList";
 
 export { default as StepAgreeTerms } from "./StepAgreeTerms";
 export { default as StepContent } from "./StepContent";

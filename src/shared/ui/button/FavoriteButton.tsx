@@ -3,7 +3,7 @@ import SHeart from "@icons/button_heart_s.svg";
 
 interface IFavoriteButtonProps {
   isSelected: boolean;
-  onToggle: () => void;
+  onToggle: React.MouseEventHandler<HTMLButtonElement>;
   count?: number;
   showCount?: boolean;
 }

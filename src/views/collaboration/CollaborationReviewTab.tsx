@@ -1,18 +1,130 @@
 "use client";
 
 import Star from "@icons/review_star.svg";
-import { StoreRecommendedCard } from "@/entities/store";
 import { ReviewCard, ReviewKeywordBar } from "@/entities/review";
-import { Chip } from "@/shared";
+import {
+  GetAgreementsUniqueData,
+  GetAgreementsReviewsParams,
+  getAgreementsReviewsRequests,
+  GetAgreementsReviewsData,
+} from "@/entities/collaboration";
+import ChipList from "@/widgets/chipList/ui/ChipList";
+import { useState, useEffect, useMemo } from "react";
 
-const keywords = [
-  { label: "친절해요", value: 70, iconUrl: null },
-  { label: "아이디어가 좋아요", value: 50, iconUrl: null },
-  { label: "채팅이 빨라요", value: 40, iconUrl: null },
-  { label: "퀄리티가 높아요", value: 20, iconUrl: null },
-];
+interface Props {
+  collaboration: GetAgreementsUniqueData;
+}
 
-export default function CollaborationReviewTab() {
+function emojiToDataUrl(emoji: string): string {
+  const svg = `
+    <svg xmlns='http://www.w3.org/2000/svg' width='20' height='20'>
+      <text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-size='16'>
+        ${emoji}
+      </text>
+    </svg>
+  `;
+  return `data:image/svg+xml,${encodeURIComponent(svg)}`;
+}
+
+const KEYWORD_EMOJI_MAP: Record<string, string> = {
+  친절해요: "😊",
+  "아이디어가 좋아요": "💡",
+  "채팅이 빨라요": "💬",
+  "퀄리티가 높아요": "💯",
+};
+
+export default function CollaborationReviewTab({ collaboration }: Props) {
+  const [reviews, setReviews] = useState<GetAgreementsReviewsData[]>(
+    collaboration.agreementsReview
+  );
+  const [selectedSort, setSelectedSort] = useState<
+    "CREATED_AT:DESC" | "RECOMMEND:DESC" | "POPULARITY:DESC"
+  >("CREATED_AT:DESC");
+
+  const SORT_MAP: Record<
+    string,
+    "CREATED_AT:DESC" | "RECOMMEND:DESC" | "POPULARITY:DESC"
+  > = {
+    최신순: "CREATED_AT:DESC",
+    추천순: "RECOMMEND:DESC",
+    인기순: "POPULARITY:DESC",
+  };
+
+  useEffect(() => {
+    const fetchReviews = async () => {
+      if (!collaboration.requestStore.id) {
+        console.error("Store ID is missing, skipping fetch.");
+        return;
+      }
+      const params: GetAgreementsReviewsParams = {
+        page: 1,
+        take: 10,
+        targetStoreId: collaboration.requestStore.id,
+        sort: selectedSort,
+      };
+      try {
+        const response = await getAgreementsReviewsRequests(params);
+        setReviews(response.data);
+      } catch (error) {
+        console.error("Failed to fetch reviews:", error);
+      }
+    };
+
+    fetchReviews();
+  }, [selectedSort, collaboration.requestStore.id]);
+
+  const processedKeywords = useMemo(() => {
+    if (!reviews || reviews.length === 0) {
+      return [];
+    }
+
+    //  각 키워드의 등장 횟수를 계산 (집계)
+    const keywordCounts = reviews.reduce<Record<string, number>>(
+      (acc, review) => {
+        const keyword = review.infoAgreementsReviewKeyword.value;
+        acc[keyword] = (acc[keyword] || 0) + 1;
+        return acc;
+      },
+      {}
+    );
+
+    // 집계된 데이터를 배열 형태로 변환
+    const keywordArray = Object.entries(keywordCounts).map(
+      ([keyword, count]) => ({
+        keyword,
+        count,
+      })
+    );
+
+    const totalCount = keywordArray.reduce((sum, item) => sum + item.count, 0);
+
+    // 목표로 하는 너비의 총합을 상수로 정의
+    const TARGET_TOTAL_WIDTH = 150;
+
+    return keywordArray
+      .sort((a, b) => b.count - a.count)
+      .map((item, index) => {
+        const emoji = KEYWORD_EMOJI_MAP[item.keyword] || "🤔";
+
+        //각 키워드의 너비를 (count / totalCount) * 목표값 으로 계산
+        const scaledWidth =
+          totalCount > 0 ? (item.count / totalCount) * TARGET_TOTAL_WIDTH : 0;
+
+        return {
+          label: item.keyword,
+          value: scaledWidth, // 이제 value는 0~150 사이의 퍼센트 값이 됩니다.
+          iconUrl: emojiToDataUrl(emoji),
+          rank: index,
+        };
+      });
+  }, [reviews]);
+
+  // 평균 별점을 계산하는 로직
+  const averageRating = useMemo(() => {
+    if (!reviews || reviews.length === 0) return 0;
+    const totalScore = reviews.reduce((sum, review) => sum + review.score, 0);
+    return (totalScore / reviews.length).toFixed(1); // 소수점 첫째 자리까지 표시
+  }, [reviews]);
   return (
     <div className="w-full bg-gray-100 pt-2">
       <div className="flex flex-col px-4 pt-4 pb-6 gap-4">
@@ -20,16 +132,18 @@ export default function CollaborationReviewTab() {
           <p className="py-1 text-title text-gray-900">협업 후기</p>
           <div className="flex items-center gap-1">
             <Star className="text-Wild-Watermelon-500" />
-            <p className="text-title text-Wild-Watermelon-500">4.8</p>
+            <p className="text-title text-Wild-Watermelon-500">
+              {averageRating}
+            </p>
           </div>
         </div>
         <div className="flex flex-col gap-[0.125rem]">
-          {keywords.map((item, idx) => (
+          {processedKeywords.map((item) => (
             <ReviewKeywordBar
               key={item.label}
               label={item.label}
               value={item.value}
-              rank={idx}
+              rank={item.rank}
               iconUrl={item.iconUrl}
             />
           ))}
@@ -37,56 +151,26 @@ export default function CollaborationReviewTab() {
       </div>
 
       <div className="w-full flex justify-end px-4 mb-2">
-        <Chip onClick={() => {}} dropdown>
-          최신순
-        </Chip>
-      </div>
-      <ReviewCard
-        name="김서연"
-        rating={3}
-        content="겨울 시즌 디저트 페어에 참여했는데, 정말 좋은 경험이었습니다. 다른 카페들과의 협업을 통해 새로운 아이디어도 없고, 고객들의 반응도 너무 좋았어요겨울 시즌 디저트 페어에 참여했는데, 정말 좋은 경험이었습니다. 다른 카페들과의 협업을 통해 새로운 아이디어도 없고, 고객들의 반응도 너무 좋았어요"
-        date="3일전"
-      />
-      <ReviewCard
-        name="김서연"
-        rating={3}
-        content="겨울 시즌 디저트 페어에 참여했는데, 정말 좋은 경험이었습니다. 다른 카페들과의 협업을 통해 새로운 아이디어도 없고, 고객들의 반응도 너무 좋았어요겨울 시즌 디저트 페어에 참여했는데, 정말 좋은 경험이었습니다. 다른 카페들과의 협업을 통해 새로운 아이디어도 없고, 고객들의 반응도 너무 좋았어요"
-        date="3일전"
-      />
-      <ReviewCard
-        name="김서연"
-        rating={3}
-        content="겨울 시즌 디저트 페어에 참여했는데, 정말 좋은 경험이었습니다. 다른 카페들과의 협업을 통해 새로운 아이디어도 없고, 고객들의 반응도 너무 좋았어요겨울 시즌 디저트 페어에 참여했는데, 정말 좋은 경험이었습니다. 다른 카페들과의 협업을 통해 새로운 아이디어도 없고, 고객들의 반응도 너무 좋았어요"
-        date="3일전"
-      />
-
-      {/* 추천 상점 */}
-      <p className="px-4 mt-5 mb-3 text-title font-bold text-gray-900">
-        여긴 어때요?
-      </p>
-      <div className="px-4 flex gap-2 overflow-x-scroll scrollbar-hidden">
-        <StoreRecommendedCard
-          thumbnail={"https://placehold.co/300x200/png"}
-          name="상점1"
-          category="카페"
-          address="강남구"
-          onClick={() => {}}
-        />
-        <StoreRecommendedCard
-          thumbnail={"https://placehold.co/300x200/png"}
-          name="상점1"
-          category="카페"
-          address="강남구"
-          onClick={() => {}}
-        />
-        <StoreRecommendedCard
-          thumbnail={"https://placehold.co/300x200/png"}
-          name="상점1"
-          category="카페"
-          address="강남구"
-          onClick={() => {}}
+        <ChipList
+          dropdown={["최신순", "추천순", "인기순"]}
+          chipList={[]}
+          onChipClick={() => {}}
+          onDropdownItemClick={(dropdownItem) => {
+            if (dropdownItem) {
+              setSelectedSort(SORT_MAP[dropdownItem]);
+            }
+          }}
         />
       </div>
+      {reviews.map((review) => (
+        <ReviewCard
+          key={review.id}
+          name={review.writeStore.name}
+          rating={review.score}
+          content={review.value}
+          date={review.createdAt}
+        />
+      ))}
     </div>
   );
 }
