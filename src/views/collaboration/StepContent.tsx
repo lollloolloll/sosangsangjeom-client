@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { mockCollaborationGoals } from "@/mocks/collaborationMock";
 import ImageUploader from "@/widgets/ImageUploader/ui/ImageUploader";
 import { createCollaborationStore } from "@/entities/collaboration";
 import {
@@ -49,7 +48,7 @@ export default function StepContent() {
         <div className="flex flex-col gap-2">
           <label className="text-body text-gray-500">협업 목적</label>
           <SelectBox
-            options={mockCollaborationGoals}
+            options={["임시"]}
             selectedOptions={goals}
             placeholder="혜택을 선택해주세요."
             onChange={(selected) => updateField("goals", selected)}

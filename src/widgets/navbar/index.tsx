@@ -32,7 +32,7 @@ export default function LayoutWithNav({
   });
 
   return (
-    <div className="flex-1 overflow-auto pb-16">
+    <div className="mx-auto flex-1 overflow-auto pb-16">
       {children}
       {!shouldHideNav && <Navbar />}
     </div>

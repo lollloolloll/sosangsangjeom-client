@@ -48,9 +48,13 @@ const meta = {
       control: "text",
       description: "주최 상점명",
     },
-    liked: {
+    isLiked: {
       control: "boolean",
-      description: "찜 여부 (하트 상태)",
+      description: "좋아요 여부",
+    },
+    likedCount: {
+      control: "number",
+      description: "좋아요 값",
     },
     onLikeToggle: {
       action: "찜 클릭",
@@ -73,7 +77,8 @@ export const Default: Story = {
     category: "팝업",
     region: "도봉구",
     storename: "상점명",
-    liked: true,
+    isLiked: true,
+    likedCount: 0,
     onLikeToggle: fn(),
     onClick: fn(),
   },

@@ -1,4 +1,4 @@
-import { mockGetNotifications } from "@/mocks/notificationMock";
+import api from "@/shared/api";
 import { getNotifications } from "../types";
 
 /**
@@ -12,14 +12,8 @@ export const getNotificationsList = async ({
   page: number;
   take: number;
 }): Promise<getNotifications> => {
-  // const response = await api.get<getNotifications>("/notifications", {
-  //   params: { page, take },
-  // });
-  // return response.data;
-
-  return new Promise((resolve) => {
-    setTimeout(() => {
-      resolve(mockGetNotifications({ page, take }));
-    }, 300);
+  const response = await api.get<getNotifications>("/notifications", {
+    params: { page, take },
   });
+  return response.data;
 };

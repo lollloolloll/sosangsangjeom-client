@@ -1,9 +1,8 @@
-// import axios from "axios";
+import api from "@/shared/api";
 import {
   GetPopularKeywordResponse,
   GetSearchSuggestionsResponse,
 } from "../types";
-import { mockGetPopularKeywords } from "@/mocks/searchMock";
 
 /**
  * 인기 검색어 조회
@@ -12,10 +11,10 @@ import { mockGetPopularKeywords } from "@/mocks/searchMock";
  */
 export const getPopularKeywords =
   async (): Promise<GetPopularKeywordResponse> => {
-    // const response = await axios.get<GetPopularKeywordResponse>("/search/popular");
-    // return response.data;
-
-    return mockGetPopularKeywords();
+    const response = await api.get<GetPopularKeywordResponse>(
+      "/search/popular"
+    );
+    return response.data;
   };
 
 /**

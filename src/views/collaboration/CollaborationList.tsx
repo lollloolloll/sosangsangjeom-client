@@ -18,7 +18,7 @@ type CollaborationWithLike = GetAgreementsData & {
   isLiked: boolean;
 };
 
-export function CollaborationList({ filters }: CollaborationListProps) {
+export default function CollaborationList({ filters }: CollaborationListProps) {
   const router = useRouter();
 
   const {
