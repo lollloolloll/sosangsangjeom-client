@@ -13,6 +13,8 @@ import {
   GetAgreementTypesData,
   GetAgreementTypesParams,
   PostAgreementsData,
+  PostAgreementsParticipantsData,
+  PostAgreementsParticipantsRequest,
   PostAgreementsRequest,
   GetAgreementsLikesData,
   GetAgreementsLikesParams,
@@ -191,6 +193,21 @@ export const getAgreementsReviewsKeywordRequests = async (
     {
       params,
     }
+  );
+  console.log(response.data);
+  return response.data;
+};
+
+/**
+ * [POST] /agreements-participants
+ * 협업 참여자 생성
+ */
+export const postAgreementsParticipants = async (
+  payload: PostAgreementsParticipantsRequest
+): Promise<ApiResponse<PostAgreementsParticipantsData>> => {
+  const response = await api.post<ApiResponse<PostAgreementsParticipantsData>>(
+    "/agreements-participants",
+    payload
   );
   console.log(response.data);
   return response.data;

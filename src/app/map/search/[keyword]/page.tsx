@@ -44,7 +44,7 @@ export default function SearchResultPage() {
       <Header
         variant="search"
         searchValue={searchTerm}
-        placeholder="지역, 업종으로 검색하세요"
+        placeholder="상점명, 지역으로 검색하세요"
         isGray={true}
         className="bg-gray-100 px-4 pt-2"
         onKeyDown={handleKeyDown}
@@ -93,7 +93,7 @@ export default function SearchResultPage() {
                   region={item.requestStore.address}
                   storename={item.requestStore.name}
                   isLiked={false}
-                  likedCount={agreement._count.agreementsLike}
+                  likedCount={0}
                   onLikeToggle={() => {}}
                   onClick={() => {
                     router.push(`/collaborations/${item.id}`);
@@ -134,7 +134,7 @@ export default function SearchResultPage() {
                   region={item.requestStore.address}
                   storename={item.requestStore.name}
                   isLiked={false}
-                  likedCount={agreement._count.agreementsLike}
+                  likedCount={0}
                   onLikeToggle={() => {}}
                   onClick={() => {
                     router.push(`/collaborations/${item.id}`);

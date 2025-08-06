@@ -17,7 +17,7 @@ import { Button, FabButton } from "@/shared";
 // 추후 href 수정 예정
 const homeNavItems = [
   { label: "전체 협업", href: "/collaborations" },
-  { label: "함께 제작", href: "/collaborations" },
+  { label: "소상팩", href: "/collaborations" },
   { label: "함께 할인", href: "/collaborations" },
   { label: "공동구매", href: "/collaborations" },
   { label: "공간공유", href: "/collaborations" },
@@ -110,6 +110,7 @@ export default function Home() {
         {/* 협업 추천 섹션 */}
         {typeList
           ?.filter((type) => type.isMain)
+          .slice(0, 2)
           .map((type) => {
             const [leftText, highlightText, rightText] = splitMainTitle(
               type.mainTitle,
@@ -134,11 +135,11 @@ export default function Home() {
                   {matchedCollaborations.map((item) => (
                     <CollaborationGalleryItem
                       key={item.id}
-                      thumbnailUrl={"https://placehold.co/300x200/png"}
+                      thumbnailUrl={item.images[0]}
                       title={item.title}
                       category={type.value}
-                      region={""} // 임시
-                      storename={""} // 임시
+                      region={item.requestStore.name}
+                      storename={item.requestStore.name}
                       onClick={() => router.push(`/collaborations/${item.id}`)}
                     />
                   ))}
@@ -167,14 +168,55 @@ export default function Home() {
           />
         </div>
 
+        {/* 협업 추천 섹션 */}
+        {typeList
+          ?.filter((type) => type.isMain)
+          .slice(2)
+          .map((type) => {
+            const [leftText, highlightText, rightText] = splitMainTitle(
+              type.mainTitle,
+              type.mainTitleHighlightWord
+            );
+
+            const matchedCollaborations = collaborationList?.filter(
+              (item) => item.agreementsTypeId === type.id
+            );
+
+            if (!matchedCollaborations?.length) return null;
+
+            return (
+              <div key={type.id}>
+                <HomeNavLink
+                  leftText={leftText}
+                  highlightText={highlightText}
+                  rightText={rightText}
+                  onClick={() => router.push("/collaborations")}
+                />
+                <div className="w-full flex pl-4 gap-3 overflow-y-scroll scrollbar-hidden">
+                  {matchedCollaborations.map((item) => (
+                    <CollaborationGalleryItem
+                      key={item.id}
+                      thumbnailUrl={item.images[0]}
+                      title={item.title}
+                      category={type.value}
+                      region={item.requestStore.name}
+                      storename={item.requestStore.name}
+                      onClick={() => router.push(`/collaborations/${item.id}`)}
+                    />
+                  ))}
+                </div>
+              </div>
+            );
+          })}
+
         {/* 협업 만들기 */}
         <div className="flex flex-col px-4 gap-2">
           <p className="text-title text-gray-900 font-bold p-4">
-            원하는 모임을 찾지 못했나요?
+            원하는 패키지를 찾지 못했나요?
           </p>
           <div className="flex justify-between items-center p-4 bg-gray-200 rounded-lg">
-            <p className="text-body text-Chateau-Green-400 w-40">
-              내가 원하는 협업 방식으로 지금 만들어보세요!
+            <p className="text-body text-Chateau-Green-400 w-36">
+              내가 원하는 패키지를 지금 만들어보세요!
             </p>
             <Button
               variant="primary"
@@ -183,7 +225,7 @@ export default function Home() {
               className="!w-[5.375rem]"
               isRounded
             >
-              협업 만들기
+              패키지 만들기
             </Button>
           </div>
         </div>

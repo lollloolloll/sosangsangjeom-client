@@ -4,7 +4,7 @@ import { AGREEMENTS_PROGRESS_STATE } from "../types";
 interface ICollaborationListItem {
   thumbnailUrl?: string;
   title: string;
-  category: string;
+  category: string | null;
   progressState: AGREEMENTS_PROGRESS_STATE;
   participantThumbnailUrls: string[];
   participantCount: number;
@@ -51,9 +51,11 @@ export default function CollaborationListItem({
           <Tag variant="default" color="green">
             {progress}
           </Tag>
-          <Tag variant="default" color="red">
-            {category}
-          </Tag>
+          {category && (
+            <Tag variant="default" color="red">
+              {category}
+            </Tag>
+          )}
         </div>
         <p className="text-body font-bold text-gray-900">{title}</p>
 

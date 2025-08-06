@@ -10,7 +10,7 @@ interface IDetailedCollaborationItem {
   isLiked: boolean;
   likedCount: number;
   onLikeToggle: () => void;
-  onClick: (e) => void;
+  onClick: (e: React.MouseEvent<HTMLDivElement>) => void;
 }
 
 export default function DetailedCollaborationItem({

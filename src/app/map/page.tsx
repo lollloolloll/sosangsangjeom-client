@@ -24,7 +24,7 @@ function LocationSetter({
   map: naver.maps.Map;
   isInitialPositioned: boolean;
   setIsInitialPositioned: (value: boolean) => void;
-  userMarkerRef: naver.maps.Marker;
+  userMarkerRef: React.MutableRefObject<naver.maps.Marker | null>;
 }) {
   useEffect(() => {
     if (!map || isInitialPositioned) return; // 지도 객체 없거나 이미 위치 설정됨
@@ -109,7 +109,7 @@ export default function MapPage() {
 
       // 1분 이내면 복원
       if (delta < 1 * 60 * 1000) {
-        center = window.naver.maps.LatLng(parsed.lat, parsed.lng);
+        center = new window.naver.maps.LatLng(parsed.lat, parsed.lng);
         zoom = parsed.zoom;
         setIsInitialPositioned(true); // 세션 복원 성공 시 위치 설정 완료
       } else {
@@ -184,14 +184,14 @@ export default function MapPage() {
   }, [map]);
 
   // 현재 중심 위치 기반으로 상점 검색
-  const handleSearchStores = async (targetMap: naver.maps.Map = map) => {
-    if (!targetMap) return;
+  const handleSearchStores = async (targetMap?: naver.maps.Map) => {
+    const activeMap = targetMap ?? map;
+    if (!activeMap) return;
 
     // 기존 마커 제거
     storeMarkersRef.current.forEach((marker) => marker.setMap(null));
     storeMarkersRef.current = [];
-
-    const center = targetMap.getCenter();
+    const center = activeMap.getCenter();
     const latitude = center.lat();
     const longitude = center.lng();
 
@@ -206,20 +206,22 @@ export default function MapPage() {
       // agreements가 존재하고 1개 이상인 상점만 필터링
       const storesWithAgreements = res.data.filter(
         (store) =>
-          Array.isArray(store.agreements) && store.agreements.length > 0
+          Array.isArray(store.agreements) &&
+          store.agreements.length > 0 &&
+          store.latitude !== null &&
+          store.longitude !== null
       );
 
       setStoreData(storesWithAgreements);
 
       const newMarkers = storesWithAgreements.map((store) => {
         const position = new window.naver.maps.LatLng(
-          store.latitude,
-          store.longitude
+          store.latitude as number,
+          store.longitude as number
         );
-
         const marker = new window.naver.maps.Marker({
           position,
-          map: targetMap,
+          map: activeMap,
           title: store.name,
           icon: {
             url: "/icons/map_store.svg",
@@ -248,7 +250,7 @@ export default function MapPage() {
           <SearchInput
             value=""
             onChange={() => {}}
-            placeholder="지역, 업종으로 검색하세요"
+            placeholder="상점명, 지역으로 검색하세요"
           />
           {/* 클릭 오버레이 */}
           <div

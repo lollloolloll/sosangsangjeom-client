@@ -6,6 +6,10 @@ import {
   GetStoreUniqueParams,
   GetStoreUniqueData,
   GetStorRecommendParams,
+  PostStoreLikesData,
+  PostStoreLikesRequest,
+  GetStoreLikesData,
+  GetStoreLikesParams,
 } from "../types";
 import api from "@/shared/api";
 import { ApiResponse, PaginatedApiResponse } from "@/shared";
@@ -64,6 +68,38 @@ export const getStoresRecommend = async (
 ): Promise<PaginatedApiResponse<Store[]>> => {
   const response = await api.get<PaginatedApiResponse<Store[]>>(
     "/stores/recommend",
+    {
+      params,
+    }
+  );
+  console.log(response.data);
+  return response.data;
+};
+
+/**
+ * [POST] /store-likes
+ * 상점 좋아요 생성
+ */
+export const postStoreLikes = async (
+  payload: PostStoreLikesRequest
+): Promise<ApiResponse<PostStoreLikesData>> => {
+  const response = await api.post<ApiResponse<PostStoreLikesData>>(
+    "/store-likes",
+    payload
+  );
+  console.log(response.data);
+  return response.data;
+};
+
+/**
+ * [GET] /store-likes
+ * 상점 좋아요 목록 조회
+ */
+export const getStoreLikes = async (
+  params?: GetStoreLikesParams
+): Promise<ApiResponse<GetStoreLikesData[]>> => {
+  const response = await api.get<ApiResponse<GetStoreLikesData[]>>(
+    "/store-likes",
     {
       params,
     }

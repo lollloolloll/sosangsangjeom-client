@@ -444,3 +444,15 @@ export interface DeleteAgreementsLikesParams {
 export interface DeleteAgreementsLikesData {
   id: number | null; // 협업 좋아요 아이디
 }
+
+/**
+ * [POST] /agreements-participants
+ * 협업 참여자 생성
+ */
+export interface PostAgreementsParticipantsRequest {
+  agreementsId: number; // 협업 아이디
+  questionAnswerValue: string; // 참여자 답변
+}
+export interface PostAgreementsParticipantsData {
+  id: number;
+}

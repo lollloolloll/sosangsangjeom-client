@@ -6,13 +6,13 @@ import Main4 from "@images/main-4.png";
 import Main5 from "@images/main-5.png";
 
 interface IHomeCategoryMenuProps {
-  label: "전체 협업" | "함께 제작" | "함께 할인" | "공동구매" | "공간공유";
+  label: "전체 협업" | "소상팩" | "함께 할인" | "공동구매" | "공간공유";
   onClick: () => void;
 }
 
 const textToIcon: Record<IHomeCategoryMenuProps["label"], StaticImageData> = {
   "전체 협업": Main1,
-  "함께 제작": Main2,
+  소상팩: Main2,
   "함께 할인": Main3,
   공동구매: Main4,
   공간공유: Main5,

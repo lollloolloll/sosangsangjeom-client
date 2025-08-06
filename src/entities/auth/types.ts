@@ -72,3 +72,22 @@ export interface GetTermsData {
   createdAt: string; // 생성일
   updatedAt: string; // 수정일
 }
+
+/**
+ * [GET] /onboardings
+ * 온보딩 목록조회
+ */
+export interface GetOnboardingsParams {
+  page: number; // 요청할 페이지 (최소 1)
+  take: number; // 요청할 데이터 수 (최소 1 | 최대 100)
+  sort?: "CREATED_AT:DESC" | "CREATED_AT:ASC"; // 정렬 기준
+}
+
+export interface GetOnboardingsData {
+  id: number;
+  state: TERMS_STATE;
+  title: string;
+  description: string;
+  iconUrl: string;
+  createdAt: string;
+}

@@ -1,25 +1,64 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { applyCollaborationStore } from "@/entities/collaboration";
-import { Avatar, Button, TextAreaField } from "@/shared";
+import { useParams } from "next/navigation";
+import {
+  applyCollaborationStore,
+  GetAgreementsUniqueData,
+  getAgreementUniqueRequests,
+  postAgreementsParticipants,
+  PostAgreementsParticipantsRequest,
+} from "@/entities/collaboration";
+import { Avatar, Button, getShortAddress, TextAreaField } from "@/shared";
 
 export default function ApplyStepAnswer() {
+  const { collaborationId } = useParams() as { collaborationId: string };
+
   const nextStep = applyCollaborationStore((s) => s.nextStep);
   const isNextDisabled = applyCollaborationStore((s) => s.isNextDisabled);
   const updateField = applyCollaborationStore((s) => s.updateField);
 
   const [answerValue, setAnswerValue] = useState("");
+  const [agreement, setAgreement] = useState<GetAgreementsUniqueData | null>(
+    null
+  );
+
+  useEffect(() => {
+    const fetchAgreement = async () => {
+      const res = await getAgreementUniqueRequests({
+        id: Number(collaborationId),
+      });
+
+      setAgreement(res.data);
+    };
+    fetchAgreement();
+  }, []);
 
   useEffect(() => {
     const isEmpty = answerValue.trim() === "";
     updateField("isNextDisabled", isEmpty);
   }, [answerValue, updateField]);
 
-  const handleButtonClick = () => {
-    updateField("answer", answerValue);
-    nextStep();
+  // 다음 버튼 클릭 핸들러
+  const handleSubmit = async () => {
+    const payload: PostAgreementsParticipantsRequest = {
+      agreementsId: Number(collaborationId),
+      questionAnswerValue: answerValue,
+    };
+
+    try {
+      await postAgreementsParticipants(payload);
+      console.log(payload);
+      updateField("answer", answerValue);
+      nextStep();
+    } catch (err) {
+      console.error("협업 생성 실패", err);
+    }
   };
+
+  if (agreement == null) return;
+
+  const shortAddress = getShortAddress(agreement.requestStore.address);
 
   return (
     <div className="h-screen overflow-hidden relative">
@@ -30,17 +69,16 @@ export default function ApplyStepAnswer() {
           <div className="flex items-center gap-3">
             <Avatar type="user" size="md" />
             <div className="flex flex-col gap-[0.125rem]">
-              <p className="text-body font-bold text-gray-700">김서연</p>
+              <p className="text-body font-bold text-gray-700">
+                {agreement.requestStore.name}
+              </p>
               <p className="text-callout text-gray-600">
-                <span>도봉구</span>
-                <span>케이크바이케이크</span>
+                <span>{shortAddress}</span>{" "}
+                <span>{agreement.requestStore.name}</span>
               </p>
             </div>
           </div>
-          <p className="text-body text-gray-900">
-            안녕하세요, 도봉구에서 작은 케이크 가게를 운영해요. 간단한 가게
-            소개와 협업에 참여하게 된 이유를 간단히 알려주세요!
-          </p>
+          <p className="text-body text-gray-900">질문</p>
         </div>
 
         <TextAreaField
@@ -58,7 +96,7 @@ export default function ApplyStepAnswer() {
           size="lg"
           isRounded
           className="w-full"
-          onClick={handleButtonClick}
+          onClick={handleSubmit}
           isDisabled={isNextDisabled}
         >
           다음

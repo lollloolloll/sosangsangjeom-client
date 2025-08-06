@@ -126,12 +126,12 @@ export default function StoreOverviewTab({
       </p>
       {(agreements ?? []).length > 0 ? (
         <div className="flex flex-col gap-2">
-          {agreements?.slice(0, 3).map((agreement) => (
+          {agreements?.slice(0, 3).map((agreement, index) => (
             <CollaborationListItem
-              key={agreement.id}
+              key={`${agreement.requestStore.id}-${index}`}
               thumbnailUrl={agreement.images[0]}
               title={agreement.title}
-              category={agreement.agreementsCategory.value}
+              category={agreement.agreementsCategory?.value}
               progressState={agreement.progressState}
               participantThumbnailUrls={agreement.agreementsParticipant.map(
                 (p) =>

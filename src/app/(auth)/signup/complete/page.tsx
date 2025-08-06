@@ -16,8 +16,8 @@ export default function SignupCompletePage() {
         <p>가입을 축하합니다!</p>
       </div>
       <div className="flex flex-col py-4 gap-1 text-gray-700 text-headline">
-        <p>소상상점 정착을 위해</p>
-        <p>웰컴 50% 쿠폰팩을 드렸어요!</p>
+        <p>소상상점에서 패키지를 만들고</p>
+        <p>이웃 상점과 협업해보세요!</p>
       </div>
       <div className="flex w-full justify-center mt-12">
         <Complete />

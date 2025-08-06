@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 import {
   ApplyStepAgreeTerms,
   ApplyStepAnswer,
@@ -20,6 +21,7 @@ export default function CollaborationsApplyPage() {
   const step = applyCollaborationStore((s) => s.step) as ApplyStep;
   const prevStep = applyCollaborationStore((s) => s.prevStep);
   const currentLabel = applySteps.find((s) => s.key === step)?.label ?? "";
+  const reset = applyCollaborationStore((s) => s.reset);
 
   const { title, subtitle, description } = applyStepTitles[step];
 
@@ -30,6 +32,12 @@ export default function CollaborationsApplyPage() {
       prevStep();
     }
   };
+
+  useEffect(() => {
+    return () => {
+      reset(); // 페이지 떠날 때 초기화
+    };
+  }, [reset]);
 
   return (
     <div className="h-screen overflow-hidden flex flex-col">

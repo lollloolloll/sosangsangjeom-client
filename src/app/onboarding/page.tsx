@@ -10,6 +10,7 @@ import Step2Icon from "@icons/onboarding-2.svg";
 import Step3Icon from "@icons/onboarding-3.svg";
 import Step4Icon from "@icons/onboarding-4.svg";
 import Step5Icon from "@icons/onboarding-5.svg";
+import { getOnboardings, GetOnboardingsData } from "@/entities/auth";
 
 const onboardingSteps = [
   {
@@ -44,8 +45,33 @@ const onboardingSteps = [
 export default function OnBoardingPage() {
   const router = useRouter();
   const [step, setStep] = useState(0);
+  const [onboarding, setOnboarding] = useState<GetOnboardingsData[] | null>(
+    null
+  );
 
   const { title, subtitle, icon } = onboardingSteps[step];
+
+  useEffect(() => {
+    const fetch = async () => {
+      const res = await getOnboardings({ page: 1, take: 10 });
+      setOnboarding(res.data);
+      console.log(res.data);
+    };
+    fetch();
+  });
+
+  // 온보딩 진입 기록
+  useEffect(() => {
+    fetch("/api/onboarding", {
+      method: "POST",
+    })
+      .then(() => {
+        console.log("쿠키 저장 완료");
+      })
+      .catch((err) => {
+        console.error("쿠키 저장 실패:", err);
+      });
+  }, []);
 
   const goNext = () => {
     if (step < onboardingSteps.length - 1) {
@@ -62,18 +88,7 @@ export default function OnBoardingPage() {
   // 모바일 터치 스와이프
   const swipeHandlers = useTouchSwipe(goNext, goPrev);
 
-  // 온보딩 진입 기록
-  useEffect(() => {
-    fetch("/api/onboarding", {
-      method: "POST",
-    })
-      .then(() => {
-        console.log("쿠키 저장 완료");
-      })
-      .catch((err) => {
-        console.error("쿠키 저장 실패:", err);
-      });
-  }, []);
+  if (onboarding == null) return;
 
   return (
     <div
