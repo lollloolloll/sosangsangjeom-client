@@ -191,7 +191,7 @@ export default function MapPage() {
     // 기존 마커 제거
     storeMarkersRef.current.forEach((marker) => marker.setMap(null));
     storeMarkersRef.current = [];
-    const center = activeMap.getCenter();
+    const center = activeMap.getCenter() as naver.maps.LatLng;
     const latitude = center.lat();
     const longitude = center.lng();
 
