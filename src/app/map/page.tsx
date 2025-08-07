@@ -160,7 +160,7 @@ export default function MapPage() {
     if (!map) return;
 
     const saveMapState = () => {
-      const center = map.getCenter();
+      const center = map.getCenter() as naver.maps.LatLng;
       const zoom = map.getZoom();
       const timestamp = Date.now();
 
