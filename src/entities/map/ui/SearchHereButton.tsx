@@ -23,7 +23,7 @@ export default function SearchHereButton({
   if (!map) return null;
 
   const handleClick = async () => {
-    const center = map.getCenter();
+    const center = map.getCenter() as naver.maps.LatLng;
     if (!center) return;
 
     console.log("지도 중심 좌표:", center.lat(), center.lng());
