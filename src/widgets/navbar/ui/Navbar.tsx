@@ -26,19 +26,24 @@ export default function Navbar() {
   );
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-40 flex items-center justify-center w-full border-t border-gray-300 bg-gray-100">
-      {navItems.map((item) => {
-        const isSelected = pathname.startsWith(item.href);
+    <div
+      className="fixed bottom-0 left-0 right-0 z-40 flex justify-center"
+      style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
+    >
+      <div className="w-full max-w-none md:max-w-[600px] border-t border-gray-300 bg-gray-100 flex items-center justify-between px-4">
+        {navItems.map((item) => {
+          const isSelected = pathname.startsWith(item.href);
 
-        return (
-          <NavItem
-            key={item.label}
-            label={item.label}
-            isSelected={isSelected}
-            onClick={() => handleItemClick(item)}
-          />
-        );
-      })}
+          return (
+            <NavItem
+              key={item.label}
+              label={item.label}
+              isSelected={isSelected}
+              onClick={() => handleItemClick(item)}
+            />
+          );
+        })}
+      </div>
     </div>
   );
 }
