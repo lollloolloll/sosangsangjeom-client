@@ -1,6 +1,6 @@
 export default function MapLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex flex-col min-h-screen bg-gray-100">
+    <div className="w-full flex flex-col min-h-screen bg-gray-100">
       {children}
       <div id="portal-root" />
     </div>
