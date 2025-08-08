@@ -93,7 +93,7 @@ export default function OnBoardingPage() {
   return (
     <div
       {...swipeHandlers}
-      className="flex flex-col items-center justify-between h-screen px-4 pt-6"
+      className="w-full flex flex-col items-center justify-between h-screen px-4 pt-6"
     >
       {/* 좌측 클릭 영역 */}
       <div
