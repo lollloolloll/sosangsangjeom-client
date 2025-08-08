@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { MypageCollaborationTab, MypageOverviewTab } from "@/views/mypage";
 import Header from "@/widgets/header/ui/Header";
 import { GetUserData, getUsersOwn } from "@/entities/user";
-import { Avatar, TabList, Tag } from "@/shared";
+import { Avatar, ProfileAvatar, TabList, Tag } from "@/shared";
 
 export default function MyPage() {
   const router = useRouter();
@@ -16,6 +16,8 @@ export default function MyPage() {
   useEffect(() => {
     const fetch = async () => {
       const res = await getUsersOwn();
+      console.log("마이페이지 res===", res.data);
+
       setUser(res.data);
     };
     fetch();
@@ -42,9 +44,17 @@ export default function MyPage() {
       <div className="flex flex-col py-5 px-4 gap-3 border-b border-gray-300">
         {/* 상점 카드 */}
         <div className="min-w-[12.5rem] flex items-center gap-3">
-          <Avatar type="user" size="md" />
+          {user.profileImageUrl ? (
+            <ProfileAvatar url={user.profileImageUrl} size="m" />
+          ) : (
+            <div>
+              <Avatar type="user" size="md" />
+            </div>
+          )}
           <div className="flex flex-col gap-[0.125rem]">
-            <p className="text-body font-bold text-gray-700">상점 이름</p>
+            <p className="text-body font-bold text-gray-700">
+              {user.storeName}
+            </p>
             <p className="text-callout text-gray-600">
               <span>지역</span>
               {" · "}
