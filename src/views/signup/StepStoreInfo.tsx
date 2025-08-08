@@ -177,11 +177,11 @@ export default function StepStoreInfo() {
   };
 
   return (
-    <div className="flex flex-col h-safe-screen">
+    <div className="w-full h-safe-screen flex flex-col">
       {/* 사장님 가게정보 입력 단계 0 - 가게 검색 UI만 보여줌 */}
       {storeInfoStep === 0 && storeNameField && (
         <>
-          <div className="flex-1 overflow-y-auto pb-32 px-4">
+          <main className="flex-1 px-4 justify-between overflow-y-auto pb-[calc(env(safe-area-inset-bottom,0px)+92px)]">
             <SignupTitle title={storeNameField.title} />
 
             <div className="flex flex-col gap-10 mt-5">
@@ -197,8 +197,8 @@ export default function StepStoreInfo() {
                 readOnly
               />
             </div>
-          </div>
-          <div className="w-full fixed bottom-5 left-0 px-4">
+          </main>
+          <div className="sticky bottom-0 left-0 right-0 px-4 z-10 pt-2 pb-[calc(env(safe-area-inset-bottom,0px)+12px)]">
             <Button
               variant="primary"
               size="lg"
@@ -229,7 +229,7 @@ export default function StepStoreInfo() {
               </div>
             )}
             {!isLoading && results.length > 0 && (
-              <div className="flex flex-col">
+              <div className="w-full flex flex-col">
                 {showLastChecked && (
                   <FixedBottomSheetWithBackdrop
                     title="이 가게 정보를 등록할까요?"
@@ -288,7 +288,7 @@ export default function StepStoreInfo() {
               </div>
             </FixedBottomSheetWithBackdrop>
           )}
-          <div className="flex-1 overflow-y-auto pb-32 px-4">
+          <main className="flex-1 px-4 justify-between overflow-y-auto pb-[calc(env(safe-area-inset-bottom,0px)+92px)]">
             <SignupTitle title={current.title} />
             <div className="flex flex-col gap-10 mt-5">
               <AnimatePresence>
@@ -317,8 +317,8 @@ export default function StepStoreInfo() {
                   })}
               </AnimatePresence>
             </div>
-          </div>
-          <div className="w-full fixed bottom-5 left-0 px-4">
+          </main>
+          <div className="sticky bottom-0 left-0 right-0 px-4 z-10 pt-2 pb-[calc(env(safe-area-inset-bottom,0px)+12px)]">
             <Button
               variant="primary"
               size="lg"
