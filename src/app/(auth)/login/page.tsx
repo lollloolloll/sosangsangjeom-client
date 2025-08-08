@@ -17,7 +17,7 @@ export default function LoginPage() {
   const router = useRouter();
 
   return (
-    <div className="w-full min-h-screen flex flex-col items-center justify-between px-4 py-10">
+    <div className="w-full h-safe-screen flex flex-col items-center justify-between px-4 py-10 gap-8">
       <div className="flex flex-col items-center gap-3 mt-[15vh]">
         <Image
           src="icons/logo/logo_green.svg"

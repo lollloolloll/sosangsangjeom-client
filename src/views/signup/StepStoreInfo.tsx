@@ -177,7 +177,7 @@ export default function StepStoreInfo() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex flex-col h-safe-screen">
       {/* 사장님 가게정보 입력 단계 0 - 가게 검색 UI만 보여줌 */}
       {storeInfoStep === 0 && storeNameField && (
         <>

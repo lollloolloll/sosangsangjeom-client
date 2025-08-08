@@ -41,7 +41,7 @@ export default function StepOwnerInfo() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen px-4">
+    <div className="flex flex-col h-safe-screen px-4">
       {/* 사장님 회원정보 입력 단계 0 - 본인인증 시작 화면 */}
       {ownerInfoStep === 0 && (
         <>
