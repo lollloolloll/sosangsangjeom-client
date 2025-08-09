@@ -1,18 +1,26 @@
 import { getNotificationsList } from "@/entities/notification/api/notificationApi";
-import { Notification } from "@/entities/notification/types";
+import { GetNotificationData } from "@/entities/notification/types";
 import { useInfiniteScroll } from "@/shared";
 
-export const useInfiniteNotificationsRequests = () => {
+export interface NotificationFilters {
+  infoAlarmTypeId?: number;
+  sort?: "CREATED_AT:DESC" | "CREATED_AT:ASC";
+}
+
+export const useInfiniteNotificationsRequests = (
+  filters: NotificationFilters
+) => {
   const { data, isLoading, isFetched, triggerRef, scrollContainerRef } =
-    useInfiniteScroll<Notification>({
+    useInfiniteScroll<GetNotificationData>({
       fetchFn: async (page, take) => {
         const response = await getNotificationsList({
+          ...filters,
           page,
           take,
         });
 
         return {
-          items: response.data ?? [],
+          items: Array.isArray(response.data) ? response.data : [],
           totalPage: response.meta.totalPage,
         };
       },

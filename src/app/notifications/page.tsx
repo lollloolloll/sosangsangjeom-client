@@ -9,7 +9,9 @@ import { TabList } from "@/shared";
 
 export default function NotificationsPage() {
   const { data, isLoading, isEmpty, triggerRef, scrollContainerRef } =
-    useInfiniteNotificationsRequests();
+    useInfiniteNotificationsRequests({
+      
+    });
   const [selectedTab, setSelectedTab] = useState("전체");
 
   return (
