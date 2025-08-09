@@ -4,14 +4,13 @@ import Header from "@/widgets/header/ui/Header";
 import {
   useInfiniteNotificationsRequests,
   AlertBox,
+  NOTIFICATION_CATEGORY,
 } from "@/entities/notification";
 import { TabList } from "@/shared";
 
 export default function NotificationsPage() {
   const { data, isLoading, isEmpty, triggerRef, scrollContainerRef } =
-    useInfiniteNotificationsRequests({
-      
-    });
+    useInfiniteNotificationsRequests({});
   const [selectedTab, setSelectedTab] = useState("전체");
 
   return (
@@ -42,9 +41,8 @@ export default function NotificationsPage() {
           {data.map((notification) => (
             <AlertBox
               key={notification.id}
-              title={notification.title}
-              body={notification.body}
-              category={notification.category}
+              description={notification.description}
+              category={notification.infoAlarmCategory?.value as NOTIFICATION_CATEGORY}
               isUnread={!notification.isRead} // isUnread는 isRead의 반대
               timeAgo={notification.createdAt}
             />
