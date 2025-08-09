@@ -44,7 +44,7 @@ export default function MyPage() {
       <div className="flex flex-col py-5 px-4 gap-3 border-b border-gray-300">
         {/* 상점 카드 */}
         <div className="min-w-[12.5rem] flex items-center gap-3">
-          {user.profileImageUrl ? (
+          {user.store?.thumbnail ? (
             <ProfileAvatar url={user.profileImageUrl} size="m" />
           ) : (
             <div>
@@ -53,28 +53,29 @@ export default function MyPage() {
           )}
           <div className="flex flex-col gap-[0.125rem]">
             <p className="text-body font-bold text-gray-700">
-              {user.storeName}
+              {user.store?.name}
             </p>
             <p className="text-callout text-gray-600">
-              <span>지역</span>
-              {" · "}
-              <span>카테고리</span>
+              {[user.store?.address]}
             </p>
           </div>
         </div>
 
-        {/* 태그 리스트 */}
         <div className="flex gap-1">
-          <Tag variant="default" color="green">
-            #태그
-          </Tag>
-          <Tag variant="default" color="green">
-            #태그
-          </Tag>
+          {user.store?.infoStoreCategory?.map((category) => (
+            <Tag key={category.id} variant="default" color="green">
+              {"#" + category.value}
+            </Tag>
+          ))}
+          {user.store?.infoStoreType?.map((type) => (
+            <Tag key={type.id} variant="default" color="green">
+              {"#" + type.value}
+            </Tag>
+          ))}
         </div>
 
         <p className="text-body text-gray-700 break-keep whitespace-pre-line">
-          따듯한 분위기에서 즐기는 수제 디저트와 커피를 제공하는 카페입니다.
+          {user.store?.content}
         </p>
       </div>
 
@@ -86,10 +87,12 @@ export default function MyPage() {
       />
 
       {/* 탭 - 홈 */}
-      {selectedTab === 0 && <MypageOverviewTab />}
+  {selectedTab === 0 && <MypageOverviewTab store={user.store} />}
 
       {/* 탭 - 협업 */}
-      {selectedTab === 1 && <MypageCollaborationTab />}
+  {selectedTab === 1 && (
+        <MypageCollaborationTab storeId={user.storeId} />
+      )}
     </div>
   );
 }

@@ -3,9 +3,11 @@
 import { useRouter } from "next/navigation";
 import Header from "@/widgets/header/ui/Header";
 import { LinkListItem } from "@/shared";
+import { useAuthStore } from "@/entities/auth";
 
 export default function SettingPage() {
   const router = useRouter();
+  const clearAccessToken = useAuthStore((s) => s.clearAccessToken);
 
   return (
     <div className="h-screen overflow-auto w-full bg-gray-200 pb-24">
@@ -27,11 +29,17 @@ export default function SettingPage() {
         <LinkListItem href="" title="공지사항" /> */}
         <LinkListItem href="" title="서비스 이용약관" />
         <LinkListItem href="" title="개인정보 처리방침" />
-        <div className="pl-4 py-3">
+        <button
+          className="text-left pl-4 py-3"
+          onClick={() => {
+            clearAccessToken();
+            router.replace("/login");
+          }}
+        >
           <span className="text-body font-bold text-Wild-Watermelon-500">
             로그아웃
           </span>
-        </div>
+        </button>
       </div>
     </div>
   );
