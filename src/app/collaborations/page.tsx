@@ -114,10 +114,10 @@ export default function CollaborationPage() {
   }-${selectedSort}-${submittedSearchQuery}`;
 
   return (
-    <div className="flex flex-col h-screen bg-gray-100">
+    <div className="relative flex flex-col h-screen bg-gray-100">
       {/* 1. 스크롤 시 나타나는 고정 헤더 */}
       {isScrolled && (
-        <div className="fixed top-0 left-0 right-0 z-20 bg-white shadow-sm">
+        <div className="w-full absolute top-0 left-0 right-0 z-20 bg-white shadow-sm">
           <div className="pl-4 pr-2">
             {isSearchMode ? (
               <Header

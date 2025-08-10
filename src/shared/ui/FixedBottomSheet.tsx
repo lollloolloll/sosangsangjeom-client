@@ -22,7 +22,7 @@ export default function FixedBottomSheet({
   onRightClick,
 }: IFixedBottomSheetProps) {
   return (
-    <div className="fixed bottom-0 left-0 w-full h-1/3 bg-white rounded-t-[1.75rem] flex flex-col z-50">
+    <div className="absolute inset-x-0 bottom-0 left-0 w-screen max-w-screen h-1/3 bg-white rounded-t-[1.75rem] flex flex-col z-50">
       {/* 타이틀 */}
       <h2 className="mt-5 px-4 py-2 text-title">{title}</h2>
 

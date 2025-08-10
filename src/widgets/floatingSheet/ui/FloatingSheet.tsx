@@ -41,8 +41,6 @@ export default function FloatingSheet({
 
   // 시트 위치 className
   const getTranslate = () => {
-    if (!isMobile) return ""; // PC에서는 translate 적용 X
-
     switch (position) {
       case "hidden":
         return "translate-y-[calc(100%-15vh)]";
@@ -50,28 +48,6 @@ export default function FloatingSheet({
         return "translate-y-[calc(100%-40vh)]";
       case "full":
         return "translate-y-10";
-    }
-  };
-
-  const getPcStyle = () => {
-    if (isMobile) return {};
-
-    switch (position) {
-      case "hidden":
-        return {
-          top: "calc(100% - 110px)",
-          maxHeight: "110px",
-        };
-      case "partial":
-        return {
-          top: "calc(100% - 350px)",
-          maxHeight: "350px",
-        };
-      case "full":
-        return {
-          top: "20px",
-          maxHeight: "calc(100vh - 20px)",
-        };
     }
   };
 
@@ -126,10 +102,9 @@ export default function FloatingSheet({
       <div
         ref={sheetRef}
         className={clsx(
-          "fixed left-0 bottom-0 w-full px-4 bg-gray-100 rounded-t-[1.75rem] z-30 transition-all duration-300 ease-in-out",
-          isMobile && getTranslate()
+          "absolute left-0 bottom-0 w-full px-4 bg-gray-100 rounded-t-[1.75rem] z-30 transition-all duration-300 ease-in-out",
+          getTranslate()
         )}
-        style={getPcStyle()} // PC 전용 위치 계산
         // 모바일 터치 인터랙션
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}

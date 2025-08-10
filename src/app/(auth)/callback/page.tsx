@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useAuthStore } from "@/entities/auth/model/authStore";
-import { GetUserData, getUsersOwn, USER_ROLE } from "@/entities/user";
+import { GetUserData, getUsersOwn } from "@/entities/user";
 import api from "@/shared/api";
 
 const detectProviderFromSession = (): "GOOGLE" | "NAVER" | "KAKAO" | null => {
@@ -47,12 +47,15 @@ const CallbackPage = () => {
         const userRes = await getUsersOwn();
 
         const user: GetUserData = userRes.data;
+        console.log(user);
 
-        if (user.role === USER_ROLE.SOCIAL_GUEST) {
-          router.replace("/signup");
-        } else {
-          router.replace("/home");
-        }
+        // if (user.role === USER_ROLE.SOCIAL_GUEST) {
+        //   router.replace("/signup");
+        // } else {
+        //   router.replace("/home");
+        // }
+
+        router.replace("/signup");
       } catch (e) {
         console.error("소셜 로그인 실패", e);
       }

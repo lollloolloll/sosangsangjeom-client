@@ -76,9 +76,9 @@ export default function CollaborationDetailPage({
     }
   };
   return (
-    <div className="h-screen overflow-auto w-full bg-gray-100 pb-24">
+    <div className="h-screen flex flex-col w-full bg-gray-100">
       {/* 헤더 */}
-      <div className="fixed top-0 left-0 right-0 z-20">
+      <div className="flex-1 overflow-auto top-0 left-0 right-0 z-20">
         <Header
           variant="agreementDetail"
           storeName={isScrolled ? "협업 상세" : ""}
@@ -101,113 +101,119 @@ export default function CollaborationDetailPage({
               });
           }}
         />
-      </div>
 
-      {/* 상단 이미지 */}
-      <div className="w-full max-w-md mx-auto">
-        <Thumbnail
-          src={initialData.images[0]}
-          alt={collaboration.title}
-          fullWidth
-          aspectRatio="16/9"
-        />
-      </div>
-
-      {/* 대표 정보 */}
-      <div
-        ref={nameRef}
-        className="flex flex-col gap-1 p-4 border-b-[0.25rem] border-gray-200"
-      >
-        <div className="flex gap-1">
-          <Tag
-            variant="default"
-            color={
-              AGREEMENTS_PROGRESS_STATE_META[collaboration.progressState].color
-            }
-          >
-            {AGREEMENTS_PROGRESS_STATE_META[collaboration.progressState].label}
-          </Tag>
-          <Tag variant="default" color="red">
-            {collaboration.agreementsType.value}
-          </Tag>
-        </div>
-        <p className="text-title text-gray-900 font-bold py-1">
-          {collaboration.title}
-        </p>
-        <p className="text-body text-gray-700">{collaboration.contentHtml}</p>
-        <p className="text-callout text-gray-500 pt-1 flex gap-[0.125rem]">
-          <span className="flex items-center gap-[0.18rem]">
-            <Location />
-            <span>{collaboration?.requestStore.address}</span>
-          </span>
-          <span className="text-gray-400"> · </span>
-          <span className="flex items-center gap-[0.18rem]">
-            <User className="text-gray-500" />
-            <span>
-              {collaboration.agreementsParticipant.length}/
-              {collaboration.participantCount}
-            </span>
-          </span>
-        </p>
-      </div>
-
-      {/* 탭 */}
-      {collaboration?.progressState === "COMPLETED" ? (
-        <>
-          <TabList
-            tabs={["협업 한마디", "정보"]}
-            selected={selectedTab}
-            onChange={(index) => setSelectedTab(index)}
+        {/* 상단 이미지 */}
+        <div className="w-full max-w-md mx-auto">
+          <Thumbnail
+            src={initialData.images[0]}
+            alt={collaboration.title}
+            fullWidth
+            aspectRatio="16/9"
           />
-          {/* 탭 - 협업 한마디 */}
-          {selectedTab === 0 && (
-            <CollaborationReviewTab collaboration={collaboration} />
-          )}
+        </div>
 
-          {/* 탭 - 정보 */}
-          {selectedTab === 1 && (
-            <CollaborationOverviewTab collaboration={collaboration} />
-          )}
-        </>
-      ) : (
-        <CollaborationOverviewTab collaboration={collaboration} />
-      )}
+        {/* 대표 정보 */}
+        <div
+          ref={nameRef}
+          className="flex flex-col gap-1 p-4 border-b-[0.25rem] border-gray-200"
+        >
+          <div className="flex gap-1">
+            <Tag
+              variant="default"
+              color={
+                AGREEMENTS_PROGRESS_STATE_META[collaboration.progressState]
+                  .color
+              }
+            >
+              {
+                AGREEMENTS_PROGRESS_STATE_META[collaboration.progressState]
+                  .label
+              }
+            </Tag>
+            <Tag variant="default" color="red">
+              {collaboration.agreementsType.value}
+            </Tag>
+          </div>
+          <p className="text-title text-gray-900 font-bold py-1">
+            {collaboration.title}
+          </p>
+          <p className="text-body text-gray-700">{collaboration.contentHtml}</p>
+          <p className="text-callout text-gray-500 pt-1 flex gap-[0.125rem]">
+            <span className="flex items-center gap-[0.18rem]">
+              <Location />
+              <span>{collaboration?.requestStore.address}</span>
+            </span>
+            <span className="text-gray-400"> · </span>
+            <span className="flex items-center gap-[0.18rem]">
+              <User className="text-gray-500" />
+              <span>
+                {collaboration.agreementsParticipant.length}/
+                {collaboration.participantCount}
+              </span>
+            </span>
+          </p>
+        </div>
 
-      {/* 협업 추천 */}
-      <div className="flex flex-col px-4 pt-5 pb-7 gap-3 border-b border-gray-300">
-        <p className="text-title text-gray-900 font-bold py-1">여긴 어때요?</p>
-        <div className="flex gap-4 overflow-x-auto pb-2">
-          {recommendedData && recommendedData.length > 0 ? (
-            recommendedData.map((rec) => (
-              <CollaborationRecommendedCard
-                key={rec.id}
-                thumbnail={rec.images?.[0]}
-                title={rec.title}
-                requestStoreAddress={""} // API 응답에 주소 정보가 없으므로 임시 처리
-                requestStoreCategory={rec.agreementsCategory?.value || ""}
-                participantThumbnailUrls={
-                  rec.agreementsParticipant
-                    .map(
-                      (p: AgreementsParticipant) =>
-                        p.participantStore?.thumbnail
-                    )
-                    .filter(Boolean) as string[]
-                }
-                participantCount={rec.agreementsParticipant.length}
-                onClick={() => router.push(`/collaborations/${rec.id}`)}
-              />
-            ))
-          ) : (
-            <p className="text-gray-500 text-callout">
-              추천할 만한 다른 협업이 없어요.
-            </p>
-          )}
+        {/* 탭 */}
+        {collaboration?.progressState === "COMPLETED" ? (
+          <>
+            <TabList
+              tabs={["협업 한마디", "정보"]}
+              selected={selectedTab}
+              onChange={(index) => setSelectedTab(index)}
+            />
+            {/* 탭 - 협업 한마디 */}
+            {selectedTab === 0 && (
+              <CollaborationReviewTab collaboration={collaboration} />
+            )}
+
+            {/* 탭 - 정보 */}
+            {selectedTab === 1 && (
+              <CollaborationOverviewTab collaboration={collaboration} />
+            )}
+          </>
+        ) : (
+          <CollaborationOverviewTab collaboration={collaboration} />
+        )}
+
+        {/* 협업 추천 */}
+        <div className="flex flex-col px-4 pt-5 pb-7 gap-3 border-b border-gray-300">
+          <p className="text-title text-gray-900 font-bold py-1">
+            여긴 어때요?
+          </p>
+          <div className="flex gap-4 overflow-x-auto pb-2">
+            {recommendedData && recommendedData.length > 0 ? (
+              recommendedData.map((rec) => (
+                <CollaborationRecommendedCard
+                  key={rec.id}
+                  thumbnail={rec.images?.[0]}
+                  title={rec.title}
+                  requestStoreAddress={""} // API 응답에 주소 정보가 없으므로 임시 처리
+                  requestStoreCategory={rec.agreementsCategory?.value || ""}
+                  participantThumbnailUrls={
+                    rec.agreementsParticipant
+                      .map(
+                        (p: AgreementsParticipant) =>
+                          p.participantStore?.thumbnail
+                      )
+                      .filter(Boolean) as string[]
+                  }
+                  participantCount={rec.agreementsParticipant.length}
+                  onClick={() => router.push(`/collaborations/${rec.id}`)}
+                />
+              ))
+            ) : (
+              <p className="text-gray-500 text-callout">
+                추천할 만한 다른 협업이 없어요.
+              </p>
+            )}
+          </div>
         </div>
       </div>
 
       {/* 하단 고정 버튼 */}
       {collaboration?.progressState === "RECRUITING" && (
-        <div className="flex gap-2 fixed w-full bottom-0 left-0 px-4 py-2 z-10 bg-gray-100 border-t border-gray-300">
+        <div className="flex gap-2 w-full bottom-0 left-0 px-4 py-2 z-10 bg-gray-100 border-t border-gray-300">
           <Button variant="secondary" size="lg" onClick={() => {}}>
             채팅하기
           </Button>
@@ -217,7 +223,7 @@ export default function CollaborationDetailPage({
         </div>
       )}
       {collaboration?.progressState === "STARTING" && (
-        <div className="fixed w-full bottom-0 left-0 px-4 py-2 z-10 bg-gray-100 border-t border-gray-300">
+        <div className="w-full bottom-0 left-0 px-4 py-2 z-10 bg-gray-100 border-t border-gray-300">
           <Button
             variant="primary"
             size="lg"
@@ -230,7 +236,7 @@ export default function CollaborationDetailPage({
         </div>
       )}
       {collaboration?.progressState === "COMPLETED" && (
-        <div className="fixed w-full bottom-0 left-0 px-4 py-2 z-10 bg-gray-100 border-t border-gray-300">
+        <div className="w-full bottom-0 left-0 px-4 py-2 z-10 bg-gray-100 border-t border-gray-300">
           <Button variant="secondary" size="lg" isRounded onClick={() => {}}>
             재진행 요청하기
           </Button>
