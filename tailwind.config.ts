@@ -2,6 +2,9 @@ import type { Config } from "tailwindcss";
 
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore
+
+import plugin from "tailwindcss/plugin";
+
 const config: Config = {
   content: [
     "./src/**/*.{js,ts,jsx,tsx,mdx}",
@@ -9,6 +12,9 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      height: {
+        "safe-screen": "calc(var(--vh, 1vh) * 100)",
+      },
       colors: {
         "Wild-Watermelon": {
           50: "#FEF2F3",
@@ -116,5 +122,20 @@ const config: Config = {
       },
     },
   },
+
+  plugins: [
+    plugin(function ({ addUtilities }) {
+      addUtilities({
+        ".h-safe-screen": {
+          height: "100vh", // 기본값: 데스크탑 등
+        },
+        "@media (max-width: 768px)": {
+          ".h-safe-screen": {
+            height: "calc(var(--vh, 1vh) * 100)",
+          },
+        },
+      });
+    }),
+  ],
 };
 export default config;
