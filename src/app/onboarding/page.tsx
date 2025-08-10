@@ -1,46 +1,12 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button, useTouchSwipe } from "@/shared";
 import CarouselDots from "@/shared/ui/CarouselDots";
 
-import Step1Icon from "@icons/onboarding-1.svg";
-import Step2Icon from "@icons/onboarding-2.svg";
-import Step3Icon from "@icons/onboarding-3.svg";
-import Step4Icon from "@icons/onboarding-4.svg";
-import Step5Icon from "@icons/onboarding-5.svg";
 import { getOnboardings, GetOnboardingsData } from "@/entities/auth";
-
-const onboardingSteps = [
-  {
-    title: "혼자보단 함께! 소상상점에서",
-    subtitle: "같은 지역 소상공인들끼리, 협업해 보세요.",
-    icon: <Step1Icon />,
-  },
-  {
-    title: "함께 제작",
-    subtitle: "‘특별한 상품’ 혹은 ‘구성’을\n상점끼리 힘을 모아 만들어보세요.",
-    icon: <Step2Icon />,
-  },
-  {
-    title: "함께 할인",
-    subtitle:
-      "‘ㅇㅇ카페 방문 시 1,000원 할인!’ 등\n함께 할인하면 더 많은 손님이 찾아와요.",
-    icon: <Step3Icon />,
-  },
-  {
-    title: "공동 구매",
-    subtitle:
-      "‘원자재’나 ‘포장지’ 등 필요한 자재를\n함께 구매하면 더 싸게 살 수 있어요.",
-    icon: <Step4Icon />,
-  },
-  {
-    title: "빈 시간 공간 쉐어",
-    subtitle: "‘전시, 클래스, 촬영’ 등\n사용하지 않는 공간을 쉐어해 보세요.",
-    icon: <Step5Icon />,
-  },
-];
 
 export default function OnBoardingPage() {
   const router = useRouter();
@@ -49,16 +15,13 @@ export default function OnBoardingPage() {
     null
   );
 
-  const { title, subtitle, icon } = onboardingSteps[step];
-
   useEffect(() => {
-    const fetch = async () => {
+    const fetchOnboardings = async () => {
       const res = await getOnboardings({ page: 1, take: 10 });
       setOnboarding(res.data);
-      console.log(res.data);
     };
-    fetch();
-  });
+    fetchOnboardings();
+  }, []);
 
   // 온보딩 진입 기록
   useEffect(() => {
@@ -74,7 +37,7 @@ export default function OnBoardingPage() {
   }, []);
 
   const goNext = () => {
-    if (step < onboardingSteps.length - 1) {
+    if (onboarding && step < onboarding.length - 1) {
       setStep((prev) => prev + 1);
     }
   };
@@ -88,7 +51,9 @@ export default function OnBoardingPage() {
   // 모바일 터치 스와이프
   const swipeHandlers = useTouchSwipe(goNext, goPrev);
 
-  if (onboarding == null) return;
+  if (onboarding == null || onboarding.length === 0) return;
+
+  const currentOnboarding = onboarding[step];
 
   return (
     <div
@@ -106,14 +71,14 @@ export default function OnBoardingPage() {
         className="absolute right-0 top-0 w-1/2 h-3/4 cursor-pointer z-10"
         onClick={goNext}
       />
-      <CarouselDots total={onboardingSteps.length} currentIndex={step} />
+      <CarouselDots total={onboarding.length} currentIndex={step} />
 
       <div className="flex flex-col items-center gap-2">
         <p className="text-gray-900 text-title-l-2 font-bold text-center">
-          {title}
+          {currentOnboarding.title}
         </p>
         <p className="text-gray-700 text-body text-center">
-          {subtitle.split("\n").map((line, idx) => (
+          {currentOnboarding.description.split("\n").map((line, idx) => (
             <span key={idx}>
               {line}
               <br />
@@ -122,7 +87,12 @@ export default function OnBoardingPage() {
         </p>
       </div>
 
-      {icon}
+      <Image
+        src={currentOnboarding.iconUrl}
+        alt="Onboarding Icon"
+        width={200}
+        height={200}
+      />
 
       <div className="w-full flex flex-col items-center gap-[0.625rem] py-3">
         <div className="w-full flex gap-2">
