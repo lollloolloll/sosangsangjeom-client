@@ -1,4 +1,4 @@
-// import { useAuthStore } from "@/entities/auth";
+import { useAuthStore } from "@/entities/auth";
 import axios from "axios";
 
 const api = axios.create({
@@ -6,30 +6,10 @@ const api = axios.create({
   baseURL: process.env.NEXT_PUBLIC_API_ENDPOINT,
 });
 
-// 개발용 임시
-async function tryAccessToken(): Promise<string | null> {
-  try {
-    const res = await axios.post(
-      `${process.env.NEXT_PUBLIC_API_ENDPOINT}/auth`,
-      {
-        oAuthId: "admin",
-        password: "th1tkd2tkd3wja4",
-      }
-    );
-
-    const { accessToken } = res.data.data;
-
-    return accessToken;
-  } catch (error) {
-    console.error("토큰 갱신 실패:", error);
-    return null;
-  }
-}
-
 // 요청 인터셉터
 api.interceptors.request.use(
   async (config) => {
-    const accessToken = await tryAccessToken();
+    const accessToken = useAuthStore.getState().accessToken;
 
     if (accessToken && config.headers) {
       config.headers.Authorization = `Bearer ${accessToken}`;
