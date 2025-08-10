@@ -29,7 +29,7 @@ export default function SignupPage() {
   const bgColorClass = step === "agreement" ? "bg-gray-200" : "bg-white";
 
   return (
-    <div className="h-screen overflow-hidden flex flex-col">
+    <div className="w-full h-safe-screen flex flex-col">
       {!headerDisabled && (
         <Header
           variant="back"

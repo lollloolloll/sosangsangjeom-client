@@ -14,7 +14,7 @@ export default function NotificationsPage() {
   const [selectedTab, setSelectedTab] = useState("전체");
 
   return (
-    <div className="flex flex-col h-screen">
+    <div className="w-full flex flex-col h-screen">
       <div className="pl-4 pr-2 flex items-center space-x-2">
         <Header variant="alert" title="알림" onSettingClick={() => {}} />
       </div>

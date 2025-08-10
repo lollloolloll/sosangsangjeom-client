@@ -126,9 +126,9 @@ export default function StoreDetailPage({ initialData }: Props) {
   const shortAddress = getShortAddress(store.address);
 
   return (
-    <div className="h-screen overflow-auto w-full bg-gray-100 pb-24">
-      {/* 헤더 */}
-      <div className="fixed top-0 left-0 right-0 z-20">
+    <div className="h-screen flex flex-col w-full bg-gray-100">
+      <div className="flex-1 overflow-auto top-0 left-0 right-0 z-20">
+        {/* 헤더 */}
         <Header
           variant="storeDetail"
           storeName={isScrolled ? store.name : ""}
@@ -139,89 +139,89 @@ export default function StoreDetailPage({ initialData }: Props) {
           onHeartClick={handleToggleLike}
           onShareClick={() => {}}
         />
-      </div>
 
-      {/* 상단 이미지 */}
-      <div className="w-full max-w-md mx-auto overflow-x-auto scrollbar-hide">
-        {store.images.length > 0 ? (
-          <div className="flex gap-2 w-max">
-            {store.images.map((image, idx) => (
-              <div key={idx} className="flex-shrink-0 w-full max-w-md">
-                <Thumbnail
-                  src={image}
-                  alt={`${store.name} 이미지 ${idx + 1}`}
-                  fullWidth
-                  aspectRatio="16/9"
-                />
-              </div>
-            ))}
+        {/* 상단 이미지 */}
+        <div className="w-full max-w-md mx-auto overflow-x-auto scrollbar-hide">
+          {store.images.length > 0 ? (
+            <div className="flex gap-2 w-max">
+              {store.images.map((image, idx) => (
+                <div key={idx} className="flex-shrink-0 w-full max-w-md">
+                  <Thumbnail
+                    src={image}
+                    alt={`${store.name} 이미지 ${idx + 1}`}
+                    fullWidth
+                    aspectRatio="16/9"
+                  />
+                </div>
+              ))}
+            </div>
+          ) : (
+            // 이미지가 없을 경우 공간 유지
+            <Thumbnail
+              src={store.thumbnail}
+              alt={`${store.name} 이미지`}
+              fullWidth
+              aspectRatio="16/9"
+            />
+          )}
+        </div>
+
+        {/* 대표 정보 */}
+        <div
+          ref={nameRef}
+          className="flex flex-col gap-1 px-4 py-3 border-b-[0.25rem] border-gray-200"
+        >
+          <div className="flex flex-row justify-between py-1">
+            <p className="text-title font-bold text-gray-900">{store.name}</p>
+            {/* 상점 좋아요 */}
+            <FavoriteButton
+              isSelected={isLiked}
+              onToggle={handleToggleLike}
+              showCount
+              count={store._count.storeLike}
+            />
           </div>
-        ) : (
-          // 이미지가 없을 경우 공간 유지
-          <Thumbnail
-            src={store.thumbnail}
-            alt={`${store.name} 이미지`}
-            fullWidth
-            aspectRatio="16/9"
+          <p className="text-callout text-gray-700">
+            {shortAddress}
+            {store.infoStoreType[0] && (
+              <>
+                {" · "}
+                {store.infoStoreType[0]?.value}
+              </>
+            )}
+            {store.infoStoreCategory[0]?.value && (
+              <> {store.infoStoreCategory[0]?.value}</>
+            )}
+          </p>
+        </div>
+
+        {/* 탭 */}
+        <TabList
+          tabs={["홈", "패키지", "후기"]}
+          selected={selectedTab}
+          onChange={(index) => setSelectedTab(index)}
+        />
+
+        {/* 탭 - 홈 */}
+        {selectedTab === 0 && (
+          <StoreOverviewTab
+            onClickAgreementMore={() => setSelectedTab(1)}
+            onClickReviewMore={() => setSelectedTab(2)}
           />
         )}
+
+        {/* 탭 - 패키지 */}
+        {selectedTab === 1 && <StoreCollaborationTab />}
+
+        {/* 탭 - 후기 */}
+        {selectedTab === 2 && <StoreReviewTab />}
+
+        {/* 추천 상점 */}
+        <StoreRecommendedTab />
       </div>
-
-      {/* 대표 정보 */}
-      <div
-        ref={nameRef}
-        className="flex flex-col gap-1 px-4 py-3 border-b-[0.25rem] border-gray-200"
-      >
-        <div className="flex flex-row justify-between py-1">
-          <p className="text-title font-bold text-gray-900">{store.name}</p>
-          {/* 상점 좋아요 */}
-          <FavoriteButton
-            isSelected={isLiked}
-            onToggle={handleToggleLike}
-            showCount
-            count={store._count.storeLike}
-          />
-        </div>
-        <p className="text-callout text-gray-700">
-          {shortAddress}
-          {store.infoStoreType[0] && (
-            <>
-              {" · "}
-              {store.infoStoreType[0]?.value}
-            </>
-          )}
-          {store.infoStoreCategory[0]?.value && (
-            <> {store.infoStoreCategory[0]?.value}</>
-          )}
-        </p>
-      </div>
-
-      {/* 탭 */}
-      <TabList
-        tabs={["홈", "패키지", "후기"]}
-        selected={selectedTab}
-        onChange={(index) => setSelectedTab(index)}
-      />
-
-      {/* 탭 - 홈 */}
-      {selectedTab === 0 && (
-        <StoreOverviewTab
-          onClickAgreementMore={() => setSelectedTab(1)}
-          onClickReviewMore={() => setSelectedTab(2)}
-        />
-      )}
-
-      {/* 탭 - 패키지 */}
-      {selectedTab === 1 && <StoreCollaborationTab />}
-
-      {/* 탭 - 후기 */}
-      {selectedTab === 2 && <StoreReviewTab />}
-
-      {/* 추천 상점 */}
-      <StoreRecommendedTab />
 
       {/* 하단 고정 버튼 */}
-      <div className="fixed bottom-0 left-0 right-0 px-4 bg-gray-100 pb-[calc(1rem+env(safe-area-inset-bottom))] !border-transparent">
+      <div className="w-full px-4 py-2 bg-gray-100 border-t border-gray-300">
         <Button variant="primary" size="lg" onClick={() => {}}>
           채팅하기
         </Button>

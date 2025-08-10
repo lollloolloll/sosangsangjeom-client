@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import Script from "next/script";
 import { useEffect, useRef, useState } from "react";
-import ChipList from "@/widgets/chipList/ui/ChipList";
+// import ChipList from "@/widgets/chipList/ui/ChipList";
 import FloatingSheet from "@/widgets/floatingSheet/ui/FloatingSheet";
 import { searchStore } from "@/entities/search";
 import { SearchHereButton } from "@/entities/map";
@@ -12,7 +12,7 @@ import {
   GetStoreAgreementsData,
 } from "@/entities/collaboration";
 import { GetStoreData, getStores } from "@/entities/store";
-import { Button, getShortAddress, SearchInput } from "@/shared";
+import { Button, getShortAddress } from "@/shared";
 
 // 사용자의 현재 위치를 지도에 설정
 function LocationSetter({
@@ -244,16 +244,16 @@ export default function MapPage() {
   }, [map, isInitialPositioned]);
 
   return (
-    <div>
-      <div className="flex flex-col pt-2 gap-[0.625rem] z-10">
+    <div className="w-full relative h-[100dvh]">
+      {/* <div className="w-full flex flex-col pt-2 gap-[0.625rem] z-10">
         <div className="relative px-4 z-10">
           <SearchInput
             value=""
             onChange={() => {}}
             placeholder="상점명, 지역으로 검색하세요"
-          />
-          {/* 클릭 오버레이 */}
-          <div
+          /> */}
+      {/* 클릭 오버레이 */}
+      {/* <div
             onClick={() => {
               router.push("/map/search");
             }}
@@ -266,7 +266,7 @@ export default function MapPage() {
             onChipClick={(chip) => console.log(chip)}
           />
         </div>
-      </div>
+      </div> */}
 
       {/* 지도 위치 */}
       <div
@@ -278,10 +278,10 @@ export default function MapPage() {
           right: 0,
           height:
             sheetPosition === "hidden"
-              ? "85vh"
+              ? "85%"
               : sheetPosition === "partial"
-              ? "60vh"
-              : "100vh",
+              ? "60%"
+              : "85%",
         }}
       />
 

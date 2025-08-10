@@ -78,7 +78,7 @@ export default function Home() {
   };
 
   return (
-    <div className="h-screen overflow-hidden">
+    <div className="relative h-screen overflow-hidden">
       {/* 스크롤 가능한 영역 */}
       <div className="overflow-y-auto scrollbar-hidden h-full flex flex-col gap-6 pb-44">
         {/* 헤더 */}
