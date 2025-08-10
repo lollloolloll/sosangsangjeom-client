@@ -12,7 +12,7 @@ import {
   GetStoreAgreementsData,
 } from "@/entities/collaboration";
 import { GetStoreData, getStores } from "@/entities/store";
-import { Button, getShortAddress, SearchInput } from "@/shared";
+import { Button, getShortAddress } from "@/shared";
 
 // 사용자의 현재 위치를 지도에 설정
 function LocationSetter({

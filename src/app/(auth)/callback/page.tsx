@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useAuthStore } from "@/entities/auth/model/authStore";
-import { GetUserData, getUsersOwn, USER_ROLE } from "@/entities/user";
+import { GetUserData, getUsersOwn } from "@/entities/user";
 import api from "@/shared/api";
 
 const detectProviderFromSession = (): "GOOGLE" | "NAVER" | "KAKAO" | null => {

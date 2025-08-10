@@ -125,19 +125,16 @@ const config: Config = {
 
   plugins: [
     plugin(function ({ addUtilities }) {
-      addUtilities(
-        {
+      addUtilities({
+        ".h-safe-screen": {
+          height: "100vh", // 기본값: 데스크탑 등
+        },
+        "@media (max-width: 768px)": {
           ".h-safe-screen": {
-            height: "100vh", // 기본값: 데스크탑 등
-          },
-          "@media (max-width: 768px)": {
-            ".h-safe-screen": {
-              height: "calc(var(--vh, 1vh) * 100)",
-            },
+            height: "calc(var(--vh, 1vh) * 100)",
           },
         },
-        { variants: ["responsive"] }
-      );
+      });
     }),
   ],
 };
