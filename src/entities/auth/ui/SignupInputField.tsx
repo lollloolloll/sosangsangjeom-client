@@ -25,6 +25,8 @@ interface Props {
   onClick?: () => void;
   readOnly?: boolean;
   inputRef?: React.Ref<HTMLInputElement>;
+  onKeyDown?: (e: React.KeyboardEvent<HTMLInputElement>) => void;
+  inputProps?: React.InputHTMLAttributes<HTMLInputElement>;
 }
 
 const isOwnerField = (
@@ -41,6 +43,8 @@ export default function SignupInputField({
   onClick,
   readOnly,
   inputRef,
+  onKeyDown,
+  inputProps,
 }: Props) {
   const [isFocused, setIsFocused] = useState(false);
   const { updateField } = signupStore();
@@ -90,6 +94,17 @@ export default function SignupInputField({
     }
   );
 
+  // 내부 기본 처리: 외부 onKeyDown 먼저 호출 → 막히지 않았으면 Enter 기본동작만 억제(텍스트 입력 시)
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    onKeyDown?.(e); // 부모에서 전달한 로직 실행 (e.preventDefault/stopPropagation 가능)
+    if (e.defaultPrevented) return;
+
+    if (e.key === "Enter") {
+      // 기본 제출/줄바꿈 방지만 로컬에서 수행 (부모가 막지 않았다면)
+      e.preventDefault();
+    }
+  };
+
   return (
     <motion.div
       key={field.key}
@@ -109,11 +124,10 @@ export default function SignupInputField({
             onFocus={() => setIsFocused(true)}
             onBlur={handleBlur}
             onChange={(e) => updateField(field.key, e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") e.preventDefault();
-            }}
+            onKeyDown={handleKeyDown}
             onClick={onClick}
             readOnly={readOnly}
+            {...inputProps}
             className={inputStyles}
           />
           {String(value).length > 0 && isFocused && (
@@ -127,6 +141,9 @@ export default function SignupInputField({
                 e.preventDefault();
                 updateField(field.key, "");
               }}
+              role="button"
+              aria-label={`${field.label} 지우기`}
+              tabIndex={0}
             />
           )}
         </div>

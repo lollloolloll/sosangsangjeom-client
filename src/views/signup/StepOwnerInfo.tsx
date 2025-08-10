@@ -93,8 +93,20 @@ export default function StepOwnerInfo() {
                         onTouched={() =>
                           setTouched((prev) => ({ ...prev, [field.key]: true }))
                         }
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter") {
+                            e.preventDefault(); // 기본 submit 방지
+                            e.stopPropagation(); // 부모로 이벤트 버블링 방지
+                            handleNextClick(); // 여기서 바로 처리
+                          }
+                        }}
                         onBlur={handleBlur}
                         inputRef={setInputRef(field.key)}
+                        inputProps={{
+                          enterKeyHint: indexInOriginal === 0 ? "next" : "done",
+                          inputMode:
+                            field.key === "phone" ? "numeric" : undefined,
+                        }}
                       />
                     );
                   })}
