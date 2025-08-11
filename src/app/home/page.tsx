@@ -13,6 +13,7 @@ import { HomeCategoryMenu, HomeNavLink } from "@/entities/home";
 import BannerList from "@/widgets/banner/ui/BannerList";
 import Header from "@/widgets/header/ui/Header";
 import { Button, FabButton } from "@/shared";
+import { GetUserData, getUsersOwn } from "@/entities/user";
 
 // 추후 href 수정 예정
 const homeNavItems = [
@@ -62,6 +63,20 @@ export default function Home() {
     }
 
     fetchCollaborationList();
+  }, []);
+
+  useEffect(() => {
+    async function fetch() {
+      try {
+        const response = await getUsersOwn();
+        const user: GetUserData = response.data;
+        console.log(user);
+      } catch (error) {
+        console.error("협업 요청 실패:", error);
+      }
+    }
+
+    fetch();
   }, []);
 
   const splitMainTitle = (
