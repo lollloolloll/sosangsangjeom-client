@@ -98,6 +98,7 @@ export interface GetUserData {
   isAgreedTermsOfService: boolean; // 개인정보수집 및 이용 동의 유무
   store?: Pick<
     Store,
+    | "id"
     | "name"
     | "address"
     | "phone"
@@ -112,7 +113,7 @@ export interface GetUserData {
     | "content"
     | "infoStoreCategory"
     | "infoStoreType"
-  >; // 상점
+  >[]; // 상점
   state: USER_STATE; // 상태 여부
   joinType: USER_JOIN_TYPE; // 가입 타입
   storeId: number; // 상점 아이디

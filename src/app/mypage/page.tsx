@@ -23,6 +23,8 @@ export default function MyPage() {
     fetch();
   }, []);
 
+  const store = user?.store?.[0];
+
   if (!user) return <p className="p-4">불러오는 중...</p>;
 
   return (
@@ -44,30 +46,26 @@ export default function MyPage() {
       <div className="flex flex-col py-5 px-4 gap-3 border-b border-gray-300">
         {/* 상점 카드 */}
         <div className="min-w-[12.5rem] flex items-center gap-3">
-          {user.store?.thumbnail ? (
-            <ProfileAvatar url={user.profileImageUrl} size="m" />
+          {store?.thumbnail ? (
+            <ProfileAvatar url={store?.thumbnail} size="m" />
           ) : (
             <div>
               <Avatar type="user" size="md" />
             </div>
           )}
           <div className="flex flex-col gap-[0.125rem]">
-            <p className="text-body font-bold text-gray-700">
-              {user.store?.name}
-            </p>
-            <p className="text-callout text-gray-600">
-              {[user.store?.address]}
-            </p>
+            <p className="text-body font-bold text-gray-700">{store?.name}</p>
+            <p className="text-callout text-gray-600">{store?.address}</p>
           </div>
         </div>
 
         <div className="flex gap-1">
-          {user.store?.infoStoreCategory?.map((category) => (
+          {store?.infoStoreCategory?.map((category) => (
             <Tag key={category.id} variant="default" color="green">
               {"#" + category.value}
             </Tag>
           ))}
-          {user.store?.infoStoreType?.map((type) => (
+          {store?.infoStoreType?.map((type) => (
             <Tag key={type.id} variant="default" color="green">
               {"#" + type.value}
             </Tag>
@@ -75,7 +73,7 @@ export default function MyPage() {
         </div>
 
         <p className="text-body text-gray-700 break-keep whitespace-pre-line">
-          {user.store?.content}
+          {store?.content}
         </p>
       </div>
 
@@ -87,11 +85,11 @@ export default function MyPage() {
       />
 
       {/* 탭 - 홈 */}
-  {selectedTab === 0 && <MypageOverviewTab store={user.store} />}
+      {selectedTab === 0 && <MypageOverviewTab store={store} />}
 
       {/* 탭 - 협업 */}
-  {selectedTab === 1 && (
-        <MypageCollaborationTab storeId={user.storeId} />
+      {selectedTab === 1 && store?.id && (
+        <MypageCollaborationTab storeId={store.id} />
       )}
     </div>
   );
