@@ -1,10 +1,10 @@
 import React from "react";
-import { NOTIFICATION_CATEGORY } from "../types";
+import { NOTIFICATION_TAP_CATEGORY } from "../types";
 import { NOTIFICATION_CATEGORY_META } from "../constatns";
 
 interface IAlertBoxProps {
   description: string;
-  category: NOTIFICATION_CATEGORY;
+  category: NOTIFICATION_TAP_CATEGORY;
   isUnread: boolean;
   timeAgo: string;
 }
@@ -51,7 +51,7 @@ export default function AlertBox({
     >
       <div className="flex justify-between items-center">
         <span className="text-callout font-bold text-Chateau-Green-400">
-          {NOTIFICATION_CATEGORY_META[category].label}
+          {NOTIFICATION_CATEGORY_META[category]?.label ?? "알 수 없음"}
         </span>
         <span className="text-callout text-gray-500">
           {formatTimeAgo(timeAgo)}
