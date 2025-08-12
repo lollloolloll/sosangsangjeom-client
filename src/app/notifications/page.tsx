@@ -8,37 +8,34 @@ import {
 } from "@/entities/notification";
 import { TabList } from "@/shared";
 
-const tabLabels = ["전체", "공지", "꿀팁", "활동"];
-
-const TAP_TO_CATEGORY: Record<string, NOTIFICATION_TAP_CATEGORY> = {
-  전체: NOTIFICATION_TAP_CATEGORY.ALL,
-  공지: NOTIFICATION_TAP_CATEGORY.NOTICE,
-  꿀팁: NOTIFICATION_TAP_CATEGORY.TIP,
-  활동: NOTIFICATION_TAP_CATEGORY.ACTIVITY,
-};
-
-const CATEGORY_TO_TAP: Record<NOTIFICATION_TAP_CATEGORY, string> = {
-  [NOTIFICATION_TAP_CATEGORY.ALL]: "전체",
-  [NOTIFICATION_TAP_CATEGORY.NOTICE]: "공지",
-  [NOTIFICATION_TAP_CATEGORY.TIP]: "꿀팁",
-  [NOTIFICATION_TAP_CATEGORY.ACTIVITY]: "활동",
-};
+const TAB_CONFIG = [
+  { label: "전체", category: NOTIFICATION_TAP_CATEGORY.ALL, typeId: 0 },
+  { label: "공지", category: NOTIFICATION_TAP_CATEGORY.NOTICE, typeId: 1 },
+  { label: "꿀팁", category: NOTIFICATION_TAP_CATEGORY.TIP, typeId: 2 },
+  { label: "활동", category: NOTIFICATION_TAP_CATEGORY.ACTIVITY, typeId: 3 },
+];
 
 export default function NotificationsPage() {
-  const [selectedTab, setSelectedTab] = useState<NOTIFICATION_TAP_CATEGORY>(
-    NOTIFICATION_TAP_CATEGORY.ALL
-  );
+  const [selectedTabIndex, setSelectedTabIndex] = useState(0);
+
+  const selectedTabInfo = TAB_CONFIG[selectedTabIndex];
+  const typeId = selectedTabInfo.typeId;
+
+  const filters = {
+    tap: NOTIFICATION_TAP_CATEGORY.ALL,
+    infoAlarmTypeId: typeId === 0 ? undefined : typeId,
+  };
   const { data, isLoading, isEmpty, triggerRef, scrollContainerRef } =
-    useInfiniteNotificationsRequests({ tap: selectedTab }, selectedTab); // Pass selectedTab as the key
+    useInfiniteNotificationsRequests(filters, typeId); // Pass selectedTab as the key
   return (
     <div className="w-full flex flex-col h-screen">
       <div className="pl-4 pr-2 flex items-center space-x-2">
         <Header variant="alert" title="알림" onSettingClick={() => {}} />
       </div>
       <TabList
-        tabs={tabLabels}
-        selected={tabLabels.indexOf(CATEGORY_TO_TAP[selectedTab])}
-        onChange={(index) => setSelectedTab(TAP_TO_CATEGORY[tabLabels[index]])}
+        tabs={TAB_CONFIG.map((tab) => tab.label)}
+        selected={selectedTabIndex}
+        onChange={setSelectedTabIndex}
       />
 
       {/* 메인 컨텐츠 영역 (스크롤 가능) */}
@@ -58,18 +55,24 @@ export default function NotificationsPage() {
         )}
 
         <div className="flex flex-col gap-1">
-          {data.filter(Boolean).map((notification) => (
-            <AlertBox
-              key={notification.id}
-              title={notification.title}
-              content={notification.description}
-              category={
-                TAP_TO_CATEGORY[notification.infoAlarmType?.value || ""]
-              }
-              isUnread={!notification.isRead} // isUnread는 isRead의 반대
-              timeAgo={notification.createdAt}
-            />
-          ))}
+          {data.filter(Boolean).map((notification) => {
+            const tabInfo = TAB_CONFIG.find(
+              (config) => config.label === notification.infoAlarmType?.value
+            );
+            const categoryForAlertBox =
+              tabInfo?.category || NOTIFICATION_TAP_CATEGORY.ALL;
+
+            return (
+              <AlertBox
+                key={notification.id}
+                title={notification.title}
+                content={notification.description}
+                category={categoryForAlertBox}
+                isUnread={!notification.isRead}
+                timeAgo={notification.createdAt}
+              />
+            );
+          })}
         </div>
 
         <div ref={triggerRef} className="h-10 flex justify-center items-center">

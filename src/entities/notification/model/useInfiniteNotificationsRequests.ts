@@ -14,7 +14,7 @@ export interface NotificationFilters {
 
 export const useInfiniteNotificationsRequests = (
   filters: NotificationFilters,
-  key: NOTIFICATION_TAP_CATEGORY // Add a key prop to trigger re-initialization
+  key: number // Add a key prop to trigger re-initialization
 ) => {
   const [data, setData] = useState<GetNotificationData[]>([]);
   const [page, setPage] = useState(1);
