@@ -1,203 +1,186 @@
-"use client";
+// src/app/posts/[postsId]/page.tsx
 
-import { useState, useEffect, use } from "react";
 import Image from "next/image";
-import CarouselDots from "@/shared/ui/CarouselDots";
-import {
-  Post,
-  POST_STATE,
-  InfoPostType,
-  InfoPostCategory,
-} from "@/entities/post/types";
+import { notFound } from "next/navigation";
+import type { Metadata, Viewport } from "next";
 
-interface PostDetailProps {
-  params: Promise<{
-    postsId: string;
-  }>;
+// API 요청 함수와 타입을 가져옵니다.
+import { getPostsUniqueRequest, GetPostsUniqueData } from "@/entities/post";
+
+// ---------------------------------------------
+
+// URL 유효성 검사 함수
+function isValidUrl(url: string): boolean {
+  try {
+    new URL(url);
+    return true;
+  } catch {
+    return false;
+  }
 }
 
-const PostDetail = ({ params }: PostDetailProps) => {
-  const { postsId } = use(params);
-  const [post, setPost] = useState<Post | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+// 페이지 props 타입을 정의합니다.
+interface PostDetailPageProps {
+  params: {
+    postsId: string;
+  };
+}
 
-  useEffect(() => {
-    const fetchPost = async () => {
-      try {
-        setLoading(true);
-        // Mock API response with example data
-        const mockData: Post = {
-          id: parseInt(postsId),
-          state: POST_STATE.ENABLED,
-          isTop: true,
-          isSecret: false,
-          isComment: false,
-          viewCount: 0,
-          thumbnail:
-            "https://file.sosangsangjeom.com/images/1751795459281_%EC%B0%BD%ED%8F%AC%EC%9B%90/original.png",
-          title: "예시 게시글 제목",
-          content:
-            "이것은 예시 게시글의 내용입니다. 가독성을 높이기 위해 줄 간격을 유지합니다.",
-          images: [
-            "https://file.sosangsangjeom.com/images/1751795459281_%EC%B0%BD%ED%8F%AC%EC%9B%90/original.png",
-            "https://via.placeholder.com/800x400?text=Placeholder+Image+2",
-            "https://via.placeholder.com/800x400?text=Placeholder+Image+3",
-          ],
-          files: [],
-          postTypeId: 1,
-          postCategoryId: 1,
-          adminId: 12,
-          userId: null,
-          createdAt: "2025-06-26T08:48:01.828Z",
-          updatedAt: "2025-07-06T09:51:10.768Z",
-          type: {
-            id: 1,
-            value: "공지",
-            categories: [], // Added missing property
-            posts: [], // Added missing property
-          } as InfoPostType, // Cast to InfoPostType
-          category: {
-            id: 1,
-            value: "일반",
-            postTypeId: 1,
-            type: {} as InfoPostType, // Added missing property, cast to InfoPostType
-            posts: [], // Added missing property
-          } as InfoPostCategory, // Cast to InfoPostCategory
-          comments: [],
-        };
+// 동적 메타데이터 생성 (SEO 및 공유용)
+export async function generateMetadata({
+  params,
+}: PostDetailPageProps): Promise<Metadata> {
+  const postsId = Number(params.postsId);
+  if (isNaN(postsId)) return { title: "잘못된 요청" };
 
-        // Simulate network delay
-        await new Promise((resolve) => setTimeout(resolve, 500));
+  try {
+    const response = await getPostsUniqueRequest({ id: postsId });
+    if (!response.data) return { title: "게시글 없음" };
 
-        setPost(mockData);
-      } catch (e: unknown) {
-        setError(e instanceof Error ? e.message : "An unknown error occurred");
-      } finally {
-        setLoading(false);
-      }
+    const post = response.data; // GetPostsUniqueData 타입 사용
+
+    return {
+      title: post.title,
+      description: post.content.replace(/<[^>]*>?/gm, "").substring(0, 150), // HTML 태그 제거 후 요약
+      openGraph: {
+        title: post.title,
+        images:
+          post.thumbnail && isValidUrl(post.thumbnail)
+            ? [post.thumbnail]
+            : ["/default-og-image.png"],
+      },
     };
-
-    fetchPost();
-  }, [postsId]);
-
-  if (loading) {
-    return (
-      <div className="flex justify-center items-center h-screen">
-        로딩 중...
-      </div>
-    );
+  } catch {
+    return { title: "오류", description: "게시글을 불러오는 중 오류 발생" };
   }
+}
 
-  if (error) {
-    return (
-      <div className="flex justify-center items-center h-screen text-red-500">
-        에러: {error}
-      </div>
-    );
-  }
-
-  if (!post) {
-    return (
-      <div className="flex justify-center items-center h-screen">
-        게시글을 찾을 수 없습니다.
-      </div>
-    );
-  }
-
-  const handlePrevImage = () => {
-    setCurrentImageIndex((prevIndex) =>
-      prevIndex === 0 ? post.images.length - 1 : prevIndex - 1
-    );
-  };
-
-  const handleNextImage = () => {
-    setCurrentImageIndex((prevIndex) =>
-      prevIndex === post.images.length - 1 ? 0 : prevIndex + 1
-    );
-  };
-
-  return (
-    <div className="container mx-auto p-4 md:p-6 lg:p-8 max-w-3xl">
-      <h1 className="text-3xl md:text-4xl font-bold mb-6 text-gray-900 leading-tight">
-        {post.title}
-      </h1>
-
-      <div className="mb-8">
-        {post.images && post.images.length > 0 ? (
-          <div className="relative w-full h-64 md:h-96 bg-gray-200 rounded-lg overflow-hidden flex items-center justify-center">
-            <Image
-              src={post.images[currentImageIndex]}
-              alt={`Image ${currentImageIndex + 1}`}
-              layout="fill"
-              objectFit="contain"
-              className="transition-opacity duration-300"
-            />
-            {post.images.length > 1 && (
-              <>
-                <button
-                  onClick={handlePrevImage}
-                  className="absolute left-2 top-1/2 -translate-y-1/2 bg-black bg-opacity-50 text-white p-2 rounded-full z-10 hover:bg-opacity-75 transition-colors"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="h-6 w-6"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M15 19l-7-7 7-7"
-                    />
-                  </svg>
-                </button>
-                <button
-                  onClick={handleNextImage}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 bg-black bg-opacity-50 text-white p-2 rounded-full z-10 hover:bg-opacity-75 transition-colors"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="h-6 w-6"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M9 5l7 7-7 7"
-                    />
-                  </svg>
-                </button>
-              </>
-            )}
-            {post.images.length > 1 && (
-              <div className="absolute bottom-2">
-                <CarouselDots
-                  total={post.images.length}
-                  currentIndex={currentImageIndex}
-                />
-              </div>
-            )}
-          </div>
-        ) : (
-          <div className="w-full h-64 md:h-96 bg-gray-200 rounded-lg flex items-center justify-center text-gray-500">
-            이미지가 없습니다.
-          </div>
-        )}
-      </div>
-
-      <div
-        className="prose prose-lg max-w-none text-gray-700 leading-relaxed"
-        dangerouslySetInnerHTML={{ __html: post.content }}
-      />
-    </div>
-  );
+// viewport 설정 (Next.js 권장사항)
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
 };
 
-export default PostDetail;
+// 페이지 컴포넌트
+export default async function PostDetailPage({ params }: PostDetailPageProps) {
+  const postsId = Number(params.postsId);
+
+  // postsId가 유효한 숫자가 아니면 404 페이지 표시
+  if (isNaN(postsId)) {
+    notFound();
+  }
+
+  let post: GetPostsUniqueData;
+
+  try {
+    const response = await getPostsUniqueRequest({ id: postsId });
+
+    if (!response.data) {
+      notFound();
+    }
+
+    post = response.data; // 타입 캐스팅 제거
+  } catch {
+    console.error("Failed to fetch post");
+    notFound();
+  }
+
+  return (
+    <main className="container mx-auto max-w-4xl p-4 md:p-6 lg:p-8">
+      <article className="bg-white shadow-lg rounded-lg overflow-hidden">
+        <div className="p-6 md:p-8">
+          {/* 카테고리 및 제목 */}
+          <div className="mb-4">
+            <span className="text-sm font-semibold text-blue-600 bg-blue-100 px-3 py-1 rounded-full">
+              {post.category?.value || post.type.value}
+            </span>
+          </div>
+          <h1 className="text-3xl md:text-4xl font-extrabold mb-3 text-gray-900 leading-tight">
+            {post.title}
+          </h1>
+
+          {/* 메타 정보: 게시글 타입, 작성일, 조회수 */}
+          <div className="flex items-center text-sm text-gray-500 mb-6 space-x-4">
+            <span>{post.type.value}</span>
+            <span className="text-gray-300">|</span>
+            <span>{new Date(post.createdAt).toLocaleDateString("ko-KR")}</span>
+            <span className="text-gray-300">|</span>
+            <span>조회수 {post.viewCount}</span>
+          </div>
+        </div>
+
+        {/* 썸네일 이미지가 있을 경우 표시 */}
+        {post.thumbnail && isValidUrl(post.thumbnail) && (
+          <div className="relative w-full" style={{ paddingBottom: "56.25%" }}>
+            {" "}
+            {/* 16:9 비율 */}
+            <Image
+              src={post.thumbnail}
+              alt={`${post.title} 썸네일`}
+              fill
+              style={{ objectFit: "cover" }}
+              priority
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            />
+          </div>
+        )}
+
+        {/* 게시글 내용 */}
+        <div
+          className="p-6 md:p-8 prose lg:prose-lg max-w-none"
+          dangerouslySetInnerHTML={{ __html: post.content }}
+        />
+
+        {/* 본문 내 추가 이미지 목록 */}
+        {post.images && post.images.filter(isValidUrl).length > 0 && (
+          <div className="p-6 md:p-8 border-t border-gray-200">
+            <h3 className="text-lg font-semibold mb-4 text-gray-800">
+              관련 이미지
+            </h3>
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+              {post.images.filter(isValidUrl).map((imgUrl, index) => (
+                <div key={index} className="relative aspect-square">
+                  <Image
+                    src={imgUrl}
+                    alt={`${post.title} 이미지 ${index + 1}`}
+                    fill
+                    style={{ objectFit: "cover" }}
+                    className="rounded-md"
+                    sizes="(max-width: 768px) 50vw, 33vw"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* 첨부파일 목록 */}
+        {post.files && post.files.length > 0 && (
+          <div className="p-6 md:p-8 bg-gray-50 border-t border-gray-200">
+            <h3 className="text-lg font-semibold mb-4 text-gray-800">
+              첨부파일
+            </h3>
+            <ul className="space-y-2">
+              {post.files.map((fileUrl, index) => {
+                const fileName =
+                  fileUrl.split("/").pop() || `파일 ${index + 1}`;
+                return (
+                  <li key={index}>
+                    <a
+                      href={fileUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-blue-600 hover:text-blue-800 hover:underline transition-colors"
+                    >
+                      {fileName}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        )}
+      </article>
+    </main>
+  );
+}
