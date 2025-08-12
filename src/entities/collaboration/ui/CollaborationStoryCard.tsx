@@ -15,7 +15,7 @@ export default function CollaborationStoryCard({
 }: ICollaborationStoryCardProps) {
   return (
     <div
-      className="relative w-full max-w-xs rounded-lg overflow-hidden cursor-pointer"
+      className="relative w-60 h-72 rounded-lg overflow-hidden cursor-pointer"
       onClick={onClick}
     >
       {/* 배경 이미지 */}
@@ -28,9 +28,9 @@ export default function CollaborationStoryCard({
       />
 
       {/* 오버레이 */}
-      <div className="absolute inset-0 flex flex-col justify-end p-3 bg-gradient-to-t from-black/70 via-black/30 to-transparent">
-        <p className="text-xs text-gray-200">{subtitle}</p>
-        <p className="text-base font-semibold text-white leading-snug">
+      <div className="absolute inset-0 flex flex-col justify-end p-4 bg-gradient-to-t from-black/70 via-black/30 to-transparent">
+        <p className="text-body text-gray-100 mb-1">{subtitle}</p>
+        <p className="text-headline font-bold text-gray-100 leading-snug">
           {title}
         </p>
       </div>

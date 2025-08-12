@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
   CollaborationGalleryItem,
+  CollaborationStoryCard,
   getAgreementRequests,
   GetAgreementsData,
   GetAgreementTypesData,
@@ -79,11 +80,11 @@ export default function Home() {
   useEffect(() => {
     async function fetchCollaborationList() {
       try {
-        const { data } = await getBannersRequests({
+        const res = await getBannersRequests({
           page: 1,
           take: 10,
         });
-        setBannerList(data);
+        setBannerList(res.data);
       } catch (error) {
         console.error("소상팩 요청 실패:", error);
       }
@@ -127,6 +128,20 @@ export default function Home() {
       },
     }));
 
+  // 상단 배너 아이템 분리
+  const mainBanners = (bannerList ?? []).filter((b) => {
+    const now = Date.now();
+    const startsOk =
+      !b.postingStartDate || Date.parse(b.postingStartDate) <= now;
+    const endsOk = !b.postingEndDate || Date.parse(b.postingEndDate) >= now;
+    return (
+      b.position === BANNER_POSITION.HOME_MAIN &&
+      b.state === BANNER_STATE.ENABLED &&
+      startsOk &&
+      endsOk
+    );
+  });
+
   const splitMainTitle = (
     full: string,
     highlight: string
@@ -154,6 +169,24 @@ export default function Home() {
           }}
           className="pl-4 pr-2"
         />
+
+        {/* 상단(메인) 배너 */}
+        {mainBanners.length > 0 && (
+          <div className="pl-4">
+            <div className="flex pr-4 overflow-x-auto gap-2 snap-x snap-mandatory no-scrollbar scrollbar-hidden">
+              {mainBanners.map((b, idx) => (
+                <div key={b.id ?? idx}>
+                  <CollaborationStoryCard
+                    thumbnailUrl={b.imageUrl}
+                    title={b.title}
+                    subtitle={b.content}
+                    onClick={() => {}}
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* 카테고리 바로가기 메뉴 */}
         <div className="flex gap-1 px-4">

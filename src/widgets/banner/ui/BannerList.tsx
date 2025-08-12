@@ -11,8 +11,6 @@ export default function BannerList({ banners }: IBannerListProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
 
-  console.log("배너" + banners);
-
   const bannerWidthRatio = 0.92;
   const gapPx = 16;
 
