@@ -29,6 +29,7 @@ export default function NotificationsPage() {
   };
   const { data, isLoading, isEmpty, triggerRef, scrollContainerRef } =
     useInfiniteNotificationsRequests(filters, typeId); // Pass selectedTab as the key
+
   return (
     <div className="w-full flex flex-col h-screen">
       <div className="pl-4 pr-2 flex items-center space-x-2">
@@ -64,6 +65,19 @@ export default function NotificationsPage() {
             const categoryForAlertBox =
               tabInfo?.category || NOTIFICATION_TAP_CATEGORY.ALL;
 
+            const handleAlertClick = () => {
+              let path = "";
+              if (notification.postId) {
+                path = `/posts/${notification.postId}`;
+              } else if (notification.agreementId) {
+                path = `/collaborations/${notification.agreementId}`;
+              }
+
+              if (path) {
+                router.push(path);
+              }
+            };
+
             return (
               <AlertBox
                 key={notification.id}
@@ -72,9 +86,7 @@ export default function NotificationsPage() {
                 category={categoryForAlertBox}
                 isUnread={!notification.isRead}
                 timeAgo={notification.createdAt}
-                onItemClick={() => {
-                  router.push(`/post/${notification.postId}`);
-                }}
+                onItemClick={handleAlertClick} // 수정된 핸들러 연결
               />
             );
           })}
