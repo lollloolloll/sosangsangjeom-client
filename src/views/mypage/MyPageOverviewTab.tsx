@@ -136,8 +136,11 @@ export default function MyPageOverviewTab({ store }: Props) {
             {store?.address ?? "주소 정보 없음"}
             {store?.address && (
               <span
-                className="ml-3 text-callout text-gray-500 underline"
-                onClick={() => copyToClipboard(store.address!)}
+                className="ml-3 text-callout text-gray-500 underline cursor-pointer hover:text-gray-700"
+                onClick={() => {
+                  copyToClipboard(store.address!);
+                  alert("주소가 복사되었습니다!");
+                }}
               >
                 복사
               </span>
