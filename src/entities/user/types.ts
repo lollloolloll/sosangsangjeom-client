@@ -113,6 +113,8 @@ export interface GetUserData {
     | "content"
     | "infoStoreCategory"
     | "infoStoreType"
+    | "latitude"
+    | "longitude"
   >[]; // 상점
   state: USER_STATE; // 상태 여부
   joinType: USER_JOIN_TYPE; // 가입 타입

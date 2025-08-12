@@ -1,5 +1,7 @@
 "use client";
 
+import Script from "next/script";
+import { useEffect, useRef, useState } from "react";
 import { Thumbnail, copyToClipboard } from "@/shared";
 import { StoreDetail } from "@/entities/store/types";
 
@@ -16,6 +18,8 @@ type Props = {
     | "naverBlogLink"
     | "naverPlaceLink"
     | "etcLinks"
+    | "latitude"
+    | "longitude"
   > | null;
 };
 
@@ -28,6 +32,50 @@ export default function MyPageOverviewTab({ store }: Props) {
     store?.homepageLink,
     ...(store?.etcLinks ?? []),
   ].filter(Boolean) as string[];
+
+  const mapRef = useRef<HTMLDivElement>(null);
+  const [map, setMap] = useState<naver.maps.Map | null>(null);
+
+  useEffect(() => {
+    if (
+      !window.naver ||
+      !mapRef.current ||
+      map ||
+      !store?.latitude ||
+      !store?.longitude
+    )
+      return;
+
+    const initializeMap = () => {
+      const center = new window.naver.maps.LatLng(
+        store.latitude as number,
+        store.longitude as number
+      );
+
+      const mapInstance = new window.naver.maps.Map(
+        mapRef.current as HTMLElement,
+        {
+          center,
+          zoom: 16,
+          draggable: true,
+          zoomControl: true,
+          scrollWheel: true,
+        }
+      );
+
+      new window.naver.maps.Marker({
+        position: center,
+        map: mapInstance,
+        title: store.name,
+      });
+
+      setMap(mapInstance);
+    };
+
+    if (window.naver && mapRef.current && !map) {
+      initializeMap();
+    }
+  }, [map, store?.latitude, store?.longitude, store?.name]);
 
   return (
     <div className="w-full bg-white">
@@ -95,7 +143,45 @@ export default function MyPageOverviewTab({ store }: Props) {
             </div>
           )}
         </div>
+        {store?.latitude && store?.longitude && (
+          <div
+            ref={mapRef}
+            style={{ width: "100%", height: "200px" }}
+            className="rounded-md overflow-hidden"
+          />
+        )}
       </div>
+      <Script
+        src={`https://openapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=${process.env.NEXT_PUBLIC_NAVER_MAP_CLIENT_ID}`}
+        strategy="afterInteractive"
+        onLoad={() => {
+          if (mapRef.current && !map && store?.latitude && store?.longitude) {
+            const center = new window.naver.maps.LatLng(
+              store.latitude as number,
+              store.longitude as number
+            );
+
+            const mapInstance = new window.naver.maps.Map(
+              mapRef.current as HTMLElement,
+              {
+                center,
+                zoom: 16,
+                draggable: false,
+                zoomControl: false,
+                scrollWheel: false,
+              }
+            );
+
+            new window.naver.maps.Marker({
+              position: center,
+              map: mapInstance,
+              title: store.name,
+            });
+
+            setMap(mapInstance);
+          }
+        }}
+      />
     </div>
   );
 }
