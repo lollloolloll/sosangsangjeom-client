@@ -1,5 +1,5 @@
 "use client";
-
+import { useRouter } from "next/router";
 import { useEffect, useMemo, useState } from "react";
 import {
   AGREEMENTS_PROGRESS_STATE,
@@ -20,6 +20,8 @@ type Props = {
 };
 
 export default function MyPageCollaborationTab({ storeId }: Props) {
+  const router = useRouter();
+
   const [loading, setLoading] = useState(true);
   const [agreements, setAgreements] = useState<AgreementWithCount[]>([]);
   const [filter, setFilter] = useState<
@@ -53,7 +55,10 @@ export default function MyPageCollaborationTab({ storeId }: Props) {
   const stats = useMemo(() => {
     const total = agreements.length;
     const likes = agreements.reduce(
-      (sum, a) => sum + (a._count?.agreementsLike ?? (Array.isArray(a.agreementsLike) ? a.agreementsLike.length : 0)),
+      (sum, a) =>
+        sum +
+        (a._count?.agreementsLike ??
+          (Array.isArray(a.agreementsLike) ? a.agreementsLike.length : 0)),
       0
     );
     const reviews = agreements.reduce(
@@ -88,9 +93,12 @@ export default function MyPageCollaborationTab({ storeId }: Props) {
         <ChipList
           chipList={["모집중", "진행중", "완료"]}
           onChipClick={(selected) => {
-            if (selected === "모집중") setFilter(AGREEMENTS_PROGRESS_STATE.RECRUITING);
-            else if (selected === "진행중") setFilter(AGREEMENTS_PROGRESS_STATE.STARTING);
-            else if (selected === "완료") setFilter(AGREEMENTS_PROGRESS_STATE.COMPLETED);
+            if (selected === "모집중")
+              setFilter(AGREEMENTS_PROGRESS_STATE.RECRUITING);
+            else if (selected === "진행중")
+              setFilter(AGREEMENTS_PROGRESS_STATE.STARTING);
+            else if (selected === "완료")
+              setFilter(AGREEMENTS_PROGRESS_STATE.COMPLETED);
             else setFilter(undefined);
           }}
         />
@@ -100,22 +108,27 @@ export default function MyPageCollaborationTab({ storeId }: Props) {
           {!loading && filtered.length === 0 && (
             <p className="px-4 py-6 text-gray-500">표시할 협업이 없습니다.</p>
           )}
-          {filtered.map((a) => (
-            a.requestStore && (
-            <CollaborationListItem
-              key={a.id}
-              thumbnailUrl={a.requestStore.thumbnail ?? undefined}
-              title={a.title}
-              category={a.agreementsCategory?.value ?? null}
-              progressState={a.progressState}
-              participantThumbnailUrls={(a.agreementsParticipant ?? [])
-                .map((p) => p.store?.thumbnail)
-                .filter(Boolean) as string[]}
-              participantCount={a.participantCount}
-              onClick={() => {}}
-            />
-            )
-          ))}
+          {filtered.map(
+            (a) =>
+              a.requestStore && (
+                <CollaborationListItem
+                  key={a.id}
+                  thumbnailUrl={a.requestStore.thumbnail ?? undefined}
+                  title={a.title}
+                  category={a.agreementsCategory?.value ?? null}
+                  progressState={a.progressState}
+                  participantThumbnailUrls={
+                    (a.agreementsParticipant ?? [])
+                      .map((p) => p.store?.thumbnail)
+                      .filter(Boolean) as string[]
+                  }
+                  participantCount={a.participantCount}
+                  onClick={() => {
+                    router.push(`/collaborations/${a.id}`);
+                  }}
+                />
+              )
+          )}
         </div>
       </div>
     </div>
