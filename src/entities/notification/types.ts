@@ -55,6 +55,7 @@ export interface GetNotificationData {
   id: number; // 알림 아이디
   title: string; //알림 제목
   description: string; //알림 내용
+  postId: number; //게시물 아이디
   isRead: boolean; //읽음 여부
   createdAt: string; //생성일
   updatedAt: string; //수정일

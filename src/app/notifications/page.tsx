@@ -1,5 +1,6 @@
 "use client";
 import React, { useState } from "react";
+import { useRouter } from "next/navigation";
 import Header from "@/widgets/header/ui/Header";
 import {
   useInfiniteNotificationsRequests,
@@ -16,6 +17,7 @@ const TAB_CONFIG = [
 ];
 
 export default function NotificationsPage() {
+  const router = useRouter();
   const [selectedTabIndex, setSelectedTabIndex] = useState(0);
 
   const selectedTabInfo = TAB_CONFIG[selectedTabIndex];
@@ -70,6 +72,9 @@ export default function NotificationsPage() {
                 category={categoryForAlertBox}
                 isUnread={!notification.isRead}
                 timeAgo={notification.createdAt}
+                onItemClick={() => {
+                  router.push(`/post/${notification.postId}`);
+                }}
               />
             );
           })}

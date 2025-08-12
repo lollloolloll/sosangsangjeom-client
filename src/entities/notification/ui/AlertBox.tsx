@@ -8,6 +8,7 @@ interface IAlertBoxProps {
   category: NOTIFICATION_TAP_CATEGORY;
   isUnread: boolean;
   timeAgo: string;
+  onItemClick: () => void;
 }
 
 export default function AlertBox({
@@ -16,6 +17,7 @@ export default function AlertBox({
   category,
   isUnread,
   timeAgo,
+  onItemClick,
 }: IAlertBoxProps) {
   let alertBoxStyle: string;
 
@@ -50,6 +52,7 @@ export default function AlertBox({
   return (
     <div
       className={`p-4 w-full border rounded-lg flex flex-col gap-2 ${alertBoxStyle}`}
+      onClick={onItemClick}
     >
       <div className="flex justify-between items-center">
         <span className="text-callout font-bold text-Chateau-Green-400">
