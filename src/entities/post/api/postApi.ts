@@ -32,6 +32,6 @@ export const getPostsUniqueRequest = async (
   const response = await api.get<ApiResponse<GetPostsUniqueData>>(
     `/posts/${params.id}`
   );
-  console.log(response.data);
+  console.log("응답데이터===", response.data);
   return response.data;
 };

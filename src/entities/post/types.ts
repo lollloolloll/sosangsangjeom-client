@@ -138,20 +138,30 @@ export interface GetPostsUniqueParams {
 
 export interface GetPostsUniqueData {
   id: number;
-  state: "ENABLED" | "DISABLED" | string; // 상태값이 더 있다면 string으로 확장
+  state: "ENABLED" | "DISABLED" | string;
   isTop: boolean;
   isSecret: boolean;
   isComment: boolean;
   viewCount: number;
-  thumbnail: string;
+  thumbnail: string | null; // null 가능성 추가
   title: string;
   content: string;
   images: string[];
   files: string[];
   postTypeId: number;
-  postCategoryId: number;
-  adminId: number;
-  userId: number;
+  postCategoryId: number | null; // null 가능성 추가
+  adminId: number | null; // null 가능성 추가
+  userId: number | null;
   createdAt: string;
   updatedAt: string;
+  deletedAt: string | null; // 추가된 필드
+  type: {
+    id: number;
+    value: string;
+  };
+  category: {
+    id: number;
+    value: string;
+    postTypeId: number;
+  } | null; // null 가능성 추가 (postCategoryId가 null일 때)
 }
