@@ -9,7 +9,14 @@ import {
   GetAgreementTypesData,
   getAgreementTypesRequests,
 } from "@/entities/collaboration";
-import { HomeCategoryMenu, HomeNavLink } from "@/entities/home";
+import {
+  BANNER_POSITION,
+  BANNER_STATE,
+  GetBannersData,
+  getBannersRequests,
+  HomeCategoryMenu,
+  HomeNavLink,
+} from "@/entities/home";
 import BannerList from "@/widgets/banner/ui/BannerList";
 import Header from "@/widgets/header/ui/Header";
 import { Button, FabButton } from "@/shared";
@@ -30,7 +37,9 @@ export default function Home() {
   const [collaborationList, setCollaborationList] =
     useState<GetAgreementsData[]>(); // 소상팩 리스트
   const [typeList, setTypeList] = useState<GetAgreementTypesData[]>(); // 소상팩 타입
+  const [bannerList, setBannerList] = useState<GetBannersData[]>();
 
+  // 협업 타입 불러오기
   useEffect(() => {
     const fetchTypes = async () => {
       try {
@@ -47,6 +56,7 @@ export default function Home() {
     fetchTypes();
   }, []);
 
+  // 협업 목록 불러오기
   useEffect(() => {
     async function fetchCollaborationList() {
       try {
@@ -57,6 +67,23 @@ export default function Home() {
         setCollaborationList(
           Array.isArray(response.data) ? response.data : [response.data]
         );
+      } catch (error) {
+        console.error("소상팩 요청 실패:", error);
+      }
+    }
+
+    fetchCollaborationList();
+  }, []);
+
+  // 배너 불러오기
+  useEffect(() => {
+    async function fetchCollaborationList() {
+      try {
+        const { data } = await getBannersRequests({
+          page: 1,
+          take: 10,
+        });
+        setBannerList(data);
       } catch (error) {
         console.error("소상팩 요청 실패:", error);
       }
@@ -78,6 +105,27 @@ export default function Home() {
 
     fetch();
   }, []);
+
+  // 하단 배너 아이템 분리
+  const bottomBanners = (bannerList ?? [])
+    .filter((b) => {
+      const now = Date.now();
+      const startsOk =
+        !b.postingStartDate || Date.parse(b.postingStartDate) <= now;
+      const endsOk = !b.postingEndDate || Date.parse(b.postingEndDate) >= now;
+      return (
+        b.position === BANNER_POSITION.HOME_BOTTOM &&
+        b.state === BANNER_STATE.ENABLED &&
+        startsOk &&
+        endsOk
+      );
+    })
+    .map((b) => ({
+      imageUrl: b.imageUrl ?? undefined,
+      onClick: () => {
+        if (b.linkUrl) window.open(b.linkUrl, "_blank");
+      },
+    }));
 
   const splitMainTitle = (
     full: string,
@@ -164,24 +212,11 @@ export default function Home() {
           })}
 
         {/* 기획전 배너 */}
-        <div className="flex flex-col py-2">
-          <BannerList
-            banners={[
-              {
-                imageUrl: "https://placehold.co/600x400/png",
-                onClick: () => {},
-              },
-              {
-                imageUrl: "https://placehold.co/600x400/png",
-                onClick: () => {},
-              },
-              {
-                imageUrl: "https://placehold.co/600x400/png",
-                onClick: () => {},
-              },
-            ]}
-          />
-        </div>
+        {bottomBanners.length > 0 && (
+          <div className="flex flex-col py-2">
+            <BannerList banners={bottomBanners} />
+          </div>
+        )}
 
         {/* 소상팩 추천 섹션 */}
         {typeList
