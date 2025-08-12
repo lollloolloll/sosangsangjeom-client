@@ -29,7 +29,7 @@ export default function NotificationsPage() {
     NOTIFICATION_TAP_CATEGORY.ALL
   );
   const { data, isLoading, isEmpty, triggerRef, scrollContainerRef } =
-    useInfiniteNotificationsRequests({ tap: selectedTab });
+    useInfiniteNotificationsRequests({ tap: selectedTab }, selectedTab); // Pass selectedTab as the key
   return (
     <div className="w-full flex flex-col h-screen">
       <div className="pl-4 pr-2 flex items-center space-x-2">

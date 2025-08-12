@@ -13,7 +13,8 @@ export interface NotificationFilters {
 }
 
 export const useInfiniteNotificationsRequests = (
-  filters: NotificationFilters
+  filters: NotificationFilters,
+  key: NOTIFICATION_TAP_CATEGORY // Add a key prop to trigger re-initialization
 ) => {
   const [data, setData] = useState<GetNotificationData[]>([]);
   const [page, setPage] = useState(1);
@@ -21,6 +22,15 @@ export const useInfiniteNotificationsRequests = (
   const [isLoading, setIsLoading] = useState(false);
   const [isFetched, setIsFetched] = useState(false);
   const take = 10;
+
+  // Reset state when the key changes
+  useEffect(() => {
+    setData([]);
+    setPage(1);
+    setHasMore(true);
+    setIsFetched(false);
+    setIsLoading(false); // Ensure loading is false on reset
+  }, [key]);
 
   const loadMoreForScroll = useCallback(async () => {
     if (isLoading || !hasMore) return;
@@ -32,49 +42,35 @@ export const useInfiniteNotificationsRequests = (
         take,
       });
       const newItems = Array.isArray(response.data) ? response.data : [];
-      setData((prev) => [...prev, ...newItems]);
+      setData((prev) => {
+        const existingIds = new Set(prev.map((item) => item.id));
+        const filteredNewItems = newItems.filter(
+          (item) => !existingIds.has(item.id)
+        );
+        return [...prev, ...filteredNewItems];
+      });
       setPage((p) => p + 1);
       setHasMore(page < response.meta.totalPage);
+      if (!isFetched) setIsFetched(true); // Mark as fetched after first successful load
     } catch (error) {
       console.error("Failed to fetch notifications", error);
     } finally {
       setIsLoading(false);
     }
-  }, [filters, isLoading, hasMore, page]);
+  }, [filters, isLoading, hasMore, page, isFetched]);
 
+  // Initial fetch when key changes or component mounts
   useEffect(() => {
-    const fetchForNewTab = async () => {
-      setData([]);
-      setPage(1);
-      setHasMore(true);
-      setIsFetched(false);
-      setIsLoading(true);
-      try {
-        const response = await getNotificationsList({
-          ...filters,
-          page: 1,
-          take,
-        });
-        const newItems = Array.isArray(response.data) ? response.data : [];
-        setData(newItems);
-        setPage(2);
-        setHasMore(1 < response.meta.totalPage);
-        setIsFetched(true);
-      } catch (error) {
-        console.error("Failed to fetch notifications", error);
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    fetchForNewTab();
-  }, [filters.tap]);
+    loadMoreForScroll();
+  }, [key, loadMoreForScroll]); // Depend on key and loadMoreForScroll
 
   const { triggerRef, scrollContainerRef } = useInfiniteScroll({
     fetchFn: async () => {
       await loadMoreForScroll();
-      return { items: [], totalPage: 0 }; // Dummy return
+      return { items: [], totalPage: 0 };
     },
+    initialPage: 1,
+    take: take,
   });
 
   const isEmpty = isFetched && data.length === 0;
