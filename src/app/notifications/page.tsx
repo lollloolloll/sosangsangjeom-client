@@ -62,7 +62,7 @@ export default function NotificationsPage() {
             <AlertBox
               key={notification.id}
               title={notification.title}
-              content={notification.content}
+              content={notification.description}
               category={
                 TAP_TO_CATEGORY[notification.infoAlarmType?.value || ""]
               }

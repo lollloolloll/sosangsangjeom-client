@@ -54,7 +54,7 @@ export interface GetNotificationParams {
 export interface GetNotificationData {
   id: number; // 알림 아이디
   title: string; //알림 제목
-  content: string; //알림 내용
+  description: string; //알림 내용
   isRead: boolean; //읽음 여부
   createdAt: string; //생성일
   updatedAt: string; //수정일
