@@ -37,64 +37,73 @@ export default function MyPageOverviewTab({ store }: Props) {
   ].filter(Boolean) as string[];
 
   const mapRef = useRef<HTMLDivElement>(null);
-  const [map, setMap] = useState<naver.maps.Map | null>(null);
+  const mapInstance = useRef<naver.maps.Map | null>(null);
+  const [isScriptLoaded, setIsScriptLoaded] = useState(false);
 
   useEffect(() => {
     if (
-      !window.naver ||
+      !isScriptLoaded ||
       !mapRef.current ||
-      map ||
       !store?.latitude ||
       !store?.longitude
-    )
+    ) {
       return;
-
-    const initializeMap = () => {
-      const center = new window.naver.maps.LatLng(
-        store.latitude as number,
-        store.longitude as number
-      );
-
-      const mapInstance = new window.naver.maps.Map(
-        mapRef.current as HTMLElement,
-        {
-          center,
-          zoom: 16,
-          draggable: true,
-          zoomControl: false,
-          scrollWheel: true,
-        }
-      );
-
-      const marker = new window.naver.maps.Marker({
-        position: center,
-        map: mapInstance,
-        title: store.name,
-      });
-
-      const infoWindow = new window.naver.maps.InfoWindow({
-        content: `<div style="padding:10px; cursor: pointer;" onclick="window.location.href='/store/${store.id}'"><b>${store.name}</b></div>`,
-      });
-
-      window.naver.maps.Event.addListener(marker, "click", () => {
-        if (infoWindow.getMap()) {
-          infoWindow.close();
-        } else {
-          infoWindow.open(mapInstance, marker);
-        }
-      });
-
-      window.naver.maps.Event.addListener(marker, "click", () => {
-        router.push(`/store/${store.id}`);
-      });
-
-      setMap(mapInstance);
-    };
-
-    if (window.naver && mapRef.current && !map) {
-      initializeMap();
     }
-  }, [map, store?.latitude, store?.longitude, store?.name]);
+
+    if (mapInstance.current) {
+      return;
+    }
+
+    const center = new window.naver.maps.LatLng(
+      store.latitude as number,
+      store.longitude as number
+    );
+
+    const map = new window.naver.maps.Map(mapRef.current, {
+      center,
+      zoom: 16,
+      draggable: true,
+      zoomControl: false,
+      scrollWheel: true,
+    });
+
+    mapInstance.current = map;
+
+    const marker = new window.naver.maps.Marker({
+      position: center,
+      map: map,
+    });
+
+    const infoWindow = new window.naver.maps.InfoWindow({
+      content: `<div style="padding:10px; font-weight: bold; font-size: 14px; text-align: center;">${store.name}</div>`,
+    });
+
+    window.naver.maps.Event.addListener(marker, "mouseover", () => {
+      infoWindow.open(map, marker);
+    });
+
+    window.naver.maps.Event.addListener(marker, "mouseout", () => {
+      infoWindow.close();
+    });
+
+    window.naver.maps.Event.addListener(marker, "click", () => {
+      router.push(`/store/${store.id}`);
+    });
+
+    return () => {
+      if (mapInstance.current) {
+        mapInstance.current.destroy();
+        mapInstance.current = null;
+      }
+    };
+  }, [
+    isScriptLoaded,
+    store?.latitude,
+    store?.longitude,
+    router,
+    store?.id,
+    store?.name,
+  ]);
 
   return (
     <div className="w-full bg-white">
@@ -174,43 +183,7 @@ export default function MyPageOverviewTab({ store }: Props) {
         src={`https://openapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=${process.env.NEXT_PUBLIC_NAVER_MAP_CLIENT_ID}`}
         strategy="afterInteractive"
         onLoad={() => {
-          if (mapRef.current && !map && store?.latitude && store?.longitude) {
-            const center = new window.naver.maps.LatLng(
-              store.latitude as number,
-              store.longitude as number
-            );
-
-            const mapInstance = new window.naver.maps.Map(
-              mapRef.current as HTMLElement,
-              {
-                center,
-                zoom: 16,
-                draggable: true,
-                zoomControl: false,
-                scrollWheel: true,
-              }
-            );
-
-            const marker = new window.naver.maps.Marker({
-              position: center,
-              map: mapInstance,
-              title: store.name,
-            });
-
-            const infoWindow = new window.naver.maps.InfoWindow({
-              content: `<div style="padding:10px; cursor: pointer;" onclick="window.location.href='/store/${store.id}'"><b>${store.name}</b></div>`,
-            });
-
-            window.naver.maps.Event.addListener(marker, "click", () => {
-              if (infoWindow.getMap()) {
-                infoWindow.close();
-              } else {
-                infoWindow.open(mapInstance, marker);
-              }
-            });
-
-            setMap(mapInstance);
-          }
+          setIsScriptLoaded(true);
         }}
       />
     </div>
