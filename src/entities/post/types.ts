@@ -83,3 +83,75 @@ export interface PostComment {
   // admin?: Admin | null; // 관리자
   user?: User | null; // 사용자
 }
+
+/* ============================================================================
+ * API TYPES (요청/응답 DTO)
+ * ============================================================================
+ */
+
+/**
+ * [GET] /posts
+ * 게시글 목록 조회
+ */
+export interface GetPostsParams {
+  postTypeId: number;
+  postCategoryId: number;
+  sort?: "CREATED_AT:DESC" | "CREATED_AT:ASC";
+}
+export interface GetPostsData {
+  id: number;
+  state: string;
+  isTop: boolean;
+  isSecret: boolean;
+  isComment: boolean;
+  viewCount: number;
+  thumbnail: string;
+  title: string;
+  content: string;
+  images: string[];
+  files: string[];
+  postTypeId: number;
+  postCategoryId: number;
+  adminId: number;
+  userId: number | null;
+  createdAt: string; // ISO date string
+  updatedAt: string; // ISO date string
+  deletedAt: string | null;
+  type: {
+    id: number;
+    value: string;
+  };
+  category: {
+    id: number;
+    value: string;
+    postTypeId: number;
+  };
+}
+
+/**
+ * [GET] /posts/{id}
+ * 게시글 단일 조회
+ */
+export interface GetPostsUniqueParams {
+  id: number;
+}
+
+export interface GetPostsUniqueData {
+  id: number;
+  state: "ENABLED" | "DISABLED" | string; // 상태값이 더 있다면 string으로 확장
+  isTop: boolean;
+  isSecret: boolean;
+  isComment: boolean;
+  viewCount: number;
+  thumbnail: string;
+  title: string;
+  content: string;
+  images: string[];
+  files: string[];
+  postTypeId: number;
+  postCategoryId: number;
+  adminId: number;
+  userId: number;
+  createdAt: string;
+  updatedAt: string;
+}
