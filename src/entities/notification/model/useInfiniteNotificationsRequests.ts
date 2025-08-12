@@ -1,8 +1,12 @@
 import { getNotificationsList } from "@/entities/notification/api/notificationApi";
-import { GetNotificationData } from "@/entities/notification/types";
+import {
+  GetNotificationData,
+  NOTIFICATION_CATEGORY,
+} from "@/entities/notification/types";
 import { useInfiniteScroll } from "@/shared";
 
 export interface NotificationFilters {
+  tap: NOTIFICATION_CATEGORY;
   infoAlarmTypeId?: number;
   sort?: "CREATED_AT:DESC" | "CREATED_AT:ASC";
 }
