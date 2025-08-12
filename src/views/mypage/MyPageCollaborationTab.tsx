@@ -35,7 +35,11 @@ export default function MyPageCollaborationTab({ storeId }: Props) {
     const fetch = async () => {
       try {
         setLoading(true);
-        const res = await getAgreementRequests({ page: 1, take: 50 });
+        const res = await getAgreementRequests({
+          page: 1,
+          take: 50,
+          progressState: filter,
+        });
         const list = res.data.filter(
           (a) => a.requestStore && a.requestStore.id === storeId
         );
@@ -45,12 +49,7 @@ export default function MyPageCollaborationTab({ storeId }: Props) {
       }
     };
     fetch();
-  }, [storeId]);
-
-  const filtered = useMemo(() => {
-    if (!filter) return agreements;
-    return agreements.filter((a) => a.progressState === filter);
-  }, [agreements, filter]);
+  }, [storeId, filter]);
 
   const stats = useMemo(() => {
     const total = agreements.length;
@@ -105,10 +104,10 @@ export default function MyPageCollaborationTab({ storeId }: Props) {
 
         <div className="flex flex-col mt-3">
           {loading && <p className="px-4 py-6 text-gray-500">불러오는 중...</p>}
-          {!loading && filtered.length === 0 && (
+          {!loading && agreements.length === 0 && (
             <p className="px-4 py-6 text-gray-500">표시할 협업이 없습니다.</p>
           )}
-          {filtered.map(
+          {agreements.map(
             (a) =>
               a.requestStore && (
                 <CollaborationListItem
