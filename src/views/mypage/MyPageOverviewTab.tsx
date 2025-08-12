@@ -2,7 +2,7 @@
 
 import Script from "next/script";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useCallback } from "react";
 import { Thumbnail, copyToClipboard } from "@/shared";
 import { StoreDetail } from "@/entities/store/types";
 
@@ -38,11 +38,10 @@ export default function MyPageOverviewTab({ store }: Props) {
 
   const mapRef = useRef<HTMLDivElement>(null);
   const mapInstance = useRef<naver.maps.Map | null>(null);
-  const [isScriptLoaded, setIsScriptLoaded] = useState(false);
 
-  useEffect(() => {
+  const initializeMap = useCallback(() => {
     if (
-      !isScriptLoaded ||
+      !window.naver ||
       !mapRef.current ||
       !store?.latitude ||
       !store?.longitude
@@ -55,8 +54,8 @@ export default function MyPageOverviewTab({ store }: Props) {
     }
 
     const center = new window.naver.maps.LatLng(
-      store.latitude as number,
-      store.longitude as number
+      store.latitude,
+      store.longitude
     );
 
     const map = new window.naver.maps.Map(mapRef.current, {
@@ -78,17 +77,19 @@ export default function MyPageOverviewTab({ store }: Props) {
       content: `<div style="padding:10px; font-weight: bold; font-size: 14px; text-align: center;">${store.name}</div>`,
     });
 
-    window.naver.maps.Event.addListener(marker, "mouseover", () => {
-      infoWindow.open(map, marker);
-    });
+    naver.maps.Event.addListener(marker, "mouseover", () =>
+      infoWindow.open(map, marker)
+    );
+    naver.maps.Event.addListener(marker, "mouseout", () => infoWindow.close());
+    naver.maps.Event.addListener(marker, "click", () =>
+      router.push(`/store/${store.id}`)
+    );
+  }, [store, router]);
 
-    window.naver.maps.Event.addListener(marker, "mouseout", () => {
-      infoWindow.close();
-    });
-
-    window.naver.maps.Event.addListener(marker, "click", () => {
-      router.push(`/store/${store.id}`);
-    });
+  useEffect(() => {
+    if (window.naver) {
+      initializeMap();
+    }
 
     return () => {
       if (mapInstance.current) {
@@ -96,18 +97,10 @@ export default function MyPageOverviewTab({ store }: Props) {
         mapInstance.current = null;
       }
     };
-  }, [
-    isScriptLoaded,
-    store?.latitude,
-    store?.longitude,
-    router,
-    store?.id,
-    store?.name,
-  ]);
+  }, [initializeMap]); // initializeMap 함수가 바뀔 때만 useEffect 재실행
 
   return (
     <div className="w-full bg-white">
-      {/* 매장 사진 */}
       <div className="flex flex-col pl-4 py-5 gap-6 border-b border-gray-300">
         <p className="text-title text-gray-900 font-bold py-1">매장사진</p>
         <div className="w-full flex flex-row gap-2 overflow-auto scrollbar-hidden">
@@ -129,15 +122,13 @@ export default function MyPageOverviewTab({ store }: Props) {
           )}
         </div>
       </div>
-
-      {/* 위치 + 상점 정보 */}
       <div className="flex flex-col px-4 pt-5 pb-8 gap-7">
         <p className="text-title text-gray-900 font-bold py-1">위치</p>
         {store?.latitude && store?.longitude && (
           <div
             ref={mapRef}
             style={{ width: "100%", height: "200px" }}
-            className="rounded-md overflow-hidden"
+            className="rounded-md"
           />
         )}
         <div className="flex flex-col gap-2 text-body text-gray-700">
@@ -162,7 +153,6 @@ export default function MyPageOverviewTab({ store }: Props) {
                   : url.includes("naver")
                   ? "네이버"
                   : `링크${idx + 1}`;
-
                 return (
                   <a
                     key={`${url}-${idx}`}
@@ -179,12 +169,11 @@ export default function MyPageOverviewTab({ store }: Props) {
           )}
         </div>
       </div>
+
       <Script
         src={`https://openapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=${process.env.NEXT_PUBLIC_NAVER_MAP_CLIENT_ID}`}
         strategy="afterInteractive"
-        onLoad={() => {
-          setIsScriptLoaded(true);
-        }}
+        onLoad={initializeMap}
       />
     </div>
   );
