@@ -1,6 +1,7 @@
 "use client";
 
 import Script from "next/script";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Thumbnail, copyToClipboard } from "@/shared";
 import { StoreDetail } from "@/entities/store/types";
@@ -8,6 +9,7 @@ import { StoreDetail } from "@/entities/store/types";
 type Props = {
   store?: Pick<
     StoreDetail,
+    | "id"
     | "name"
     | "address"
     | "phone"
@@ -24,6 +26,7 @@ type Props = {
 };
 
 export default function MyPageOverviewTab({ store }: Props) {
+  const router = useRouter();
   const images = store?.images ?? [];
   const links = [
     store?.instagramLink,
@@ -58,15 +61,31 @@ export default function MyPageOverviewTab({ store }: Props) {
           center,
           zoom: 16,
           draggable: true,
-          zoomControl: true,
+          zoomControl: false,
           scrollWheel: true,
         }
       );
 
-      new window.naver.maps.Marker({
+      const marker = new window.naver.maps.Marker({
         position: center,
         map: mapInstance,
         title: store.name,
+      });
+
+      const infoWindow = new window.naver.maps.InfoWindow({
+        content: `<div style="padding:10px; cursor: pointer;" onclick="window.location.href='/store/${store.id}'"><b>${store.name}</b></div>`,
+      });
+
+      window.naver.maps.Event.addListener(marker, "click", () => {
+        if (infoWindow.getMap()) {
+          infoWindow.close();
+        } else {
+          infoWindow.open(mapInstance, marker);
+        }
+      });
+
+      window.naver.maps.Event.addListener(marker, "click", () => {
+        router.push(`/store/${store.id}`);
       });
 
       setMap(mapInstance);
@@ -105,6 +124,13 @@ export default function MyPageOverviewTab({ store }: Props) {
       {/* 위치 + 상점 정보 */}
       <div className="flex flex-col px-4 pt-5 pb-8 gap-7">
         <p className="text-title text-gray-900 font-bold py-1">위치</p>
+        {store?.latitude && store?.longitude && (
+          <div
+            ref={mapRef}
+            style={{ width: "100%", height: "200px" }}
+            className="rounded-md overflow-hidden"
+          />
+        )}
         <div className="flex flex-col gap-2 text-body text-gray-700">
           <p>
             {store?.address ?? "주소 정보 없음"}
@@ -143,13 +169,6 @@ export default function MyPageOverviewTab({ store }: Props) {
             </div>
           )}
         </div>
-        {store?.latitude && store?.longitude && (
-          <div
-            ref={mapRef}
-            style={{ width: "100%", height: "200px" }}
-            className="rounded-md overflow-hidden"
-          />
-        )}
       </div>
       <Script
         src={`https://openapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=${process.env.NEXT_PUBLIC_NAVER_MAP_CLIENT_ID}`}
@@ -166,16 +185,28 @@ export default function MyPageOverviewTab({ store }: Props) {
               {
                 center,
                 zoom: 16,
-                draggable: false,
+                draggable: true,
                 zoomControl: false,
-                scrollWheel: false,
+                scrollWheel: true,
               }
             );
 
-            new window.naver.maps.Marker({
+            const marker = new window.naver.maps.Marker({
               position: center,
               map: mapInstance,
               title: store.name,
+            });
+
+            const infoWindow = new window.naver.maps.InfoWindow({
+              content: `<div style="padding:10px; cursor: pointer;" onclick="window.location.href='/store/${store.id}'"><b>${store.name}</b></div>`,
+            });
+
+            window.naver.maps.Event.addListener(marker, "click", () => {
+              if (infoWindow.getMap()) {
+                infoWindow.close();
+              } else {
+                infoWindow.open(mapInstance, marker);
+              }
             });
 
             setMap(mapInstance);
