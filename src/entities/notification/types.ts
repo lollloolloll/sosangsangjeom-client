@@ -2,7 +2,7 @@
  * ENUM TYPES (enum 정의)
  * ============================================================================
  */
-export enum NOTIFICATION_CATEGORY {
+export enum NOTIFICATION_TAP_CATEGORY {
   ALL = "ALL", //전체
   NOTIFICATION = "NOTIFICATION", // 공지
   TIP = "TIP", // 꿀팁

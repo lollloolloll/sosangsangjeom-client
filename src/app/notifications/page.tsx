@@ -4,15 +4,23 @@ import Header from "@/widgets/header/ui/Header";
 import {
   useInfiniteNotificationsRequests,
   AlertBox,
-  NOTIFICATION_CATEGORY,
+  NOTIFICATION_TAP_CATEGORY,
 } from "@/entities/notification";
 import { TabList } from "@/shared";
 
 export default function NotificationsPage() {
-  const { data, isLoading, isEmpty, triggerRef, scrollContainerRef } =
-    useInfiniteNotificationsRequests({});
-  const [selectedTab, setSelectedTab] = useState("전체");
+  const TAP_TO_CATEGORY: Record<string, NOTIFICATION_TAP_CATEGORY | undefined> =
+    {
+      전체: NOTIFICATION_TAP_CATEGORY.ALL,
+      공지: NOTIFICATION_TAP_CATEGORY.NOTIFICATION,
+      꿀팁: NOTIFICATION_TAP_CATEGORY.TIP,
+      활동: NOTIFICATION_TAP_CATEGORY.ACTIVITY,
+    };
 
+  const [selectedTab, setSelectedTab] =
+    useState<NOTIFICATION_TAP_CATEGORY>("전체");
+  const { data, isLoading, isEmpty, triggerRef, scrollContainerRef } =
+    useInfiniteNotificationsRequests({ tap: TAP_TO_CATEGORY[selectedTab] });
   return (
     <div className="w-full flex flex-col h-screen">
       <div className="pl-4 pr-2 flex items-center space-x-2">
@@ -42,7 +50,10 @@ export default function NotificationsPage() {
             <AlertBox
               key={notification.id}
               description={notification.description}
-              category={notification.infoAlarmCategory?.value as NOTIFICATION_CATEGORY}
+              category={
+                notification.infoAlarmCategory
+                  ?.value as NOTIFICATION_TAP_CATEGORY
+              }
               isUnread={!notification.isRead} // isUnread는 isRead의 반대
               timeAgo={notification.createdAt}
             />
