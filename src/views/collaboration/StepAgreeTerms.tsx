@@ -30,7 +30,7 @@ export default function StepAgreeTerms() {
     updateField("isNextDisabled", terms);
   };
 
-  // 협업 생성 버튼 클릭 핸들러
+  // 소상팩 생성 버튼 클릭 핸들러
   const handleSubmit = async () => {
     const payload: PostAgreementsRequest = {
       agreementsTypeId: method,
@@ -53,7 +53,7 @@ export default function StepAgreeTerms() {
       console.log(payload);
       router.push("/collaborations");
     } catch (err) {
-      console.error("협업 생성 실패", err);
+      console.error("소상팩 생성 실패", err);
     }
   };
 
@@ -62,7 +62,7 @@ export default function StepAgreeTerms() {
       <div className="flex flex-col gap-8 pt-5 pb-9">
         <CollaborationNoticeItem
           number={1}
-          message="협업 시작 전 팀원들과 충분한 소통을 하고 역할을 명확히 분담하세요."
+          message="소상팩 시작 전 팀원들과 충분한 소통을 하고 역할을 명확히 분담하세요."
         />
         <CollaborationNoticeItem
           number={2}

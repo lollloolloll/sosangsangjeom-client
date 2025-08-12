@@ -39,7 +39,7 @@ export default function CollaborationParticipantCard({
       ? count < max
       : false;
 
-  const icon = title === "1:1 협업" ? Participant1.src : Participant2.src;
+  const icon = title === "1:1 소상팩" ? Participant1.src : Participant2.src;
 
   const borderStyles = isSelected ? "border-Chateau-Green-400" : "";
 
@@ -52,7 +52,7 @@ export default function CollaborationParticipantCard({
         <div className="min-w-[64px] min-h-[64px]">
           <Image
             src={icon}
-            alt="협업 아이콘"
+            alt="소상팩 아이콘"
             width={326}
             height={117}
             className="object-contain mx-auto"

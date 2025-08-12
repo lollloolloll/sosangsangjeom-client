@@ -129,7 +129,7 @@ export default function CollaborationReviewTab({ collaboration }: Props) {
     <div className="w-full bg-gray-100 pt-2">
       <div className="flex flex-col px-4 pt-4 pb-6 gap-4">
         <div className="flex flex-col gap-1">
-          <p className="py-1 text-title text-gray-900">협업 후기</p>
+          <p className="py-1 text-title text-gray-900">소상팩 후기</p>
           <div className="flex items-center gap-1">
             <Star className="text-Wild-Watermelon-500" />
             <p className="text-title text-Wild-Watermelon-500">

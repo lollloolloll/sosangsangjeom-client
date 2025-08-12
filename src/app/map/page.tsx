@@ -7,11 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import FloatingSheet from "@/widgets/floatingSheet/ui/FloatingSheet";
 import { searchStore } from "@/entities/search";
 import { SearchHereButton } from "@/entities/map";
-import {
-  DetailedCollaborationItem,
-  GetStoreAgreementsData,
-} from "@/entities/collaboration";
-import { GetStoreData, getStores } from "@/entities/store";
+import { GetStoreData, getStores, StoreListItem } from "@/entities/store";
 import { Button, getShortAddress } from "@/shared";
 
 // 사용자의 현재 위치를 지도에 설정
@@ -61,7 +57,7 @@ function LocationSetter({
       (err) => {
         console.error("위치 정보 조회 실패:", err);
         // 실패 시 기본 좌표 사용
-        handlePosition(37.55275934595698, 126.9770832180906);
+        handlePosition(37.5660748, 126.9784292);
       },
       {
         enableHighAccuracy: true, // 고정밀도 사용
@@ -316,7 +312,7 @@ export default function MapPage() {
         />
       )}
 
-      {/* 하단 시트 - 협업 상점 목록 */}
+      {/* 하단 시트 - 소상팩 상점 목록 */}
       <FloatingSheet
         location={"사용자 위치"}
         onHeaderSortClick={(chip) => {
@@ -329,25 +325,16 @@ export default function MapPage() {
             불러오는 중...
           </div>
         ) : storeData.length > 0 ? (
-          storeData.flatMap((store) =>
-            store.agreements.map((agreement: GetStoreAgreementsData) => (
-              <DetailedCollaborationItem
-                key={`store-${store.id}-agreement-${agreement.id}`}
-                thumbnailUrl={store.thumbnail}
-                title={agreement.title}
-                category={agreement.agreementsCategory?.value}
-                region={getShortAddress(store.address)}
-                storename={store.name}
-                isLiked={false}
-                likedCount={agreement._count.agreementsLike}
-                onLikeToggle={() => {}}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  router.push(`/collaborations/${agreement.id}`);
-                }}
-              />
-            ))
-          )
+          storeData.map((store) => (
+            <StoreListItem
+              key={store.id}
+              thumbnail={store.thumbnail}
+              name={store.name}
+              category={""} // 임시로 빌드 에러를 잡기 위해 수정
+              address={getShortAddress(store.address)}
+              onClick={() => {}}
+            />
+          ))
         ) : (
           <div className="flex flex-col items-center justify-center gap-1 py-8">
             <p className="text-body font-bold text-Chateau-Green-400">

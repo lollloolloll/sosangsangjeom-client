@@ -17,7 +17,7 @@ import { GetUserData, getUsersOwn } from "@/entities/user";
 
 // 추후 href 수정 예정
 const homeNavItems = [
-  { label: "전체 협업", href: "/collaborations" },
+  { label: "전체 소상팩", href: "/collaborations" },
   { label: "소상팩", href: "/collaborations" },
   { label: "함께 할인", href: "/collaborations" },
   { label: "공동구매", href: "/collaborations" },
@@ -28,8 +28,8 @@ export default function Home() {
   const router = useRouter();
 
   const [collaborationList, setCollaborationList] =
-    useState<GetAgreementsData[]>(); // 협업 리스트
-  const [typeList, setTypeList] = useState<GetAgreementTypesData[]>(); // 협업 타입
+    useState<GetAgreementsData[]>(); // 소상팩 리스트
+  const [typeList, setTypeList] = useState<GetAgreementTypesData[]>(); // 소상팩 타입
 
   useEffect(() => {
     const fetchTypes = async () => {
@@ -58,7 +58,7 @@ export default function Home() {
           Array.isArray(response.data) ? response.data : [response.data]
         );
       } catch (error) {
-        console.error("협업 요청 실패:", error);
+        console.error("소상팩 요청 실패:", error);
       }
     }
 
@@ -72,7 +72,7 @@ export default function Home() {
         const user: GetUserData = response.data;
         console.log(user);
       } catch (error) {
-        console.error("협업 요청 실패:", error);
+        console.error("소상팩 요청 실패:", error);
       }
     }
 
@@ -122,7 +122,7 @@ export default function Home() {
           })}
         </div>
 
-        {/* 협업 추천 섹션 */}
+        {/* 소상팩 추천 섹션 */}
         {typeList
           ?.filter((type) => type.isMain)
           .slice(0, 2)
@@ -183,7 +183,7 @@ export default function Home() {
           />
         </div>
 
-        {/* 협업 추천 섹션 */}
+        {/* 소상팩 추천 섹션 */}
         {typeList
           ?.filter((type) => type.isMain)
           .slice(2)
@@ -224,7 +224,7 @@ export default function Home() {
             );
           })}
 
-        {/* 협업 만들기 */}
+        {/* 소상팩 만들기 */}
         <div className="flex flex-col px-4 gap-2">
           <p className="text-title text-gray-900 font-bold p-4">
             원하는 패키지를 찾지 못했나요?

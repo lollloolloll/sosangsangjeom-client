@@ -143,9 +143,9 @@ export default function Header(props: IHeaderProps) {
         >
           <div className="flex flex-row gap-1">
             <Logo />
-            <p className="font-nps text-title text-Chateau-Green-400">
+            {/* <p className="font-nps text-title text-Chateau-Green-400">
               {props.location}
-            </p>
+            </p> */}
           </div>
           <ChipList
             dropdown={["최신순", "인기순"]}

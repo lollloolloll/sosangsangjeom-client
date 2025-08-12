@@ -70,7 +70,7 @@ export default function MyPage() {
 
       {/* 탭 */}
       <TabList
-        tabs={["홈", "협업"]}
+        tabs={["홈", "소상팩"]}
         selected={selectedTab}
         onChange={(index) => setSelectedTab(index)}
       />
@@ -78,7 +78,7 @@ export default function MyPage() {
       {/* 탭 - 홈 */}
       {selectedTab === 0 && <MypageOverviewTab />}
 
-      {/* 탭 - 협업 */}
+      {/* 탭 - 소상팩 */}
       {selectedTab === 1 && <MypageCollaborationTab />}
     </div>
   );

@@ -81,7 +81,7 @@ export default function CollaborationDetailPage({
       <div className="flex-1 overflow-auto top-0 left-0 right-0 z-20">
         <Header
           variant="agreementDetail"
-          storeName={isScrolled ? "협업 상세" : ""}
+          storeName={isScrolled ? "소상팩 상세" : ""}
           className={isScrolled ? "bg-gray-100 px-2" : "px-2"}
           onBackClick={() => {
             router.back();
@@ -158,11 +158,11 @@ export default function CollaborationDetailPage({
         {collaboration?.progressState === "COMPLETED" ? (
           <>
             <TabList
-              tabs={["협업 한마디", "정보"]}
+              tabs={["소상팩 한마디", "정보"]}
               selected={selectedTab}
               onChange={(index) => setSelectedTab(index)}
             />
-            {/* 탭 - 협업 한마디 */}
+            {/* 탭 - 소상팩 한마디 */}
             {selectedTab === 0 && (
               <CollaborationReviewTab collaboration={collaboration} />
             )}
@@ -176,7 +176,7 @@ export default function CollaborationDetailPage({
           <CollaborationOverviewTab collaboration={collaboration} />
         )}
 
-        {/* 협업 추천 */}
+        {/* 소상팩 추천 */}
         <div className="flex flex-col px-4 pt-5 pb-7 gap-3 border-b border-gray-300">
           <p className="text-title text-gray-900 font-bold py-1">
             여긴 어때요?
@@ -204,7 +204,7 @@ export default function CollaborationDetailPage({
               ))
             ) : (
               <p className="text-gray-500 text-callout">
-                추천할 만한 다른 협업이 없어요.
+                추천할 만한 다른 소상팩이 없어요.
               </p>
             )}
           </div>
@@ -231,7 +231,7 @@ export default function CollaborationDetailPage({
             isRounded
             onClick={() => {}}
           >
-            이미 진행 중인 협업이에요
+            이미 진행 중인 소상팩이에요
           </Button>
         </div>
       )}

@@ -28,7 +28,7 @@ export default function StoreOverviewTab({
   const { store, agreements, setAgreements, reviews, setReviews } =
     useStoreDetailStore();
 
-  // 협업, 리뷰 정보를 최초 1회만 fetch
+  // 소상팩, 리뷰 정보를 최초 1회만 fetch
   useEffect(() => {
     if (!store || agreements || reviews) return;
 
@@ -120,9 +120,9 @@ export default function StoreOverviewTab({
         {store.content}
       </p>
 
-      {/* 진행 중인 협업 목록 - 3개까지만 보여줌 */}
+      {/* 진행 중인 소상팩 목록 - 3개까지만 보여줌 */}
       <p className="px-4 pt-5 pb-3 text-title font-bold text-gray-900 border-t border-gray-300">
-        진행 중인 협업
+        진행 중인 소상팩
       </p>
       {(agreements ?? []).length > 0 ? (
         <div className="flex flex-col gap-2">
@@ -146,7 +146,7 @@ export default function StoreOverviewTab({
         </div>
       ) : (
         <p className="px-4 py-4 text-sm text-gray-700">
-          진행중인 협업이 없습니다.
+          진행중인 소상팩이 없습니다.
         </p>
       )}
       {(agreements ?? []).length > 3 && (
@@ -154,7 +154,7 @@ export default function StoreOverviewTab({
           className="w-full flex flex-row items-center justify-center gap-1 p-4 pb-6 text-callout font-bold text-gray-500 border-b border-gray-300"
           onClick={onClickAgreementMore}
         >
-          협업 더보기
+          소상팩 더보기
           <Arrow className="-rotate-90" />
         </button>
       )}

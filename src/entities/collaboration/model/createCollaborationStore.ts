@@ -1,15 +1,15 @@
 import { create } from "zustand";
 
-// 협업 생성 단계 배열
+// 소상팩 생성 단계 배열
 export const steps = [
-  { key: "method", label: "협업 방식" },
-  { key: "people", label: "협업 인원" },
-  { key: "content", label: "협업 내용" },
+  { key: "method", label: "소상팩 방식" },
+  { key: "people", label: "소상팩 인원" },
+  { key: "content", label: "소상팩 내용" },
   { key: "agreeTerms", label: "주의사항" },
 ] as const;
 
 export const stepTitles: Record<Step, string> = {
-  method: "원하시는 협업 방식을 선택해주세요",
+  method: "원하시는 소상팩 방식을 선택해주세요",
   people: "희망하는 참여 인원을 선택해주세요",
   content: "상세 내용을 작성해주세요",
   agreeTerms: "",
@@ -19,11 +19,11 @@ export type Step = (typeof steps)[number]["key"];
 
 interface CreateCollaborationState {
   step: Step; // 전체 단계
-  method: number; // 협업 타입
+  method: number; // 소상팩 타입
   detailCategory: number | undefined; // 하위 카테고리
   participantCount: number; // 참여 인원
-  title: string; // 협업 제목
-  goals: string[]; // 협업 목적 (여러 개)
+  title: string; // 소상팩 제목
+  goals: string[]; // 소상팩 목적 (여러 개)
   description: string; // 상세 내용
   startDate: Date | undefined; // 시작일
   endDate: Date | undefined; // 종료일
