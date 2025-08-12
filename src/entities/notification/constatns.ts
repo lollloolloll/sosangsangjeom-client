@@ -11,5 +11,5 @@ export const NOTIFICATION_CATEGORY_META: Record<
   [NOTIFICATION_TAP_CATEGORY.ALL]: { label: "전체📋" },
   [NOTIFICATION_TAP_CATEGORY.ACTIVITY]: { label: "활동🤝" },
   [NOTIFICATION_TAP_CATEGORY.TIP]: { label: "꿀팁💡" },
-  [NOTIFICATION_TAP_CATEGORY.NOTIFICATION]: { label: "공지사항📢" },
+  [NOTIFICATION_TAP_CATEGORY.NOTICE]: { label: "공지사항📢" },
 };

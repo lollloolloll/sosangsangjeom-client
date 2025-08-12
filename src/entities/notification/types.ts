@@ -4,7 +4,7 @@
  */
 export enum NOTIFICATION_TAP_CATEGORY {
   ALL = "ALL", //전체
-  NOTIFICATION = "NOTIFICATION", // 공지
+  NOTICE = "NOTICE", // 공지
   TIP = "TIP", // 꿀팁
   ACTIVITY = "ACTIVITY", // 활동
 }
