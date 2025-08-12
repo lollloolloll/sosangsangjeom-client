@@ -58,19 +58,18 @@ export default function NotificationsPage() {
         )}
 
         <div className="flex flex-col gap-1">
-          {data
-            .filter((item) => "description" in item)
-            .map((notification) => (
-              <AlertBox
-                key={notification.id}
-                description={notification.description}
-                category={
-                  TAP_TO_CATEGORY[notification.infoAlarmType?.value || ""]
-                }
-                isUnread={!notification.isRead} // isUnread는 isRead의 반대
-                timeAgo={notification.createdAt}
-              />
-            ))}
+          {data.filter(Boolean).map((notification) => (
+            <AlertBox
+              key={notification.id}
+              title={notification.title}
+              content={notification.content}
+              category={
+                TAP_TO_CATEGORY[notification.infoAlarmType?.value || ""]
+              }
+              isUnread={!notification.isRead} // isUnread는 isRead의 반대
+              timeAgo={notification.createdAt}
+            />
+          ))}
         </div>
 
         <div ref={triggerRef} className="h-10 flex justify-center items-center">

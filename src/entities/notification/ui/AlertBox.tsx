@@ -3,14 +3,16 @@ import { NOTIFICATION_TAP_CATEGORY } from "../types";
 import { NOTIFICATION_CATEGORY_META } from "../constatns";
 
 interface IAlertBoxProps {
-  description: string;
+  title: string;
+  content: string;
   category: NOTIFICATION_TAP_CATEGORY;
   isUnread: boolean;
   timeAgo: string;
 }
 
 export default function AlertBox({
-  description,
+  title,
+  content,
   category,
   isUnread,
   timeAgo,
@@ -57,10 +59,9 @@ export default function AlertBox({
           {formatTimeAgo(timeAgo)}
         </span>
       </div>
+      <span className="text-headline text-gray-900">{title}</span>
       <div className="flex flex-col gap-1">
-        <h3 className="text-headline font-normal text-gray-900">
-          {description}
-        </h3>
+        <h3 className="text-callout text-gray-700">{content}</h3>
       </div>
     </div>
   );
