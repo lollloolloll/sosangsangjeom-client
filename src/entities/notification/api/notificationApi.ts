@@ -1,19 +1,19 @@
 import api from "@/shared/api";
-import { getNotifications } from "../types";
+import { GetNotificationParams, GetNotificationData } from "../types";
+import { PaginatedApiResponse } from "@/shared";
 
 /**
  * 알림 목록 조회
  * GET: /notifications
  */
-export const getNotificationsList = async ({
-  page,
-  take,
-}: {
-  page: number;
-  take: number;
-}): Promise<getNotifications> => {
-  const response = await api.get<getNotifications>("/notifications", {
-    params: { page, take },
-  });
+export const getNotificationsList = async (
+  params: GetNotificationParams
+): Promise<PaginatedApiResponse<GetNotificationData[]>> => {
+  const response = await api.get<PaginatedApiResponse<GetNotificationData[]>>(
+    "/alarms",
+    {
+      params,
+    }
+  );
   return response.data;
 };

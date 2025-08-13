@@ -145,6 +145,19 @@ export interface AgreementsLike {
  */
 
 /**
+ * [GET] /info/agreements-goal
+ * 협업 목적 목록 조회
+ */
+export type GetInfoAgreementsGoalParams = Record<string, never>;
+
+export interface GetInfoAgreementsGoalData {
+  id: number;
+  value: string;
+  highlightWord: string | null;
+  createdAt: string;
+}
+
+/**
  * [GET] /agreements-types
  * 협업 타입 목록 조회
  */

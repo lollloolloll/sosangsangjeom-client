@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react";
 import ImageUploader from "@/widgets/ImageUploader/ui/ImageUploader";
-import { createCollaborationStore } from "@/entities/collaboration";
+import {
+  createCollaborationStore,
+  getInfoAgreementsGoalRequests,
+} from "@/entities/collaboration";
 import {
   Button,
   DateInputField,
@@ -22,6 +25,20 @@ export default function StepContent() {
   const updateField = createCollaborationStore((s) => s.updateField);
 
   const [pickerOpen, setPickerOpen] = useState(false);
+  const [goalOptions, setGoalOptions] = useState<string[]>([]);
+
+  useEffect(() => {
+    const fetchGoals = async () => {
+      try {
+        const response = await getInfoAgreementsGoalRequests();
+        setGoalOptions(response.data.map((goal) => goal.value));
+      } catch (error) {
+        console.error("협업 목적 불러오기 실패:", error);
+      }
+    };
+
+    fetchGoals();
+  }, []);
 
   useEffect(() => {
     const allFilled =
@@ -48,7 +65,7 @@ export default function StepContent() {
         <div className="flex flex-col gap-2">
           <label className="text-body text-gray-500">소상팩 목적</label>
           <SelectBox
-            options={["임시"]}
+            options={goalOptions}
             selectedOptions={goals}
             placeholder="혜택을 선택해주세요."
             onChange={(selected) => updateField("goals", selected)}
