@@ -33,7 +33,13 @@ export default function NotificationsPage() {
   return (
     <div className="w-full flex flex-col h-screen">
       <div className="pl-4 pr-2 flex items-center space-x-2">
-        <Header variant="alert" title="알림" onSettingClick={() => {}} />
+        <Header
+          variant="alert"
+          title="알림"
+          onSettingClick={() => {
+            router.push("/mypage/settings");
+          }}
+        />
       </div>
       <TabList
         tabs={TAB_CONFIG.map((tab) => tab.label)}
