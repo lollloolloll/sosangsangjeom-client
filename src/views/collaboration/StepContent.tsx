@@ -30,8 +30,8 @@ export default function StepContent() {
   useEffect(() => {
     const fetchGoals = async () => {
       try {
-        const { data } = await getInfoAgreementsGoalRequests();
-        setGoalOptions(data.map((goal) => goal.value));
+        const response = await getInfoAgreementsGoalRequests();
+        setGoalOptions(response.data.map((goal) => goal.value));
       } catch (error) {
         console.error("협업 목적 불러오기 실패:", error);
       }
