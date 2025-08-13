@@ -1,13 +1,9 @@
-// src/app/posts/[postsId]/page.tsx
-
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { Metadata, Viewport } from "next";
 
-// API 요청 함수와 타입을 가져옵니다.
 import { getPostsUniqueRequest, GetPostsUniqueData } from "@/entities/post";
 
-// ---------------------------------------------
 
 // URL 유효성 검사 함수
 function isValidUrl(url: string): boolean {
@@ -19,22 +15,24 @@ function isValidUrl(url: string): boolean {
   }
 }
 
-// 페이지 props 타입을 정의합니다.
+// 페이지 props 타입을 정의합니다. (Promise로 래핑)
 interface PostDetailPageProps {
-  params: {
+  params: Promise<{
     postsId: string;
-  };
+  }>;
+  searchParams?: Promise<{ [key: string]: string | string[] | undefined }>;
 }
 
 // 동적 메타데이터 생성 (SEO 및 공유용)
 export async function generateMetadata({
   params,
 }: PostDetailPageProps): Promise<Metadata> {
-  const postsId = Number(params.postsId);
-  if (isNaN(postsId)) return { title: "잘못된 요청" };
+  const { postsId } = await params; // await 추가
+  const postsIdNum = Number(postsId);
+  if (isNaN(postsIdNum)) return { title: "잘못된 요청" };
 
   try {
-    const response = await getPostsUniqueRequest({ id: postsId });
+    const response = await getPostsUniqueRequest({ id: postsIdNum });
     if (!response.data) return { title: "게시글 없음" };
 
     const post = response.data; // GetPostsUniqueData 타입 사용
@@ -63,17 +61,18 @@ export const viewport: Viewport = {
 
 // 페이지 컴포넌트
 export default async function PostDetailPage({ params }: PostDetailPageProps) {
-  const postsId = Number(params.postsId);
+  const { postsId } = await params; // await 추가
+  const postsIdNum = Number(postsId);
 
   // postsId가 유효한 숫자가 아니면 404 페이지 표시
-  if (isNaN(postsId)) {
+  if (isNaN(postsIdNum)) {
     notFound();
   }
 
   let post: GetPostsUniqueData;
 
   try {
-    const response = await getPostsUniqueRequest({ id: postsId });
+    const response = await getPostsUniqueRequest({ id: postsIdNum });
 
     if (!response.data) {
       notFound();
