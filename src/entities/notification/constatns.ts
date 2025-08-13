@@ -1,14 +1,15 @@
-import { NOTIFICATION_CATEGORY } from './types';
+import { NOTIFICATION_TAP_CATEGORY } from "./types";
 
 interface NotificationCategoryMeta {
   label: string;
 }
 
 export const NOTIFICATION_CATEGORY_META: Record<
-  NOTIFICATION_CATEGORY,
+  NOTIFICATION_TAP_CATEGORY,
   NotificationCategoryMeta
 > = {
-  [NOTIFICATION_CATEGORY.ACTIVE]: { label: '활동🤝' },
-  [NOTIFICATION_CATEGORY.HONEYTIP]: { label: '꿀팁💡' },
-  [NOTIFICATION_CATEGORY.NOTIFICATION]: { label: '공지사항📢' },
+  [NOTIFICATION_TAP_CATEGORY.ALL]: { label: "전체📋" },
+  [NOTIFICATION_TAP_CATEGORY.ACTIVITY]: { label: "활동🤝" },
+  [NOTIFICATION_TAP_CATEGORY.TIP]: { label: "꿀팁💡" },
+  [NOTIFICATION_TAP_CATEGORY.NOTICE]: { label: "공지사항📢" },
 };
