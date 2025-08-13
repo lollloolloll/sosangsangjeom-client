@@ -22,9 +22,24 @@ import {
   PostAgreementsLikesParams,
   DeleteAgreementsLikesData,
   DeleteAgreementsLikesParams,
+  GetInfoAgreementsGoalData,
 } from "../types";
 import api from "@/shared/api";
 import { ApiResponse, PaginatedApiResponse } from "@/shared";
+
+/**
+ * [GET] /info/agreements-goal
+ * 협업 목적 목록 조회
+ */
+export const getInfoAgreementsGoalRequests = async (): Promise<
+  ApiResponse<GetInfoAgreementsGoalData[]>
+> => {
+  const response = await api.get<ApiResponse<GetInfoAgreementsGoalData[]>>(
+    "/info/agreements-goal"
+  );
+  console.log(response.data);
+  return response.data;
+};
 
 /**
  * [GET] /agreements-types
