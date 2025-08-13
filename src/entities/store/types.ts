@@ -160,6 +160,8 @@ export type StoreDetail = Pick<
   | "content"
   | "infoStoreCategory"
   | "infoStoreType"
+  | "latitude"
+  | "longitude"
 >;
 export interface GetStoreUniqueData extends StoreDetail {
   _count: {

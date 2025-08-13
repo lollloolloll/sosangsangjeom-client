@@ -96,6 +96,26 @@ export interface GetUserData {
   role: USER_ROLE; // 유저 권한
   os: USER_OS_TYPE; // 운영체제
   isAgreedTermsOfService: boolean; // 개인정보수집 및 이용 동의 유무
+  store?: Pick<
+    Store,
+    | "id"
+    | "name"
+    | "address"
+    | "phone"
+    | "thumbnail"
+    | "businessHours"
+    | "homepageLink"
+    | "instagramLink"
+    | "naverBlogLink"
+    | "naverPlaceLink"
+    | "etcLinks"
+    | "images"
+    | "content"
+    | "infoStoreCategory"
+    | "infoStoreType"
+    | "latitude"
+    | "longitude"
+  >[]; // 상점
   state: USER_STATE; // 상태 여부
   joinType: USER_JOIN_TYPE; // 가입 타입
   storeId: number; // 상점 아이디

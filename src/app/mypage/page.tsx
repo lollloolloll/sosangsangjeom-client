@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { MypageCollaborationTab, MypageOverviewTab } from "@/views/mypage";
 import Header from "@/widgets/header/ui/Header";
 import { GetUserData, getUsersOwn } from "@/entities/user";
-import { Avatar, TabList, Tag } from "@/shared";
+import { Avatar, ProfileAvatar, TabList, Tag } from "@/shared";
 
 export default function MyPage() {
   const router = useRouter();
@@ -16,10 +16,14 @@ export default function MyPage() {
   useEffect(() => {
     const fetch = async () => {
       const res = await getUsersOwn();
+      console.log("마이페이지 res===", res.data);
+
       setUser(res.data);
     };
     fetch();
   }, []);
+
+  const store = user?.store?.[0];
 
   if (!user) return <p className="p-4">불러오는 중...</p>;
 
@@ -42,29 +46,34 @@ export default function MyPage() {
       <div className="flex flex-col py-5 px-4 gap-3 border-b border-gray-300">
         {/* 상점 카드 */}
         <div className="min-w-[12.5rem] flex items-center gap-3">
-          <Avatar type="user" size="md" />
+          {store?.thumbnail ? (
+            <ProfileAvatar url={store?.thumbnail} size="m" />
+          ) : (
+            <div>
+              <Avatar type="user" size="md" />
+            </div>
+          )}
           <div className="flex flex-col gap-[0.125rem]">
-            <p className="text-body font-bold text-gray-700">상점 이름</p>
-            <p className="text-callout text-gray-600">
-              <span>지역</span>
-              {" · "}
-              <span>카테고리</span>
-            </p>
+            <p className="text-body font-bold text-gray-700">{store?.name}</p>
+            <p className="text-callout text-gray-600">{store?.address}</p>
           </div>
         </div>
 
-        {/* 태그 리스트 */}
         <div className="flex gap-1">
-          <Tag variant="default" color="green">
-            #태그
-          </Tag>
-          <Tag variant="default" color="green">
-            #태그
-          </Tag>
+          {store?.infoStoreCategory?.map((category) => (
+            <Tag key={category.id} variant="default" color="green">
+              {"#" + category.value}
+            </Tag>
+          ))}
+          {store?.infoStoreType?.map((type) => (
+            <Tag key={type.id} variant="default" color="green">
+              {"#" + type.value}
+            </Tag>
+          ))}
         </div>
 
         <p className="text-body text-gray-700 break-keep whitespace-pre-line">
-          따듯한 분위기에서 즐기는 수제 디저트와 커피를 제공하는 카페입니다.
+          {store?.content}
         </p>
       </div>
 
@@ -76,10 +85,12 @@ export default function MyPage() {
       />
 
       {/* 탭 - 홈 */}
-      {selectedTab === 0 && <MypageOverviewTab />}
+      {selectedTab === 0 && <MypageOverviewTab store={store} />}
 
       {/* 탭 - 협업 */}
-      {selectedTab === 1 && <MypageCollaborationTab />}
+      {selectedTab === 1 && store?.id && (
+        <MypageCollaborationTab storeId={store.id} />
+      )}
     </div>
   );
 }
