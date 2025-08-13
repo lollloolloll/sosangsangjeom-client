@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import Header from "@/widgets/header/ui/Header";
 import { LinkListItem } from "@/shared";
-import { useAuthStore } from "@/entities/auth";
+import { useAuthStore, TERMS_TYPE } from "@/entities/auth";
 
 export default function SettingPage() {
   const router = useRouter();
@@ -27,8 +27,14 @@ export default function SettingPage() {
         {/* <LinkListItem href="" title="사용자 정보 수정" />
         <LinkListItem href="" title="1:1 문의" />
         <LinkListItem href="" title="공지사항" /> */}
-        <LinkListItem href="/signup/terms/TERMS_OF_USE" title="서비스 이용약관" />
-        <LinkListItem href="/signup/terms/PRIVACY_POLICY" title="개인정보 처리방침" />
+        <LinkListItem
+          href={`/terms/${TERMS_TYPE.TERMS_OF_USE}`}
+          title="서비스 이용약관"
+        />
+        <LinkListItem
+          href={`/terms/${TERMS_TYPE.PRIVACY_POLICY}`}
+          title="개인정보 처리방침"
+        />
         <button
           className="text-left pl-4 py-3"
           onClick={() => {
