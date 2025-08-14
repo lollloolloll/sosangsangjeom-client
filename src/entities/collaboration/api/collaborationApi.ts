@@ -20,8 +20,6 @@ import {
   GetAgreementsLikesParams,
   PostAgreementsLikesData,
   PostAgreementsLikesParams,
-  DeleteAgreementsLikesData,
-  DeleteAgreementsLikesParams,
   GetInfoAgreementsGoalData,
 } from "../types";
 import api from "@/shared/api";
@@ -81,21 +79,6 @@ export const postAgreementsLikes = async (
   const response = await api.post<ApiResponse<PostAgreementsLikesData>>(
     "/agreements-likes",
     payload
-  );
-  console.log(response.data);
-  return response.data;
-};
-
-/**
- * [DELETE] /agreements-likes
- * 협업 좋아요 삭제
- */
-export const deleteAgreementsLikes = async (
-  params: DeleteAgreementsLikesParams
-): Promise<ApiResponse<DeleteAgreementsLikesData>> => {
-  const response = await api.delete<ApiResponse<DeleteAgreementsLikesData>>(
-    "/agreements-likes",
-    { params }
   );
   console.log(response.data);
   return response.data;

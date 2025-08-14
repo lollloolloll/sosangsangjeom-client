@@ -42,13 +42,10 @@ export default function CollaborationList({ filters }: CollaborationListProps) {
     setCollaborations(processedData);
   }, [fetchedData]);
 
-  const handleLikeToggle = async (
-    collaborationId: number,
-    currentLikedStatus: boolean
-  ) => {
+  const handleLikeToggle = async (collaborationId: number) => {
     // API 호출 로직이 훅으로 대체됨
     if (isLiking) return; // 중복 클릭 방지
-    const success = await toggleLike(collaborationId, currentLikedStatus);
+    const success = await toggleLike(collaborationId);
 
     // UI 업데이트 로직은 그대로 유지 (API 호출 성공 시에만)
     if (success) {
@@ -108,7 +105,7 @@ export default function CollaborationList({ filters }: CollaborationListProps) {
                     liked={item.isLiked}
                     participant={item.agreementsParticipant.length}
                     review={item.agreementsReview.map((review) => review.value)}
-                    onLikeToggle={() => handleLikeToggle(item.id, item.isLiked)}
+                    onLikeToggle={() => handleLikeToggle(item.id)}
                     onButtonClick={() => {
                       router.push(`/collaborations/${item.id}/apply`);
                     }}

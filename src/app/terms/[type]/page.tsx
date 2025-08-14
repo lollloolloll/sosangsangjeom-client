@@ -62,7 +62,7 @@ export default function GeneralTermsPage() {
         {isLoading ? (
           <p className="text-center mt-20">약관을 불러오는 중입니다...</p>
         ) : url ? (
-          <iframe src={url} className="w-full h-full h-[90vh] px-4 pb-20" />
+          <iframe src={url} className="w-full h-[90vh] px-4 pb-20" />
         ) : (
           <p className="text-center mt-20">약관 정보를 찾을 수 없습니다.</p>
         )}

@@ -65,7 +65,7 @@ export default function CollaborationDetailPage({
   const handleHeartClick = async () => {
     if (isLiking) return; // 중복 클릭 방지
 
-    const success = await toggleLike(collaboration.id, collaboration.isLiked);
+    const success = await toggleLike(collaboration.id);
 
     // 성공 시 UI 즉시 업데이트 (Optimistic Update)
     if (success) {
