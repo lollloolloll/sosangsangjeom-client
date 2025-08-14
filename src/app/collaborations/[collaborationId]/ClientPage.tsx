@@ -15,8 +15,8 @@ import {
   CollaborationRecommendedCard,
   GetAgreementsRecommendData,
   GetAgreementsUniqueData,
-  useCollaborationLike,
 } from "@/entities/collaboration";
+import { useLikeStore } from "@/entities/collaboration/model/likeStore";
 import { Button, Thumbnail, TabList, Tag } from "@/shared";
 
 interface Props {
@@ -32,21 +32,30 @@ export default function CollaborationDetailPage({
   recommendedData,
 }: Props) {
   const router = useRouter();
+  const { likedIds, fetchLikedIds, toggleLike, isToggling } = useLikeStore();
 
   const [collaboration, setCollaboration] =
     useState<CollaborationDetailWithLike>(() => ({
       ...initialData,
-      // 서버에서 받은 agreementsLike 배열로 isLiked 초기 상태를 설정합니다.
-      isLiked:
-        initialData.agreementsLike && initialData.agreementsLike.length > 0,
+      isLiked: likedIds.has(initialData.id),
     }));
-  const { toggleLike, isLiking } = useCollaborationLike();
   const [selectedTab, setSelectedTab] = useState(0); // 탭 인덱스
   const [isScrolled, setIsScrolled] = useState(false); // 스크롤 상태 추가
   const nameRef = useRef<HTMLDivElement>(null);
 
   console.log("collaboration===", collaboration);
   console.log("추천데이터===", recommendedData);
+
+  useEffect(() => {
+    fetchLikedIds();
+  }, [fetchLikedIds]);
+
+  useEffect(() => {
+    setCollaboration((prev) => ({
+      ...prev,
+      isLiked: likedIds.has(prev.id),
+    }));
+  }, [likedIds, initialData.id]);
 
   // Scroll 감지
   useEffect(() => {
@@ -63,17 +72,8 @@ export default function CollaborationDetailPage({
   }, []);
 
   const handleHeartClick = async () => {
-    if (isLiking) return; // 중복 클릭 방지
-
-    const success = await toggleLike(collaboration.id);
-
-    // 성공 시 UI 즉시 업데이트 (Optimistic Update)
-    if (success) {
-      setCollaboration((prev) => ({
-        ...prev,
-        isLiked: !prev.isLiked,
-      }));
-    }
+    if (isToggling) return; // 중복 클릭 방지
+    await toggleLike(collaboration.id);
   };
   return (
     <div className="h-screen flex flex-col w-full bg-gray-100">

@@ -7,8 +7,8 @@ import {
   AGREEMENTS_PROGRESS_STATE,
   CollaborationFilters,
   GetAgreementsData,
-  useCollaborationLike,
 } from "@/entities/collaboration";
+import { useLikeStore } from "@/entities/collaboration/model/likeStore";
 
 interface CollaborationListProps {
   filters: CollaborationFilters;
@@ -29,34 +29,27 @@ export default function CollaborationList({ filters }: CollaborationListProps) {
     scrollContainerRef,
   } = useInfiniteCollaborationRequests(filters);
 
+  const { likedIds, fetchLikedIds, toggleLike, isToggling } = useLikeStore();
+
   const [collaborations, setCollaborations] = useState<CollaborationWithLike[]>(
     []
   );
-  const { toggleLike, isLiking } = useCollaborationLike();
+
+  useEffect(() => {
+    fetchLikedIds();
+  }, [fetchLikedIds]);
 
   useEffect(() => {
     const processedData = fetchedData.map((item) => ({
       ...item,
-      isLiked: item.agreementsLike && item.agreementsLike.length > 0,
+      isLiked: likedIds.has(item.id),
     }));
     setCollaborations(processedData);
-  }, [fetchedData]);
+  }, [fetchedData, likedIds]);
 
   const handleLikeToggle = async (collaborationId: number) => {
-    // API 호출 로직이 훅으로 대체됨
-    if (isLiking) return; // 중복 클릭 방지
-    const success = await toggleLike(collaborationId);
-
-    // UI 업데이트 로직은 그대로 유지 (API 호출 성공 시에만)
-    if (success) {
-      setCollaborations((prev) =>
-        prev.map((collab) =>
-          collab.id === collaborationId
-            ? { ...collab, isLiked: !collab.isLiked }
-            : collab
-        )
-      );
-    }
+    if (isToggling) return;
+    await toggleLike(collaborationId);
   };
 
   const isInitialLoading = isLoading && !isFetched;
