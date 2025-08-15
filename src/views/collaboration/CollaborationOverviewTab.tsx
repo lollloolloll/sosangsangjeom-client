@@ -15,6 +15,14 @@ export default function CollaborationOverviewTab({ collaboration }: Props) {
   const mapRef = useRef<HTMLDivElement>(null);
   const mapInstance = useRef<naver.maps.Map | null>(null);
 
+  const links = [
+    collaboration.requestStore.instagramLink,
+    collaboration.requestStore.naverPlaceLink,
+    collaboration.requestStore.naverBlogLink,
+    collaboration.requestStore.homepageLink,
+    ...(collaboration.requestStore.etcLinks ?? []),
+  ].filter(Boolean) as string[];
+
   const initializeMap = useCallback(() => {
     if (
       !window.naver ||
@@ -210,27 +218,28 @@ export default function CollaborationOverviewTab({ collaboration }: Props) {
                 <span>{collaboration.requestStore.phone}</span>
               </p>
             )}
-            {/* <div className="flex gap-2 underline">
-            {store?.snsLinks?.map((url, idx) => {
-              const label = url.includes("instagram")
-                ? "인스타그램"
-                : url.includes("naver")
-                ? "네이버지도"
-                : `링크${idx + 1}`;
-
-              return (
-                <a
-                  key={idx}
-                  href={url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex gap-3 hover:underline"
-                >
-                  <span>🌐</sapn> <span>{label}</span>
-                </a>
-              );
-            })}
-          </div> */}
+            {links.length > 0 && (
+              <div className="flex gap-2 underline">
+                {links.map((url, idx) => {
+                  const label = url.includes("instagram")
+                    ? "인스타그램"
+                    : url.includes("naver")
+                    ? "네이버"
+                    : `링크${idx + 1}`;
+                  return (
+                    <a
+                      key={`${url}-${idx}`}
+                      href={url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:underline"
+                    >
+                      {label}
+                    </a>
+                  );
+                })}
+              </div>
+            )}
           </div>
         </div>
       )}
