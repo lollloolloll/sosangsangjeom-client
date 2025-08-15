@@ -314,7 +314,14 @@ export default function Header(props: IHeaderProps) {
       return (
         <div
           className={`grid grid-cols-3 items-center w-full min-h-14 ${props.className}`}
-          // ★ 4. 동적으로 배경을 바꾸는 style 속성을 완전히 제거합니다.
+          style={
+            !props.storeName
+              ? {
+                  background:
+                    "linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.00) 100%)",
+                }
+              : undefined
+          }
         >
           <div className="flex justify-start">
             <IconButton
