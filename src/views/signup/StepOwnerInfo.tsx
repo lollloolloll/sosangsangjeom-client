@@ -82,6 +82,8 @@ export default function StepOwnerInfo() {
                   .map((field, i) => {
                     const indexInOriginal = currentFieldIndex - i;
                     const value = values[field.key];
+                    const isCurrentField =
+                      indexInOriginal === currentFieldIndex;
 
                     return (
                       <SignupInputField
@@ -94,6 +96,8 @@ export default function StepOwnerInfo() {
                           setTouched((prev) => ({ ...prev, [field.key]: true }))
                         }
                         onKeyDown={(e) => {
+                          if (!isCurrentField) return;
+
                           if (e.key === "Enter") {
                             e.preventDefault(); // 기본 submit 방지
                             e.stopPropagation(); // 부모로 이벤트 버블링 방지
@@ -103,7 +107,12 @@ export default function StepOwnerInfo() {
                         onBlur={handleBlur}
                         inputRef={setInputRef(field.key)}
                         inputProps={{
-                          enterKeyHint: indexInOriginal === 0 ? "next" : "done",
+                          // 현재 필드 여부 + 마지막 필드 여부로 enterKeyHint 결정
+                          enterKeyHint:
+                            isCurrentField &&
+                            currentFieldIndex < stepOwnerFields.length - 1
+                              ? "next"
+                              : "done",
                           inputMode:
                             field.key === "phone" ? "numeric" : undefined,
                         }}
