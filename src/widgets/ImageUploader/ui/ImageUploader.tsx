@@ -42,6 +42,8 @@ export default function ImageUploader() {
     fileInputRef.current?.click();
   };
 
+  console.log("현재 이미지 배열:", images);
+
   return (
     <div>
       <div className="w-full overflow-x-visible scrollbar-hidden">
@@ -62,7 +64,7 @@ export default function ImageUploader() {
               className="relative w-24 h-24 bg-gray-200 rounded-lg"
             >
               <Image
-                src={img.url}
+                src={`${img.url}original.png`}
                 alt="업로드 이미지"
                 className="object-cover rounded-lg"
                 fill
