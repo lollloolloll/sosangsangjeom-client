@@ -33,7 +33,7 @@ export const getNaverSearch = async (
       params,
     }
   );
-  console.log(response);
+  console.log(response.data);
   return response.data;
 };
 

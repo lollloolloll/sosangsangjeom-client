@@ -214,10 +214,16 @@ export default function CollaborationDetailPage({
       {/* 하단 고정 버튼 */}
       {collaboration?.progressState === "RECRUITING" && (
         <div className="flex gap-2 w-full bottom-0 left-0 px-4 py-2 z-10 bg-gray-100 border-t border-gray-300">
-          <Button variant="secondary" size="lg" onClick={() => {}}>
+          <Button variant="secondary" size="lg" isDisabled onClick={() => {}}>
             채팅하기
           </Button>
-          <Button variant="primary" size="lg" onClick={() => {}}>
+          <Button
+            variant="primary"
+            size="lg"
+            onClick={() =>
+              router.push(`/collaborations/${collaboration.id}/apply`)
+            }
+          >
             신청하기
           </Button>
         </div>
@@ -237,7 +243,13 @@ export default function CollaborationDetailPage({
       )}
       {collaboration?.progressState === "COMPLETED" && (
         <div className="w-full bottom-0 left-0 px-4 py-2 z-10 bg-gray-100 border-t border-gray-300">
-          <Button variant="secondary" size="lg" isRounded onClick={() => {}}>
+          <Button
+            variant="secondary"
+            size="lg"
+            isDisabled
+            isRounded
+            onClick={() => {}}
+          >
             재진행 요청하기
           </Button>
         </div>

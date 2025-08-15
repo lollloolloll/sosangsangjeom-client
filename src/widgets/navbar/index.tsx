@@ -15,6 +15,8 @@ const HIDE_NAV_PATHS = [
   "/callback",
   "/signup/complete",
   "/mypage/edit",
+  /^\/signup\/\d+$/,
+  /^\/signup\/terms(?:\/.*)?$/,
 ];
 
 export default function LayoutWithNav({

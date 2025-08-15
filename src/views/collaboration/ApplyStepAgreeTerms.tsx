@@ -17,9 +17,9 @@ export default function ApplyStepAgreeTerms() {
   };
 
   return (
-    <div className="h-screen overflow-hidden relative">
+    <div className="w-full h-safe-screen flex flex-col">
       {/* 스크롤 가능한 영역 */}
-      <div className="overflow-y-auto scrollbar-hidden h-full pb-44">
+      <main className="flex-1 px-4 overflow-y-auto pb-[calc(env(safe-area-inset-bottom,0px)+92px)]">
         <div className="flex flex-col gap-8 pt-5 pb-9">
           <CollaborationNoticeItem
             number={1}
@@ -41,10 +41,10 @@ export default function ApplyStepAgreeTerms() {
         >
           소상팩 규칙을 잘 지키겠습니다.
         </Button>
-      </div>
+      </main>
 
       {/* 하단 고정 버튼 */}
-      <div className="fixed w-full bottom-0 left-0 px-4 py-2 z-10 bg-gray-100">
+      <div className="sticky bottom-0 left-0 right-0 z-10 pt-2 pb-[calc(env(safe-area-inset-bottom,0px)+12px)] ">
         <Button
           variant="primary"
           size="lg"

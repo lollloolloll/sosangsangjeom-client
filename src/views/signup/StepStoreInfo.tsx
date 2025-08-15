@@ -20,6 +20,7 @@ import { getStoresSearch, StoreListItem, Store } from "@/entities/store";
 import { Button, FixedBottomSheetWithBackdrop, useDebounce } from "@/shared";
 import { useRouter } from "next/navigation";
 import { USER_JOIN_TYPE } from "@/entities/user";
+import toast from "react-hot-toast";
 
 export default function StepStoreInfo() {
   const router = useRouter();
@@ -36,6 +37,7 @@ export default function StepStoreInfo() {
   const [internalStoreData, setInternalStoreData] = useState<Store | null>(
     null
   );
+  const [submitting, setSubmitting] = useState(false);
 
   const debouncedQuery = useDebounce(searchValue, 400);
 
@@ -155,11 +157,14 @@ export default function StepStoreInfo() {
 
   // 회원가입 완료 버튼 클릭 핸들러
   const handleSubmit = async () => {
+    if (submitting) return; // 중복 제출 방지
+    setSubmitting(true);
+
     const payload: PutInitialUserRequest = {
-      name: name,
+      name,
       phoneNumber: phone,
-      address: address,
-      storeName: storeName,
+      address,
+      storeName,
       joinType:
         storeSource === "INTERNAL"
           ? USER_JOIN_TYPE.COLLECT
@@ -168,11 +173,30 @@ export default function StepStoreInfo() {
     };
 
     try {
-      await putInitialUser(payload);
-      console.log(payload);
+      await toast.promise(
+        putInitialUser(payload),
+        {
+          loading: "가입 정보를 저장하고 있어요...",
+          success: "저장이 완료되었어요!",
+          error: (err) => {
+            console.log(err);
+            const msg = "저장에 실패했어요. 잠시 후 다시 시도해 주세요.";
+            return msg;
+          },
+        },
+        {
+          success: { duration: 1500 },
+          loading: { duration: Infinity }, // 완료/실패 전까지 유지
+        }
+      );
+
+      // 성공한 경우에만 이동
       router.push("/signup/complete");
     } catch (err) {
       console.error("초기 정보 업데이트 실패", err);
+      router.push("/login");
+    } finally {
+      setSubmitting(false);
     }
   };
 

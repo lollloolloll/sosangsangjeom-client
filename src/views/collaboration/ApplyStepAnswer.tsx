@@ -61,9 +61,9 @@ export default function ApplyStepAnswer() {
   const shortAddress = getShortAddress(agreement.requestStore.address);
 
   return (
-    <div className="h-screen overflow-hidden relative">
+    <div className="w-full h-safe-screen flex flex-col">
       {/* 스크롤 가능한 영역 */}
-      <div className="flex flex-col gap-8 overflow-y-auto scrollbar-hidden h-full pt-3 pb-64">
+      <main className="flex-1 px-4 overflow-y-auto pb-[calc(env(safe-area-inset-bottom,0px)+92px)]">
         {/* 주최자 정보 & 질문 */}
         <div className="flex flex-col gap-3 px-4 py-5 bg-gray-200 rounded-lg">
           <div className="flex items-center gap-3">
@@ -78,7 +78,9 @@ export default function ApplyStepAnswer() {
               </p>
             </div>
           </div>
-          <p className="text-body text-gray-900">질문</p>
+          <p className="text-body text-gray-900">
+            안녕하세요, 간단한 상점 소개와 협업에 참여하게 된 이유를 알려주세요!
+          </p>
         </div>
 
         <TextAreaField
@@ -87,10 +89,10 @@ export default function ApplyStepAnswer() {
           placeholder="내용을 입력하세요."
           onChange={(value) => setAnswerValue(value)}
         />
-      </div>
+      </main>
 
       {/* 하단 고정 버튼 */}
-      <div className="fixed w-full bottom-0 left-0 px-4 py-2 z-10 bg-gray-100">
+      <div className="sticky bottom-0 left-0 right-0 z-10 pt-2 pb-[calc(env(safe-area-inset-bottom,0px)+12px)] ">
         <Button
           variant="primary"
           size="lg"
