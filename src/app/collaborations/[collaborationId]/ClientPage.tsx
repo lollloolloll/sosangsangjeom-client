@@ -3,7 +3,7 @@
 import Location from "@icons/16/location.svg";
 import User from "@icons/16/user.svg";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   CollaborationOverviewTab,
   CollaborationReviewTab,
@@ -141,15 +141,15 @@ export default function CollaborationDetailPage({
           <p className="text-body text-gray-700">{collaboration.contentHtml}</p>
           <p className="text-callout text-gray-500 pt-1 flex gap-[0.125rem]">
             {[
-              collaboration?.requestStore.address && (
+              collaboration.requestStore.address && (
                 <span className="flex items-center gap-[0.18rem]">
                   <Location />
                   <span>{collaboration.requestStore.address}</span>
                 </span>
               ),
-              collaboration.agreementsParticipant.length > 0 && (
+              collaboration.participantCount > 0 && (
                 <span className="flex items-center gap-[0.18rem]">
-                  <User className="text-gray-500" />
+                  <User />
                   <span>
                     {collaboration.agreementsParticipant.length}/
                     {collaboration.participantCount}
@@ -159,12 +159,12 @@ export default function CollaborationDetailPage({
             ]
               .filter(Boolean)
               .map((item, index, array) => (
-                <span key={index}>
+                <React.Fragment key={index}>
                   {item}
                   {index < array.length - 1 && (
-                    <span className="text-gray-400"> · </span>
+                    <span className="text-gray-400">·</span>
                   )}
-                </span>
+                </React.Fragment>
               ))}
           </p>
         </div>
