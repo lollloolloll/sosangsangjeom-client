@@ -100,8 +100,10 @@ export const getStoreLikes = async (
 ): Promise<ApiResponse<GetStoreLikesData[]>> => {
   const response = await api.get<ApiResponse<GetStoreLikesData[]>>(
     "/store-likes",
+
     {
       params,
+      requiresAuth: true,
     }
   );
   console.log(response.data);

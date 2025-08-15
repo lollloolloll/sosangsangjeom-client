@@ -330,9 +330,9 @@ export default function MapPage() {
               key={store.id}
               thumbnail={store.thumbnail}
               name={store.name}
-              category={""} // 임시로 빌드 에러를 잡기 위해 수정
+              category={store.infoStoreType[0].value}
               address={getShortAddress(store.address)}
-              onClick={() => {}}
+              onClick={() => router.push(`/store/${store.id}`)}
             />
           ))
         ) : (

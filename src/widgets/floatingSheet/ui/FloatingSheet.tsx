@@ -102,7 +102,7 @@ export default function FloatingSheet({
       <div
         ref={sheetRef}
         className={clsx(
-          "absolute left-0 bottom-0 w-full px-4 bg-gray-100 rounded-t-[1.75rem] z-30 transition-all duration-300 ease-in-out",
+          "absolute left-0 bottom-0 w-full bg-gray-100 rounded-t-[1.75rem] overflow-hidden z-[10000] shadow-[0_-8px_12px_rgba(0,0,0,0.06)] transition-all duration-300 ease-in-out",
           getTranslate()
         )}
         // 모바일 터치 인터랙션
@@ -114,11 +114,12 @@ export default function FloatingSheet({
           className="w-full flex justify-center py-2 cursor-grab"
           onClick={handleClickToggle}
         >
-          <div className="w-8 h-1 rounded-xl bg-gray-400" />
+          <div className="w-8 h-1 rounded-t-[1.75rem] bg-gray-400" />
         </div>
 
         <Header
           variant="floating"
+          className="px-4 bg-transparent"
           location={location}
           onSortClick={onHeaderSortClick}
         />
