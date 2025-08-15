@@ -95,9 +95,9 @@ export default function FloatingSheet({
   return (
     <>
       {/* backdrop (full 상태일 때만) */}
-      {/* {position === "full" && (
+      {position === "full" && (
         <div className="fixed inset-0 z-20" onClick={handleBackdropClick} />
-      )} */}
+      )}
 
       <div
         ref={sheetRef}
