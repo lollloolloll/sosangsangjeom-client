@@ -2,6 +2,7 @@
 
 import { AnimatePresence } from "framer-motion";
 import StartImage from "@icons/signup_owner_Info.svg";
+import clsx from "clsx";
 import {
   OwnerFieldValues,
   stepOwnerFields,
@@ -10,7 +11,7 @@ import {
   SignupTitle,
   useOwnerStepForm,
 } from "@/entities/auth";
-import { Button } from "@/shared";
+import { Button, mobileCtaPadding, BottomCTA } from "@/shared";
 
 export default function StepOwnerInfo() {
   const name = signupStore((state) => state.name);
@@ -41,21 +42,27 @@ export default function StepOwnerInfo() {
   };
 
   return (
-    <div className="w-full h-safe-screen flex flex-col">
+    <>
       {/* 사장님 회원정보 입력 단계 0 - 본인인증 시작 화면 */}
       {ownerInfoStep === 0 && (
-        <>
-          <main className="flex-1 px-4 justify-between overflow-y-auto pb-[calc(env(safe-area-inset-bottom,0px)+92px)]">
+        <div className="flex-1 min-h-0 flex flex-col bg-gray-100">
+          <main
+            className={clsx(
+              "flex-1 min-h-0 overflow-y-auto px-4",
+              mobileCtaPadding
+            )}
+          >
             <SignupTitle
               subtitle="소상상점 시작을 위해"
               title="본인인증을 해주세요."
             />
-            <div className="flex justify-center mt-[12vh]">
-              <StartImage />
-            </div>
+            <StartImage />
           </main>
 
-          <div className="sticky bottom-0 left-0 right-0 px-4 z-10 pt-2 pb-[calc(env(safe-area-inset-bottom,0px)+12px)]">
+          <BottomCTA
+            desktopVariant="sticky"
+            maxWidthClassName="max-w-screen-sm"
+          >
             <Button
               variant="primary"
               size="lg"
@@ -65,13 +72,18 @@ export default function StepOwnerInfo() {
             >
               다음
             </Button>
-          </div>
-        </>
+          </BottomCTA>
+        </div>
       )}
       {/* 사장님 회원정보 입력 단계 1 - 이름, 전화번호 입력 */}
       {ownerInfoStep === 1 && (
-        <>
-          <main className="flex-1 overflow-y-auto px-4 pb-[calc(env(safe-area-inset-bottom,0px)+92px)]">
+        <div className="flex-1 min-h-0 flex flex-col bg-gray-100">
+          <main
+            className={clsx(
+              "flex-1 min-h-0 overflow-y-auto px-4",
+              mobileCtaPadding
+            )}
+          >
             <SignupTitle title={current.title} />
 
             <div className="flex flex-col gap-10 mt-5">
@@ -93,7 +105,10 @@ export default function StepOwnerInfo() {
                         isCurrent={indexInOriginal === currentFieldIndex}
                         touched={touched[field.key]}
                         onTouched={() =>
-                          setTouched((prev) => ({ ...prev, [field.key]: true }))
+                          setTouched((prev) => ({
+                            ...prev,
+                            [field.key]: true,
+                          }))
                         }
                         onKeyDown={(e) => {
                           if (!isCurrentField) return;
@@ -122,7 +137,10 @@ export default function StepOwnerInfo() {
               </AnimatePresence>
             </div>
           </main>
-          <div className="sticky bottom-0 left-0 right-0 px-4 z-10 pt-2 pb-[calc(env(safe-area-inset-bottom,0px)+12px)] ">
+          <BottomCTA
+            desktopVariant="sticky"
+            maxWidthClassName="max-w-screen-sm"
+          >
             <Button
               variant="primary"
               size="lg"
@@ -133,9 +151,9 @@ export default function StepOwnerInfo() {
             >
               {current.buttonText}
             </Button>
-          </div>
-        </>
+          </BottomCTA>
+        </div>
       )}
-    </div>
+    </>
   );
 }

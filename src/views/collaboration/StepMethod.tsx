@@ -7,7 +7,7 @@ import {
   GetAgreementTypesData,
   getAgreementTypesRequests,
 } from "@/entities/collaboration";
-import { Button } from "@/shared";
+import { BottomCTA, Button } from "@/shared";
 
 export default function StepMethod() {
   const [typeList, setTypeList] = useState<GetAgreementTypesData[]>(); // 소상팩 타입
@@ -55,7 +55,7 @@ export default function StepMethod() {
   if (isLoading) return <p className="p-4">로딩 중...</p>;
 
   return (
-    <div className="h-screen overflow-hidden relative">
+    <div className="flex-1 min-h-0 flex flex-col">
       {/* 스크롤 가능한 영역 */}
       <div className="overflow-y-auto scrollbar-hidden h-full pb-44">
         <div className="flex flex-col gap-2 py-3">
@@ -63,6 +63,7 @@ export default function StepMethod() {
             typeList.map((item, index) => (
               <CollaborationMethodItem
                 key={item.id}
+                iconUrl={item.iconUrl}
                 typeValue={item.value}
                 description={item.description}
                 isSelected={method === item.id}
@@ -89,7 +90,7 @@ export default function StepMethod() {
       </div>
 
       {/* 하단 고정 버튼 */}
-      <div className="fixed w-full bottom-0 left-0 px-4 py-2 z-10 bg-gray-100">
+      <BottomCTA desktopVariant="sticky" maxWidthClassName="max-w-screen-sm">
         <Button
           variant="primary"
           size="lg"
@@ -100,7 +101,7 @@ export default function StepMethod() {
         >
           다음
         </Button>
-      </div>
+      </BottomCTA>
     </div>
   );
 }

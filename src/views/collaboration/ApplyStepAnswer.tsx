@@ -9,7 +9,13 @@ import {
   postAgreementsParticipants,
   PostAgreementsParticipantsRequest,
 } from "@/entities/collaboration";
-import { Avatar, Button, getShortAddress, TextAreaField } from "@/shared";
+import {
+  Avatar,
+  BottomCTA,
+  Button,
+  getShortAddress,
+  TextAreaField,
+} from "@/shared";
 
 export default function ApplyStepAnswer() {
   const { collaborationId } = useParams() as { collaborationId: string };
@@ -61,11 +67,11 @@ export default function ApplyStepAnswer() {
   const shortAddress = getShortAddress(agreement.requestStore.address);
 
   return (
-    <div className="w-full h-safe-screen flex flex-col">
+    <div className="flex-1 min-h-0 flex flex-col bg-gray-100">
       {/* 스크롤 가능한 영역 */}
-      <main className="flex-1 px-4 overflow-y-auto pb-[calc(env(safe-area-inset-bottom,0px)+92px)]">
+      <main className="overflow-y-auto scrollbar-hidden h-full pb-44">
         {/* 주최자 정보 & 질문 */}
-        <div className="flex flex-col gap-3 px-4 py-5 bg-gray-200 rounded-lg">
+        <div className="flex flex-col gap-3 px-4 py-5 bg-gray-200 rounded-lg mb-6">
           <div className="flex items-center gap-3">
             <Avatar type="user" size="md" />
             <div className="flex flex-col gap-[0.125rem]">
@@ -92,7 +98,7 @@ export default function ApplyStepAnswer() {
       </main>
 
       {/* 하단 고정 버튼 */}
-      <div className="sticky bottom-0 left-0 right-0 z-10 pt-2 pb-[calc(env(safe-area-inset-bottom,0px)+12px)] ">
+      <BottomCTA desktopVariant="sticky" maxWidthClassName="max-w-screen-sm">
         <Button
           variant="primary"
           size="lg"
@@ -103,7 +109,7 @@ export default function ApplyStepAnswer() {
         >
           다음
         </Button>
-      </div>
+      </BottomCTA>
     </div>
   );
 }

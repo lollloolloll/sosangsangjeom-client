@@ -17,10 +17,17 @@ import {
   getNaverSearch,
 } from "@/entities/auth";
 import { getStoresSearch, StoreListItem, Store } from "@/entities/store";
-import { Button, FixedBottomSheetWithBackdrop, useDebounce } from "@/shared";
+import {
+  BottomCTA,
+  Button,
+  FixedBottomSheetWithBackdrop,
+  mobileCtaPadding,
+  useDebounce,
+} from "@/shared";
 import { useRouter } from "next/navigation";
 import { USER_JOIN_TYPE } from "@/entities/user";
 import toast from "react-hot-toast";
+import clsx from "clsx";
 
 export default function StepStoreInfo() {
   const router = useRouter();
@@ -201,11 +208,16 @@ export default function StepStoreInfo() {
   };
 
   return (
-    <div className="w-full h-safe-screen flex flex-col">
+    <>
       {/* 사장님 가게정보 입력 단계 0 - 가게 검색 UI만 보여줌 */}
       {storeInfoStep === 0 && storeNameField && (
-        <>
-          <main className="flex-1 px-4 justify-between overflow-y-auto pb-[calc(env(safe-area-inset-bottom,0px)+92px)]">
+        <div className="flex-1 min-h-0 flex flex-col bg-gray-100">
+          <main
+            className={clsx(
+              "flex-1 min-h-0 overflow-y-auto px-4",
+              mobileCtaPadding
+            )}
+          >
             <SignupTitle title={storeNameField.title} />
 
             <div className="flex flex-col gap-10 mt-5">
@@ -222,7 +234,10 @@ export default function StepStoreInfo() {
               />
             </div>
           </main>
-          <div className="sticky bottom-0 left-0 right-0 px-4 z-10 pt-2 pb-[calc(env(safe-area-inset-bottom,0px)+12px)]">
+          <BottomCTA
+            desktopVariant="sticky"
+            maxWidthClassName="max-w-screen-sm"
+          >
             <Button
               variant="primary"
               size="lg"
@@ -233,8 +248,8 @@ export default function StepStoreInfo() {
             >
               {storeNameField.buttonText}
             </Button>
-          </div>
-        </>
+          </BottomCTA>
+        </div>
       )}
 
       {/* 사장님 가게정보 입력 단계 1 - 가게 검색 */}
@@ -294,7 +309,7 @@ export default function StepStoreInfo() {
 
       {/* 사장님 가게정보 입력 단계 2 - 가게명, 주소 확인 */}
       {storeInfoStep === 2 && (
-        <>
+        <div className="flex-1 min-h-0 flex flex-col bg-gray-100">
           {showLastChecked && (
             <FixedBottomSheetWithBackdrop
               title="입력한 정보가 맞는지 확인해주세요."
@@ -312,7 +327,12 @@ export default function StepStoreInfo() {
               </div>
             </FixedBottomSheetWithBackdrop>
           )}
-          <main className="flex-1 px-4 justify-between overflow-y-auto pb-[calc(env(safe-area-inset-bottom,0px)+92px)]">
+          <main
+            className={clsx(
+              "flex-1 min-h-0 overflow-y-auto px-4",
+              mobileCtaPadding
+            )}
+          >
             <SignupTitle title={current.title} />
             <div className="flex flex-col gap-10 mt-5">
               <AnimatePresence>
@@ -342,7 +362,10 @@ export default function StepStoreInfo() {
               </AnimatePresence>
             </div>
           </main>
-          <div className="sticky bottom-0 left-0 right-0 px-4 z-10 pt-2 pb-[calc(env(safe-area-inset-bottom,0px)+12px)]">
+          <BottomCTA
+            desktopVariant="sticky"
+            maxWidthClassName="max-w-screen-sm"
+          >
             <Button
               variant="primary"
               size="lg"
@@ -353,9 +376,9 @@ export default function StepStoreInfo() {
             >
               {current.buttonText}
             </Button>
-          </div>
-        </>
+          </BottomCTA>
+        </div>
       )}
-    </div>
+    </>
   );
 }

@@ -12,6 +12,8 @@ export * from "./lib/useTouchSwipe";
 
 export * from "./store/imageUploaderStore";
 
+export * from "./ui/button/BottomCTA";
+export { default as BottomCTA } from "./ui/button/BottomCTA";
 export { default as Button } from "./ui/button/Button";
 export { default as FabButton } from "./ui/button/FabButton";
 export { default as FavoriteButton } from "./ui/button/FavoriteButton";
