@@ -75,6 +75,7 @@ export default function CollaborationDetailPage({
     if (isToggling) return; // 중복 클릭 방지
     await toggleLike(collaboration.id);
   };
+
   return (
     <div className="h-screen flex flex-col w-full bg-gray-100">
       {/* 헤더 */}
@@ -139,18 +140,32 @@ export default function CollaborationDetailPage({
           </p>
           <p className="text-body text-gray-700">{collaboration.contentHtml}</p>
           <p className="text-callout text-gray-500 pt-1 flex gap-[0.125rem]">
-            <span className="flex items-center gap-[0.18rem]">
-              <Location />
-              <span>{collaboration?.requestStore.address}</span>
-            </span>
-            <span className="text-gray-400"> · </span>
-            <span className="flex items-center gap-[0.18rem]">
-              <User className="text-gray-500" />
-              <span>
-                {collaboration.agreementsParticipant.length}/
-                {collaboration.participantCount}
-              </span>
-            </span>
+            {[
+              collaboration?.requestStore.address && (
+                <span className="flex items-center gap-[0.18rem]">
+                  <Location />
+                  <span>{collaboration.requestStore.address}</span>
+                </span>
+              ),
+              collaboration.agreementsParticipant.length > 0 && (
+                <span className="flex items-center gap-[0.18rem]">
+                  <User className="text-gray-500" />
+                  <span>
+                    {collaboration.agreementsParticipant.length}/
+                    {collaboration.participantCount}
+                  </span>
+                </span>
+              ),
+            ]
+              .filter(Boolean)
+              .map((item, index, array) => (
+                <span key={index}>
+                  {item}
+                  {index < array.length - 1 && (
+                    <span className="text-gray-400"> · </span>
+                  )}
+                </span>
+              ))}
           </p>
         </div>
 
