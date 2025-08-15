@@ -141,7 +141,7 @@ export default function CollaborationPage() {
       )}
 
       {/* 2. 실제 스크롤되는 콘텐츠 영역 */}
-      <div className="flex-1 overflow-y-auto">
+      <div className="flex-1 overflow-y-auto pb-20">
         {/* 2a. 기존 헤더와 필터 영역 (관찰 대상) */}
         <div ref={headerAndFilterRef} className="bg-white">
           <div className="pl-4 pr-2 flex items-center space-x-2">
@@ -175,8 +175,8 @@ export default function CollaborationPage() {
               {selectedTab}
               <span> 소상팩</span>
             </p>
-            <div className="flex items-start gap-2 overflow-x-auto whitespace-nowrap pb-1">
-              <div className="flex-shrink-0">
+            <div className="flex items-start gap-2 overflow-x-auto scrollbar-hidden whitespace-nowrap pb-1">
+              <div className="flex-shrink-0 ">
                 <ChipList
                   chipList={agreementTypes.map((item) => item.value)}
                   onChipClick={handleAgreementTypeClick}

@@ -31,7 +31,7 @@ export default function CollaborationOverviewTab({ collaboration }: Props) {
       {/* 참여 상점 */}
       {collaboration.agreementsParticipant &&
         collaboration.agreementsParticipant.length > 0 && (
-          <div className="flex flex-col pl-4 py-5 gap-6 border-b border-gray-300">
+          <div className="flex flex-col px-4 py-5 gap-6 border-b border-gray-300">
             <p className="text-title text-gray-900 font-bold py-1">참여 상점</p>
             <div className="flex gap-2 w-full overflow-auto scrollbar-hidden pr-4">
               {collaboration.agreementsParticipant.map((participant, index) => (

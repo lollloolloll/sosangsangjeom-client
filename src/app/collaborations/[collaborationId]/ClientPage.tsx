@@ -3,7 +3,7 @@
 import Location from "@icons/16/location.svg";
 import User from "@icons/16/user.svg";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import {
   CollaborationOverviewTab,
   CollaborationReviewTab,
@@ -15,7 +15,7 @@ import {
   CollaborationRecommendedCard,
   GetAgreementsRecommendData,
   GetAgreementsUniqueData,
-  useCollaborationLike,
+  useLikeStore,
 } from "@/entities/collaboration";
 import { Button, Thumbnail, TabList, Tag } from "@/shared";
 
@@ -32,21 +32,30 @@ export default function CollaborationDetailPage({
   recommendedData,
 }: Props) {
   const router = useRouter();
+  const { likedIds, fetchLikedIds, toggleLike, isToggling } = useLikeStore();
 
   const [collaboration, setCollaboration] =
     useState<CollaborationDetailWithLike>(() => ({
       ...initialData,
-      // 서버에서 받은 agreementsLike 배열로 isLiked 초기 상태를 설정합니다.
-      isLiked:
-        initialData.agreementsLike && initialData.agreementsLike.length > 0,
+      isLiked: likedIds.has(initialData.id),
     }));
-  const { toggleLike, isLiking } = useCollaborationLike();
   const [selectedTab, setSelectedTab] = useState(0); // 탭 인덱스
   const [isScrolled, setIsScrolled] = useState(false); // 스크롤 상태 추가
   const nameRef = useRef<HTMLDivElement>(null);
 
   console.log("collaboration===", collaboration);
   console.log("추천데이터===", recommendedData);
+
+  useEffect(() => {
+    fetchLikedIds();
+  }, [fetchLikedIds]);
+
+  useEffect(() => {
+    setCollaboration((prev) => ({
+      ...prev,
+      isLiked: likedIds.has(prev.id),
+    }));
+  }, [likedIds, initialData.id]);
 
   // Scroll 감지
   useEffect(() => {
@@ -63,18 +72,10 @@ export default function CollaborationDetailPage({
   }, []);
 
   const handleHeartClick = async () => {
-    if (isLiking) return; // 중복 클릭 방지
-
-    const success = await toggleLike(collaboration.id, collaboration.isLiked);
-
-    // 성공 시 UI 즉시 업데이트 (Optimistic Update)
-    if (success) {
-      setCollaboration((prev) => ({
-        ...prev,
-        isLiked: !prev.isLiked,
-      }));
-    }
+    if (isToggling) return; // 중복 클릭 방지
+    await toggleLike(collaboration.id);
   };
+
   return (
     <div className="h-screen flex flex-col w-full bg-gray-100">
       {/* 헤더 */}
@@ -139,18 +140,32 @@ export default function CollaborationDetailPage({
           </p>
           <p className="text-body text-gray-700">{collaboration.contentHtml}</p>
           <p className="text-callout text-gray-500 pt-1 flex gap-[0.125rem]">
-            <span className="flex items-center gap-[0.18rem]">
-              <Location />
-              <span>{collaboration?.requestStore.address}</span>
-            </span>
-            <span className="text-gray-400"> · </span>
-            <span className="flex items-center gap-[0.18rem]">
-              <User className="text-gray-500" />
-              <span>
-                {collaboration.agreementsParticipant.length}/
-                {collaboration.participantCount}
-              </span>
-            </span>
+            {[
+              collaboration.requestStore.address && (
+                <span className="flex items-center gap-[0.18rem]">
+                  <Location />
+                  <span>{collaboration.requestStore.address}</span>
+                </span>
+              ),
+              collaboration.agreementsParticipant.length > 0 && (
+                <span className="flex items-center gap-[0.18rem]">
+                  <User />
+                  <span>
+                    {collaboration.agreementsParticipant.length}/
+                    {collaboration.participantCount}
+                  </span>
+                </span>
+              ),
+            ]
+              .filter(Boolean)
+              .map((item, index, array) => (
+                <React.Fragment key={index}>
+                  {item}
+                  {index < array.length - 1 && (
+                    <span className="text-gray-400">·</span>
+                  )}
+                </React.Fragment>
+              ))}
           </p>
         </div>
 
@@ -181,7 +196,7 @@ export default function CollaborationDetailPage({
           <p className="text-title text-gray-900 font-bold py-1">
             여긴 어때요?
           </p>
-          <div className="flex gap-4 overflow-x-auto pb-2">
+          <div className="flex gap-4 overflow-x-auto scrollbar-hidden pb-2">
             {recommendedData && recommendedData.length > 0 ? (
               recommendedData.map((rec) => (
                 <CollaborationRecommendedCard
