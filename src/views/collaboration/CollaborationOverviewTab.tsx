@@ -1,16 +1,80 @@
 "use client";
 
+import Script from "next/script";
+import { useRouter } from "next/navigation";
+import { useEffect, useRef, useCallback } from "react";
 import { GetAgreementsUniqueData } from "@/entities/collaboration";
 import { StoreProfileCard } from "@/entities/store";
 import { copyToClipboard } from "@/shared";
-import { useRouter } from "next/navigation";
-
 interface Props {
   collaboration: GetAgreementsUniqueData;
 }
 
 export default function CollaborationOverviewTab({ collaboration }: Props) {
   const router = useRouter();
+  const mapRef = useRef<HTMLDivElement>(null);
+  const mapInstance = useRef<naver.maps.Map | null>(null);
+
+  const initializeMap = useCallback(() => {
+    if (
+      !window.naver ||
+      !mapRef.current ||
+      !collaboration.requestStore.latitude ||
+      !collaboration.requestStore.longitude
+    ) {
+      return;
+    }
+
+    if (mapInstance.current) {
+      return;
+    }
+
+    const center = new window.naver.maps.LatLng(
+      collaboration.requestStore.latitude,
+      collaboration.requestStore.longitude
+    );
+
+    const map = new window.naver.maps.Map(mapRef.current, {
+      center,
+      zoom: 16,
+      draggable: true,
+      zoomControl: false,
+      scrollWheel: true,
+    });
+
+    mapInstance.current = map;
+
+    const marker = new window.naver.maps.Marker({
+      position: center,
+      map: map,
+    });
+
+    const infoWindow = new window.naver.maps.InfoWindow({
+      content: `<div style="padding:10px; font-weight: bold; font-size: 14px; text-align: center;">${collaboration.requestStore.name}</div>`,
+    });
+
+    naver.maps.Event.addListener(marker, "mouseover", () =>
+      infoWindow.open(map, marker)
+    );
+    naver.maps.Event.addListener(marker, "mouseout", () => infoWindow.close());
+    naver.maps.Event.addListener(marker, "click", () =>
+      router.push(`/store/${collaboration.requestStore.id}`)
+    );
+  }, [collaboration, router]);
+
+  useEffect(() => {
+    if (window.naver) {
+      initializeMap();
+    }
+
+    return () => {
+      if (mapInstance.current) {
+        mapInstance.current.destroy();
+        mapInstance.current = null;
+      }
+    };
+  }, [initializeMap]);
+
   return (
     <div className="w-full bg-white">
       {/* 주최자 정보 */}
@@ -109,6 +173,14 @@ export default function CollaborationOverviewTab({ collaboration }: Props) {
           <p className="text-title text-gray-900 font-bold py-1">
             주최 가게 정보
           </p>
+          {collaboration.requestStore.latitude &&
+            collaboration.requestStore.longitude && (
+              <div
+                ref={mapRef}
+                style={{ width: "100%", height: "200px" }}
+                className="rounded-md"
+              />
+            )}
           <div className="flex flex-col justify-center gap-2 text-body text-gray-700">
             {collaboration.requestStore.address && (
               <p className="flex gap-3 items-center">
@@ -162,6 +234,11 @@ export default function CollaborationOverviewTab({ collaboration }: Props) {
           </div>
         </div>
       )}
+      <Script
+        src={`https://openapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=${process.env.NEXT_PUBLIC_NAVER_MAP_CLIENT_ID}`}
+        strategy="afterInteractive"
+        onLoad={initializeMap}
+      />
     </div>
   );
 }
