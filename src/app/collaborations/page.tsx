@@ -175,8 +175,8 @@ export default function CollaborationPage() {
               {selectedTab}
               <span> 소상팩</span>
             </p>
-            <div className="flex items-start gap-2 overflow-x-auto whitespace-nowrap pb-1">
-              <div className="flex-shrink-0">
+            <div className="flex items-start gap-2 overflow-x-auto scrollbar-hidden whitespace-nowrap pb-1">
+              <div className="flex-shrink-0 ">
                 <ChipList
                   chipList={agreementTypes.map((item) => item.value)}
                   onChipClick={handleAgreementTypeClick}
