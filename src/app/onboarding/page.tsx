@@ -3,10 +3,11 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Button, useTouchSwipe } from "@/shared";
+import { BottomCTA, Button, mobileCtaPadding, useTouchSwipe } from "@/shared";
 import CarouselDots from "@/shared/ui/CarouselDots";
 
 import { getOnboardings, GetOnboardingsData } from "@/entities/auth";
+import clsx from "clsx";
 
 export default function OnBoardingPage() {
   const router = useRouter();
@@ -57,70 +58,95 @@ export default function OnBoardingPage() {
 
   return (
     <div
-      {...swipeHandlers}
-      className="w-full flex flex-col items-center justify-between h-screen px-4 pt-6"
+      className={clsx(
+        // 뷰포트 높이 보장 (주소창 변동 대응)
+        "w-full flex flex-col",
+        "min-h-screen",
+        "supports-[height:100dvh]:min-h-[100dvh]",
+        "supports-[height:100svh]:min-h-[100svh]",
+        "bg-white"
+      )}
     >
-      {/* 좌측 클릭 영역 */}
-      <div
-        className="absolute left-0 top-0 w-1/2 h-3/4 cursor-pointer z-10"
-        onClick={goPrev}
-      />
-
-      {/* 우측 클릭 영역 */}
-      <div
-        className="absolute right-0 top-0 w-1/2 h-3/4 cursor-pointer z-10"
-        onClick={goNext}
-      />
-      <CarouselDots total={onboarding.length} currentIndex={step} />
-
-      <div className="flex flex-col items-center gap-2">
-        <p className="text-gray-900 text-title-l-2 font-bold text-center">
-          {currentOnboarding.title}
-        </p>
-        <p className="text-gray-700 text-body text-center">
-          {currentOnboarding.description.split("\n").map((line, idx) => (
-            <span key={idx}>
-              {line}
-              <br />
-            </span>
-          ))}
-        </p>
-      </div>
-
-      <Image
-        src={currentOnboarding.iconUrl}
-        alt="Onboarding Icon"
-        width={200}
-        height={200}
-      />
-
-      <div className="w-full flex flex-col items-center gap-[0.625rem] py-3">
-        <div className="w-full flex gap-2">
-          <Button
-            variant="secondary"
-            size="lg"
-            isRounded
-            className="w-full border-gray-500 text-gray-700"
-            onClick={() => router.push("/login")}
-          >
-            로그인하기
-          </Button>
-          <Button
-            variant="primary"
-            size="lg"
-            isRounded
-            className="w-full"
-            onClick={() => router.push("/home")}
-          >
-            둘러보기
-          </Button>
+      {/* 본문: 스크롤 컨테이너 + 하단 CTA만큼 패딩 확보 */}
+      <main
+        {...swipeHandlers}
+        className={clsx(
+          "relative flex-1 min-h-0 overflow-y-auto px-4 pt-6 md:pt-8",
+          mobileCtaPadding
+        )}
+      >
+        {/* 좌/우 탭 영역: 본문 내부에서만 절대배치 → CTA와 겹치지 않음 */}
+        <div className="absolute inset-x-0 top-0 bottom-0 z-10">
+          <div
+            className="absolute left-0 top-0 w-1/2 h-full cursor-pointer"
+            onClick={goPrev}
+            aria-hidden
+          />
+          <div
+            className="absolute right-0 top-0 w-1/2 h-full cursor-pointer"
+            onClick={goNext}
+            aria-hidden
+          />
         </div>
 
-        <p className="text-gray-500 text-subheadline">
-          소상상점의 모든 기능을 이용하려면, 먼저{" "}
-          <span className="font-bold">회원가입을 해주세요.</span>
-        </p>
-      </div>
+        <div className="relative z-20">
+          <CarouselDots total={onboarding.length} currentIndex={step} />
+        </div>
+
+        <div className="flex flex-col items-center gap-2">
+          <p className="text-gray-900 text-title-l-2 font-bold text-center">
+            {currentOnboarding.title}
+          </p>
+          <p className="text-gray-700 text-body text-center">
+            {currentOnboarding.description.split("\n").map((line, idx) => (
+              <span key={idx}>
+                {line}
+                <br />
+              </span>
+            ))}
+          </p>
+        </div>
+
+        <div className="mt-6 md:mt-auto md:mb-6 flex justify-center">
+          <Image
+            src={currentOnboarding.iconUrl}
+            alt="Onboarding Icon"
+            width={200}
+            height={200}
+          />
+        </div>
+      </main>
+
+      {/* 하단 CTA */}
+      <BottomCTA desktopVariant="sticky" maxWidthClassName="max-w-screen-sm">
+        <div className="w-full flex flex-col items-center gap-2 py-3">
+          <div className="w-full flex gap-2">
+            <Button
+              variant="secondary"
+              size="lg"
+              isRounded
+              className="w-1/2 border-gray-500 text-gray-700"
+              onClick={() => router.push("/login")}
+            >
+              로그인하기
+            </Button>
+            <Button
+              variant="primary"
+              size="lg"
+              isRounded
+              className="w-1/2"
+              onClick={() => router.push("/home")}
+            >
+              둘러보기
+            </Button>
+          </div>
+
+          <p className="text-gray-500 text-subheadline text-center">
+            소상상점의 모든 기능을 이용하려면, 먼저{" "}
+            <span className="font-bold">회원가입을 해주세요.</span>
+          </p>
+        </div>
+      </BottomCTA>
     </div>
   );
 }
