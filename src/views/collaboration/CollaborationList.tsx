@@ -7,8 +7,8 @@ import {
   AGREEMENTS_PROGRESS_STATE,
   CollaborationFilters,
   GetAgreementsData,
+  useLikeStore,
 } from "@/entities/collaboration";
-import { useLikeStore } from "@/entities/collaboration/model/likeStore";
 
 interface CollaborationListProps {
   filters: CollaborationFilters;

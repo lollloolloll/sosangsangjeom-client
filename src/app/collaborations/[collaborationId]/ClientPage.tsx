@@ -15,8 +15,8 @@ import {
   CollaborationRecommendedCard,
   GetAgreementsRecommendData,
   GetAgreementsUniqueData,
+  useLikeStore,
 } from "@/entities/collaboration";
-import { useLikeStore } from "@/entities/collaboration/model/likeStore";
 import { Button, Thumbnail, TabList, Tag } from "@/shared";
 
 interface Props {
