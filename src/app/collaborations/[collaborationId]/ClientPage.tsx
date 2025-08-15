@@ -147,7 +147,7 @@ export default function CollaborationDetailPage({
                   <span>{collaboration.requestStore.address}</span>
                 </span>
               ),
-              collaboration.participantCount > 0 && (
+              collaboration.agreementsParticipant.length > 0 && (
                 <span className="flex items-center gap-[0.18rem]">
                   <User />
                   <span>
