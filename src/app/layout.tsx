@@ -5,7 +5,7 @@ import GTMPageViewTracker from "@/app/providers";
 import LayoutWithNav from "@/widgets/navbar";
 import SplashProvider from "@/widgets/splashScreen/SplashProvider";
 import { nps, pretendard } from "@/shared/font";
-// import AppToaster from "@/shared/ui/Toaster";
+import AppToaster from "@/shared/ui/Toaster";
 
 export const metadata: Metadata = {
   title: "소상상점",
@@ -60,7 +60,7 @@ export default function RootLayout({
 
         <SplashProvider>
           <GTMPageViewTracker />
-          {/* <AppToaster /> */}
+          <AppToaster />
           <LayoutWithNav>{children}</LayoutWithNav>
         </SplashProvider>
       </body>
