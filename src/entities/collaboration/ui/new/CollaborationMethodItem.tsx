@@ -1,8 +1,4 @@
-import Image, { StaticImageData } from "next/image";
-import Main2 from "@images/main-2.png";
-import Main3 from "@images/main-3.png";
-import Main4 from "@images/main-4.png";
-import Main5 from "@images/main-5.png";
+import Image from "next/image";
 import MethodDetailOptionSelector, {
   IMethodDetailData,
 } from "./MethodDetailOptionSelector";
@@ -12,19 +8,12 @@ interface ICollaborationMethodItemProps {
   description: string | null;
   isSelected: boolean;
   onClick: React.MouseEventHandler<HTMLDivElement>;
+  iconUrl: string | null;
 
   category?: IMethodDetailData[];
   selectedCategoryId?: number;
   onSelectCategory?: (id: number) => void;
 }
-
-// 아이콘 매핑
-const textToIcon: Record<string, StaticImageData> = {
-  "함께 제작": Main2,
-  "함께 할인": Main3,
-  "공동 구매": Main4,
-  "공간 공유": Main5,
-};
 
 export default function CollaborationMethodItem({
   typeValue,
@@ -32,11 +21,10 @@ export default function CollaborationMethodItem({
   category,
   isSelected,
   onClick,
+  iconUrl,
   selectedCategoryId,
   onSelectCategory,
 }: ICollaborationMethodItemProps) {
-  const Icon = textToIcon[typeValue];
-
   const borderStyles = isSelected
     ? "border-Chateau-Green-400"
     : "border-gray-100";
@@ -49,7 +37,7 @@ export default function CollaborationMethodItem({
         >
           <div className="w-full flex items-center gap-3" onClick={onClick}>
             <Image
-              src={Icon}
+              src={iconUrl ? iconUrl : ""}
               alt={typeValue}
               width={48}
               height={48}
@@ -72,7 +60,7 @@ export default function CollaborationMethodItem({
           onClick={onClick}
         >
           <Image
-            src={Icon}
+            src={iconUrl ? iconUrl : ""}
             alt={typeValue}
             width={48}
             height={48}

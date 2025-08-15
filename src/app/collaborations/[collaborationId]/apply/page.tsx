@@ -48,7 +48,10 @@ export default function CollaborationsApplyPage() {
         className="px-2"
       />
 
-      <form className="px-4" onSubmit={(e) => e.preventDefault()}>
+      <form
+        className="px-4 flex-1 min-h-0 overflow-hidden flex flex-col"
+        onSubmit={(e) => e.preventDefault()}
+      >
         <SignupTitle
           subtitle={subtitle}
           title={title}

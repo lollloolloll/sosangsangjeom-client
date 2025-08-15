@@ -5,6 +5,7 @@ import {
   getInfoAgreementsGoalRequests,
 } from "@/entities/collaboration";
 import {
+  BottomCTA,
   Button,
   DateInputField,
   DateRangePicker,
@@ -52,9 +53,9 @@ export default function StepContent() {
   }, [title, description, startDate, endDate, updateField, goals.length]);
 
   return (
-    <div className="h-screen overflow-hidden relative">
+    <div className="flex-1 min-h-0 flex flex-col">
       {/* 스크롤 가능한 영역 */}
-      <div className="flex flex-col overflow-y-auto scrollbar-hidden h-full gap-5 pb-96 pt-3">
+      <div className="flex flex-col overflow-y-auto scrollbar-hidden h-full pb-44 gap-5 pt-3">
         <InputField
           label="제목"
           value={title}
@@ -126,7 +127,7 @@ export default function StepContent() {
       </div>
 
       {/* 하단 고정 버튼 */}
-      <div className="fixed w-full bottom-0 left-0 px-4 py-2 z-10 bg-gray-100">
+      <BottomCTA desktopVariant="sticky" maxWidthClassName="max-w-screen-sm">
         <Button
           variant="primary"
           size="lg"
@@ -137,7 +138,7 @@ export default function StepContent() {
         >
           작성 완료
         </Button>
-      </div>
+      </BottomCTA>
     </div>
   );
 }
