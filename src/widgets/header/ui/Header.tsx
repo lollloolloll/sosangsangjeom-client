@@ -61,6 +61,7 @@ interface StoreDetailHeaderProps extends BaseHeaderProps {
   variant: "storeDetail";
   className?: string;
   storeName?: string;
+  isLiked?: boolean;
   onBackClick: () => void;
   onHeartClick: () => void;
   onShareClick: () => void;
@@ -224,13 +225,15 @@ export default function Header(props: IHeaderProps) {
             <IconButton
               icon={HeartIcon}
               onClick={props.onHeartClick}
-              iconColor={props.storeName ? "text-gray-500" : "text-gray-100"}
+              iconColor={
+                props.isLiked ? "text-Wild-Watermelon-500" : "text-gray-100"
+              }
             />
-            <IconButton
+            {/* <IconButton
               icon={ShareIcon}
               onClick={props.onShareClick}
               iconColor={props.storeName ? "text-gray-500" : "text-gray-100"}
-            />
+            /> */}
           </div>
         </div>
       );
@@ -302,7 +305,7 @@ export default function Header(props: IHeaderProps) {
 
       // ★ 2. 하트 아이콘의 색상을 isLiked 상태에만 의존하도록 단순화합니다.
       const heartColor = isLiked
-        ? "text-red-500 fill-red-500" // 좋아요 눌렀을 때
+        ? "text-Wild-Watermelon-500 fill-Wild-Watermelon-500" // 좋아요 눌렀을 때
         : "text-gray-500"; // 좋아요 안 눌렀을 때 (항상 회색)
 
       // ★ 3. 다른 아이콘들의 색상도 회색으로 고정합니다.
