@@ -228,48 +228,61 @@ export default function CollaborationDetailPage({
       </div>
 
       {/* 하단 고정 버튼 */}
-      {collaboration?.progressState === "RECRUITING" && (
-        <div className="flex gap-2 w-full bottom-0 left-0 px-4 py-2 z-10 bg-gray-100 border-t border-gray-300">
-          <Button variant="secondary" size="lg" isDisabled onClick={() => {}}>
-            채팅하기
-          </Button>
-          <Button
-            variant="primary"
-            size="lg"
-            onClick={() =>
-              router.push(`/collaborations/${collaboration.id}/apply`)
-            }
-          >
-            신청하기
-          </Button>
+      <div className="fixed bottom-0 left-0 right-0 z-10">
+        {/*
+          mx-auto, max-w-[600px]: PC에서 중앙 정렬을 위한 컨테이너
+          bg-gray-100, border-t, border-gray-300: 기존 스타일 유지
+        */}
+        <div className="mx-auto max-w-[600px] bg-gray-100 border-t border-gray-300">
+          {collaboration?.progressState === "RECRUITING" && (
+            <div className="flex gap-2 px-4 py-2">
+              <Button
+                variant="secondary"
+                size="lg"
+                isDisabled
+                onClick={() => {}}
+              >
+                채팅하기
+              </Button>
+              <Button
+                variant="primary"
+                size="lg"
+                onClick={() =>
+                  router.push(`/collaborations/${collaboration.id}/apply`)
+                }
+              >
+                신청하기
+              </Button>
+            </div>
+          )}
+          {collaboration?.progressState === "STARTING" && (
+            <div className="px-4 py-2">
+              <Button
+                variant="primary"
+                size="lg"
+                isDisabled
+                isRounded
+                onClick={() => {}}
+              >
+                이미 진행 중인 소상팩이에요
+              </Button>
+            </div>
+          )}
+          {collaboration?.progressState === "COMPLETED" && (
+            <div className="px-4 py-2">
+              <Button
+                variant="secondary"
+                size="lg"
+                isDisabled
+                isRounded
+                onClick={() => {}}
+              >
+                재진행 요청하기
+              </Button>
+            </div>
+          )}
         </div>
-      )}
-      {collaboration?.progressState === "STARTING" && (
-        <div className="w-full bottom-0 left-0 px-4 py-2 z-10 bg-gray-100 border-t border-gray-300">
-          <Button
-            variant="primary"
-            size="lg"
-            isDisabled
-            isRounded
-            onClick={() => {}}
-          >
-            이미 진행 중인 소상팩이에요
-          </Button>
-        </div>
-      )}
-      {collaboration?.progressState === "COMPLETED" && (
-        <div className="w-full bottom-0 left-0 px-4 py-2 z-10 bg-gray-100 border-t border-gray-300">
-          <Button
-            variant="secondary"
-            size="lg"
-            isDisabled
-            isRounded
-            onClick={() => {}}
-          >
-            재진행 요청하기
-          </Button>
-        </div>
-      )}
+      </div>
     </div>
   );
 }
