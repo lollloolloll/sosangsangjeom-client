@@ -39,7 +39,7 @@ export default function ApplyStepAgreeTerms() {
           onClick={() => handleCheckButtonClick()}
           isChecked={terms}
         >
-          협업 규칙을 잘 지키겠습니다.
+          소상팩 규칙을 잘 지키겠습니다.
         </Button>
       </div>
 

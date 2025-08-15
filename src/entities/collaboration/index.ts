@@ -16,6 +16,7 @@ export { default as CollaborationRecommendedCard } from "./ui/CollaborationRecom
 export { default as CollaborationGalleryItem } from "./ui/CollaborationGalleryItem";
 export { default as CollaborationListItem } from "./ui/CollaborationListItem";
 export { default as DetailedCollaborationItem } from "./ui/DetailedCollaborationItem";
+export { default as CollaborationStoryCard } from "./ui/CollaborationStoryCard";
 
 export * from "./constants";
 export * from "./types";

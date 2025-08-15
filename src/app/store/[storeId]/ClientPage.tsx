@@ -127,25 +127,25 @@ export default function StoreDetailPage({ initialData }: Props) {
 
   return (
     <div className="h-screen flex flex-col w-full bg-gray-100">
-      <div className="flex-1 overflow-auto top-0 left-0 right-0 z-20">
-        {/* 헤더 */}
+      {/* 헤더 (이미지 위로 겹치게) */}
+      <div className="relative z-30">
         <Header
           variant="storeDetail"
           storeName={isScrolled ? store.name : ""}
-          className={isScrolled ? "bg-gray-100 px-2" : "px-2"}
-          onBackClick={() => {
-            router.back();
-          }}
+          className="px-2 absolute top-0 inset-x-0"
+          isLiked={isLiked}
+          onBackClick={() => router.back()}
           onHeartClick={handleToggleLike}
           onShareClick={() => {}}
         />
-
+      </div>
+      <div className="flex-1 overflow-auto">
         {/* 상단 이미지 */}
-        <div className="w-full max-w-md mx-auto overflow-x-auto scrollbar-hide">
+        <div className="w-full mx-auto overflow-x-auto scrollbar-hide">
           {store.images.length > 0 ? (
-            <div className="flex gap-2 w-max">
+            <div className="flex gap-2 w-full h-full">
               {store.images.map((image, idx) => (
-                <div key={idx} className="flex-shrink-0 w-full max-w-md">
+                <div key={idx} className="flex-shrink-0 w-full">
                   <Thumbnail
                     src={image}
                     alt={`${store.name} 이미지 ${idx + 1}`}

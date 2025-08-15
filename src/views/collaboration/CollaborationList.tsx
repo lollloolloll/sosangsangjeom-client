@@ -69,7 +69,9 @@ export default function CollaborationList({ filters }: CollaborationListProps) {
       )}
       {isEmpty && (
         <div className="flex flex-col justify-center items-center h-64">
-          <p className="text-body text-gray-700">조건에 맞는 협업이 없어요.</p>
+          <p className="text-body text-gray-700">
+            조건에 맞는 소상팩이 없어요.
+          </p>
         </div>
       )}
 

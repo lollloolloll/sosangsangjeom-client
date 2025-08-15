@@ -3,7 +3,7 @@ import { useState } from "react";
 import { postAgreementsLikes } from "@/entities/collaboration";
 
 /**
- * 협업 게시글 좋아요/좋아요 취소를 처리하는 커스텀 훅
+ * 소상팩 게시글 좋아요/좋아요 취소를 처리하는 커스텀 훅
  */
 export const useCollaborationLike = () => {
   const [isLiking, setIsLoading] = useState(false);

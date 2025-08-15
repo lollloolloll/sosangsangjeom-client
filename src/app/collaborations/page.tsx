@@ -131,7 +131,7 @@ export default function CollaborationPage() {
             ) : (
               <Header
                 variant="default"
-                title="우리동네 협업"
+                title="우리동네 소상팩"
                 onSearchClick={handleSearchClick}
                 onChatClick={() => router.push("/chat")}
               />
@@ -157,7 +157,7 @@ export default function CollaborationPage() {
             ) : (
               <Header
                 variant="default"
-                title="우리동네 협업"
+                title="우리동네 소상팩"
                 onSearchClick={handleSearchClick}
                 onChatClick={() => router.push("/chat")}
               />
@@ -173,7 +173,7 @@ export default function CollaborationPage() {
           <div className="flex flex-col gap-4 px-4 py-4">
             <p className="text-title text-gray-900">
               {selectedTab}
-              <span> 협업</span>
+              <span> 소상팩</span>
             </p>
             <div className="flex items-start gap-2 overflow-x-auto whitespace-nowrap pb-1">
               <div className="flex-shrink-0">
@@ -200,7 +200,7 @@ export default function CollaborationPage() {
           </div>
         </div>
 
-        {/* 2b. 협업 목록 */}
+        {/* 2b. 소상팩 목록 */}
         <div className="pt-2">
           <CollaborationList
             key={filterKey}

@@ -59,7 +59,7 @@ export default function CollaborationCard({
 
     case "STARTING":
       buttonVariant = "primary";
-      buttonText = "이미 진행중인 협업이에요";
+      buttonText = "이미 진행중인 소상팩이에요";
       isButtonDisabled = true;
       break;
 
@@ -98,7 +98,7 @@ export default function CollaborationCard({
             <div className="flex-shrink-0 w-32 h-32 ">
               <Image
                 src={Default_Thumb}
-                alt="기본 협업 썸네일"
+                alt="기본 소상팩 썸네일"
                 width={128}
                 height={128}
                 style={{ objectFit: "cover" }}

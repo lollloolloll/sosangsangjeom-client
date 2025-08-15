@@ -52,7 +52,7 @@ export default function ApplyStepAnswer() {
       updateField("answer", answerValue);
       nextStep();
     } catch (err) {
-      console.error("협업 생성 실패", err);
+      console.error("소상팩 생성 실패", err);
     }
   };
 

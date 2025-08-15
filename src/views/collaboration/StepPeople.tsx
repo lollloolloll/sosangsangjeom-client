@@ -27,14 +27,14 @@ export default function StepPeople() {
       <div className="overflow-y-auto scrollbar-hidden h-full pb-44">
         <div className="flex flex-col gap-2 py-3">
           <CollaborationParticipantCard
-            title="1:1 협업"
-            description="두명이서 함께하는 협업이에요. 서로의 경험을 나누고 협력하여 진행할 수 있어요."
+            title="1:1 소상팩"
+            description="두명이서 함께하는 소상팩이에요. 서로의 경험을 나누고 협력하여 진행할 수 있어요."
             isSelected={participantCount === 2}
             onClick={() => handleItemClick(2)}
           />
           <CollaborationParticipantCard
-            title="그룹 협업"
-            description="여러 명이 함께 참여하는 협업이에요. 다양한 의견을 나누고 서로 배우며 즐길 수 있어요."
+            title="그룹 소상팩"
+            description="여러 명이 함께 참여하는 소상팩이에요. 다양한 의견을 나누고 서로 배우며 즐길 수 있어요."
             isSelected={(participantCount ?? 0) > 2}
             isCount
             count={(participantCount ?? 0) < 3 ? 3 : participantCount}

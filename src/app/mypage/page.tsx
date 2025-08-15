@@ -79,7 +79,7 @@ export default function MyPage() {
 
       {/* 탭 */}
       <TabList
-        tabs={["홈", "협업"]}
+        tabs={["홈", "소상팩"]}
         selected={selectedTab}
         onChange={(index) => setSelectedTab(index)}
       />

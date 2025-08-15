@@ -80,7 +80,7 @@ export default function StoreRequestPage() {
           className="object-cover"
         />
         <p className="text-body font-bold text-Chateau-Green-400">
-          <span>협업을 위해</span>
+          <span>소상팩을 위해</span>
           <span>등록 요청을 해보세요</span>
         </p>
       </div>
