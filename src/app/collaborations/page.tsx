@@ -141,7 +141,7 @@ export default function CollaborationPage() {
       )}
 
       {/* 2. 실제 스크롤되는 콘텐츠 영역 */}
-      <div className="flex-1 overflow-y-auto pb-20">
+      <div className="flex-1 overflow-y-auto pb-20 scrollbar-hidden">
         {/* 2a. 기존 헤더와 필터 영역 (관찰 대상) */}
         <div ref={headerAndFilterRef} className="bg-white">
           <div className="pl-4 pr-2 flex items-center space-x-2">
