@@ -1,6 +1,6 @@
 import { create } from "zustand";
 
-// 협업 신청 단계 배열
+// 소상팩 신청 단계 배열
 export const applySteps = [
   { key: "agreeTerms", label: "주의사항" },
   { key: "answer", label: "질문 답변" },
@@ -13,7 +13,7 @@ export const applyStepTitles: Record<
 > = {
   agreeTerms: {
     title: "꼭 확인해주세요!",
-    subtitle: "원활한 협업을 위해",
+    subtitle: "원활한 소상팩을 위해",
   },
   answer: {
     title: "답변을 작성해주세요.",
@@ -22,7 +22,7 @@ export const applyStepTitles: Record<
   },
   complete: {
     title: "승인 시 카톡으로 알려드릴게요.",
-    subtitle: "협업 신청 완료!",
+    subtitle: "소상팩 신청 완료!",
   },
 };
 

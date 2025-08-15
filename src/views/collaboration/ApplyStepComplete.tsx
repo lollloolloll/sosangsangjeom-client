@@ -22,7 +22,7 @@ export default function ApplyStepComplete() {
             className="w-full"
             onClick={() => router.push("/home")}
           >
-            빠른 협업 수락을 위해 채팅하기
+            빠른 소상팩 수락을 위해 채팅하기
           </Button>
           <Button
             variant="secondary"
@@ -30,7 +30,7 @@ export default function ApplyStepComplete() {
             className="w-full"
             onClick={() => router.push("/collaborations")}
           >
-            협업 목록으로 가기
+            소상팩 목록으로 가기
           </Button>
         </div>
       </div>

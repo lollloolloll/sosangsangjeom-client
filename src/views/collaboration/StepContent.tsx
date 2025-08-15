@@ -58,12 +58,12 @@ export default function StepContent() {
         <InputField
           label="제목"
           value={title}
-          placeholder="협업 제목"
+          placeholder="소상팩 제목"
           type="text"
           onChange={(value) => updateField("title", value)}
         />
         <div className="flex flex-col gap-2">
-          <label className="text-body text-gray-500">협업 목적</label>
+          <label className="text-body text-gray-500">소상팩 목적</label>
           <SelectBox
             options={goalOptions}
             selectedOptions={goals}

@@ -10,8 +10,8 @@ import {
 import { Button } from "@/shared";
 
 export default function StepMethod() {
-  const [typeList, setTypeList] = useState<GetAgreementTypesData[]>(); // 협업 타입
-  const [categoryList, setCategoryList] = useState<AgreementCategory[]>([]); // 협업 타입의 하위 카테고리
+  const [typeList, setTypeList] = useState<GetAgreementTypesData[]>(); // 소상팩 타입
+  const [categoryList, setCategoryList] = useState<AgreementCategory[]>([]); // 소상팩 타입의 하위 카테고리
   const [selectedOption, setSelectedOption] = useState(0); // 선택된 하위 카테고리
   const [isLoading, setIsLoading] = useState(true);
 
@@ -84,7 +84,7 @@ export default function StepMethod() {
         </div>
 
         <p className="py-4 text-callout text-center text-gray-500">
-          협업 방식은 언제든 수정이 가능하니, 편하게 시작해보세요.
+          소상팩 방식은 언제든 수정이 가능하니, 편하게 시작해보세요.
         </p>
       </div>
 

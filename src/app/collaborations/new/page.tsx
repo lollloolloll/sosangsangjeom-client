@@ -41,7 +41,10 @@ export default function CollaborationsNewPage() {
 
       <form className="px-4" onSubmit={(e) => e.preventDefault()}>
         {step === "agreeTerms" ? (
-          <SignupTitle subtitle="원활한 협업을 위해" title="꼭 확인해주세요!" />
+          <SignupTitle
+            subtitle="원활한 소상팩을 위해"
+            title="꼭 확인해주세요!"
+          />
         ) : (
           <CollaborationCreateTitle title={stepTitles[step]} />
         )}

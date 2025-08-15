@@ -10,23 +10,23 @@ import { useStoreDetailStore } from "@/entities/store";
 export default function StoreCollaborationTab() {
   const { agreements } = useStoreDetailStore();
 
-  // 진행 중인 협업 (모집 중 또는 진행 중)
+  // 진행 중인 소상팩 (모집 중 또는 진행 중)
   const ongoingAgreements = (agreements ?? []).filter(
     (a) =>
       a.progressState === AGREEMENTS_PROGRESS_STATE.RECRUITING ||
       a.progressState === AGREEMENTS_PROGRESS_STATE.STARTING
   );
 
-  // 완료된 협업
+  // 완료된 소상팩
   const completedAgreements = (agreements ?? []).filter(
     (a) => a.progressState === AGREEMENTS_PROGRESS_STATE.COMPLETED
   );
 
   return (
     <div className="w-full bg-gray-100">
-      {/* 참여 중인 협업 */}
+      {/* 참여 중인 소상팩 */}
       <p className="px-4 pt-5 pb-3 text-title font-bold text-gray-900">
-        참여 중인 협업
+        참여 중인 소상팩
       </p>
       <div className="flex flex-col gap-2">
         {ongoingAgreements.map((agreement) => (
@@ -46,15 +46,15 @@ export default function StoreCollaborationTab() {
         ))}
         {ongoingAgreements.length === 0 && (
           <p className="px-4 py-4 text-sm text-gray-700">
-            진행중인 협업이 없습니다.
+            진행중인 소상팩이 없습니다.
           </p>
         )}
       </div>
 
-      {/* 완료된 협업 */}
+      {/* 완료된 소상팩 */}
       <div className="flex justify-between items-center">
         <p className="pl-4 pt-5 pb-3 text-title font-bold text-gray-900">
-          진행했던 협업
+          진행했던 소상팩
         </p>
         {completedAgreements.length > 3 && (
           <button
@@ -77,7 +77,7 @@ export default function StoreCollaborationTab() {
           />
         ))}
         {completedAgreements.length === 0 && (
-          <p className="text-sm text-gray-700">완료된 협업이 없습니다.</p>
+          <p className="text-sm text-gray-700">완료된 소상팩이 없습니다.</p>
         )}
       </div>
     </div>

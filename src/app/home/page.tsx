@@ -4,19 +4,28 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
   CollaborationGalleryItem,
+  CollaborationStoryCard,
   getAgreementRequests,
   GetAgreementsData,
   GetAgreementTypesData,
   getAgreementTypesRequests,
 } from "@/entities/collaboration";
-import { HomeCategoryMenu, HomeNavLink } from "@/entities/home";
+import {
+  BANNER_POSITION,
+  BANNER_STATE,
+  GetBannersData,
+  getBannersRequests,
+  HomeCategoryMenu,
+  HomeNavLink,
+} from "@/entities/home";
 import BannerList from "@/widgets/banner/ui/BannerList";
 import Header from "@/widgets/header/ui/Header";
 import { Button, FabButton } from "@/shared";
+import { GetUserData, getUsersOwn } from "@/entities/user";
 
 // 추후 href 수정 예정
 const homeNavItems = [
-  { label: "전체 협업", href: "/collaborations" },
+  { label: "전체 소상팩", href: "/collaborations" },
   { label: "소상팩", href: "/collaborations" },
   { label: "함께 할인", href: "/collaborations" },
   { label: "공동구매", href: "/collaborations" },
@@ -27,9 +36,11 @@ export default function Home() {
   const router = useRouter();
 
   const [collaborationList, setCollaborationList] =
-    useState<GetAgreementsData[]>(); // 협업 리스트
-  const [typeList, setTypeList] = useState<GetAgreementTypesData[]>(); // 협업 타입
+    useState<GetAgreementsData[]>(); // 소상팩 리스트
+  const [typeList, setTypeList] = useState<GetAgreementTypesData[]>(); // 소상팩 타입
+  const [bannerList, setBannerList] = useState<GetBannersData[]>();
 
+  // 협업 타입 불러오기
   useEffect(() => {
     const fetchTypes = async () => {
       try {
@@ -46,6 +57,7 @@ export default function Home() {
     fetchTypes();
   }, []);
 
+  // 협업 목록 불러오기
   useEffect(() => {
     async function fetchCollaborationList() {
       try {
@@ -57,12 +69,78 @@ export default function Home() {
           Array.isArray(response.data) ? response.data : [response.data]
         );
       } catch (error) {
-        console.error("협업 요청 실패:", error);
+        console.error("소상팩 요청 실패:", error);
       }
     }
 
     fetchCollaborationList();
   }, []);
+
+  // 배너 불러오기
+  useEffect(() => {
+    async function fetchCollaborationList() {
+      try {
+        const res = await getBannersRequests({
+          page: 1,
+          take: 10,
+        });
+        setBannerList(res.data);
+      } catch (error) {
+        console.error("소상팩 요청 실패:", error);
+      }
+    }
+
+    fetchCollaborationList();
+  }, []);
+
+  useEffect(() => {
+    async function fetch() {
+      try {
+        const response = await getUsersOwn();
+        const user: GetUserData = response.data;
+        console.log(user);
+      } catch (error) {
+        console.error("소상팩 요청 실패:", error);
+      }
+    }
+
+    fetch();
+  }, []);
+
+  // 하단 배너 아이템 분리
+  const bottomBanners = (bannerList ?? [])
+    .filter((b) => {
+      const now = Date.now();
+      const startsOk =
+        !b.postingStartDate || Date.parse(b.postingStartDate) <= now;
+      const endsOk = !b.postingEndDate || Date.parse(b.postingEndDate) >= now;
+      return (
+        b.position === BANNER_POSITION.HOME_BOTTOM &&
+        b.state === BANNER_STATE.ENABLED &&
+        startsOk &&
+        endsOk
+      );
+    })
+    .map((b) => ({
+      imageUrl: b.imageUrl ?? undefined,
+      onClick: () => {
+        if (b.linkUrl) window.open(b.linkUrl, "_blank");
+      },
+    }));
+
+  // 상단 배너 아이템 분리
+  const mainBanners = (bannerList ?? []).filter((b) => {
+    const now = Date.now();
+    const startsOk =
+      !b.postingStartDate || Date.parse(b.postingStartDate) <= now;
+    const endsOk = !b.postingEndDate || Date.parse(b.postingEndDate) >= now;
+    return (
+      b.position === BANNER_POSITION.HOME_MAIN &&
+      b.state === BANNER_STATE.ENABLED &&
+      startsOk &&
+      endsOk
+    );
+  });
 
   const splitMainTitle = (
     full: string,
@@ -92,6 +170,24 @@ export default function Home() {
           className="pl-4 pr-2"
         />
 
+        {/* 상단(메인) 배너 */}
+        {mainBanners.length > 0 && (
+          <div className="pl-4">
+            <div className="flex pr-4 overflow-x-auto gap-2 snap-x snap-mandatory no-scrollbar scrollbar-hidden">
+              {mainBanners.map((b, idx) => (
+                <div key={b.id ?? idx}>
+                  <CollaborationStoryCard
+                    thumbnailUrl={b.imageUrl}
+                    title={b.title}
+                    subtitle={b.content}
+                    onClick={() => {}}
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
         {/* 카테고리 바로가기 메뉴 */}
         <div className="flex gap-1 px-4">
           {homeNavItems.map((item) => {
@@ -107,7 +203,7 @@ export default function Home() {
           })}
         </div>
 
-        {/* 협업 추천 섹션 */}
+        {/* 소상팩 추천 섹션 */}
         {typeList
           ?.filter((type) => type.isMain)
           .slice(0, 2)
@@ -149,26 +245,13 @@ export default function Home() {
           })}
 
         {/* 기획전 배너 */}
-        <div className="flex flex-col py-2">
-          <BannerList
-            banners={[
-              {
-                imageUrl: "https://placehold.co/600x400/png",
-                onClick: () => {},
-              },
-              {
-                imageUrl: "https://placehold.co/600x400/png",
-                onClick: () => {},
-              },
-              {
-                imageUrl: "https://placehold.co/600x400/png",
-                onClick: () => {},
-              },
-            ]}
-          />
-        </div>
+        {bottomBanners.length > 0 && (
+          <div className="flex flex-col py-2">
+            <BannerList banners={bottomBanners} />
+          </div>
+        )}
 
-        {/* 협업 추천 섹션 */}
+        {/* 소상팩 추천 섹션 */}
         {typeList
           ?.filter((type) => type.isMain)
           .slice(2)
@@ -209,7 +292,7 @@ export default function Home() {
             );
           })}
 
-        {/* 협업 만들기 */}
+        {/* 소상팩 만들기 */}
         <div className="flex flex-col px-4 gap-2">
           <p className="text-title text-gray-900 font-bold p-4">
             원하는 패키지를 찾지 못했나요?

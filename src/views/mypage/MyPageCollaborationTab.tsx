@@ -69,15 +69,15 @@ export default function MyPageCollaborationTab({ storeId }: Props) {
 
   return (
     <div className="w-full bg-white">
-      {/* 협업 정보 */}
+      {/* 소상팩 정보 */}
       <div className="flex flex-col px-4 pt-5 pb-8">
-        <p className="text-title text-gray-900 font-bold py-1">협업 정보</p>
+        <p className="text-title text-gray-900 font-bold py-1">소상팩 정보</p>
 
-        {/* 전체 협업 수 */}
+        {/* 전체 소상팩 요약 */}
         <div className="w-full flex flex-row py-3 mb-3">
           <div className="w-full flex flex-col p-4 text-center">
-            <p className="text-body text-gray-700">협업</p>
-            <p className="text-headline text-gray-900">{stats.total}</p>
+            <p className="text-body text-gray-700">소상팩</p>
+            <p className="text-headline text-gray-900">12</p>
           </div>
           <div className="w-full flex flex-col p-4 text-center">
             <p className="text-body text-gray-700">리뷰</p>
