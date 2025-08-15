@@ -50,6 +50,12 @@ export default function CollaborationCard({
   let isButtonDisabled: boolean = false;
   let showReviewSection: boolean = false;
 
+  const extractDistrict = (address: string): string => {
+    // "서울 성동구 성수이로 112,1층" -> "성동구"
+    const match = address.match(/([가-힣]+구)/);
+    return match ? match[1] : address;
+  };
+
   switch (state) {
     case "REOPENED":
     case "RECRUITING":
@@ -145,7 +151,9 @@ export default function CollaborationCard({
             <div className="flex flex-col items-start gap-1 self-stretch mt-[0.75rem]">
               <div className="flex gap-0.5 flex-wrap mb-1">
                 <span className="text-callout text-gray-700">
-                  {[region, storeCategory].filter(Boolean).join(" · ")}
+                  {[extractDistrict(region), storeCategory]
+                    .filter(Boolean)
+                    .join(" · ")}
                 </span>
               </div>
 
