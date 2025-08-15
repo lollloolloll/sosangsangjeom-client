@@ -78,12 +78,12 @@ export default function CollaborationDetailPage({
 
   return (
     <div className="h-screen flex flex-col w-full bg-gray-100">
-      {/* 헤더 */}
-      <div className="flex-1 overflow-auto top-0 left-0 right-0 z-20">
+      {/* 헤더 (이미지 위로 겹치게) */}
+      <div className="relative z-30">
         <Header
           variant="agreementDetail"
           storeName={isScrolled ? "소상팩 상세" : ""}
-          className={isScrolled ? "bg-gray-100 px-2" : "px-2"}
+          className="px-2 absolute top-0 inset-x-0"
           onBackClick={() => {
             router.back();
           }}
@@ -102,9 +102,10 @@ export default function CollaborationDetailPage({
               });
           }}
         />
-
+      </div>
+      <div className="flex-1 overflow-auto scrollbar-hidden">
         {/* 상단 이미지 */}
-        <div className="w-full max-w-md mx-auto">
+        <div className="w-full mx-auto">
           <Thumbnail
             src={initialData.images[0]}
             alt={collaboration.title}

@@ -306,10 +306,10 @@ export default function Header(props: IHeaderProps) {
       // ★ 2. 하트 아이콘의 색상을 isLiked 상태에만 의존하도록 단순화합니다.
       const heartColor = isLiked
         ? "text-Wild-Watermelon-500 fill-Wild-Watermelon-500" // 좋아요 눌렀을 때
-        : "text-gray-500"; // 좋아요 안 눌렀을 때 (항상 회색)
+        : "text-white"; // 좋아요 안 눌렀을 때 (항상 흰색)
 
-      // ★ 3. 다른 아이콘들의 색상도 회색으로 고정합니다.
-      const iconColor = "text-gray-500";
+      // ★ 3. 다른 아이콘들의 색상도 흰색으로 고정합니다.
+      const iconColor = "text-white";
 
       return (
         <div
