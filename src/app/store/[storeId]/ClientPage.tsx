@@ -16,11 +16,12 @@ import {
   useStoreDetailStore,
 } from "@/entities/store";
 import {
-  Button,
+  // Button,
   FavoriteButton,
   Thumbnail,
   TabList,
   getShortAddress,
+  mobileCtaPadding,
 } from "@/shared";
 
 interface Props {
@@ -126,7 +127,9 @@ export default function StoreDetailPage({ initialData }: Props) {
   const shortAddress = getShortAddress(store.address);
 
   return (
-    <div className="h-screen flex flex-col w-full bg-gray-100">
+    <div
+      className={`h-screen flex flex-col w-full bg-gray-100 ${mobileCtaPadding}`}
+    >
       {/* 헤더 (이미지 위로 겹치게) */}
       <div className="relative z-30">
         <Header
@@ -221,11 +224,11 @@ export default function StoreDetailPage({ initialData }: Props) {
       </div>
 
       {/* 하단 고정 버튼 */}
-      <div className="w-full px-4 py-2 bg-gray-100 border-t border-gray-300">
+      {/* <div className="w-full px-4 py-2 bg-gray-100 border-t border-gray-300">
         <Button variant="primary" size="lg" onClick={() => {}}>
           채팅하기
         </Button>
-      </div>
+      </div> */}
     </div>
   );
 }

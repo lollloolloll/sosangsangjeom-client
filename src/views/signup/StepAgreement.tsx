@@ -1,13 +1,14 @@
 "use client";
 
+import clsx from "clsx";
+import { useRouter } from "next/navigation";
 import {
   signupStore,
   SignupTitle,
   TERMS_TYPE,
   TermsCheckbox,
 } from "@/entities/auth";
-import { Button } from "@/shared";
-import { useRouter } from "next/navigation";
+import { Button, mobileCtaPadding, BottomCTA } from "@/shared";
 
 export default function StepAgreement() {
   const router = useRouter();
@@ -30,9 +31,14 @@ export default function StepAgreement() {
   };
 
   return (
-    <div className="w-full h-safe-screen flex flex-col bg-gray-200">
+    <div className="flex-1 min-h-0 flex flex-col bg-gray-200">
       {/* 스크롤 가능한 본문 영역 (버튼 높이만큼 바닥 패딩 확보) */}
-      <main className="flex-1 px-4 overflow-y-auto pb-[calc(env(safe-area-inset-bottom,0px)+92px)]">
+      <main
+        className={clsx(
+          "flex-1 min-h-0 overflow-y-auto px-4",
+          mobileCtaPadding
+        )}
+      >
         <SignupTitle
           subtitle="소상상점 이용을 위해"
           title="필수 약관에 동의해주세요."
@@ -84,18 +90,18 @@ export default function StepAgreement() {
         </div>
       </main>
 
-      <div className="sticky bottom-0 left-0 right-0 px-4 z-10 pt-2 pb-[calc(env(safe-area-inset-bottom,0px)+12px)] ">
+      <BottomCTA desktopVariant="sticky" maxWidthClassName="max-w-screen-sm">
         <Button
           variant="primary"
           size="lg"
-          className="w-full"
+          className="w-full h-14"
           isRounded
           onClick={nextStep}
           isDisabled={isNextDisabled}
         >
           다음
         </Button>
-      </div>
+      </BottomCTA>
     </div>
   );
 }

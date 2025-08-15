@@ -102,7 +102,7 @@ export default function FloatingSheet({
       <div
         ref={sheetRef}
         className={clsx(
-          "absolute left-0 bottom-0 w-full bg-gray-100 rounded-t-[1.75rem] overflow-hidden z-[10000] shadow-[0_-8px_12px_rgba(0,0,0,0.06)] transition-all duration-300 ease-in-out",
+          "absolute left-0 bottom-0 w-full bg-gray-100 rounded-t-[1.75rem] overflow-hidden z-30 shadow-[0_-8px_12px_rgba(0,0,0,0.06)] transition-all duration-300 ease-in-out",
           getTranslate()
         )}
         // 모바일 터치 인터랙션

@@ -2,7 +2,7 @@ import {
   CollaborationNoticeItem,
   applyCollaborationStore,
 } from "@/entities/collaboration";
-import { Button } from "@/shared";
+import { BottomCTA, Button } from "@/shared";
 
 export default function ApplyStepAgreeTerms() {
   const isNextDisabled = applyCollaborationStore((s) => s.isNextDisabled);
@@ -17,9 +17,9 @@ export default function ApplyStepAgreeTerms() {
   };
 
   return (
-    <div className="w-full h-safe-screen flex flex-col">
+    <div className="flex-1 min-h-0 flex flex-col bg-gray-100">
       {/* 스크롤 가능한 영역 */}
-      <main className="flex-1 px-4 overflow-y-auto pb-[calc(env(safe-area-inset-bottom,0px)+92px)]">
+      <main className="overflow-y-auto scrollbar-hidden h-full pb-44">
         <div className="flex flex-col gap-8 pt-5 pb-9">
           <CollaborationNoticeItem
             number={1}
@@ -44,7 +44,7 @@ export default function ApplyStepAgreeTerms() {
       </main>
 
       {/* 하단 고정 버튼 */}
-      <div className="sticky bottom-0 left-0 right-0 z-10 pt-2 pb-[calc(env(safe-area-inset-bottom,0px)+12px)] ">
+      <BottomCTA desktopVariant="sticky" maxWidthClassName="max-w-screen-sm">
         <Button
           variant="primary"
           size="lg"
@@ -55,7 +55,7 @@ export default function ApplyStepAgreeTerms() {
         >
           다음
         </Button>
-      </div>
+      </BottomCTA>
     </div>
   );
 }

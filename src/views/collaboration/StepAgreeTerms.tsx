@@ -8,7 +8,7 @@ import {
   postAgreements,
   PostAgreementsRequest,
 } from "@/entities/collaboration";
-import { Button } from "@/shared";
+import { BottomCTA, Button } from "@/shared";
 
 export default function StepAgreeTerms() {
   const router = useRouter();
@@ -58,8 +58,8 @@ export default function StepAgreeTerms() {
   };
 
   return (
-    <div>
-      <div className="flex flex-col gap-8 pt-5 pb-9">
+    <div className="flex-1 min-h-0 flex flex-col">
+      <div className="flex flex-col overflow-y-auto scrollbar-hidden h-full pb-44 gap-8">
         <CollaborationNoticeItem
           number={1}
           message="소상팩 시작 전 팀원들과 충분한 소통을 하고 역할을 명확히 분담하세요."
@@ -72,17 +72,18 @@ export default function StepAgreeTerms() {
           number={3}
           message="팀 프로젝트의 목표와 방향성을 모든 팀원이 이해하고 있어야합니다."
         />
+
+        <Button
+          variant="check"
+          onClick={() => handleCheckButtonClick()}
+          isChecked={terms}
+        >
+          가이드라인을 이해하고, 이행하겠습니다.
+        </Button>
       </div>
-      <Button
-        variant="check"
-        onClick={() => handleCheckButtonClick()}
-        isChecked={terms}
-      >
-        가이드라인을 이해하고, 이행하겠습니다.
-      </Button>
 
       {/* 하단 고정 버튼 */}
-      <div className="fixed w-full bottom-0 left-0 px-4 py-2 z-10">
+      <BottomCTA desktopVariant="sticky" maxWidthClassName="max-w-screen-sm">
         <Button
           variant="primary"
           size="lg"
@@ -93,7 +94,7 @@ export default function StepAgreeTerms() {
         >
           업로드
         </Button>
-      </div>
+      </BottomCTA>
     </div>
   );
 }

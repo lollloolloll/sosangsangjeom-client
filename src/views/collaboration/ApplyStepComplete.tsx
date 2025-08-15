@@ -2,21 +2,19 @@
 
 import { useRouter } from "next/navigation";
 import Complete from "@icons/collaboration_apply.svg";
-import { Button } from "@/shared";
+import { BottomCTA, Button } from "@/shared";
 
 export default function ApplyStepComplete() {
   const router = useRouter();
 
   return (
-    <div className="w-full h-safe-screen flex flex-col">
+    <div className="flex-1 min-h-0 flex flex-col bg-gray-100">
       {/* 스크롤 가능한 영역 */}
-      <main className="flex-1 px-4 overflow-y-auto pb-[calc(env(safe-area-inset-bottom,0px)+92px)]">
+      <main className="overflow-y-auto scrollbar-hidden h-full pb-44">
         <Complete />
       </main>
-      {/* 하단 고정 버튼 */}
-      <div className="sticky bottom-0 left-0 right-0 z-10 pt-2 pb-[calc(env(safe-area-inset-bottom,0px)+12px)] ">
-        {/* <div className="flex flex-col gap-2"> */}
-        {/* <Button
+      {/* <div className="flex flex-col gap-2"> */}
+      {/* <Button
             variant="primary"
             size="lg"
             className="w-full"
@@ -24,6 +22,7 @@ export default function ApplyStepComplete() {
           >
             빠른 소상팩 수락을 위해 채팅하기
           </Button> */}
+      <BottomCTA desktopVariant="sticky" maxWidthClassName="max-w-screen-sm">
         <Button
           variant="secondary"
           size="lg"
@@ -32,8 +31,7 @@ export default function ApplyStepComplete() {
         >
           소상팩 목록으로 가기
         </Button>
-        {/* </div> */}
-      </div>
+      </BottomCTA>
     </div>
   );
 }

@@ -29,7 +29,15 @@ export default function SignupPage() {
   const bgColorClass = step === "agreement" ? "bg-gray-200" : "bg-white";
 
   return (
-    <div className="w-full h-safe-screen flex flex-col">
+    <div
+      className={[
+        "w-full flex flex-col",
+        "min-h-screen",
+        "supports-[height:100dvh]:min-h-[100dvh]",
+        "supports-[height:100svh]:min-h-[100svh]",
+        bgColorClass,
+      ].join(" ")}
+    >
       {!headerDisabled && (
         <Header
           variant="back"
@@ -38,7 +46,10 @@ export default function SignupPage() {
         />
       )}
 
-      <form onSubmit={(e) => e.preventDefault()}>
+      <form
+        onSubmit={(e) => e.preventDefault()}
+        className="flex-1 min-h-0 flex flex-col"
+      >
         {step === "agreement" && <StepAgreement />}
         {/* {step === "userType" && <StepUserType />} */}
         {step === "ownerInfo" && <StepOwnerInfo />}
