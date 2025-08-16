@@ -6,6 +6,8 @@ import api from "@/shared/api";
  * 내 정보 조회
  */
 export const getUsersOwn = async (): Promise<GetUserResponse> => {
-  const response = await api.get<GetUserResponse>("/users/own");
+  const response = await api.get<GetUserResponse>("/users/own", {
+    requiresAuth: true,
+  });
   return response.data;
 };

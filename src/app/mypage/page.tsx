@@ -12,20 +12,42 @@ export default function MyPage() {
 
   const [user, setUser] = useState<GetUserData>(); // 내 정보
   const [selectedTab, setSelectedTab] = useState(0); // 탭 인덱스
-
+  const [isLoading, setIsLoading] = useState(true);
   useEffect(() => {
-    const fetch = async () => {
-      const res = await getUsersOwn();
-      console.log("마이페이지 res===", res.data);
-
-      setUser(res.data);
+    const fetchUserData = async () => {
+      try {
+        const res = await getUsersOwn();
+        setUser(res.data);
+      } catch (err) {
+        if (
+          typeof err === "object" &&
+          err !== null &&
+          "__authRequired" in err
+        ) {
+          router.push("/login");
+        } else {
+          console.error("내 정보 불러오기 실패", err);
+          router.back();
+        }
+      } finally {
+        setIsLoading(false);
+      }
     };
-    fetch();
-  }, []);
+    fetchUserData();
+  }, [router]);
 
   const store = user?.store?.[0];
 
-  if (!user) return <p className="p-4">불러오는 중...</p>;
+  if (isLoading) {
+    return <p className="p-4">불러오는 중...</p>;
+  }
+  if (!user) {
+    return (
+      <div className="p-4">
+        사용자 정보를 불러올 수 없습니다. 다시 시도해 주세요.
+      </div>
+    );
+  }
 
   return (
     <div className="h-screen overflow-auto w-full bg-gray-100 pb-24">
