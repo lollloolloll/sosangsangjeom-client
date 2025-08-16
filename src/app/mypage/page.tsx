@@ -50,7 +50,7 @@ export default function MyPage() {
   }
 
   return (
-    <div className="h-screen overflow-auto w-full bg-gray-100 pb-24">
+    <div className="h-screen overflow-auto w-full bg-gray-100 pb-30">
       {/* 헤더 */}
       <div className="pl-4 pr-2">
         <Header
