@@ -3,12 +3,27 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   output: "standalone",
   images: {
-    domains: [
-      "placehold.co",
-      "i.pravatar.cc",
-      "file.sosangsangjeom.com",
-      "example.com",
-      "octapi.lxzin.com",
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "file.sosangsangjeom.com",
+      },
+      {
+        protocol: "https",
+        hostname: "placehold.co",
+      },
+      {
+        protocol: "https",
+        hostname: "i.pravatar.cc",
+      },
+      {
+        protocol: "https",
+        hostname: "example.com",
+      },
+      {
+        protocol: "https",
+        hostname: "octapi.lxzin.com",
+      },
     ],
   },
   eslint: {},
