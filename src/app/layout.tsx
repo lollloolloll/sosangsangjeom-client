@@ -6,6 +6,7 @@ import LayoutWithNav from "@/widgets/navbar";
 import SplashProvider from "@/widgets/splashScreen/SplashProvider";
 import { nps, pretendard } from "@/shared/font";
 import AppToaster from "@/shared/ui/Toaster";
+import UserInitializer from "@/app/UserInitializer";
 
 export const metadata: Metadata = {
   title: "소상상점",
@@ -59,9 +60,11 @@ export default function RootLayout({
         </noscript>
 
         <SplashProvider>
-          <GTMPageViewTracker />
-          <AppToaster />
-          <LayoutWithNav>{children}</LayoutWithNav>
+          <UserInitializer>
+            <GTMPageViewTracker />
+            <AppToaster />
+            <LayoutWithNav>{children}</LayoutWithNav>
+          </UserInitializer>
         </SplashProvider>
       </body>
     </html>

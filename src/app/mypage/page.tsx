@@ -1,52 +1,44 @@
 "use client";
-
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { MypageCollaborationTab, MypageOverviewTab } from "@/views/mypage";
 import Header from "@/widgets/header/ui/Header";
-import { GetUserData, getUsersOwn } from "@/entities/user";
+import { useUserStore } from "@/entities/user/model/userStore";
 import { Avatar, ProfileAvatar, TabList, Tag } from "@/shared";
+import toast from "react-hot-toast";
 
 export default function MyPage() {
+  const { user, isLoading } = useUserStore();
   const router = useRouter();
-
-  const [user, setUser] = useState<GetUserData>(); // 내 정보
   const [selectedTab, setSelectedTab] = useState(0); // 탭 인덱스
-  const [isLoading, setIsLoading] = useState(true);
+
+  // --- 👇 바로 이 부분입니다! 리다이렉션 로직 추가 ---
   useEffect(() => {
-    const fetchUserData = async () => {
-      try {
-        const res = await getUsersOwn();
-        setUser(res.data);
-      } catch (err) {
-        if (
-          typeof err === "object" &&
-          err !== null &&
-          "__authRequired" in err
-        ) {
-          router.push("/login");
-        } else {
-          console.error("내 정보 불러오기 실패", err);
-          router.back();
-        }
-      } finally {
-        setIsLoading(false);
-      }
-    };
-    fetchUserData();
-  }, [router]);
+    if (isLoading) {
+      return;
+    }
+
+    if (!user) {
+      toast.error("로그인이 필요한 서비스예요. 로그인 후 다시 시도해 주세요.");
+      router.replace("/login");
+      return;
+    }
+
+    if (!user.store || user.store.length === 0) {
+      // ✨ 토스트 추가
+      toast("마이페이지를 이용하려면 상점 등록이 필요해요!", { icon: "🏪" });
+      router.replace("/signup"); // 또는 '/shop/register'
+      return;
+    }
+  }, [isLoading, user, router]);
 
   const store = user?.store?.[0];
 
-  if (isLoading) {
+  // --- 👇 렌더링 차단 로직 (깜빡임 방지) ---
+  // 로딩 중이거나, 리다이렉션이 필요한 상태(user나 store가 없는 경우)일 때는
+  // 로딩 화면을 보여주어 실제 페이지 내용이 잠시 보이는 것을 방지합니다.
+  if (isLoading || !user || !store) {
     return <p className="p-4">불러오는 중...</p>;
-  }
-  if (!user) {
-    return (
-      <div className="p-4">
-        사용자 정보를 불러올 수 없습니다. 다시 시도해 주세요.
-      </div>
-    );
   }
 
   return (
