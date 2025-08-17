@@ -215,7 +215,7 @@ export default function CollaborationPage() {
       </div>
 
       {/* 3. FAB 버튼 */}
-      <div className="fixed bottom-24 right-4 z-30">
+      <div className="fixed bottom-24 right-4 z-30 md:right-[calc(50vw-300px+1rem)]">
         <FabButton onClick={() => router.push("/collaborations/new")} />
       </div>
     </div>
