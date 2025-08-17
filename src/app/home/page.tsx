@@ -23,15 +23,6 @@ import Header from "@/widgets/header/ui/Header";
 import { Button, FabButton } from "@/shared";
 import { GetUserData, getUsersOwn } from "@/entities/user";
 
-// 추후 href 수정 예정
-const homeNavItems = [
-  { label: "전체 소상팩", href: "/collaborations" },
-  { label: "소상팩", href: "/collaborations" },
-  { label: "함께 할인", href: "/collaborations" },
-  { label: "공동구매", href: "/collaborations" },
-  { label: "공간공유", href: "/collaborations" },
-] as const;
-
 export default function Home() {
   const router = useRouter();
 
@@ -190,17 +181,16 @@ export default function Home() {
 
         {/* 카테고리 바로가기 메뉴 */}
         <div className="flex gap-1 px-4">
-          {homeNavItems.map((item) => {
-            return (
-              <HomeCategoryMenu
-                key={item.label}
-                label={item.label}
-                onClick={() => {
-                  router.push(item.href);
-                }}
-              />
-            );
-          })}
+          {typeList?.map((item) => (
+            <HomeCategoryMenu
+              key={item.id}
+              label={item.value}
+              iconUrl={item.iconUrl}
+              onClick={() => {
+                router.push(`/collaborations?agreementsTypeId=${item.id}`);
+              }}
+            />
+          ))}
         </div>
 
         {/* 소상팩 추천 섹션 */}
