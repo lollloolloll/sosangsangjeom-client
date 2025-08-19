@@ -228,22 +228,17 @@ export default function CollaborationDetailPage({
       </div>
 
       {/* 하단 고정 버튼 */}
-      <div className="fixed bottom-0 left-0 right-0 z-10">
+      <div
+        className="fixed bottom-0 left-0 right-0 z-10"
+        style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
+      >
         {/*
-          mx-auto, max-w-[600px]: PC에서 중앙 정렬을 위한 컨테이너
+          mx-auto, max-w-[420px]: PC에서 중앙 정렬을 위한 컨테이너 (Navbar와 동일하게 조정)
           bg-gray-100, border-t, border-gray-300: 기존 스타일 유지
         */}
-        <div className="mx-auto max-w-[600px] bg-gray-100 border-t border-gray-300">
+        <div className="mx-auto max-w-none md:max-w-[420px] bg-gray-100 border-t border-gray-300">
           {collaboration?.progressState === "RECRUITING" && (
             <div className="flex gap-2 px-4 py-2">
-              <Button
-                variant="secondary"
-                size="lg"
-                isDisabled
-                onClick={() => {}}
-              >
-                채팅하기
-              </Button>
               <Button
                 variant="primary"
                 size="lg"
@@ -261,7 +256,6 @@ export default function CollaborationDetailPage({
                 variant="primary"
                 size="lg"
                 isDisabled
-                isRounded
                 onClick={() => {}}
               >
                 이미 진행 중인 소상팩이에요
@@ -274,7 +268,6 @@ export default function CollaborationDetailPage({
                 variant="secondary"
                 size="lg"
                 isDisabled
-                isRounded
                 onClick={() => {}}
               >
                 재진행 요청하기
