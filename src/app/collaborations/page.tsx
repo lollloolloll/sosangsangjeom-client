@@ -1,6 +1,6 @@
 "use client";
 import { useRouter, useSearchParams } from "next/navigation"; // Added useSearchParams
-import React, { useState, useEffect, useRef, useCallback } from "react"; // Added useCallback
+import React, { useState, useEffect, useRef, useCallback, useMemo } from "react"; // Added useMemo
 import { CollaborationList } from "@/views/collaboration";
 import Header from "@/widgets/header/ui/Header";
 import ChipList from "@/widgets/chipList/ui/ChipList";
@@ -14,20 +14,25 @@ import { FabButton, TabList } from "@/shared";
 export default function CollaborationPage() {
   const router = useRouter();
 
-  const TAB_TO_PROGRESS_STATE: Record<
-    string,
-    AGREEMENTS_PROGRESS_STATE | undefined
-  > = {
-    전체: undefined,
-    모집중: AGREEMENTS_PROGRESS_STATE.RECRUITING,
-    진행중: AGREEMENTS_PROGRESS_STATE.STARTING,
-    완료: AGREEMENTS_PROGRESS_STATE.COMPLETED,
-  };
+  const TAB_TO_PROGRESS_STATE = useMemo(
+    () =>
+      ({
+        전체: undefined,
+        모집중: AGREEMENTS_PROGRESS_STATE.RECRUITING,
+        진행중: AGREEMENTS_PROGRESS_STATE.STARTING,
+        완료: AGREEMENTS_PROGRESS_STATE.COMPLETED,
+      } as Record<string, AGREEMENTS_PROGRESS_STATE | undefined>),
+    []
+  );
 
-  const SORT_MAP: Record<string, "CREATED_AT:DESC" | "CREATED_AT:ASC"> = {
-    최신순: "CREATED_AT:DESC",
-    인기순: "CREATED_AT:ASC",
-  };
+  const SORT_MAP = useMemo(
+    () =>
+      ({
+        최신순: "CREATED_AT:DESC",
+        인기순: "CREATED_AT:ASC",
+      } as Record<string, "CREATED_AT:DESC" | "CREATED_AT:ASC">),
+    []
+  );
 
   const [agreementTypes, setAgreementTypes] = useState<GetAgreementTypesData[]>(
     []
