@@ -1,4 +1,5 @@
 "use client";
+import Default_Thumb from "@images/collaboration_thumb.png";
 
 export interface IBannerItemProps {
   imageUrl?: string;
@@ -6,13 +7,11 @@ export interface IBannerItemProps {
 }
 
 export default function BannerItem({ imageUrl, onClick }: IBannerItemProps) {
-  const backgroundStyle = imageUrl
-    ? {
-        backgroundImage: `url(${imageUrl})`,
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-      }
-    : {};
+  const backgroundStyle = {
+    backgroundImage: `url(${imageUrl || Default_Thumb.src})`,
+    backgroundSize: "cover",
+    backgroundPosition: "center",
+  };
 
   return (
     <div

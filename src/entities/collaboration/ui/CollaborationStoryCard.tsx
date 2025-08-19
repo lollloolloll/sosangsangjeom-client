@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Default_Thumb from "@images/collaboration_thumb.png";
 
 interface ICollaborationStoryCardProps {
   thumbnailUrl?: string | null;
@@ -20,7 +21,7 @@ export default function CollaborationStoryCard({
     >
       {/* 배경 이미지 */}
       <Image
-        src={thumbnailUrl || "/images/default-thumbnail.jpg"}
+        src={thumbnailUrl || Default_Thumb}
         alt={title}
         width={400}
         height={300}

@@ -1,4 +1,5 @@
 import { Thumbnail, Tag } from "@/shared";
+import Default_Thumb from "@images/collaboration_thumb.png";
 
 interface ICollaborationGalleryItemProps {
   thumbnailUrl?: string;
@@ -18,8 +19,7 @@ export default function CollaborationGalleryItem({
   onClick,
 }: ICollaborationGalleryItemProps) {
   // Use a placeholder image if thumbnailUrl is not provided
-  // TODO: Replace with a proper placeholder asset from the project
-  const imageSrc = thumbnailUrl || "https://via.placeholder.com/160x160?text=No+Image";
+  const imageSrc = thumbnailUrl || Default_Thumb.src;
 
   return (
     <div
