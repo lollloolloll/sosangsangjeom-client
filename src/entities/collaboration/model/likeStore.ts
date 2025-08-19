@@ -60,7 +60,6 @@ export const useLikeStore = create<CollaborationLikeState>((set, get) => ({
       await postAgreementsLikes({ agreementsId: agreementId });
     } catch (error) {
       console.error("Failed to toggle like, reverting UI:", error);
-      alert("요청 처리 중 오류가 발생했습니다. 다시 시도해주세요.");
       set({ likedIds: originalLikedIds });
     } finally {
       set({ isToggling: false });
