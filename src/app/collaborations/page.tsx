@@ -1,6 +1,6 @@
 "use client";
-import { useRouter } from "next/navigation";
-import React, { useState, useEffect, useRef } from "react";
+import { useRouter, useSearchParams } from "next/navigation"; // Added useSearchParams
+import React, { useState, useEffect, useRef, useCallback } from "react"; // Added useCallback
 import { CollaborationList } from "@/views/collaboration";
 import Header from "@/widgets/header/ui/Header";
 import ChipList from "@/widgets/chipList/ui/ChipList";
@@ -39,6 +39,7 @@ export default function CollaborationPage() {
   const [selectedSort, setSelectedSort] = useState("최신순");
 
   const [isSearchMode, setIsSearchMode] = useState(false);
+  const searchParams = useSearchParams(); // Initialize useSearchParams
   const [searchQuery, setSearchQuery] = useState("");
   const [submittedSearchQuery, setSubmittedSearchQuery] = useState("");
 
@@ -46,13 +47,18 @@ export default function CollaborationPage() {
   const headerAndFilterRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const initialAgreementsTypeId = searchParams.get("agreementsTypeId");
+    if (initialAgreementsTypeId) {
+      setSelectedAgreementTypeId(parseInt(initialAgreementsTypeId, 10));
+    }
+
     getAgreementTypesRequests({
       page: 1,
       take: 10,
     }).then((res) => {
       setAgreementTypes(res.data);
     });
-  }, []);
+  }, [searchParams]); // Added searchParams to dependencies
 
   // 스크롤 감지 로직 (ESLint 경고 수정됨)
   useEffect(() => {
@@ -79,16 +85,13 @@ export default function CollaborationPage() {
   }, []); // 의존성 배열은 비어있는 것이 맞습니다.
 
   const handleAgreementTypeClick = (chipValue: string | undefined) => {
-    if (!chipValue) {
-      setSelectedAgreementTypeId(undefined);
-      return;
-    }
-    const selectedType = agreementTypes.find(
-      (type) => type.value === chipValue
-    );
-    setSelectedAgreementTypeId(
-      selectedType?.id === 0 ? undefined : selectedType?.id
-    );
+    const newTypeId = chipValue
+      ? agreementTypes.find((type) => type.value === chipValue)?.id === 0
+        ? undefined
+        : agreementTypes.find((type) => type.value === chipValue)?.id
+      : undefined;
+    setSelectedAgreementTypeId(newTypeId);
+    updateUrlParams(selectedTab, newTypeId, selectedSort, submittedSearchQuery);
   };
 
   const handleSearchKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -96,6 +99,7 @@ export default function CollaborationPage() {
     if (e.key === "Enter") {
       setSubmittedSearchQuery(searchQuery);
       setIsSearchMode(false);
+      updateUrlParams(selectedTab, selectedAgreementTypeId, selectedSort, searchQuery);
     }
   };
 
@@ -107,7 +111,35 @@ export default function CollaborationPage() {
   const handleCloseSearch = () => {
     setIsSearchMode(false);
     setSearchQuery("");
+    setSubmittedSearchQuery(""); // Clear submitted search query
+    updateUrlParams(selectedTab, selectedAgreementTypeId, selectedSort, "");
   };
+
+  // Function to update URL parameters
+  const updateUrlParams = useCallback(
+    (
+      tab: string,
+      agreementTypeId: number | undefined,
+      sort: string,
+      search: string
+    ) => {
+      const newSearchParams = new URLSearchParams();
+      if (tab !== "전체") {
+        newSearchParams.set("progressState", TAB_TO_PROGRESS_STATE[tab] || "");
+      }
+      if (agreementTypeId !== undefined) {
+        newSearchParams.set("agreementsTypeId", agreementTypeId.toString());
+      }
+      if (sort !== "최신순") {
+        newSearchParams.set("sort", SORT_MAP[sort] || "");
+      }
+      if (search) {
+        newSearchParams.set("search", search);
+      }
+      router.replace(`?${newSearchParams.toString()}`); // Removed shallow: true as it's not supported in App Router
+    },
+    [router, TAB_TO_PROGRESS_STATE, SORT_MAP]
+  );
 
   const filterKey = `${selectedTab}-${
     selectedAgreementTypeId || "all"
@@ -166,9 +198,11 @@ export default function CollaborationPage() {
           <TabList
             tabs={["전체", "모집중", "진행중", "완료"]}
             selected={["전체", "모집중", "진행중", "완료"].indexOf(selectedTab)}
-            onChange={(index) =>
-              setSelectedTab(["전체", "모집중", "진행중", "완료"][index])
-            }
+            onChange={(index) => {
+              const newTab = ["전체", "모집중", "진행중", "완료"][index];
+              setSelectedTab(newTab);
+              updateUrlParams(newTab, selectedAgreementTypeId, selectedSort, submittedSearchQuery);
+            }}
           />
           <div className="flex flex-col gap-4 px-4 py-4">
             <p className="text-title text-gray-900">
@@ -189,11 +223,13 @@ export default function CollaborationPage() {
                   onChipClick={(dropdownItem) => {
                     if (dropdownItem) {
                       setSelectedSort(dropdownItem);
+                      updateUrlParams(selectedTab, selectedAgreementTypeId, dropdownItem, submittedSearchQuery);
                     }
                   }}
-                  onDropdownItemClick={(dropdownItem) =>
-                    setSelectedSort(dropdownItem)
-                  }
+                  onDropdownItemClick={(dropdownItem) => {
+                    setSelectedSort(dropdownItem);
+                    updateUrlParams(selectedTab, selectedAgreementTypeId, dropdownItem, submittedSearchQuery);
+                  }}
                 />
               </div>
             </div>
