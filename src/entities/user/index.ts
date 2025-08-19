@@ -1,4 +1,5 @@
 export * from "./api/userApi";
 
-export * from "./types";
+export * from "./model/userStore";
 
+export * from "./types";
