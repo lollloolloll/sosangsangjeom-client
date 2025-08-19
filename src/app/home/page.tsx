@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import allIconUrl from "@/assets/icons/all.svg?url";
 import {
   CollaborationGalleryItem,
   CollaborationStoryCard,
@@ -177,6 +178,11 @@ export default function Home() {
 
         {/* 카테고리 바로가기 메뉴 */}
         <div className="flex gap-1 px-4">
+          <HomeCategoryMenu
+            label="전체"
+            iconUrl={allIconUrl}
+            onClick={() => router.push("/collaborations")}
+          />
           {typeList?.map((item) => (
             <HomeCategoryMenu
               key={item.id}
