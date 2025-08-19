@@ -3,10 +3,11 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   output: "standalone",
   images: {
+    dangerouslyAllowSVG: true,
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "file.sosangsangjeom.com",
+        hostname: "**.sosangsangjeom.com",
       },
       {
         protocol: "https",
