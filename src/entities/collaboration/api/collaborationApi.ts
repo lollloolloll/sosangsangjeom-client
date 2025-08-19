@@ -78,7 +78,8 @@ export const postAgreementsLikes = async (
 ): Promise<ApiResponse<PostAgreementsLikesData>> => {
   const response = await api.post<ApiResponse<PostAgreementsLikesData>>(
     "/agreements-likes",
-    payload
+    payload,
+    { requiresAuth: true }
   );
   console.log(response.data);
   return response.data;

@@ -30,7 +30,7 @@ export default function Navbar() {
       className="fixed bottom-0 left-0 right-0 z-50 flex justify-center"
       style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
     >
-      <div className="w-full max-w-none md:max-w-[600px] border-t border-gray-300 bg-gray-100 flex items-center justify-between px-4">
+      <div className="w-full max-w-none md:max-w-[420px] border-t border-gray-300 bg-gray-100 flex items-center justify-between px-4">
         {navItems.map((item) => {
           const isSelected = pathname.startsWith(item.href);
 

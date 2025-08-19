@@ -39,11 +39,9 @@ export default function MyPageCollaborationTab({ storeId }: Props) {
           page: 1,
           take: 50,
           progressState: filter,
+          requestStoreId: storeId, // storeId가 존재하면 추가
         });
-        const list = res.data.filter(
-          (a) => a.requestStore && a.requestStore.id === storeId
-        );
-        setAgreements(list);
+        setAgreements(res.data); // 서버에서 필터링하므로 클라이언트 필터링 제거
       } finally {
         setLoading(false);
       }

@@ -21,16 +21,6 @@ import {
 import BannerList from "@/widgets/banner/ui/BannerList";
 import Header from "@/widgets/header/ui/Header";
 import { Button, FabButton } from "@/shared";
-import { GetUserData, getUsersOwn } from "@/entities/user";
-
-// 추후 href 수정 예정
-const homeNavItems = [
-  { label: "전체 소상팩", href: "/collaborations" },
-  { label: "소상팩", href: "/collaborations" },
-  { label: "함께 할인", href: "/collaborations" },
-  { label: "공동구매", href: "/collaborations" },
-  { label: "공간공유", href: "/collaborations" },
-] as const;
 
 export default function Home() {
   const router = useRouter();
@@ -49,6 +39,7 @@ export default function Home() {
           take: 10,
         });
         setTypeList(Array.isArray(data) ? data : [data]);
+        console.log("Fetched agreement types:", JSON.stringify(data, null, 2));
       } catch (error) {
         console.error("타입 불러오기 실패:", error);
       }
@@ -68,8 +59,12 @@ export default function Home() {
         setCollaborationList(
           Array.isArray(response.data) ? response.data : [response.data]
         );
+        console.log(
+          "Fetched collaboration list:",
+          JSON.stringify(response.data, null, 2)
+        );
       } catch (error) {
-        console.error("소상팩 요청 실패:", error);
+        console.error("협업 목록 불러오기 실패:", error);
       }
     }
 
@@ -78,33 +73,20 @@ export default function Home() {
 
   // 배너 불러오기
   useEffect(() => {
-    async function fetchCollaborationList() {
+    async function fetchBannerList() {
       try {
         const res = await getBannersRequests({
           page: 1,
           take: 10,
         });
         setBannerList(res.data);
+        console.log("Fetched banner list:", JSON.stringify(res.data, null, 2));
       } catch (error) {
-        console.error("소상팩 요청 실패:", error);
+        console.error("배너 불러오기 실패:", error);
       }
     }
 
-    fetchCollaborationList();
-  }, []);
-
-  useEffect(() => {
-    async function fetch() {
-      try {
-        const response = await getUsersOwn();
-        const user: GetUserData = response.data;
-        console.log(user);
-      } catch (error) {
-        console.error("소상팩 요청 실패:", error);
-      }
-    }
-
-    fetch();
+    fetchBannerList();
   }, []);
 
   // 하단 배너 아이템 분리
@@ -127,6 +109,10 @@ export default function Home() {
         if (b.linkUrl) window.open(b.linkUrl, "_blank");
       },
     }));
+  console.log(
+    "Filtered bottom banners:",
+    JSON.stringify(bottomBanners, null, 2)
+  );
 
   // 상단 배너 아이템 분리
   const mainBanners = (bannerList ?? []).filter((b) => {
@@ -141,6 +127,7 @@ export default function Home() {
       endsOk
     );
   });
+  console.log("Filtered main banners:", JSON.stringify(mainBanners, null, 2));
 
   const splitMainTitle = (
     full: string,
@@ -190,17 +177,16 @@ export default function Home() {
 
         {/* 카테고리 바로가기 메뉴 */}
         <div className="flex gap-1 px-4">
-          {homeNavItems.map((item) => {
-            return (
-              <HomeCategoryMenu
-                key={item.label}
-                label={item.label}
-                onClick={() => {
-                  router.push(item.href);
-                }}
-              />
-            );
-          })}
+          {typeList?.map((item) => (
+            <HomeCategoryMenu
+              key={item.id}
+              label={item.value}
+              iconUrl={item.iconUrl}
+              onClick={() => {
+                router.push(`/collaborations?agreementsTypeId=${item.id}`);
+              }}
+            />
+          ))}
         </div>
 
         {/* 소상팩 추천 섹션 */}
@@ -208,13 +194,21 @@ export default function Home() {
           ?.filter((type) => type.isMain)
           .slice(0, 2)
           .map((type) => {
+            console.log(
+              "Processing type (slice 0,2):",
+              JSON.stringify(type, null, 2)
+            );
             const [leftText, highlightText, rightText] = splitMainTitle(
               type.mainTitle,
               type.mainTitleHighlightWord
             );
 
             const matchedCollaborations = collaborationList?.filter(
-              (item) => item.agreementsTypeId === type.id
+              (item) => item.agreementsType.id === type.id
+            );
+            console.log(
+              `Matched collaborations for type ${type.id}:`,
+              JSON.stringify(matchedCollaborations, null, 2)
             );
 
             if (!matchedCollaborations?.length) return null;
@@ -256,13 +250,21 @@ export default function Home() {
           ?.filter((type) => type.isMain)
           .slice(2)
           .map((type) => {
+            console.log(
+              "Processing type (slice 2):",
+              JSON.stringify(type, null, 2)
+            );
             const [leftText, highlightText, rightText] = splitMainTitle(
               type.mainTitle,
               type.mainTitleHighlightWord
             );
 
             const matchedCollaborations = collaborationList?.filter(
-              (item) => item.agreementsTypeId === type.id
+              (item) => item.agreementsType.id === type.id
+            );
+            console.log(
+              `Matched collaborations for type ${type.id}:`,
+              JSON.stringify(matchedCollaborations, null, 2)
             );
 
             if (!matchedCollaborations?.length) return null;
@@ -315,7 +317,7 @@ export default function Home() {
       </div>
 
       {/* FAB 버튼 */}
-      <div className="fixed bottom-24 right-4 z-30 md:right-[calc(50vw-300px+1rem)]">
+      <div className="fixed bottom-24 right-4 z-30 md:right-[calc(50vw-210px+1rem)]">
         <FabButton onClick={() => router.push("/collaborations/new")} />
       </div>
     </div>

@@ -1,4 +1,5 @@
 import { Thumbnail, Tag } from "@/shared";
+import Default_Thumb from "@images/collaboration_thumb.png";
 
 interface ICollaborationGalleryItemProps {
   thumbnailUrl?: string;
@@ -17,13 +18,16 @@ export default function CollaborationGalleryItem({
   storename,
   onClick,
 }: ICollaborationGalleryItemProps) {
+  // Use a placeholder image if thumbnailUrl is not provided
+  const imageSrc = thumbnailUrl || Default_Thumb.src;
+
   return (
     <div
       className="flex flex-col gap-3 min-w-40 max-w-40 bg-white cursor-pointer"
       onClick={onClick}
     >
       <Thumbnail
-        src={thumbnailUrl}
+        src={imageSrc}
         alt={title}
         fullWidth
         className="w-40 h-40"
