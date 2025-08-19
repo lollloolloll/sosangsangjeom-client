@@ -25,17 +25,21 @@ export default function OnBoardingPage() {
   }, []);
 
   // 온보딩 진입 기록
-  useEffect(() => {
-    fetch("/api/onboarding", {
-      method: "POST",
-    })
-      .then(() => {
-        console.log("쿠키 저장 완료");
-      })
-      .catch((err) => {
-        console.error("쿠키 저장 실패:", err);
+  const handleCompleteOnboarding = async (path: string) => {
+    try {
+      // 먼저 쿠키 설정 API를 호출합니다.
+      await fetch("/api/onboarding", {
+        method: "POST",
       });
-  }, []);
+      console.log("온보딩 완료 쿠키 저장 성공");
+    } catch (err) {
+      console.error("쿠키 저장 실패:", err);
+      // 실패하더라도 일단 페이지는 이동시킬 수 있습니다.
+    } finally {
+      // 쿠키 설정 여부와 관계없이 페이지를 이동합니다.
+      router.push(path);
+    }
+  };
 
   const goNext = () => {
     if (onboarding && step < onboarding.length - 1) {
@@ -130,7 +134,7 @@ export default function OnBoardingPage() {
               size="lg"
               isRounded
               className="w-1/2 border-gray-500 text-gray-700"
-              onClick={() => router.push("/login")}
+              onClick={() => handleCompleteOnboarding("/login")}
             >
               로그인하기
             </Button>
@@ -139,7 +143,7 @@ export default function OnBoardingPage() {
               size="lg"
               isRounded
               className="w-1/2"
-              onClick={() => router.push("/home")}
+              onClick={() => handleCompleteOnboarding("/home")}
             >
               둘러보기
             </Button>
