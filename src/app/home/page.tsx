@@ -179,7 +179,9 @@ export default function Home() {
                     thumbnailUrl={b.imageUrl}
                     title={b.title}
                     subtitle={b.content}
-                    onClick={() => {}}
+                    onClick={() => {
+                      router.push(`${b.linkUrl}`);
+                    }}
                   />
                 </div>
               ))}
