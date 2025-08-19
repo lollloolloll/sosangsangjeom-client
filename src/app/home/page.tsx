@@ -181,7 +181,7 @@ export default function Home() {
             <HomeCategoryMenu
               key={item.id}
               label={item.value}
-              iconUrl={item.iconUrl}
+              iconUrl={`${item.iconUrl}original.svg`}
               onClick={() => {
                 router.push(`/collaborations?agreementsTypeId=${item.id}`);
               }}
