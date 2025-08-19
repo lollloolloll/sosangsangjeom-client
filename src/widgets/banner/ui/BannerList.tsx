@@ -64,7 +64,7 @@ export default function BannerList({ banners }: IBannerListProps) {
         className="flex overflow-x-auto px-4 gap-[0.63rem] scroll-snap-x snap-mandatory no-scrollbar scrollbar-hidden"
       >
         {banners.map((banner, idx) => (
-          <div key={idx} className="shrink-0" style={{ width: "100%" }}>
+          <div key={idx} className="shrink-0 w-[100%]">
             <BannerItem {...banner} />
           </div>
         ))}

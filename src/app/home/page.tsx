@@ -107,6 +107,8 @@ export default function Home() {
     })
     .map((b) => ({
       imageUrl: b.imageUrl ?? undefined,
+      title: b.title ?? undefined,
+      content: b.content ?? undefined,
       onClick: () => {
         if (b.linkUrl) window.open(b.linkUrl, "_blank");
       },
