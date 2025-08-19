@@ -14,18 +14,19 @@ function isValidUrl(url: string): boolean {
   }
 }
 
-// 페이지 props 타입을 정의합니다.
+// 페이지 props 타입을 정의합니다. (Promise로 래핑)
 interface PostDetailPageProps {
-  params: {
+  params: Promise<{
     postsId: string;
-  };
+  }>;
 }
 
 // 동적 메타데이터 생성 (SEO 및 공유용)
 export async function generateMetadata({
   params,
 }: PostDetailPageProps): Promise<Metadata> {
-  const postsIdNum = Number(params.postsId);
+  const { postsId } = await params; // await 추가
+  const postsIdNum = Number(postsId);
   if (isNaN(postsIdNum)) return { title: "잘못된 요청" };
 
   try {
@@ -60,7 +61,8 @@ export const viewport: Viewport = {
 
 // 페이지 컴포넌트
 export default async function PostDetailPage({ params }: PostDetailPageProps) {
-  const postsIdNum = Number(params.postsId);
+  const { postsId } = await params; // await 추가
+  const postsIdNum = Number(postsId);
 
   if (isNaN(postsIdNum)) {
     notFound();
