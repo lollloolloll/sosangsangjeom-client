@@ -82,7 +82,7 @@ export default async function PostDetailPage({ params }: PostDetailPageProps) {
   }
 
   return (
-    <div className="w-full md:max-w-[420px] mx-auto h-safe-screen font-pretendard bg-gray-100 overflow-auto">
+    <div className="w-full md:max-w-[420px] mx-auto h-safe-screen font-pretendard bg-gray-100 overflow-auto scrollbar-hidden">
       {/* Header with breadcrumb */}
       <div className="bg-white border-b border-gray-200 sticky top-0 z-10">
         <div className="px-4">
@@ -130,7 +130,7 @@ export default async function PostDetailPage({ params }: PostDetailPageProps) {
         </div>
       </div>
 
-      <main className="px-4 py-4">
+      <main className="px-4 pt-4 pb-28">
         <article className="bg-white rounded-lg overflow-hidden">
           {/* Post Header */}
           <header className="px-4 pt-4 pb-3">
@@ -189,28 +189,29 @@ export default async function PostDetailPage({ params }: PostDetailPageProps) {
             </h1>
           </header>
 
-          {/* Main Images - 글보다 위에 배치 */}
+          {/* Main Images - 글보다 위에 배치 (원본 비율 유지) */}
           {post.images && post.images.filter(isValidUrl).length > 0 && (
             <section className="mb-4">
               <div className="space-y-3">
+                {/* 첫 번째 메인 이미지 */}
                 {post.images
                   .filter(isValidUrl)
                   .slice(0, 1)
                   .map((imgUrl, index) => (
-                    <div
-                      key={index}
-                      className="relative aspect-video bg-gray-100 overflow-hidden"
-                    >
+                    <div key={index}>
                       <Image
                         src={imgUrl}
                         alt={`${post.title} 메인 이미지`}
-                        fill
-                        className="object-cover"
+                        width={0}
+                        height={0}
+                        sizes="100vw"
+                        style={{ width: "100%", height: "auto" }}
                         priority
                       />
                     </div>
                   ))}
 
+                {/* 나머지 이미지들 */}
                 {post.images.filter(isValidUrl).length > 1 && (
                   <div className="grid grid-cols-3 gap-2 px-4">
                     {post.images
@@ -219,13 +220,15 @@ export default async function PostDetailPage({ params }: PostDetailPageProps) {
                       .map((imgUrl, index) => (
                         <div
                           key={index + 1}
-                          className="relative aspect-square bg-gray-100 rounded-lg overflow-hidden"
+                          className="rounded-lg overflow-hidden"
                         >
                           <Image
                             src={imgUrl}
                             alt={`${post.title} 이미지 ${index + 2}`}
-                            fill
-                            className="object-cover"
+                            width={0}
+                            height={0}
+                            sizes="100vw"
+                            style={{ width: "100%", height: "auto" }}
                           />
                         </div>
                       ))}
