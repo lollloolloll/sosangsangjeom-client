@@ -89,15 +89,15 @@ export default function OnBoardingPage() {
           />
         </div>
 
-        <div className="relative z-20">
+        <div className="relative z-20  mb-10">
           <CarouselDots total={onboarding.length} currentIndex={step} />
         </div>
 
-        <div className="flex flex-col items-center gap-2">
-          <p className="text-gray-900 text-title-l-2 font-bold text-center">
+        <div className="flex flex-col items-center gap-2 ">
+          <p className="text-[#3CB371] text-title-l-2 font-bold text-center">
             {currentOnboarding.title}
           </p>
-          <p className="text-gray-700 text-body text-center">
+          <p className="text-[#6C6C6C] text-body text-center">
             {currentOnboarding.description.split("\n").map((line, idx) => (
               <span key={idx}>
                 {line}
@@ -107,12 +107,16 @@ export default function OnBoardingPage() {
           </p>
         </div>
 
-        <div className="mt-6 md:mt-auto md:mb-6 flex justify-center">
+        <div className="mt-14 md:mt-20 mb-6 flex justify-center">
           <Image
-            src={currentOnboarding.iconUrl}
+            src={`${currentOnboarding.iconUrl}original.png`}
             alt="Onboarding Icon"
-            width={200}
-            height={200}
+            width={0}
+            height={0}
+            sizes="100vw"
+            className="w-auto h-auto max-w-full"
+            quality={100} // 품질을 100%로
+            unoptimized // 최적화 비활성화
           />
         </div>
       </main>

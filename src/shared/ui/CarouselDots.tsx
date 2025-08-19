@@ -15,7 +15,7 @@ export default function CarouselDots({
           className={`w-2 h-2 rounded-full transition-all duration-300
             ${
               idx === currentIndex
-                ? "bg-Chateau-Green-400 w-5 rounded-lg"
+                ? "bg-green-500 w-5 rounded-lg"
                 : "bg-gray-300"
             }
           `}
