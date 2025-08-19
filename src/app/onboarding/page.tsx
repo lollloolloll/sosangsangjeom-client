@@ -25,17 +25,21 @@ export default function OnBoardingPage() {
   }, []);
 
   // 온보딩 진입 기록
-  useEffect(() => {
-    fetch("/api/onboarding", {
-      method: "POST",
-    })
-      .then(() => {
-        console.log("쿠키 저장 완료");
-      })
-      .catch((err) => {
-        console.error("쿠키 저장 실패:", err);
+  const handleCompleteOnboarding = async (path: string) => {
+    try {
+      // 먼저 쿠키 설정 API를 호출합니다.
+      await fetch("/api/onboarding", {
+        method: "POST",
       });
-  }, []);
+      console.log("온보딩 완료 쿠키 저장 성공");
+    } catch (err) {
+      console.error("쿠키 저장 실패:", err);
+      // 실패하더라도 일단 페이지는 이동시킬 수 있습니다.
+    } finally {
+      // 쿠키 설정 여부와 관계없이 페이지를 이동합니다.
+      router.push(path);
+    }
+  };
 
   const goNext = () => {
     if (onboarding && step < onboarding.length - 1) {
@@ -89,15 +93,15 @@ export default function OnBoardingPage() {
           />
         </div>
 
-        <div className="relative z-20">
+        <div className="relative z-20  mb-10">
           <CarouselDots total={onboarding.length} currentIndex={step} />
         </div>
 
-        <div className="flex flex-col items-center gap-2">
-          <p className="text-gray-900 text-title-l-2 font-bold text-center">
+        <div className="flex flex-col items-center gap-2 ">
+          <p className="text-[#3CB371] text-title-l-2 font-bold text-center">
             {currentOnboarding.title}
           </p>
-          <p className="text-gray-700 text-body text-center">
+          <p className="text-[#6C6C6C] text-body text-center">
             {currentOnboarding.description.split("\n").map((line, idx) => (
               <span key={idx}>
                 {line}
@@ -107,12 +111,16 @@ export default function OnBoardingPage() {
           </p>
         </div>
 
-        <div className="mt-6 md:mt-auto md:mb-6 flex justify-center">
+        <div className="mt-14 md:mt-20 mb-6 flex justify-center">
           <Image
-            src={currentOnboarding.iconUrl}
+            src={`${currentOnboarding.iconUrl}original.png`}
             alt="Onboarding Icon"
-            width={200}
-            height={200}
+            width={0}
+            height={0}
+            sizes="100vw"
+            className="w-auto h-auto max-w-full"
+            quality={100} // 품질을 100%로
+            unoptimized // 최적화 비활성화
           />
         </div>
       </main>
@@ -126,7 +134,7 @@ export default function OnBoardingPage() {
               size="lg"
               isRounded
               className="w-1/2 border-gray-500 text-gray-700"
-              onClick={() => router.push("/login")}
+              onClick={() => handleCompleteOnboarding("/login")}
             >
               로그인하기
             </Button>
@@ -135,7 +143,7 @@ export default function OnBoardingPage() {
               size="lg"
               isRounded
               className="w-1/2"
-              onClick={() => router.push("/home")}
+              onClick={() => handleCompleteOnboarding("/home")}
             >
               둘러보기
             </Button>
