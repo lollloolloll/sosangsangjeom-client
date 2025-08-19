@@ -17,13 +17,17 @@ export default function CollaborationGalleryItem({
   storename,
   onClick,
 }: ICollaborationGalleryItemProps) {
+  // Use a placeholder image if thumbnailUrl is not provided
+  // TODO: Replace with a proper placeholder asset from the project
+  const imageSrc = thumbnailUrl || "https://via.placeholder.com/160x160?text=No+Image";
+
   return (
     <div
       className="flex flex-col gap-3 min-w-40 max-w-40 bg-white cursor-pointer"
       onClick={onClick}
     >
       <Thumbnail
-        src={thumbnailUrl}
+        src={imageSrc}
         alt={title}
         fullWidth
         className="w-40 h-40"
