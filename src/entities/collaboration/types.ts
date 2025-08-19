@@ -216,6 +216,7 @@ export interface GetAgreementsParams {
     | AGREEMENTS_PROGRESS_STATE.COMPLETED
     | AGREEMENTS_PROGRESS_STATE.REOPENED; // 협업 진행 상태
   sort?: "CREATED_AT:DESC" | "CREATED_AT:ASC"; // 정렬 기준
+  requestStoreId?: number; // 협업 요청 상점 아이디
   search?: string; // 검색어
 }
 export type GetAgreementsData = Pick<
