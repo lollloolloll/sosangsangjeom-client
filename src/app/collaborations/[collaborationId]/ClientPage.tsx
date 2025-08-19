@@ -17,7 +17,9 @@ import {
   GetAgreementsUniqueData,
   useLikeStore,
 } from "@/entities/collaboration";
+import toast from "react-hot-toast";
 import { Button, Thumbnail, TabList, Tag } from "@/shared";
+import { useUserStore } from "@/entities/user";
 
 interface Props {
   initialData: GetAgreementsUniqueData;
@@ -33,6 +35,7 @@ export default function CollaborationDetailPage({
 }: Props) {
   const router = useRouter();
   const { likedIds, fetchLikedIds, toggleLike, isToggling } = useLikeStore();
+  const { user, isLoading } = useUserStore();
 
   const [collaboration, setCollaboration] =
     useState<CollaborationDetailWithLike>(() => ({
@@ -74,6 +77,27 @@ export default function CollaborationDetailPage({
   const handleHeartClick = async () => {
     if (isToggling) return; // 중복 클릭 방지
     await toggleLike(collaboration.id);
+  };
+
+  const handleApplyClick = () => {
+    if (isLoading) {
+      toast.error("사용자 정보를 불러오는 중입니다. 잠시 후 다시 시도해주세요.");
+      return;
+    }
+
+    if (!user) {
+      toast.error("로그인이 필요한 서비스예요. 로그인 후 다시 시도해 주세요.");
+      router.replace("/login");
+      return;
+    }
+
+    if (!user.store || user.store.length === 0) {
+      toast("소상팩을 신청하려면 상점 등록이 필요해요!", { icon: "🏪" });
+      router.replace("/signup"); // 또는 '/shop/register'
+      return;
+    }
+
+    router.push(`/collaborations/${collaboration.id}/apply`);
   };
 
   return (
@@ -242,9 +266,7 @@ export default function CollaborationDetailPage({
               <Button
                 variant="primary"
                 size="lg"
-                onClick={() =>
-                  router.push(`/collaborations/${collaboration.id}/apply`)
-                }
+                onClick={handleApplyClick}
               >
                 신청하기
               </Button>
