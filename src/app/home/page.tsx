@@ -27,67 +27,68 @@ export default function Home() {
   const router = useRouter();
 
   const [collaborationList, setCollaborationList] =
-    useState<GetAgreementsData[]>(); // 소상팩 리스트
-  const [typeList, setTypeList] = useState<GetAgreementTypesData[]>(); // 소상팩 타입
+    useState<GetAgreementsData[]>();
+  const [typeList, setTypeList] = useState<GetAgreementTypesData[]>();
   const [bannerList, setBannerList] = useState<GetBannersData[]>();
+  const [isLoading, setIsLoading] = useState(true);
 
-  // 협업 타입 불러오기
   useEffect(() => {
-    const fetchTypes = async () => {
-      try {
-        const { data } = await getAgreementTypesRequests({
-          page: 1,
-          take: 10,
-        });
-        setTypeList(Array.isArray(data) ? data : [data]);
-        console.log("Fetched agreement types:", JSON.stringify(data, null, 2));
-      } catch (error) {
-        console.error("타입 불러오기 실패:", error);
-      }
+    const fetchData = async () => {
+      setIsLoading(true);
+      const fetchPromises = [];
+
+      // 협업 타입 불러오기
+      fetchPromises.push(
+        getAgreementTypesRequests({ page: 1, take: 10 })
+          .then(({ data }) => {
+            setTypeList(Array.isArray(data) ? data : [data]);
+            console.log(
+              "Fetched agreement types:",
+              JSON.stringify(data, null, 2)
+            );
+          })
+          .catch((error) => {
+            console.error("타입 불러오기 실패:", error);
+          })
+      );
+
+      // 협업 목록 불러오기
+      fetchPromises.push(
+        getAgreementRequests({ page: 1, take: 10 })
+          .then((response) => {
+            setCollaborationList(
+              Array.isArray(response.data) ? response.data : [response.data]
+            );
+            console.log(
+              "Fetched collaboration list:",
+              JSON.stringify(response.data, null, 2)
+            );
+          })
+          .catch((error) => {
+            console.error("협업 목록 불러오기 실패:", error);
+          })
+      );
+
+      // 배너 불러오기
+      fetchPromises.push(
+        getBannersRequests({ page: 1, take: 10 })
+          .then((res) => {
+            setBannerList(res.data);
+            console.log(
+              "Fetched banner list:",
+              JSON.stringify(res.data, null, 2)
+            );
+          })
+          .catch((error) => {
+            console.error("배너 불러오기 실패:", error);
+          })
+      );
+
+      await Promise.all(fetchPromises);
+      setIsLoading(false);
     };
 
-    fetchTypes();
-  }, []);
-
-  // 협업 목록 불러오기
-  useEffect(() => {
-    async function fetchCollaborationList() {
-      try {
-        const response = await getAgreementRequests({
-          page: 1,
-          take: 10,
-        });
-        setCollaborationList(
-          Array.isArray(response.data) ? response.data : [response.data]
-        );
-        console.log(
-          "Fetched collaboration list:",
-          JSON.stringify(response.data, null, 2)
-        );
-      } catch (error) {
-        console.error("협업 목록 불러오기 실패:", error);
-      }
-    }
-
-    fetchCollaborationList();
-  }, []);
-
-  // 배너 불러오기
-  useEffect(() => {
-    async function fetchBannerList() {
-      try {
-        const res = await getBannersRequests({
-          page: 1,
-          take: 10,
-        });
-        setBannerList(res.data);
-        console.log("Fetched banner list:", JSON.stringify(res.data, null, 2));
-      } catch (error) {
-        console.error("배너 불러오기 실패:", error);
-      }
-    }
-
-    fetchBannerList();
+    fetchData();
   }, []);
 
   // 하단 배너 아이템 분리
@@ -142,6 +143,14 @@ export default function Home() {
       full.slice(index + highlight.length),
     ];
   };
+
+  if (isLoading) {
+    return (
+      <div className="flex items-center justify-center h-screen">
+        <p>불러오는 중...</p>
+      </div>
+    );
+  }
 
   return (
     <div className="relative h-screen overflow-hidden">
@@ -233,7 +242,7 @@ export default function Home() {
                       key={item.id}
                       thumbnailUrl={item.images[0]}
                       title={item.title}
-                      category={type.value}
+                      category={item.agreementsType.value}
                       region={item.requestStore.address ?? ""}
                       storename={item.requestStore.name}
                       onClick={() => router.push(`/collaborations/${item.id}`)}
@@ -289,7 +298,7 @@ export default function Home() {
                       key={item.id}
                       thumbnailUrl={item.images[0]}
                       title={item.title}
-                      category={type.value}
+                      category={item.agreementsType.value}
                       region={item.requestStore.address ?? ""}
                       storename={item.requestStore.name}
                       onClick={() => router.push(`/collaborations/${item.id}`)}
