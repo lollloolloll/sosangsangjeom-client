@@ -1,3 +1,84 @@
+import React from 'react';
+
 export default function OperatingHoursTab() {
-  return <></>;
+  return (
+    <>
+      {/* Content Area */}
+      <div className="flex-1 p-4 bg-white border-b border-gray-200 flex flex-col gap-6">
+        {/* 평일 (Weekday) */}
+        <div className="flex flex-col gap-2 w-80">
+          <label className="text-gray-600 text-base">평일</label>
+          <div className="flex gap-2 w-full">
+            <div className="flex-1 p-4 border border-gray-400 rounded-md text-gray-700">HH:mm</div>
+            <div className="flex-1 p-4 border border-gray-400 rounded-md text-gray-700">HH:mm</div>
+          </div>
+        </div>
+
+        {/* 주말 (Weekend) */}
+        <div className="flex flex-col gap-2 w-80">
+          <label className="text-gray-600 text-base">주말</label>
+          <div className="flex gap-2 w-full">
+            <div className="flex-1 p-4 border border-gray-400 rounded-md text-gray-700">HH:mm</div>
+            <div className="flex-1 p-4 border border-gray-400 rounded-md text-gray-700">HH:mm</div>
+          </div>
+        </div>
+
+        {/* 정기 휴무일 (Regular Holiday) */}
+        <div className="flex flex-col gap-2 w-80">
+          <label className="text-gray-600 text-base">정기 휴무일</label>
+          <div className="flex gap-2 w-full">
+            <button className="flex-1 py-4 px-0 bg-green-100 border border-green-600 rounded-lg text-green-600 font-medium text-lg">
+              휴무일 있음
+            </button>
+            <button className="flex-1 py-4 px-0 bg-white border border-green-600 rounded-lg text-green-600 font-medium text-lg">
+              휴무일 없음
+            </button>
+          </div>
+        </div>
+
+        {/* 정기휴일 (Regular Day Off) */}
+        <div className="flex flex-col gap-2 w-80">
+          <label className="text-gray-600 text-base">정기휴일</label>
+          <div className="flex flex-wrap gap-1 w-full">
+            <button className="flex-1 min-w-[calc(100%/7-4px)] py-4 px-0 bg-green-100 border border-green-600 rounded-lg text-green-600 font-medium text-lg">
+              월
+            </button>
+            <button className="flex-1 min-w-[calc(100%/7-4px)] py-4 px-0 bg-white border border-green-600 rounded-lg text-green-600 font-medium text-lg">
+              화
+            </button>
+            <button className="flex-1 min-w-[calc(100%/7-4px)] py-4 px-0 bg-white border border-green-600 rounded-lg text-green-600 font-medium text-lg">
+              수
+            </button>
+            <button className="flex-1 min-w-[calc(100%/7-4px)] py-4 px-0 bg-white border border-green-600 rounded-lg text-green-600 font-medium text-lg">
+              목
+            </button>
+            <button className="flex-1 min-w-[calc(100%/7-4px)] py-4 px-0 bg-white border border-green-600 rounded-lg text-green-600 font-medium text-lg">
+              금
+            </button>
+            <button className="flex-1 min-w-[calc(100%/7-4px)] py-4 px-0 bg-white border border-green-600 rounded-lg text-green-600 font-medium text-lg">
+              토
+            </button>
+            <button className="flex-1 min-w-[calc(100%/7-4px)] py-4 px-0 bg-white border border-green-600 rounded-lg text-green-600 font-medium text-lg">
+              일
+            </button>
+          </div>
+        </div>
+
+        {/* 지정 휴무일 (Specific Holiday) */}
+        <div className="flex flex-col gap-2 w-80">
+          <label className="text-gray-600 text-base">지정 휴무일</label>
+          <div className="flex items-center w-full p-4 border border-gray-400 rounded-md">
+            <span className="flex-1 text-gray-700">YYYY.MM.DD</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="4" width="12" height="10" rx="2" stroke="#9B9B9B" strokeWidth="1"/>
+              <path d="M2 7.33333H14" stroke="#9B9B9B" strokeWidth="1" strokeLinecap="round"/>
+              <path d="M6 10.6667H10" stroke="#9B9B9B" strokeWidth="1" strokeLinecap="round"/>
+              <path d="M5.33333 2V4.66667" stroke="#9B9B9B" strokeWidth="1" strokeLinecap="round"/>
+              <path d="M10.6667 2V4.66667" stroke="#9B9B9B" strokeWidth="1" strokeLinecap="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </>
+  );
 }

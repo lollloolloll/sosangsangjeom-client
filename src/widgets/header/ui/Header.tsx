@@ -3,7 +3,7 @@ import SearchIcon from "@icons/24/search.svg";
 import BackIcon from "@icons/24/back.svg";
 import ShareIcon from "@icons/24/share.svg";
 import HeartIcon from "@icons/24/heart.svg";
-// import WriteIcon from "@icons/24/write.svg";
+import WriteIcon from "@icons/24/write.svg";
 import SettingIcon from "@icons/24/setting.svg";
 import Hamburger from "@icons/24/hamburger.svg";
 import Logo from "@icons/gnb/collaboration_color.svg";
@@ -265,7 +265,7 @@ export default function Header(props: IHeaderProps) {
             </p>
           </div>
           <div className="flex items-center">
-            {/* <IconButton icon={WriteIcon} onClick={props.onWriteClick} /> */}
+            <IconButton icon={WriteIcon} onClick={props.onWriteClick} />
             <IconButton icon={SettingIcon} onClick={props.onSettingClick} />
           </div>
         </div>
