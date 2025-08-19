@@ -234,7 +234,7 @@ export default function Home() {
                       thumbnailUrl={item.images[0]}
                       title={item.title}
                       category={type.value}
-                      region={item.requestStore.name}
+                      region={item.requestStore.address ?? ""}
                       storename={item.requestStore.name}
                       onClick={() => router.push(`/collaborations/${item.id}`)}
                     />
@@ -290,7 +290,7 @@ export default function Home() {
                       thumbnailUrl={item.images[0]}
                       title={item.title}
                       category={type.value}
-                      region={item.requestStore.name}
+                      region={item.requestStore.address ?? ""}
                       storename={item.requestStore.name}
                       onClick={() => router.push(`/collaborations/${item.id}`)}
                     />
