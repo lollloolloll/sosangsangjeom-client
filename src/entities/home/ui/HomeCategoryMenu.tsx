@@ -20,7 +20,9 @@ export default function HomeCategoryMenu({
       onClick={onClick}
     >
       <div className="w-16 h-16 flex items-center justify-center">
-        {Icon && <Icon className="w-16 h-16 text-gray-600" size={64} />}
+        {Icon && (
+          <Icon className="w-12 h-12 text-gray-600" width={64} height={64} />
+        )}
         {iconUrl && !Icon && (
           <Image
             src={iconUrl}

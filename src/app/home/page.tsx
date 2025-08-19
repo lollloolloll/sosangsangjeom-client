@@ -180,7 +180,7 @@ export default function Home() {
         <div className="flex gap-1 px-4">
           <HomeCategoryMenu
             label="전체"
-            iconUrl={AllIcon}
+            icon={AllIcon}
             onClick={() => router.push("/collaborations")}
           />
           {typeList?.map((item) => (
