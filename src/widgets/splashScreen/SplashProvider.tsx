@@ -10,34 +10,38 @@ export default function SplashProvider({
 }: {
   children: React.ReactNode;
 }) {
-  const [showSplash, setShowSplash] = useState(false);
-  const [checked, setChecked] = useState(false);
+  const [isSplashVisible, setIsSplashVisible] = useState(true);
+  const [isAppReady, setIsAppReady] = useState(false);
 
   useEffect(() => {
     const hasSeen = sessionStorage.getItem(SPLASH_SESSION_KEY) === "true";
 
-    if (!hasSeen) {
-      setShowSplash(true);
+    if (hasSeen) {
+      setIsSplashVisible(false);
+      setIsAppReady(true);
+    } else {
       sessionStorage.setItem(SPLASH_SESSION_KEY, "true");
-
       const timer = setTimeout(() => {
-        setShowSplash(false);
+        setIsSplashVisible(false);
       }, 1300);
 
       return () => clearTimeout(timer);
     }
-
-    setChecked(true);
   }, []);
 
   useEffect(() => {
-    if (!showSplash) {
-      setChecked(true);
+    if (!isSplashVisible) {
+      setIsAppReady(true);
     }
-  }, [showSplash]);
+  }, [isSplashVisible]);
 
-  if (!checked) return null;
+  if (isSplashVisible) {
+    return <SplashScreen />;
+  }
 
-  if (showSplash) return <SplashScreen />;
+  if (!isAppReady) {
+    return null;
+  }
+
   return <>{children}</>;
 }

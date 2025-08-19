@@ -6,7 +6,7 @@ export default function SplashScreen() {
   return (
     <div className="fixed inset-0 z-50 flex flex-col gap-4 bg-Chateau-Green-400 items-center justify-center">
       <Image
-        src="icons/logo/logo_white.svg"
+        src="/icons/logo/logo_white.svg"
         width={120}
         height={120}
         alt="logo"
