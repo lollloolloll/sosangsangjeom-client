@@ -30,8 +30,8 @@ export default function BannerItem({
     >
       <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent rounded-lg" />
       <div className="relative z-10 text-white">
-        {title && <p className="text-title3 font-bold mb-1">{title}</p>}
-        {content && <p className="text-body2">{content}</p>}
+        {content && <p className="text-callout mb-2">{content}</p>}
+        {title && <p className="text-title-l font-bold mb-1">{title}</p>}
       </div>
     </div>
   );
