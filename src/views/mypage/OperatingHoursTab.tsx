@@ -1,4 +1,5 @@
-import React from 'react';
+import React from "react";
+import { Button } from "@/shared";
 
 export default function OperatingHoursTab() {
   return (
@@ -9,8 +10,12 @@ export default function OperatingHoursTab() {
         <div className="flex flex-col gap-2 w-80">
           <label className="text-gray-600 text-base">평일</label>
           <div className="flex gap-2 w-full">
-            <div className="flex-1 p-4 border border-gray-400 rounded-md text-gray-700">HH:mm</div>
-            <div className="flex-1 p-4 border border-gray-400 rounded-md text-gray-700">HH:mm</div>
+            <div className="flex-1 p-4 border border-gray-400 rounded-md text-gray-700">
+              HH:mm
+            </div>
+            <div className="flex-1 p-4 border border-gray-400 rounded-md text-gray-700">
+              HH:mm
+            </div>
           </div>
         </div>
 
@@ -18,8 +23,12 @@ export default function OperatingHoursTab() {
         <div className="flex flex-col gap-2 w-80">
           <label className="text-gray-600 text-base">주말</label>
           <div className="flex gap-2 w-full">
-            <div className="flex-1 p-4 border border-gray-400 rounded-md text-gray-700">HH:mm</div>
-            <div className="flex-1 p-4 border border-gray-400 rounded-md text-gray-700">HH:mm</div>
+            <div className="flex-1 p-4 border border-gray-400 rounded-md text-gray-700">
+              HH:mm
+            </div>
+            <div className="flex-1 p-4 border border-gray-400 rounded-md text-gray-700">
+              HH:mm
+            </div>
           </div>
         </div>
 
@@ -69,13 +78,64 @@ export default function OperatingHoursTab() {
           <label className="text-gray-600 text-base">지정 휴무일</label>
           <div className="flex items-center w-full p-4 border border-gray-400 rounded-md">
             <span className="flex-1 text-gray-700">YYYY.MM.DD</span>
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect x="2" y="4" width="12" height="10" rx="2" stroke="#9B9B9B" strokeWidth="1"/>
-              <path d="M2 7.33333H14" stroke="#9B9B9B" strokeWidth="1" strokeLinecap="round"/>
-              <path d="M6 10.6667H10" stroke="#9B9B9B" strokeWidth="1" strokeLinecap="round"/>
-              <path d="M5.33333 2V4.66667" stroke="#9B9B9B" strokeWidth="1" strokeLinecap="round"/>
-              <path d="M10.6667 2V4.66667" stroke="#9B9B9B" strokeWidth="1" strokeLinecap="round"/>
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <rect
+                x="2"
+                y="4"
+                width="12"
+                height="10"
+                rx="2"
+                stroke="#9B9B9B"
+                strokeWidth="1"
+              />
+              <path
+                d="M2 7.33333H14"
+                stroke="#9B9B9B"
+                strokeWidth="1"
+                strokeLinecap="round"
+              />
+              <path
+                d="M6 10.6667H10"
+                stroke="#9B9B9B"
+                strokeWidth="1"
+                strokeLinecap="round"
+              />
+              <path
+                d="M5.33333 2V4.66667"
+                stroke="#9B9B9B"
+                strokeWidth="1"
+                strokeLinecap="round"
+              />
+              <path
+                d="M10.6667 2V4.66667"
+                stroke="#9B9B9B"
+                strokeWidth="1"
+                strokeLinecap="round"
+              />
             </svg>
+          </div>
+        </div>
+        {/* 하단 고정 버튼 */}
+        <div
+          className="fixed bottom-0 left-0 right-0 z-50 flex justify-center"
+          style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
+        >
+          <div className="w-full max-w-none md:max-w-[420px] px-4 py-2 bg-gray-100">
+            <Button
+              variant="primary"
+              size="lg"
+              isRounded
+              className="w-full"
+              onClick={() => {}}
+            >
+              수정 완료
+            </Button>
           </div>
         </div>
       </div>
