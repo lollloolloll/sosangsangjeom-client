@@ -2,12 +2,14 @@ import Image from "next/image";
 
 interface IHomeCategoryMenuProps {
   label: string;
+  icon?: React.ElementType;
   iconUrl?: string | null;
   onClick: () => void;
 }
 
 export default function HomeCategoryMenu({
   label,
+  icon: Icon,
   iconUrl,
   onClick,
 }: IHomeCategoryMenuProps) {
@@ -17,15 +19,18 @@ export default function HomeCategoryMenu({
          hover:bg-gray-200"
       onClick={onClick}
     >
-      {iconUrl && (
-        <Image
-          src={iconUrl}
-          alt={label}
-          width={64}
-          height={64}
-          className="mx-auto"
-        />
-      )}
+      <div className="w-16 h-16 flex items-center justify-center">
+        {Icon && <Icon className="w-16 h-16 text-gray-600" size={64} />}
+        {iconUrl && !Icon && (
+          <Image
+            src={iconUrl}
+            alt={label}
+            width={64}
+            height={64}
+            className="w-16 h-16 object-contain"
+          />
+        )}
+      </div>
       {label}
     </button>
   );
