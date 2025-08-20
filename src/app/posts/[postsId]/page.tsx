@@ -132,7 +132,7 @@ export default async function PostDetailPage({ params }: PostDetailPageProps) {
         </div>
       </div>
 
-      <main className="px-4 pt-4 pb-28">
+      <main className="px-4 pt-4 pb-40">
         <article className="bg-white rounded-lg overflow-hidden">
           {/* Post Header */}
           <header className="px-4 pt-4 pb-3">
