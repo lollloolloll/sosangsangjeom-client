@@ -103,7 +103,7 @@ export default function CollaborationDetailPage({
           }}
         />
       </div>
-      <div className="flex-1 overflow-auto scrollbar-hidden">
+      <div className="flex-1 overflow-auto scrollbar-hidden pb-24">
         {/* 상단 이미지 */}
         <div className="w-full mx-auto">
           <Thumbnail
@@ -242,7 +242,9 @@ export default function CollaborationDetailPage({
               <Button
                 variant="primary"
                 size="lg"
-                onClick={() => router.push(`/collaborations/${collaboration.id}/apply`)}
+                onClick={() =>
+                  router.push(`/collaborations/${collaboration.id}/apply`)
+                }
               >
                 신청하기
               </Button>
@@ -250,12 +252,7 @@ export default function CollaborationDetailPage({
           )}
           {collaboration?.progressState === "STARTING" && (
             <div className="px-4 py-2">
-              <Button
-                variant="primary"
-                size="lg"
-                isDisabled
-                onClick={() => {}}
-              >
+              <Button variant="primary" size="lg" isDisabled onClick={() => {}}>
                 이미 진행 중인 소상팩이에요
               </Button>
             </div>
