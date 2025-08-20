@@ -48,7 +48,8 @@ export default function StepMethod() {
       setSelectedOption(0); // 하위 옵션 초기화
     }
 
-    updateField("method", index + 1);
+    // 🔥 수정: item.id로 저장하도록 변경
+    updateField("method", typeList![index].id);
     updateField("isNextDisabled", false);
   };
 
@@ -74,7 +75,8 @@ export default function StepMethod() {
                   item.id === 1
                     ? (id) => {
                         setSelectedOption(id);
-                        updateField("method", index + 1);
+                        // 🔥 수정: 여기도 item.id로 변경
+                        updateField("method", item.id);
                         updateField("detailCategory", id);
                         updateField("isNextDisabled", false);
                       }
