@@ -1,11 +1,19 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 import Complete from "@icons/collaboration_apply.svg";
 import { BottomCTA, Button } from "@/shared";
+import { useUserStore } from "@/entities/user"; // Import useUserStore
+import { useRouter } from "next/navigation";
 
 export default function ApplyStepComplete() {
   const router = useRouter();
+  const fetchUser = useUserStore((state) => state.fetchUser); // Get fetchUser from store
+
+  useEffect(() => {
+    // 상점 등록 완료 후 사용자 정보를 새로고침하여 store 데이터를 업데이트합니다.
+    fetchUser();
+  }, [fetchUser]);
 
   return (
     <div className="flex-1 min-h-0 flex flex-col bg-gray-100">
