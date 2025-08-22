@@ -24,12 +24,22 @@ export default function MyPage() {
       return;
     }
 
+    // 상점 등록 여부 및 역할에 따른 분기 처리
     if (!user.store || user.store.length === 0) {
-      // ✨ 토스트 추가
-      toast("마이페이지를 이용하려면 상점 등록이 필요해요!", { icon: "🏪" });
-      router.replace("/signup"); // 또는 '/shop/register'
-      return;
+      if (user.role === "USER") {
+        // USER 역할이지만 상점이 없는 경우 (관리자 승인 대기 중)
+        toast("상점 등록 요청이 완료되었어요. 관리자 승인 대기 중입니다.", { icon: "⏳" });
+        // 마이페이지에 머무르며 대기 상태임을 알립니다.
+        return;
+      } else if (user.role === "SOCIAL_GUEST") {
+        // SOCIAL_GUEST 역할이며 상점이 없는 경우 (상점 등록 필요)
+        toast("마이페이지를 이용하려면 상점 등록이 필요해요!", { icon: "🏪" });
+        router.replace("/signup"); // 상점 등록 페이지로 리다이렉트
+        return;
+      }
     }
+    // 그 외의 경우 (USER 역할이며 상점이 있는 경우)는 마이페이지 정상 접근
+
   }, [isLoading, user, router]);
 
   const store = user?.store?.[0];
