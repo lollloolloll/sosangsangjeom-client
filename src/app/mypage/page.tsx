@@ -29,7 +29,7 @@ export default function MyPage() {
       if (user.role === "USER") {
         // USER 역할이지만 상점이 없는 경우 (관리자 승인 대기 중)
         toast("상점 등록 요청이 완료되었어요. 관리자 승인 대기 중입니다.", { icon: "⏳" });
-        // 마이페이지에 머무르며 대기 상태임을 알립니다.
+        router.back(); // 이전 페이지로 돌아가기
         return;
       } else if (user.role === "SOCIAL_GUEST") {
         // SOCIAL_GUEST 역할이며 상점이 없는 경우 (상점 등록 필요)
