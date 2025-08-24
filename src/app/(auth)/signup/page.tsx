@@ -32,9 +32,6 @@ export default function SignupPage() {
     <div
       className={[
         "w-full flex flex-col",
-        "min-h-screen",
-        "supports-[height:100dvh]:min-h-[100dvh]",
-        "supports-[height:100svh]:min-h-[100svh]",
         bgColorClass,
       ].join(" ")}
     >

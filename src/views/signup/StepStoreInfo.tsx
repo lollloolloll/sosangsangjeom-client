@@ -273,9 +273,7 @@ export default function StepStoreInfo() {
                   <FixedBottomSheetWithBackdrop
                     title="이 가게 정보를 등록할까요?"
                     leftButtonLabel="다시 검색하기"
-                    rightButtonLabel={
-                      storeSource === "INTERNAL" ? "등록하기" : "등록 요청하기"
-                    }
+                    rightButtonLabel="등록 요청하기"
                     onLeftClick={() => setShowLastChecked(false)}
                     onRightClick={() => {
                       setStoreInfoStep(2);
