@@ -90,7 +90,11 @@ export default function StepAgreement() {
         </div>
       </main>
 
-      <BottomCTA desktopVariant="sticky" maxWidthClassName="max-w-screen-sm">
+      <BottomCTA
+        desktopVariant="sticky"
+        maxWidthClassName="max-w-screen-sm"
+        className="bg-gray-200"
+      >
         <Button
           variant="primary"
           size="lg"

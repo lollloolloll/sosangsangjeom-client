@@ -24,15 +24,15 @@ export default function BottomCTA({
     <div
       className={clsx(
         // 모바일: 하단 고정
-        "fixed inset-x-0 bottom-0 z-50 md:inset-auto md:bottom-auto md:z-auto",
+        "fixed inset-x-0 z-50 md:inset-auto md:bottom-auto md:z-auto",
+        // Dynamic bottom based on keyboard
+        "bottom-[env(keyboard-inset-bottom,0px)]",
         // 데스크탑 동작 전환
         desktopVariant === "static" && "md:relative",
         desktopVariant === "sticky" && "md:sticky md:bottom-0",
-        "bg-transparent",
         // 패딩: 모바일 safe-area 반영
         "px-4 pt-2 pb-[calc(env(safe-area-inset-bottom,0px)+12px)] md:pb-4",
         "supports-safe-area-inset-bottom:pb-[calc(env(safe-area-inset-bottom)+12px)]",
-        "supports-keyboard-inset-bottom:pb-[calc(env(keyboard-inset-bottom)+12px)]",
         className
       )}
     >
@@ -45,4 +45,4 @@ export default function BottomCTA({
 
 /** 본문에 붙여서, 모바일에서 고정 CTA 높이만큼 여백 확보 */
 export const mobileCtaPadding =
-  "pb-[calc(84px+env(safe-area-inset-bottom,0px))] md:pb-8";
+  "pb-[calc(84px+env(safe-area-inset-bottom,0px)+env(keyboard-inset-bottom,0px))] md:pb-8";
