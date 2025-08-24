@@ -30,7 +30,13 @@ export default function FixedBottomSheet({
       <div className="flex-1 overflow-y-auto px-4">{children}</div>
 
       {/* 버튼 영역 */}
-      <div className="w-full flex px-4 py-2 gap-2">
+      <div
+        className={[
+          "w-full flex px-4 pt-2 pb-[calc(env(safe-area-inset-bottom,0px)+12px)] gap-2",
+          "supports-safe-area-inset-bottom:pb-[calc(env(safe-area-inset-bottom)+12px)]",
+          "supports-keyboard-inset-bottom:pb-[calc(env(keyboard-inset-bottom)+12px)]",
+        ].join(" ")}
+      >
         <Button variant="secondary" size="lg" isRounded onClick={onLeftClick}>
           {leftButtonLabel}
         </Button>

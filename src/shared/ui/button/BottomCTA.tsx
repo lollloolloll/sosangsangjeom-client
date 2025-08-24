@@ -31,6 +31,8 @@ export default function BottomCTA({
         "bg-transparent",
         // 패딩: 모바일 safe-area 반영
         "px-4 pt-2 pb-[calc(env(safe-area-inset-bottom,0px)+12px)] md:pb-4",
+        "supports-safe-area-inset-bottom:pb-[calc(env(safe-area-inset-bottom)+12px)]",
+        "supports-keyboard-inset-bottom:pb-[calc(env(keyboard-inset-bottom)+12px)]",
         className
       )}
     >
