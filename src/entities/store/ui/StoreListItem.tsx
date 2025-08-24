@@ -1,7 +1,6 @@
-import { Avatar, Thumbnail } from "@/shared";
+import { Avatar } from "@/shared";
 
 interface IStoreListItemProps {
-  thumbnail: string | null;
   name: string;
   category: string;
   address: string | null;
@@ -9,7 +8,6 @@ interface IStoreListItemProps {
 }
 
 export default function StoreListItem({
-  thumbnail,
   name,
   category,
   address,
@@ -21,14 +19,10 @@ export default function StoreListItem({
       onClick={onClick}
     >
       <div className="w-12 overflow-hidden">
-        {thumbnail ? (
-          <Thumbnail src={thumbnail} alt={name} fullWidth aspectRatio="1/1" />
-        ) : (
-          <Avatar type="store" size="md" isSelected={false} />
-        )}
+        <Avatar type="store" size="md" isSelected={false} />
       </div>
-      <div className="flex flex-col items-start gap-1 text-left">
-        <div className="flex flex-row items-center gap-2">
+      <div className="flex-1 min-w-0 flex flex-col items-start gap-1 text-left">
+        <div className="flex flex-row items-center gap-2 flex-wrap">
           <p className="text-body font-bold">{name}</p>
           <p className="text-subheadline text-gray-500">{category}</p>
         </div>

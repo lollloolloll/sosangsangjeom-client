@@ -294,7 +294,6 @@ export default function StepStoreInfo() {
                 {results.map((store) => (
                   <StoreListItem
                     key={store.storeId}
-                    thumbnail={""}
                     name={store.title}
                     category={""} // 임시로 빌드 에러를 잡기 위해 수정
                     address={store.address}
