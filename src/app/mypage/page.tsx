@@ -28,8 +28,10 @@ export default function MyPage() {
     if (!user.store || user.store.length === 0) {
       if (user.role === "USER") {
         // USER 역할이지만 상점이 없는 경우 (관리자 승인 대기 중)
-        toast("상점 등록 요청이 완료되었어요. 관리자 승인 대기 중입니다.", { icon: "⏳" });
-        router.back(); // 이전 페이지로 돌아가기
+        toast("상점 등록 요청이 완료되었어요. 관리자 승인 대기 중입니다.", {
+          icon: "⏳",
+        });
+        router.replace("/"); // 이전 페이지로 돌아가기
         return;
       } else if (user.role === "SOCIAL_GUEST") {
         // SOCIAL_GUEST 역할이며 상점이 없는 경우 (상점 등록 필요)
@@ -39,7 +41,6 @@ export default function MyPage() {
       }
     }
     // 그 외의 경우 (USER 역할이며 상점이 있는 경우)는 마이페이지 정상 접근
-
   }, [isLoading, user, router]);
 
   const store = user?.store?.[0];
