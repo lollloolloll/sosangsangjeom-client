@@ -103,7 +103,7 @@ export default function CollaborationDetailPage({
           }}
         />
       </div>
-      <div className="flex-1 overflow-auto scrollbar-hidden pb-24">
+      <div className="flex-1 overflow-auto scrollbar-hidden pb-6">
         {/* 상단 이미지 */}
         <div className="w-full mx-auto">
           <Thumbnail

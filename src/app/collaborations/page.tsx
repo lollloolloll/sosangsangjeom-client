@@ -1,6 +1,12 @@
 "use client";
 import { useRouter, useSearchParams } from "next/navigation"; // Added useSearchParams
-import React, { useState, useEffect, useRef, useCallback, useMemo } from "react"; // Added useMemo
+import React, {
+  useState,
+  useEffect,
+  useRef,
+  useCallback,
+  useMemo,
+} from "react"; // Added useMemo
 import { CollaborationList } from "@/views/collaboration";
 import Header from "@/widgets/header/ui/Header";
 import ChipList from "@/widgets/chipList/ui/ChipList";
@@ -104,7 +110,12 @@ export default function CollaborationPage() {
     if (e.key === "Enter") {
       setSubmittedSearchQuery(searchQuery);
       setIsSearchMode(false);
-      updateUrlParams(selectedTab, selectedAgreementTypeId, selectedSort, searchQuery);
+      updateUrlParams(
+        selectedTab,
+        selectedAgreementTypeId,
+        selectedSort,
+        searchQuery
+      );
     }
   };
 
@@ -178,7 +189,7 @@ export default function CollaborationPage() {
       )}
 
       {/* 2. 실제 스크롤되는 콘텐츠 영역 */}
-      <div className="flex-1 overflow-y-auto pb-20 scrollbar-hidden">
+      <div className="flex-1 overflow-y-auto scrollbar-hidden">
         {/* 2a. 기존 헤더와 필터 영역 (관찰 대상) */}
         <div ref={headerAndFilterRef} className="bg-white">
           <div className="pl-4 pr-2 flex items-center space-x-2">
@@ -206,7 +217,12 @@ export default function CollaborationPage() {
             onChange={(index) => {
               const newTab = ["전체", "모집중", "진행중", "완료"][index];
               setSelectedTab(newTab);
-              updateUrlParams(newTab, selectedAgreementTypeId, selectedSort, submittedSearchQuery);
+              updateUrlParams(
+                newTab,
+                selectedAgreementTypeId,
+                selectedSort,
+                submittedSearchQuery
+              );
             }}
           />
           <div className="flex flex-col gap-4 px-4 py-4">
@@ -228,12 +244,22 @@ export default function CollaborationPage() {
                   onChipClick={(dropdownItem) => {
                     if (dropdownItem) {
                       setSelectedSort(dropdownItem);
-                      updateUrlParams(selectedTab, selectedAgreementTypeId, dropdownItem, submittedSearchQuery);
+                      updateUrlParams(
+                        selectedTab,
+                        selectedAgreementTypeId,
+                        dropdownItem,
+                        submittedSearchQuery
+                      );
                     }
                   }}
                   onDropdownItemClick={(dropdownItem) => {
                     setSelectedSort(dropdownItem);
-                    updateUrlParams(selectedTab, selectedAgreementTypeId, dropdownItem, submittedSearchQuery);
+                    updateUrlParams(
+                      selectedTab,
+                      selectedAgreementTypeId,
+                      dropdownItem,
+                      submittedSearchQuery
+                    );
                   }}
                 />
               </div>
