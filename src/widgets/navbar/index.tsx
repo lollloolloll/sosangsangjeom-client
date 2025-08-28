@@ -34,8 +34,16 @@ export default function LayoutWithNav({
   });
 
   return (
-    <div className="flex justify-center w-full max-w-none md:max-w-[600px] flex-1 overflow-auto pb-16">
-      {children}
+    <div className="h-full flex flex-col">
+      {/* 2. 메인 콘텐츠 영역 */}
+      {/*    - flex-1: Navbar를 제외한 모든 남은 공간을 차지
+        - min-h-0: flex-1 환경에서 자식 요소가 부모를 넘어서는 것을 방지 (필수)
+        - overflow-hidden: 이 컴포넌트 자체는 스크롤되지 않도록 방지
+    */}
+      <main className="flex-1 min-h-0 overflow-hidden">{children}</main>
+
+      {/* 3. Navbar (조건부 렌더링) */}
+      {/* Navbar는 position: fixed 이므로 레이아웃 흐름에 영향을 주지 않음 */}
       {!shouldHideNav && <Navbar />}
     </div>
   );
