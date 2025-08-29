@@ -31,7 +31,7 @@ export default function SignupPage() {
   return (
     <div
       className={[
-        "w-full flex flex-col",
+        "w-full h-full flex flex-col",
         bgColorClass,
       ].join(" ")}
     >
