@@ -17,6 +17,8 @@ import {
   getNaverSearch,
 } from "@/entities/auth";
 import { getStoresSearch, StoreListItem, Store } from "@/entities/store";
+import { useUserStore } from "@/entities/user"; // Import useUserStore
+
 import {
   BottomCTA,
   Button,
@@ -196,6 +198,9 @@ export default function StepStoreInfo() {
           loading: { duration: Infinity }, // 완료/실패 전까지 유지
         }
       );
+
+      // 사용자 정보 업데이트
+      useUserStore.getState().fetchUser();
 
       // 성공한 경우에만 이동
       router.push("/signup/complete");
