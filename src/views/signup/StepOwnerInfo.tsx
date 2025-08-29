@@ -3,6 +3,7 @@
 import { AnimatePresence } from "framer-motion";
 import StartImage from "@icons/signup_owner_Info.svg";
 import clsx from "clsx";
+import { useEffect, useState } from "react";
 import {
   OwnerFieldValues,
   stepOwnerFields,
@@ -23,6 +24,8 @@ export default function StepOwnerInfo() {
 
   const values: OwnerFieldValues = { name, phone };
 
+  const [bottom, setBottom] = useState(0);
+
   const {
     current,
     currentFieldIndex,
@@ -40,6 +43,21 @@ export default function StepOwnerInfo() {
       updateField("isNextDisabled", false);
     handleNext();
   };
+  useEffect(() => {
+    const viewport = window.visualViewport;
+    if (!viewport) return;
+    const handler = () => {
+      const offset = window.innerHeight - viewport.height - viewport.offsetTop;
+      setBottom(offset > 0 ? offset : 0);
+    };
+    viewport.addEventListener("resize", handler);
+    viewport.addEventListener("scroll", handler);
+
+    return () => {
+      viewport.removeEventListener("resize", handler);
+      viewport.removeEventListener("scroll", handler);
+    };
+  });
 
   return (
     <>
@@ -62,6 +80,7 @@ export default function StepOwnerInfo() {
           <BottomCTA
             desktopVariant="sticky"
             maxWidthClassName="max-w-screen-sm"
+            style={{ bottom: `${bottom}px` }}
           >
             <Button
               variant="primary"
@@ -140,6 +159,7 @@ export default function StepOwnerInfo() {
           <BottomCTA
             desktopVariant="sticky"
             maxWidthClassName="max-w-screen-sm"
+            style={{ bottom: `${bottom}px` }}
           >
             <Button
               variant="primary"

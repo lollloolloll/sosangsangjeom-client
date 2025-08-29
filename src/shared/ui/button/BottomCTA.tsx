@@ -1,6 +1,6 @@
 "use client";
 
-import { PropsWithChildren } from "react";
+import { PropsWithChildren, CSSProperties } from "react";
 import clsx from "clsx";
 
 type DesktopVariant = "static" | "sticky";
@@ -11,6 +11,7 @@ interface BottomCTAProps {
   desktopVariant?: DesktopVariant;
   /** 내부 컨텐츠 최대 폭 (Tailwind max-w-* 클래스) */
   maxWidthClassName?: string; // 예: "max-w-screen-sm"
+  style?: CSSProperties;
 }
 
 /** 모바일: fixed 하단 고정 / 데스크탑: static(기본) 또는 sticky */
@@ -19,6 +20,7 @@ export default function BottomCTA({
   className,
   desktopVariant = "static",
   maxWidthClassName = "max-w-screen-sm",
+  style,
 }: PropsWithChildren<BottomCTAProps>) {
   return (
     <div
@@ -35,6 +37,7 @@ export default function BottomCTA({
         "supports-safe-area-inset-bottom:pb-[calc(env(safe-area-inset-bottom)+12px)]",
         className
       )}
+      style={style}
     >
       <div className={clsx("mx-auto w-full", maxWidthClassName)}>
         {children}
