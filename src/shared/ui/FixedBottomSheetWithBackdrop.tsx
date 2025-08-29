@@ -20,11 +20,8 @@ export default function FixedBottomSheetWithBackdrop({
 }: IFixedBottomSheetWithBackdropProps) {
   return (
     <div className="fixed inset-0 z-50 flex justify-center">
-      {/* 백드롭 - 전체 화면 */}
-      <div className="absolute inset-0 bg-black/50" onClick={onClose} />
-
-      {/* 모달 컨테이너 - 부모 레이아웃 제약 적용 */}
-      <div className="relative w-full md:max-w-[420px]">
+      <div className="relative w-full h-full md:max-w-[420px]">
+        <div className="absolute inset-0 bg-black/50" onClick={onClose} />
         <FixedBottomSheet
           title={title}
           leftButtonLabel={leftButtonLabel}
