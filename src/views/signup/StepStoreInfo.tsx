@@ -207,6 +207,22 @@ export default function StepStoreInfo() {
     }
   };
 
+  const StoreInfoDisplay = ({
+    name,
+    address,
+  }: {
+    name: string;
+    address: string;
+  }) => (
+    <div className="h-full flex flex-col justify-center gap-2">
+      <p className="text-title">{name}</p>
+      <div className="flex flex-row items-center gap-2">
+        <LocationIcon />
+        <p className="text-body">{address}</p>
+      </div>
+    </div>
+  );
+
   return (
     <>
       {/* 사장님 가게정보 입력 단계 0 - 가게 검색 UI만 보여줌 */}
@@ -280,13 +296,7 @@ export default function StepStoreInfo() {
                       setShowLastChecked(false);
                     }}
                   >
-                    <div className="h-full flex flex-col justify-center gap-2">
-                      <p className="text-title">{storeName}</p>
-                      <div className="flex flex-row items-center gap-2">
-                        <LocationIcon />
-                        <p className="text-body">{address}</p>
-                      </div>
-                    </div>
+                    <StoreInfoDisplay name={storeName} address={address} />
                   </FixedBottomSheetWithBackdrop>
                 )}
                 {results.map((store) => (
@@ -315,13 +325,7 @@ export default function StepStoreInfo() {
               onLeftClick={() => setShowLastChecked(false)}
               onRightClick={handleSubmit}
             >
-              <div className="h-full flex flex-col justify-center gap-2">
-                <p className="text-title">{storeName}</p>
-                <div className="flex flex-row items-center gap-2">
-                  <LocationIcon />
-                  <p className="text-body">{address}</p>
-                </div>
-              </div>
+              <StoreInfoDisplay name={storeName} address={address} />
             </FixedBottomSheetWithBackdrop>
           )}
           <main
