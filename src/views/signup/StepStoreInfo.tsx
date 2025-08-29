@@ -59,6 +59,8 @@ export default function StepStoreInfo() {
   const nextStep = signupStore((state) => state.nextStep);
   const updateField = signupStore((state) => state.updateField);
 
+  const [bottom, setBottom] = useState(0);
+
   // 네이버 장소 검색
   useEffect(() => {
     const fetchSearchResults = async () => {
@@ -108,6 +110,22 @@ export default function StepStoreInfo() {
       setShowLastChecked(true);
     handleNext();
   };
+
+  useEffect(() => {
+    const viewport = window.visualViewport;
+    if (!viewport) return;
+    const handler = () => {
+      const offset = window.innerHeight - viewport.height - viewport.offsetTop;
+      setBottom(offset > 0 ? offset : 0);
+    };
+    viewport.addEventListener("resize", handler);
+    viewport.addEventListener("scroll", handler);
+
+    return () => {
+      viewport.removeEventListener("resize", handler);
+      viewport.removeEventListener("scroll", handler);
+    };
+  });
 
   // 상점 리스트 아이템 선택 핸들러
   const handleStoreListItemClick = async (store: GetNaverSearchData) => {
@@ -258,6 +276,7 @@ export default function StepStoreInfo() {
           <BottomCTA
             desktopVariant="sticky"
             maxWidthClassName="max-w-screen-sm"
+            style={{ bottom: `${bottom}px` }}
           >
             <Button
               variant="primary"
@@ -372,6 +391,7 @@ export default function StepStoreInfo() {
             <BottomCTA
               desktopVariant="sticky"
               maxWidthClassName="max-w-screen-sm"
+              style={{ bottom: `${bottom}px` }}
             >
               <Button
                 variant="primary"
