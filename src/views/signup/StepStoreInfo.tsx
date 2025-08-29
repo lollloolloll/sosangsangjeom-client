@@ -363,21 +363,23 @@ export default function StepStoreInfo() {
               </AnimatePresence>
             </div>
           </main>
-          <BottomCTA
-            desktopVariant="sticky"
-            maxWidthClassName="max-w-screen-sm"
-          >
-            <Button
-              variant="primary"
-              size="lg"
-              className="w-full"
-              isRounded
-              onClick={handleNextClick}
-              isDisabled={!isCurrentValid}
+          {!showLastChecked && (
+            <BottomCTA
+              desktopVariant="sticky"
+              maxWidthClassName="max-w-screen-sm"
             >
-              {current.buttonText}
-            </Button>
-          </BottomCTA>
+              <Button
+                variant="primary"
+                size="lg"
+                className="w-full"
+                isRounded
+                onClick={handleNextClick}
+                isDisabled={!isCurrentValid}
+              >
+                {current.buttonText}
+              </Button>
+            </BottomCTA>
+          )}
         </div>
       )}
     </>
