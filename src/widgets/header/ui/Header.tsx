@@ -9,6 +9,7 @@ import Hamburger from "@icons/24/hamburger.svg";
 import Logo from "@icons/gnb/collaboration_color.svg";
 import ChipList from "@/widgets/chipList/ui/ChipList";
 import { IconButton, SearchInput } from "@/shared";
+import { useRouter } from "next/navigation";
 
 interface BaseHeaderProps {
   variant:
@@ -121,7 +122,6 @@ type IHeaderProps =
   | SearchHeaderProps
   | StoreDetailHeaderProps
   | ChatHeaderProps
-  | StoreDetailHeaderProps
   | MyHeaderProps
   | ChatDetailHeaderProps
   | AlertHeaderProps
@@ -129,18 +129,25 @@ type IHeaderProps =
   | EditMyPageHeaderProps;
 
 export default function Header(props: IHeaderProps) {
+  const router = useRouter();
+  const handleClickLogo = () => {
+    router.push("/");
+  };
   switch (props.variant) {
     case "default":
       return (
         <div
           className={`w-full min-h-14 flex justify-between items-center ${props.className}`}
         >
-          <div className="flex flex-row gap-1">
+          <button
+            className="flex flex-row gap-1 hover:cursor-pointer"
+            onClick={handleClickLogo}
+          >
             <Logo />
             <p className="font-nps text-title text-Chateau-Green-400">
               {props.title}
             </p>
-          </div>
+          </button>
           <div className="flex items-center">
             <IconButton icon={SearchIcon} onClick={props.onSearchClick} />
             {/* <IconButton icon={ChatIcon} onClick={props.onChatClick} /> */}
@@ -153,12 +160,15 @@ export default function Header(props: IHeaderProps) {
         <div
           className={`w-full min-h-14 flex justify-between items-center ${props.className}`}
         >
-          <div className="flex flex-row gap-1">
+          <button
+            className="flex flex-row gap-1 hover:cursor-pointer"
+            onClick={handleClickLogo}
+          >
             <Logo />
             {/* <p className="font-nps text-title text-Chateau-Green-400">
               {props.location}
             </p> */}
-          </div>
+          </button>
           <ChipList
             dropdown={["최신순", "인기순"]}
             chipList={[]}
@@ -269,12 +279,15 @@ export default function Header(props: IHeaderProps) {
         <div
           className={`w-full min-h-14 flex justify-between items-center ${props.className}`}
         >
-          <div className="flex flex-row gap-1">
+          <button
+            className="flex flex-row gap-1 hover:cursor-pointer"
+            onClick={handleClickLogo}
+          >
             <Logo />
             <p className="font-nps text-title text-Chateau-Green-400">
               마이페이지
             </p>
-          </div>
+          </button>
           <div className="flex items-center">
             <IconButton icon={WriteIcon} onClick={props.onWriteClick} />
             <IconButton icon={SettingIcon} onClick={props.onSettingClick} />
@@ -299,12 +312,15 @@ export default function Header(props: IHeaderProps) {
     case "alert":
       return (
         <div className="w-full min-h-14 flex items-center justify-between">
-          <div className="flex items-center gap-1">
+          <button
+            className="flex items-center gap-1 hover:cursor-pointer"
+            onClick={handleClickLogo}
+          >
             <Logo />
             <p className="font-nps text-[20px] font-bold leading-[32px] text-Chateau-Green-400 tracking-[-0.3px]">
               알림
             </p>
-          </div>
+          </button>
           <div>
             <IconButton icon={SettingIcon} onClick={props.onSettingClick} />
           </div>
