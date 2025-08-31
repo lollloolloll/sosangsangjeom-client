@@ -1,7 +1,63 @@
-import React from "react";
-import {Button}from "@/shared"
+import React, { useState, useEffect } from "react";
+import { Button, InputField } from "@/shared";
+import { StoreDetail } from "@/entities/store/types";
 
-export default function OperatingHoursTab() {
+type Props = {
+  store?: Pick<StoreDetail, "id" | "businessHours"> | null;
+};
+
+export default function OperatingHoursTab({ store }: Props) {
+  const parseBusinessHours = (
+    businessHoursString: string | null | undefined
+  ) => {
+    if (!businessHoursString) {
+      return {
+        weekday: { start: "", end: "" },
+        weekend: { start: "", end: "" },
+      };
+    }
+    const parts = businessHoursString.split(", ");
+    let weekday = { start: "", end: "" };
+    let weekend = { start: "", end: "" };
+
+    parts.forEach((part) => {
+      if (part.startsWith("평일")) {
+        const times = part.replace("평일 ", "").split("-");
+        weekday = { start: times[0] || "", end: times[1] || "" };
+      } else if (part.startsWith("주말")) {
+        const times = part.replace("주말 ", "").split("-");
+        weekend = { start: times[0] || "", end: times[1] || "" };
+      }
+    });
+    return { weekday, weekend };
+  };
+
+  const initialHours = parseBusinessHours(store?.businessHours);
+  const [weekdayHours, setWeekdayHours] = useState(initialHours.weekday);
+  const [weekendHours, setWeekendHours] = useState(initialHours.weekend);
+
+  useEffect(() => {
+    const newHours = parseBusinessHours(store?.businessHours);
+    setWeekdayHours(newHours.weekday);
+    setWeekendHours(newHours.weekend);
+  }, [store?.businessHours]);
+
+  const handleWeekdayStartChange = (value: string) => {
+    setWeekdayHours((prev) => ({ ...prev, start: value }));
+  };
+
+  const handleWeekdayEndChange = (value: string) => {
+    setWeekdayHours((prev) => ({ ...prev, end: value }));
+  };
+
+  const handleWeekendStartChange = (value: string) => {
+    setWeekendHours((prev) => ({ ...prev, start: value }));
+  };
+
+  const handleWeekendEndChange = (value: string) => {
+    setWeekendHours((prev) => ({ ...prev, end: value }));
+  };
+
   return (
     <>
       {/* Content Area */}
@@ -10,12 +66,18 @@ export default function OperatingHoursTab() {
         <div className="flex flex-col gap-2 w-80">
           <label className="text-gray-600 text-base">평일</label>
           <div className="flex gap-2 w-full">
-            <div className="flex-1 p-4 border border-gray-400 rounded-md text-gray-700">
-              HH:mm
-            </div>
-            <div className="flex-1 p-4 border border-gray-400 rounded-md text-gray-700">
-              HH:mm
-            </div>
+            <InputField
+              value={weekdayHours.start}
+              placeholder="HH:mm"
+              onChange={handleWeekdayStartChange}
+              className="flex-1"
+            />
+            <InputField
+              value={weekdayHours.end}
+              placeholder="HH:mm"
+              onChange={handleWeekdayEndChange}
+              className="flex-1"
+            />
           </div>
         </div>
 
@@ -23,12 +85,18 @@ export default function OperatingHoursTab() {
         <div className="flex flex-col gap-2 w-80">
           <label className="text-gray-600 text-base">주말</label>
           <div className="flex gap-2 w-full">
-            <div className="flex-1 p-4 border border-gray-400 rounded-md text-gray-700">
-              HH:mm
-            </div>
-            <div className="flex-1 p-4 border border-gray-400 rounded-md text-gray-700">
-              HH:mm
-            </div>
+            <InputField
+              value={weekendHours.start}
+              placeholder="HH:mm"
+              onChange={handleWeekendStartChange}
+              className="flex-1"
+            />
+            <InputField
+              value={weekendHours.end}
+              placeholder="HH:mm"
+              onChange={handleWeekendEndChange}
+              className="flex-1"
+            />
           </div>
         </div>
 

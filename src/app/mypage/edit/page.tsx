@@ -72,7 +72,7 @@ export default function EditPage() {
       {selectedTab === 0 && <EssentialInfoTab store={store} />}
 
       {/* 탭 - 영업시간/휴무일 */}
-      {selectedTab === 1 && <OperatingHoursTab />}
+      {selectedTab === 1 && <OperatingHoursTab store={store} />}
 
       {/* 탭 - 부가정보 */}
       {selectedTab === 2 && <AdditionalInfoTab />}

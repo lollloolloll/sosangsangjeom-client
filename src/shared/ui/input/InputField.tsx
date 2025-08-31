@@ -5,28 +5,30 @@ import clsx from "clsx";
 import Delete from "@icons/20/delete.svg";
 
 interface InputFieldProps {
-  label: string;
+  label?: string; // Make label optional
   value: string | number;
   placeholder: string;
-  type: string;
   onChange: (value: string) => void;
 
   isError?: boolean;
   errorMessage?: string;
   readOnly?: boolean;
   onClick?: () => void;
+  className?: string; // Add className prop
+  type?: string; // Make type optional
 }
 
 export default function InputField({
   label,
   value,
   placeholder = "",
-  type = "text",
+  type = "text", // Default type to "text"
   onChange,
   isError,
   errorMessage,
   readOnly,
   onClick,
+  className, // Destructure className
 }: InputFieldProps) {
   const [isFocused, setIsFocused] = useState(false);
 
@@ -38,8 +40,8 @@ export default function InputField({
   });
 
   return (
-    <div>
-      <label className="text-body text-gray-500">{label}</label>
+    <div className={clsx("w-full", className)}> {/* Apply className here */}
+      {label && <label className="text-body text-gray-500">{label}</label>}
       <div className={`w-full flex gap-2 items-center ${borderStyles}`}>
         <input
           className="w-full bg-transparent py-2 pl-1 text-body focus:outline-none placeholder:text-gray-700"
