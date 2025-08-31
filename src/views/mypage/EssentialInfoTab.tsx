@@ -39,8 +39,15 @@ export default function EssentialInfoTab({ store }: Props) {
   const mapInstance = useRef<naver.maps.Map | null>(null);
   const [storeTypes, setStoreTypes] = useState<StoreTypeOption[]>([]);
   const [selectedStoreType, setSelectedStoreType] = useState<string[]>([]);
+  const [storeName, setStoreName] = useState(store?.name || "");
+  const [storePhone, setStorePhone] = useState(store?.phone || "");
+  const [storeContent, setStoreContent] = useState(store?.content || "");
 
   useEffect(() => {
+    setStoreName(store?.name || "");
+    setStorePhone(store?.phone || "");
+    setStoreContent(store?.content || "");
+
     const fetchStoreTypes = async () => {
       try {
         const response = await getInfoStoreType();
@@ -62,7 +69,7 @@ export default function EssentialInfoTab({ store }: Props) {
     };
 
     fetchStoreTypes();
-  }, [store?.infoStoreType]);
+  }, [store]);
 
   const initializeMap = useCallback(() => {
     if (
@@ -130,10 +137,10 @@ export default function EssentialInfoTab({ store }: Props) {
       <div className="flex flex-col overflow-y-auto scrollbar-hidden h-full gap-5 pt-3">
         <InputField
           label="상점명"
-          value={store?.name || ""}
+          value={storeName}
           placeholder="상점명"
           type="text"
-          onChange={() => {}}
+          onChange={setStoreName}
         />
         <div className="flex flex-col gap-2">
           <label className="text-body text-gray-500">업종</label>
@@ -169,17 +176,17 @@ export default function EssentialInfoTab({ store }: Props) {
         </div>
         <InputField
           label="전화번호"
-          value={store?.phone || ""}
+          value={storePhone}
           placeholder="전화번호"
           type="phone"
-          onChange={() => {}}
+          onChange={setStorePhone}
         />
         <TextAreaField
           label="상점 설명"
-          value={store?.content || ""}
+          value={storeContent}
           maxLength={60}
           placeholder="60자 이내의 내용을 입력하세요"
-          onChange={() => {}}
+          onChange={setStoreContent}
         />
       </div>
 

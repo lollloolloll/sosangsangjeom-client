@@ -32,15 +32,18 @@ export default function OperatingHoursTab({ store }: Props) {
     return { weekday, weekend };
   };
 
-  const initialHours = parseBusinessHours(store?.businessHours);
-  const [weekdayHours, setWeekdayHours] = useState(initialHours.weekday);
-  const [weekendHours, setWeekendHours] = useState(initialHours.weekend);
+  const [weekdayHours, setWeekdayHours] = useState(
+    parseBusinessHours(store?.businessHours).weekday
+  );
+  const [weekendHours, setWeekendHours] = useState(
+    parseBusinessHours(store?.businessHours).weekend
+  );
 
   useEffect(() => {
     const newHours = parseBusinessHours(store?.businessHours);
     setWeekdayHours(newHours.weekday);
     setWeekendHours(newHours.weekend);
-  }, [store?.businessHours]);
+  }, [store]);
 
   const handleWeekdayStartChange = (value: string) => {
     setWeekdayHours((prev) => ({ ...prev, start: value }));
