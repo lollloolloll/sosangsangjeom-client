@@ -4,18 +4,30 @@ import Script from "next/script";
 import { useCallback, useEffect, useRef } from "react";
 import { Button, InputField, SelectBox, TextAreaField } from "@/shared";
 
-export default function EssentialInfoTab() {
+import { StoreDetail } from "@/entities/store/types";
+
+type Props = {
+  store?: Pick<
+    StoreDetail,
+    | "id"
+    | "name"
+    | "address"
+    | "phone"
+    | "images"
+    | "businessHours"
+    | "homepageLink"
+    | "instagramLink"
+    | "naverBlogLink"
+    | "naverPlaceLink"
+    | "etcLinks"
+    | "latitude"
+    | "longitude"
+  > | null;
+};
+
+export default function EssentialInfoTab({ store }: Props) {
   const mapRef = useRef<HTMLDivElement>(null);
   const mapInstance = useRef<naver.maps.Map | null>(null);
-
-  // Dummy store data for map demonstration
-  // In a real application, latitude and longitude would come from props or state
-  const store = {
-    latitude: 37.5665, // Example latitude for Seoul
-    longitude: 126.978, // Example longitude for Seoul
-    name: "My Store",
-    id: "123",
-  };
 
   const initializeMap = useCallback(() => {
     if (
