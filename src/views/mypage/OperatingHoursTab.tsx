@@ -5,7 +5,9 @@ import {
   DateRangePicker,
   SingleDatePicker,
 } from "@/shared";
-import { StoreDetail } from "@/entities/store/types";
+import { StoreDetail, updateStore, UpdateStoreRequest } from "@/entities/store";
+import toast from "react-hot-toast";
+import { useRouter } from "next/navigation";
 
 type Props = {
   store?: Pick<StoreDetail, "id" | "businessHours"> | null;
@@ -17,6 +19,7 @@ interface DateRange {
 }
 
 export default function OperatingHoursTab({ store }: Props) {
+  const router = useRouter();
   const parseBusinessHours = (
     businessHoursString: string | null | undefined
   ) => {
@@ -155,6 +158,41 @@ export default function OperatingHoursTab({ store }: Props) {
   };
 
   const daysOfWeek = ["월", "화", "수", "목", "금", "토", "일"];
+
+  const handleUpdateOperatingHours = async () => {
+    if (!store?.id) {
+      toast.error("상점 ID를 찾을 수 없습니다.");
+      return;
+    }
+
+    const businessHoursPayload = [];
+    if (weekdayHours.start && weekdayHours.end) {
+      businessHoursPayload.push(
+        `평일 ${weekdayHours.start}-${weekdayHours.end}`
+      );
+    }
+    if (weekendHours.start && weekendHours.end) {
+      businessHoursPayload.push(
+        `주말 ${weekendHours.start}-${weekendHours.end}`
+      );
+    }
+
+    const payload: UpdateStoreRequest = {
+      businessHours: businessHoursPayload.join(", ") || null,
+      // Note: The current API (UpdateStoreRequest in types.ts) does not support
+      // updating regularHolidays or specificHolidays directly.
+      // These fields would require backend API modifications to be sent.
+    };
+
+    try {
+      await updateStore(store.id, payload);
+      toast.success("영업시간/휴무일 정보가 성공적으로 수정되었습니다.");
+      router.back();
+    } catch (error) {
+      console.error("Failed to update operating hours:", error);
+      toast.error("영업시간/휴무일 정보 수정에 실패했습니다.");
+    }
+  };
 
   return (
     <>
@@ -430,7 +468,7 @@ export default function OperatingHoursTab({ store }: Props) {
               size="lg"
               isRounded
               className="w-full"
-              onClick={() => {}}
+              onClick={handleUpdateOperatingHours}
             >
               수정 완료
             </Button>

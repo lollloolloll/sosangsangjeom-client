@@ -4,7 +4,15 @@ import Script from "next/script";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Button, InputField, SelectBox, TextAreaField } from "@/shared";
 
-import { StoreDetail, InfoStoreType, getInfoStoreType } from "@/entities/store";
+import {
+  StoreDetail,
+  InfoStoreType,
+  getInfoStoreType,
+  updateStore,
+  UpdateStoreRequest,
+} from "@/entities/store";
+import toast from "react-hot-toast";
+import { useRouter } from "next/navigation";
 
 type StoreTypeOption = {
   label: string;
@@ -35,6 +43,7 @@ type Props = {
 };
 
 export default function EssentialInfoTab({ store }: Props) {
+  const router = useRouter();
   const mapRef = useRef<HTMLDivElement>(null);
   const mapInstance = useRef<naver.maps.Map | null>(null);
   const [storeTypes, setStoreTypes] = useState<StoreTypeOption[]>([]);
@@ -42,6 +51,29 @@ export default function EssentialInfoTab({ store }: Props) {
   const [storeName, setStoreName] = useState(store?.name || "");
   const [storePhone, setStorePhone] = useState(store?.phone || "");
   const [storeContent, setStoreContent] = useState(store?.content || "");
+
+  const handleUpdateEssentialInfo = async () => {
+    if (!store?.id) {
+      toast.error("상점 ID를 찾을 수 없습니다.");
+      return;
+    }
+
+    const payload: UpdateStoreRequest = {
+      name: storeName,
+      phone: storePhone,
+      content: storeContent,
+      infoStoreTypeIds: selectedStoreType.map(Number),
+    };
+
+    try {
+      await updateStore(store.id, payload);
+      toast.success("필수 정보가 성공적으로 수정되었습니다.");
+      router.back(); // Or navigate to a success page
+    } catch (error) {
+      console.error("Failed to update essential info:", error);
+      toast.error("필수 정보 수정에 실패했습니다.");
+    }
+  };
 
   useEffect(() => {
     setStoreName(store?.name || "");
@@ -201,7 +233,7 @@ export default function EssentialInfoTab({ store }: Props) {
             size="lg"
             isRounded
             className="w-full"
-            onClick={() => {}}
+            onClick={handleUpdateEssentialInfo}
           >
             수정 완료
           </Button>

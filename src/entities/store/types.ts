@@ -227,7 +227,7 @@ export interface UpdateStoreRequest {
   address?: string;
   phone?: string;
   thumbnail?: string;
-  businessHours?: string;
+  businessHours?: string | null; // Allow null for businessHours
   homepageLink?: string;
   naverPlaceLink?: string;
   naverBlogLink?: string;
