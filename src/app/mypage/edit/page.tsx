@@ -10,12 +10,14 @@ import {
 import Header from "@/widgets/header/ui/Header";
 import { TabList } from "@/shared";
 import { useUserStore } from "@/entities/user";
+import { useStoreEditStore } from "@/entities/store/";
 import toast from "react-hot-toast";
 
 export default function EditPage() {
   const router = useRouter();
 
   const { user, isLoading } = useUserStore();
+  const { initializeStore } = useStoreEditStore();
   const [selectedTab, setSelectedTab] = useState(0);
 
   useEffect(() => {
@@ -42,7 +44,11 @@ export default function EditPage() {
         return;
       }
     }
-  }, [isLoading, user, router]);
+
+    if (user?.store?.[0]) {
+      initializeStore(user.store[0]);
+    }
+  }, [isLoading, user, router, initializeStore]);
 
   const store = user?.store?.[0];
 
