@@ -109,7 +109,9 @@ interface EditMyPageHeaderProps extends BaseHeaderProps {
   className?: string;
   currentStep?: string;
   onBackClick: () => void;
-  onSaveClick: () => void;
+  actionText: string;
+  onActionClick: () => void;
+  isActionDisabled: boolean;
 }
 
 type IHeaderProps =
@@ -370,8 +372,12 @@ export default function Header(props: IHeaderProps) {
             <p className="text-headline text-gray-700">{props.currentStep}</p>
           </div>
           <div className="flex-1 text-right text-Chateau-Green-400">
-            <button className="text-body font-medium" onClick={props.onSaveClick}>
-              저장
+            <button
+              className="text-body font-medium"
+              onClick={props.onActionClick}
+              disabled={props.isActionDisabled}
+            >
+              {props.actionText}
             </button>
           </div>
         </div>

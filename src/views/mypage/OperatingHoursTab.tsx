@@ -1,76 +1,50 @@
 import React, { useState, useEffect } from "react";
-import {
-  Button,
-  InputField,
-  DateRangePicker,
-  SingleDatePicker,
-} from "@/shared";
-import { StoreDetail, updateStore, UpdateStoreRequest } from "@/entities/store";
-import toast from "react-hot-toast";
-import { useRouter } from "next/navigation";
-
-type Props = {
-  store?: Pick<StoreDetail, "id" | "businessHours"> | null;
-};
+import { InputField, DateRangePicker, SingleDatePicker } from "@/shared";
+import { useStoreEditStore } from "@/entities/store";
 
 interface DateRange {
   from: Date | undefined;
   to: Date | undefined;
 }
 
-export default function OperatingHoursTab({ store }: Props) {
-  const router = useRouter();
-  const parseBusinessHours = (
-    businessHoursString: string | null | undefined
-  ) => {
-    if (!businessHoursString) {
-      return {
-        weekday: { start: "", end: "" },
-        weekend: { start: "", end: "" },
-      };
-    }
-    const parts = businessHoursString.split(", ");
-    let weekday = { start: "", end: "" };
-    let weekend = { start: "", end: "" };
+const dateToYYYYMMDD = (date: Date): string => {
+  const year = date.getFullYear();
+  const month = (date.getMonth() + 1).toString().padStart(2, "0");
+  const day = date.getDate().toString().padStart(2, "0");
+  return `${year}-${month}-${day}`;
+};
 
-    parts.forEach((part) => {
-      if (part.startsWith("평일")) {
-        const times = part.replace("평일 ", "").split("-");
-        weekday = { start: times[0] || "", end: times[1] || "" };
-      } else if (part.startsWith("주말")) {
-        const times = part.replace("주말 ", "").split("-");
-        weekend = { start: times[0] || "", end: times[1] || "" };
-      }
-    });
-    return { weekday, weekend };
-  };
+const yyyyMMDDToDate = (dateString: string): Date => {
+  const [year, month, day] = dateString.split("-").map(Number);
+  return new Date(year, month - 1, day);
+};
 
-  const [weekdayHours, setWeekdayHours] = useState(
-    parseBusinessHours(store?.businessHours).weekday
-  );
-  const [weekendHours, setWeekendHours] = useState(
-    parseBusinessHours(store?.businessHours).weekend
-  );
+export default function OperatingHoursTab() {
+  const {
+    weekdayHours,
+    weekendHours,
+    hasRegularHoliday,
+    regularHolidays,
+    specificHolidays: storeSpecificHolidays,
+    setWeekdayHours,
+    setWeekendHours,
+    setHasRegularHoliday,
+    setRegularHolidays,
+    setSpecificHolidays,
+  } = useStoreEditStore();
 
-  // 정기 휴무일 관련 상태
-  const [hasRegularHoliday, setHasRegularHoliday] = useState(false); // 정기 휴무일 있음/없음
-  const [regularHolidays, setRegularHolidays] = useState<number[]>([]); // 선택된 정기 휴무일 (0:일, 1:월, ..., 6:토)
+  const [localSpecificHolidays, setLocalSpecificHolidays] = useState<Date[]>([]);
 
-  // 지정 휴무일 관련 상태
-  const [specificHolidays, setSpecificHolidays] = useState<Date[]>([]);
+  useEffect(() => {
+    setLocalSpecificHolidays(storeSpecificHolidays.map(yyyyMMDDToDate).sort((a, b) => a.getTime() - b.getTime()));
+  }, [storeSpecificHolidays]);
+
   const [showDatePicker, setShowDatePicker] = useState(false);
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(undefined);
   const [selectionMode, setSelectionMode] = useState<"single" | "range">(
     "single"
   );
 
-  useEffect(() => {
-    const newHours = parseBusinessHours(store?.businessHours);
-    setWeekdayHours(newHours.weekday);
-    setWeekendHours(newHours.weekend);
-  }, [store]);
-
-  // 날짜 포맷팅 함수
   const formatDate = (date: Date) => {
     return date
       .toLocaleDateString("ko-KR", {
@@ -95,104 +69,65 @@ export default function OperatingHoursTab({ store }: Props) {
     return dates;
   };
 
-  // 날짜 범위 선택 핸들러
   const handleDateRangeSelect = (range: DateRange) => {
     if (range.from && range.to) {
       const newDates = getDatesBetween(range.from, range.to);
-      setSpecificHolidays((prev) => {
-        const existingDates = prev.map((d) => d.getTime());
-        const uniqueNewDates = newDates.filter(
-          (d) => !existingDates.includes(d.getTime())
-        );
-        return [...prev, ...uniqueNewDates].sort(
-          (a, b) => a.getTime() - b.getTime()
-        );
-      });
+      const newSpecificHolidayStrings = [
+        ...storeSpecificHolidays,
+        ...newDates.map(dateToYYYYMMDD).filter(
+          (dString) => !storeSpecificHolidays.includes(dString)
+        ),
+      ].sort();
+
+      setSpecificHolidays(newSpecificHolidayStrings);
       setShowDatePicker(false);
     }
   };
 
-  // 특정 날짜 삭제
   const handleRemoveHoliday = (dateToRemove: Date) => {
-    setSpecificHolidays((prev) =>
-      prev.filter((date) => date.getTime() !== dateToRemove.getTime())
+    const dateToRemoveString = dateToYYYYMMDD(dateToRemove);
+    setSpecificHolidays(
+      storeSpecificHolidays.filter((dString) => dString !== dateToRemoveString)
     );
   };
 
-  // 모든 휴무일 삭제
   const handleClearAllHolidays = () => {
     setSpecificHolidays([]);
   };
 
   const handleWeekdayStartChange = (value: string) => {
-    setWeekdayHours((prev) => ({ ...prev, start: value }));
+    setWeekdayHours({ ...weekdayHours, start: value });
   };
 
   const handleWeekdayEndChange = (value: string) => {
-    setWeekdayHours((prev) => ({ ...prev, end: value }));
+    setWeekdayHours({ ...weekdayHours, end: value });
   };
 
   const handleWeekendStartChange = (value: string) => {
-    setWeekendHours((prev) => ({ ...prev, start: value }));
+    setWeekendHours({ ...weekendHours, start: value });
   };
 
   const handleWeekendEndChange = (value: string) => {
-    setWeekendHours((prev) => ({ ...prev, end: value }));
+    setWeekendHours({ ...weekendHours, end: value });
   };
 
-  // 정기 휴무일 토글 핸들러
   const handleToggleHasRegularHoliday = (hasHoliday: boolean) => {
     setHasRegularHoliday(hasHoliday);
     if (!hasHoliday) {
-      setRegularHolidays([]); // 휴무일 없음 선택 시 정기휴일 초기화
+      setRegularHolidays([]);
     }
   };
 
-  // 정기휴일 요일 선택/해제 핸들러
   const handleToggleRegularDayOff = (dayIndex: number) => {
-    setRegularHolidays((prev) =>
-      prev.includes(dayIndex)
-        ? prev.filter((day) => day !== dayIndex)
-        : [...prev, dayIndex].sort((a, b) => a - b)
+    setRegularHolidays(
+      regularHolidays.includes(dayIndex)
+        ? regularHolidays.filter((day) => day !== dayIndex)
+        : [...regularHolidays, dayIndex].sort((a, b) => a - b)
     );
   };
 
   const daysOfWeek = ["월", "화", "수", "목", "금", "토", "일"];
 
-  const handleUpdateOperatingHours = async () => {
-    if (!store?.id) {
-      toast.error("상점 ID를 찾을 수 없습니다.");
-      return;
-    }
-
-    const businessHoursPayload = [];
-    if (weekdayHours.start && weekdayHours.end) {
-      businessHoursPayload.push(
-        `평일 ${weekdayHours.start}-${weekdayHours.end}`
-      );
-    }
-    if (weekendHours.start && weekendHours.end) {
-      businessHoursPayload.push(
-        `주말 ${weekendHours.start}-${weekendHours.end}`
-      );
-    }
-
-    const payload: UpdateStoreRequest = {
-      businessHours: businessHoursPayload.join(", ") || null,
-      // Note: The current API (UpdateStoreRequest in types.ts) does not support
-      // updating regularHolidays or specificHolidays directly.
-      // These fields would require backend API modifications to be sent.
-    };
-
-    try {
-      await updateStore(store.id, payload);
-      toast.success("영업시간/휴무일 정보가 성공적으로 수정되었습니다.");
-      router.back();
-    } catch (error) {
-      console.error("Failed to update operating hours:", error);
-      toast.error("영업시간/휴무일 정보 수정에 실패했습니다.");
-    }
-  };
 
   return (
     <>
@@ -289,7 +224,7 @@ export default function OperatingHoursTab({ store }: Props) {
         <div className="flex flex-col gap-3 w-80">
           <div className="flex items-center justify-between">
             <label className="text-gray-600 text-base">지정 휴무일</label>
-            {specificHolidays.length > 0 && (
+            {localSpecificHolidays.length > 0 && (
               <button
                 onClick={handleClearAllHolidays}
                 className="text-red-500 text-sm hover:text-red-700 transition-colors"
@@ -348,13 +283,13 @@ export default function OperatingHoursTab({ store }: Props) {
           </button>
 
           {/* 선택된 휴무일 목록 */}
-          {specificHolidays.length > 0 && (
+          {localSpecificHolidays.length > 0 && (
             <div className="space-y-2">
               <div className="text-sm text-gray-500 font-medium">
-                설정된 휴무일 ({specificHolidays.length}개)
+                설정된 휴무일 ({localSpecificHolidays.length}개)
               </div>
               <div className="max-h-32 overflow-y-auto space-y-1">
-                {specificHolidays.map((date, index) => (
+                {localSpecificHolidays.map((date, index) => (
                   <div
                     key={index}
                     className="flex items-center justify-between px-3 py-2 bg-red-50 border border-red-200 rounded-lg"
@@ -425,15 +360,12 @@ export default function OperatingHoursTab({ store }: Props) {
                   value={selectedDate}
                   onChange={(date) => {
                     if (date) {
-                      setSpecificHolidays((prev) => {
-                        const existingDates = prev.map((d) => d.getTime());
-                        if (!existingDates.includes(date.getTime())) {
-                          return [...prev, date].sort(
-                            (a, b) => a.getTime() - b.getTime()
-                          );
-                        }
-                        return prev;
-                      });
+                      const dateString = dateToYYYYMMDD(date);
+                      if (!storeSpecificHolidays.includes(dateString)) {
+                        setSpecificHolidays(
+                          [...storeSpecificHolidays, dateString].sort()
+                        );
+                      }
                     }
                     setShowDatePicker(false);
                     setSelectedDate(undefined);
@@ -457,23 +389,6 @@ export default function OperatingHoursTab({ store }: Props) {
           </div>
         )}
 
-        {/* 하단 고정 버튼 */}
-        <div
-          className="fixed bottom-0 left-0 right-0 z-50 flex justify-center"
-          style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
-        >
-          <div className="w-full max-w-none md:max-w-[420px] px-4 py-2 bg-gray-100">
-            <Button
-              variant="primary"
-              size="lg"
-              isRounded
-              className="w-full"
-              onClick={handleUpdateOperatingHours}
-            >
-              수정 완료
-            </Button>
-          </div>
-        </div>
       </div>
     </>
   );
