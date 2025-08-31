@@ -53,10 +53,13 @@ export default function SingleDatePicker({
         classNames={{
           today:
             "relative after:absolute after:w-1 after:h-1 after:rounded-full after:bg-Wild-Watermelon-500 after:bottom-2 after:left-1/2 after:-translate-x-1/2",
-          day_selected:
-            "bg-Chateau-Green-400 text-white rounded-full focus:outline-none focus-visible:outline-none",
+          day_selected: "",
           root: `${defaultClassNames.root}`,
           chevron: "fill-gray-500",
+        }}
+        modifiersClassNames={{
+          selected:
+            "bg-Chateau-Green-400 text-white rounded-full focus:outline-none",
         }}
       />
 
