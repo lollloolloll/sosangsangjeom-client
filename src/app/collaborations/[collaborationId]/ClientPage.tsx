@@ -197,7 +197,7 @@ export default function CollaborationDetailPage({
           <p className="text-title text-gray-900 font-bold py-1">
             여긴 어때요?
           </p>
-          <div className="flex gap-4 overflow-x-auto scrollbar-hidden pb-2">
+          <div className="flex gap-4 overflow-x-auto scrollbar-hidden pb-4">
             {recommendedData && recommendedData.length > 0 ? (
               recommendedData.map((rec) => (
                 <CollaborationRecommendedCard
