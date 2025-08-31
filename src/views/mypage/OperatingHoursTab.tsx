@@ -49,6 +49,10 @@ export default function OperatingHoursTab({ store }: Props) {
     parseBusinessHours(store?.businessHours).weekend
   );
 
+  // 정기 휴무일 관련 상태
+  const [hasRegularHoliday, setHasRegularHoliday] = useState(false); // 정기 휴무일 있음/없음
+  const [regularHolidays, setRegularHolidays] = useState<number[]>([]); // 선택된 정기 휴무일 (0:일, 1:월, ..., 6:토)
+
   // 지정 휴무일 관련 상태
   const [specificHolidays, setSpecificHolidays] = useState<Date[]>([]);
   const [showDatePicker, setShowDatePicker] = useState(false);
@@ -133,6 +137,25 @@ export default function OperatingHoursTab({ store }: Props) {
     setWeekendHours((prev) => ({ ...prev, end: value }));
   };
 
+  // 정기 휴무일 토글 핸들러
+  const handleToggleHasRegularHoliday = (hasHoliday: boolean) => {
+    setHasRegularHoliday(hasHoliday);
+    if (!hasHoliday) {
+      setRegularHolidays([]); // 휴무일 없음 선택 시 정기휴일 초기화
+    }
+  };
+
+  // 정기휴일 요일 선택/해제 핸들러
+  const handleToggleRegularDayOff = (dayIndex: number) => {
+    setRegularHolidays((prev) =>
+      prev.includes(dayIndex)
+        ? prev.filter((day) => day !== dayIndex)
+        : [...prev, dayIndex].sort((a, b) => a - b)
+    );
+  };
+
+  const daysOfWeek = ["월", "화", "수", "목", "금", "토", "일"];
+
   return (
     <>
       {/* Content Area */}
@@ -179,42 +202,50 @@ export default function OperatingHoursTab({ store }: Props) {
         <div className="flex flex-col gap-2 w-80">
           <label className="text-gray-600 text-base">정기 휴무일</label>
           <div className="flex gap-2 w-full">
-            <button className="flex-1 py-4 px-0 bg-green-100 border border-green-600 rounded-lg text-green-600 font-medium text-lg">
+            <button
+              onClick={() => handleToggleHasRegularHoliday(true)}
+              className={`flex-1 py-4 px-0 border rounded-lg font-medium text-lg ${
+                hasRegularHoliday
+                  ? "bg-green-100 border-green-600 text-green-600"
+                  : "bg-white border-gray-300 text-gray-600"
+              }`}
+            >
               휴무일 있음
             </button>
-            <button className="flex-1 py-4 px-0 bg-white border border-green-600 rounded-lg text-green-600 font-medium text-lg">
+            <button
+              onClick={() => handleToggleHasRegularHoliday(false)}
+              className={`flex-1 py-4 px-0 border rounded-lg font-medium text-lg ${
+                !hasRegularHoliday
+                  ? "bg-green-100 border-green-600 text-green-600"
+                  : "bg-white border-gray-300 text-gray-600"
+              }`}
+            >
               휴무일 없음
             </button>
           </div>
         </div>
 
-        {/* 정기휴일 (Regular Day Off) */}
-        <div className="flex flex-col gap-2 w-80">
-          <label className="text-gray-600 text-base">정기휴일</label>
-          <div className="flex flex-wrap gap-1 w-full">
-            <button className="flex-1 min-w-[calc(100%/7-4px)] py-4 px-0 bg-green-100 border border-green-600 rounded-lg text-green-600 font-medium text-lg">
-              월
-            </button>
-            <button className="flex-1 min-w-[calc(100%/7-4px)] py-4 px-0 bg-white border border-green-600 rounded-lg text-green-600 font-medium text-lg">
-              화
-            </button>
-            <button className="flex-1 min-w-[calc(100%/7-4px)] py-4 px-0 bg-white border border-green-600 rounded-lg text-green-600 font-medium text-lg">
-              수
-            </button>
-            <button className="flex-1 min-w-[calc(100%/7-4px)] py-4 px-0 bg-white border border-green-600 rounded-lg text-green-600 font-medium text-lg">
-              목
-            </button>
-            <button className="flex-1 min-w-[calc(100%/7-4px)] py-4 px-0 bg-white border border-green-600 rounded-lg text-green-600 font-medium text-lg">
-              금
-            </button>
-            <button className="flex-1 min-w-[calc(100%/7-4px)] py-4 px-0 bg-white border border-green-600 rounded-lg text-green-600 font-medium text-lg">
-              토
-            </button>
-            <button className="flex-1 min-w-[calc(100%/7-4px)] py-4 px-0 bg-white border border-green-600 rounded-lg text-green-600 font-medium text-lg">
-              일
-            </button>
+        {/* 정기휴일 (Regular Day Off) - 휴무일 있음일 때만 표시 */}
+        {hasRegularHoliday && (
+          <div className="flex flex-col gap-2 w-80">
+            <label className="text-gray-600 text-base">정기휴일</label>
+            <div className="flex flex-wrap gap-1 w-full">
+              {daysOfWeek.map((day, index) => (
+                <button
+                  key={day}
+                  onClick={() => handleToggleRegularDayOff(index + 1)} // 월요일(1)부터 일요일(7)까지
+                  className={`flex-1 min-w-[calc(100%/7-4px)] py-4 px-0 border rounded-lg font-medium text-lg ${
+                    regularHolidays.includes(index + 1)
+                      ? "bg-green-100 border-green-600 text-green-600"
+                      : "bg-white border-gray-300 text-gray-600"
+                  }`}
+                >
+                  {day}
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
+        )}
 
         {/* 지정 휴무일 (Specific Holiday) - 개선된 버전 */}
         <div className="flex flex-col gap-3 w-80">
