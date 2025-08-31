@@ -21,7 +21,8 @@ interface BaseHeaderProps {
     | "my"
     | "chatDetail"
     | "alert"
-    | "agreementDetail";
+    | "agreementDetail"
+    | "editMyPage";
 }
 
 interface DefaultHeaderProps extends BaseHeaderProps {
@@ -103,6 +104,13 @@ interface AgreementDetailHeaderProps extends BaseHeaderProps {
   onHeartClick: () => void;
   onShareClick: () => void;
 }
+interface EditMyPageHeaderProps extends BaseHeaderProps {
+  variant: "editMyPage";
+  className?: string;
+  currentStep?: string;
+  onBackClick: () => void;
+  onSaveClick: () => void;
+}
 
 type IHeaderProps =
   | DefaultHeaderProps
@@ -115,7 +123,8 @@ type IHeaderProps =
   | MyHeaderProps
   | ChatDetailHeaderProps
   | AlertHeaderProps
-  | AgreementDetailHeaderProps;
+  | AgreementDetailHeaderProps
+  | EditMyPageHeaderProps;
 
 export default function Header(props: IHeaderProps) {
   switch (props.variant) {
@@ -351,6 +360,22 @@ export default function Header(props: IHeaderProps) {
         </div>
       );
     }
+    case "editMyPage":
+      return (
+        <div className={`w-full min-h-14 flex items-center ${props.className}`}>
+          <div className="flex-1">
+            <IconButton icon={BackIcon} onClick={props.onBackClick} />
+          </div>
+          <div className="flex-1 text-center">
+            <p className="text-headline text-gray-700">{props.currentStep}</p>
+          </div>
+          <div className="flex-1 text-right text-Chateau-Green-400">
+            <button className="text-body font-medium" onClick={props.onSaveClick}>
+              저장
+            </button>
+          </div>
+        </div>
+      );
 
     default:
       return null;
