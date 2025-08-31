@@ -42,4 +42,5 @@ export { default as Tag } from "./ui/Tag";
 export { default as Thumbnail } from "./ui/Thumbnail";
 export { default as ParticipantAvatars } from "./ui/ParticipantAvatars";
 export { default as ProfileAvatar } from "./ui/ProfileAvatar";
+export { default as SingleDatePicker } from "./ui/SingleDatePicker";
 export * from "./types";
