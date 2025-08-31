@@ -1,6 +1,82 @@
+"use client";
+
+import Script from "next/script";
+import { useCallback, useEffect, useRef } from "react";
 import { Button, InputField, SelectBox, TextAreaField } from "@/shared";
 
 export default function EssentialInfoTab() {
+  const mapRef = useRef<HTMLDivElement>(null);
+  const mapInstance = useRef<naver.maps.Map | null>(null);
+
+  // Dummy store data for map demonstration
+  // In a real application, latitude and longitude would come from props or state
+  const store = {
+    latitude: 37.5665, // Example latitude for Seoul
+    longitude: 126.978, // Example longitude for Seoul
+    name: "My Store",
+    id: "123",
+  };
+
+  const initializeMap = useCallback(() => {
+    if (
+      !window.naver ||
+      !mapRef.current ||
+      !store?.latitude ||
+      !store?.longitude
+    ) {
+      return;
+    }
+
+    if (mapInstance.current) {
+      return;
+    }
+
+    const center = new window.naver.maps.LatLng(
+      store.latitude,
+      store.longitude
+    );
+
+    const map = new window.naver.maps.Map(mapRef.current, {
+      center,
+      zoom: 16,
+      draggable: true,
+      zoomControl: false,
+      scrollWheel: true,
+    });
+
+    mapInstance.current = map;
+
+    const marker = new window.naver.maps.Marker({
+      position: center,
+      map: map,
+    });
+
+    const infoWindow = new window.naver.maps.InfoWindow({
+      content: `<div style="padding:10px; font-weight: bold; font-size: 14px; text-align: center;">${store.name}</div>`,
+    });
+
+    naver.maps.Event.addListener(marker, "mouseover", () =>
+      infoWindow.open(map, marker)
+    );
+    naver.maps.Event.addListener(marker, "mouseout", () => infoWindow.close());
+    // naver.maps.Event.addListener(marker, "click", () =>
+    //   router.push(`/store/${store.id}`)
+    // );
+  }, [store]);
+
+  useEffect(() => {
+    if (window.naver) {
+      initializeMap();
+    }
+
+    return () => {
+      if (mapInstance.current) {
+        mapInstance.current.destroy();
+        mapInstance.current = null;
+      }
+    };
+  }, [initializeMap]);
+
   return (
     <div className="h-screen overflow-hidden relative px-4">
       {/* 스크롤 가능한 영역 */}
@@ -20,6 +96,16 @@ export default function EssentialInfoTab() {
             placeholder="혜택을 선택해주세요."
             onChange={() => {}}
           />
+        </div>
+        <div>
+          <p className="text-body text-gray-500 mb-2">위치</p>
+          {store?.latitude && store?.longitude && (
+            <div
+              ref={mapRef}
+              style={{ width: "100%", height: "200px" }}
+              className="rounded-md"
+            />
+          )}
         </div>
         <InputField
           label="전화번호"
@@ -54,6 +140,12 @@ export default function EssentialInfoTab() {
           </Button>
         </div>
       </div>
+
+      <Script
+        src={`https://openapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=${process.env.NEXT_PUBLIC_NAVER_MAP_CLIENT_ID}`}
+        strategy="afterInteractive"
+        onLoad={initializeMap}
+      />
     </div>
   );
 }
