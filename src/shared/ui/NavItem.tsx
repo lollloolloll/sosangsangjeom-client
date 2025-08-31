@@ -35,7 +35,7 @@ export default function NavItem({
   return (
     <div
       className={`flex flex-col w-full items-center justify-center gap-1 pt-2 pb-3 text-callout
-        ${colorStyles} hover:bg-gray-200`}
+        ${colorStyles} `}
       onClick={onClick}
     >
       <IconButton

@@ -18,7 +18,7 @@ export default function HomeNavLink({
   return (
     <button
       onClick={onClick}
-      className="w-full flex items-center justify-between p-4 bg-white hover:bg-gray-200"
+      className="w-full flex items-center justify-between p-4 bg-white "
     >
       <div className="flex items-baseline flex-wrap gap-x-1 text-title font-bold text-gray-900">
         {leftText && <span>{leftText}</span>}

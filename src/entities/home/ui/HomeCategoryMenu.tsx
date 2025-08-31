@@ -15,8 +15,7 @@ export default function HomeCategoryMenu({
 }: IHomeCategoryMenuProps) {
   return (
     <button
-      className="flex flex-col w-full items-center justify-center gap-3 py-4 px-1 text-callout font-bold text-gray-700
-         hover:bg-gray-200"
+      className="flex flex-col w-full items-center justify-center gap-3 py-4 px-1 text-callout font-bold text-gray-700"
       onClick={onClick}
     >
       <div className="w-16 h-16 flex items-center justify-center">

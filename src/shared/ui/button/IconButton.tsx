@@ -39,7 +39,7 @@ export default function IconButton({
 
   return (
     <button
-      className="relative flex items-center justify-center w-9 h-9 hover:bg-gray-200"
+      className="relative flex items-center justify-center w-9 h-9 "
       onClick={onClick}
       disabled={isDisabled}
     >
