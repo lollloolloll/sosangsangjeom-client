@@ -109,3 +109,12 @@ export const getStoreLikes = async (
   console.log(response.data);
   return response.data;
 };
+/*
+ *[GET] /info/store-type
+ *상점 타입 메타데이터 조회
+ */
+export const getInfoStoreType = async (): Promise<ApiResponse<Store[]>> => {
+  const response = await api.get<ApiResponse<Store[]>>("/info/store-type");
+  console.log(response.data);
+  return response.data;
+};
