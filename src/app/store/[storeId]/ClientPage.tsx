@@ -142,9 +142,9 @@ export default function StoreDetailPage({ initialData }: Props) {
           onShareClick={() => {}}
         />
       </div>
-      <div className="flex-1 overflow-auto">
+      <div className="flex-1 overflow-auto scrollbar-hidden">
         {/* 상단 이미지 */}
-        <div className="w-full mx-auto overflow-x-auto scrollbar-hide">
+        <div className="w-full mx-auto overflow-x-auto scrollbar-hidden">
           {store.images.length > 0 ? (
             <div className="flex gap-2 w-full h-full">
               {store.images.map((image, idx) => (
