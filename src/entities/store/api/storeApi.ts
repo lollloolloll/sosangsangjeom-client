@@ -11,6 +11,7 @@ import {
   GetStoreLikesData,
   GetStoreLikesParams,
   InfoStoreType, // Import InfoStoreType
+  UpdateStoreRequest, // Import UpdateStoreRequest
 } from "../types";
 import api from "@/shared/api";
 import { ApiResponse, PaginatedApiResponse } from "@/shared";
@@ -116,6 +117,21 @@ export const getStoreLikes = async (
  */
 export const getInfoStoreType = async (): Promise<ApiResponse<InfoStoreType[]>> => {
   const response = await api.get<ApiResponse<InfoStoreType[]>>("/info/store-type");
+  console.log(response.data);
+  return response.data;
+};
+
+/**
+ * [PUT] /stores/{id}
+ * 상점 수정
+ */
+export const updateStore = async (
+  id: number,
+  payload: UpdateStoreRequest
+): Promise<ApiResponse<null>> => {
+  const response = await api.put<ApiResponse<null>>(`/stores/${id}`, payload, {
+    requiresAuth: true,
+  });
   console.log(response.data);
   return response.data;
 };

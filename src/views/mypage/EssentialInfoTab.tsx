@@ -28,6 +28,9 @@ type Props = {
     | "latitude"
     | "longitude"
     | "infoStoreType"
+    | "name"
+    | "phone"
+    | "content"
   > | null;
 };
 
@@ -127,7 +130,7 @@ export default function EssentialInfoTab({ store }: Props) {
       <div className="flex flex-col overflow-y-auto scrollbar-hidden h-full gap-5 pt-3">
         <InputField
           label="상점명"
-          value=""
+          value={store?.name || ""}
           placeholder="상점명"
           type="text"
           onChange={() => {}}
@@ -166,14 +169,14 @@ export default function EssentialInfoTab({ store }: Props) {
         </div>
         <InputField
           label="전화번호"
-          value=""
+          value={store?.phone || ""}
           placeholder="전화번호"
           type="phone"
           onChange={() => {}}
         />
         <TextAreaField
           label="상점 설명"
-          value={""}
+          value={store?.content || ""}
           maxLength={60}
           placeholder="60자 이내의 내용을 입력하세요"
           onChange={() => {}}

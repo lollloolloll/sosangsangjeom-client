@@ -217,3 +217,21 @@ export interface GetStoreLikesParams {
 export interface GetStoreLikesData {
   storeId: number;
 }
+
+/**
+ * [PUT] /stores/{id}
+ * 상점 수정
+ */
+export interface UpdateStoreRequest {
+  name?: string;
+  address?: string;
+  phone?: string;
+  thumbnail?: string;
+  businessHours?: string;
+  homepageLink?: string;
+  naverPlaceLink?: string;
+  naverBlogLink?: string;
+  etcLinks?: string[];
+  content?: string;
+  infoStoreTypeIds?: number[]; // Add this for store type updates
+}
