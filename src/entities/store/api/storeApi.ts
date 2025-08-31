@@ -10,6 +10,7 @@ import {
   PostStoreLikesRequest,
   GetStoreLikesData,
   GetStoreLikesParams,
+  InfoStoreType, // Import InfoStoreType
 } from "../types";
 import api from "@/shared/api";
 import { ApiResponse, PaginatedApiResponse } from "@/shared";
@@ -113,8 +114,8 @@ export const getStoreLikes = async (
  *[GET] /info/store-type
  *상점 타입 메타데이터 조회
  */
-export const getInfoStoreType = async (): Promise<ApiResponse<Store[]>> => {
-  const response = await api.get<ApiResponse<Store[]>>("/info/store-type");
+export const getInfoStoreType = async (): Promise<ApiResponse<InfoStoreType[]>> => {
+  const response = await api.get<ApiResponse<InfoStoreType[]>>("/info/store-type");
   console.log(response.data);
   return response.data;
 };

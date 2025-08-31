@@ -1,10 +1,15 @@
 "use client";
 
 import Script from "next/script";
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Button, InputField, SelectBox, TextAreaField } from "@/shared";
 
-import { StoreDetail } from "@/entities/store/types";
+import { StoreDetail, InfoStoreType, getInfoStoreType } from "@/entities/store";
+
+type StoreTypeOption = {
+  label: string;
+  value: string;
+};
 
 type Props = {
   store?: Pick<
@@ -22,12 +27,39 @@ type Props = {
     | "etcLinks"
     | "latitude"
     | "longitude"
+    | "infoStoreType"
   > | null;
 };
 
 export default function EssentialInfoTab({ store }: Props) {
   const mapRef = useRef<HTMLDivElement>(null);
   const mapInstance = useRef<naver.maps.Map | null>(null);
+  const [storeTypes, setStoreTypes] = useState<StoreTypeOption[]>([]);
+  const [selectedStoreType, setSelectedStoreType] = useState<string[]>([]);
+
+  useEffect(() => {
+    const fetchStoreTypes = async () => {
+      try {
+        const response = await getInfoStoreType();
+        const options: StoreTypeOption[] = response.data.map(
+          (type: InfoStoreType) => ({
+            label: type.value,
+            value: String(type.id),
+          })
+        );
+        setStoreTypes(options);
+        if (store?.infoStoreType && store.infoStoreType.length > 0) {
+          setSelectedStoreType(
+            store.infoStoreType.map((type) => String(type.id))
+          );
+        }
+      } catch (error) {
+        console.error("Failed to fetch store types:", error);
+      }
+    };
+
+    fetchStoreTypes();
+  }, [store?.infoStoreType]);
 
   const initializeMap = useCallback(() => {
     if (
@@ -103,10 +135,23 @@ export default function EssentialInfoTab({ store }: Props) {
         <div className="flex flex-col gap-2">
           <label className="text-body text-gray-500">업종</label>
           <SelectBox
-            options={["옵션1", "옵션2"]}
-            selectedOptions={["옵션1"]}
-            placeholder="혜택을 선택해주세요."
-            onChange={() => {}}
+            options={storeTypes.map((type) => type.label)}
+            selectedOptions={selectedStoreType
+              .map((id) => {
+                const found = storeTypes.find((type) => type.value === id);
+                return found ? found.label : "";
+              })
+              .filter(Boolean)}
+            placeholder="업종을 선택해주세요."
+            onChange={(labels: string[]) => {
+              const selectedIds = labels
+                .map((label) => {
+                  const found = storeTypes.find((type) => type.label === label);
+                  return found ? found.value : "";
+                })
+                .filter(Boolean);
+              setSelectedStoreType(selectedIds);
+            }}
           />
         </div>
         <div>
