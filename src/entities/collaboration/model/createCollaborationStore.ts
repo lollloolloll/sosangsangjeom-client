@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import { ImageUploaderStore } from "@/shared/store/imageUploaderStore";
 
 // 소상팩 생성 단계 배열
 export const steps = [
@@ -57,7 +58,15 @@ const defaultState = {
   imageUrl: [],
   terms: false,
   isNextDisabled: true,
-} satisfies Omit<CreateCollaborationState, "updateField" | "increaseParticipant" | "decreaseParticipant" | "nextStep" | "prevStep" | "reset">;
+} satisfies Omit<
+  CreateCollaborationState,
+  | "updateField"
+  | "increaseParticipant"
+  | "decreaseParticipant"
+  | "nextStep"
+  | "prevStep"
+  | "reset"
+>;
 
 export const createCollaborationStore = create<CreateCollaborationState>(
   (set, get) => ({
@@ -117,6 +126,9 @@ export const createCollaborationStore = create<CreateCollaborationState>(
     },
 
     // 상태 초기화
-    reset: () => set(defaultState),
+    reset: () => {
+      set(defaultState);
+      ImageUploaderStore.getState().resetImages();
+    },
   })
 );
