@@ -41,23 +41,27 @@ interface CreateCollaborationState {
   decreaseParticipant: () => void; // 참여 인원 감소 함수
   nextStep: () => void; // 다음 단계로 진행하는 함수
   prevStep: () => void; // 이전 단계로 돌아가는 함수
+  reset: () => void; // 상태를 초기화하는 함수
 }
+
+const defaultState = {
+  step: "method",
+  method: 0,
+  detailCategory: undefined,
+  participantCount: 0,
+  title: "",
+  goals: [],
+  description: "",
+  startDate: undefined,
+  endDate: undefined,
+  imageUrl: [],
+  terms: false,
+  isNextDisabled: true,
+} satisfies Omit<CreateCollaborationState, "updateField" | "increaseParticipant" | "decreaseParticipant" | "nextStep" | "prevStep" | "reset">;
 
 export const createCollaborationStore = create<CreateCollaborationState>(
   (set, get) => ({
-    step: "method",
-    method: 0,
-    detailCategory: undefined,
-    participantCount: 0,
-    title: "",
-    goals: [],
-    description: "",
-    startDate: undefined,
-    endDate: undefined,
-    imageUrl: [],
-    terms: false,
-
-    isNextDisabled: true,
+    ...defaultState,
 
     // 필드 업데이트
     updateField: (field, value) =>
@@ -111,5 +115,8 @@ export const createCollaborationStore = create<CreateCollaborationState>(
         return state;
       });
     },
+
+    // 상태 초기화
+    reset: () => set(defaultState),
   })
 );

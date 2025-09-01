@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import toast from "react-hot-toast";
 import {
   AGREEMENTS_PARTICIPANT_TYPE,
   CollaborationNoticeItem,
@@ -54,9 +55,12 @@ export default function StepAgreeTerms() {
     try {
       await postAgreements(payload);
       console.log(payload);
+      toast.success("소상팩이 성공적으로 생성되었어요!");
+      createCollaborationStore.getState().reset(); // Assuming a reset function exists
       router.push("/collaborations");
     } catch (err) {
       console.error("소상팩 생성 실패", err);
+      toast.error("소상팩 생성에 실패했어요. 다시 시도해 주세요.");
     }
   };
 
