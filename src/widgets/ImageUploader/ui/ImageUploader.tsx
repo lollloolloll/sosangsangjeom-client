@@ -24,7 +24,9 @@ export default function ImageUploader() {
 
     const urls = await PostUploadImages(fileList);
 
-    urls.forEach((url, idx) => {
+    const urlsWithSuffix = urls.map(url => `${url}original.png`);
+
+    urlsWithSuffix.forEach((url, idx) => {
       const file = fileList[idx];
       addImage({
         id: `${file.name}-${Date.now()}`,
@@ -35,7 +37,7 @@ export default function ImageUploader() {
     // Update the collaboration store with the new image URLs
     updateCollaborationStoreField(
       "imageUrl",
-      [...images.map((img) => img.url), ...urls]
+      [...images.map((img) => img.url), ...urlsWithSuffix]
     );
 
     e.target.value = "";
@@ -77,7 +79,7 @@ export default function ImageUploader() {
               className="relative w-24 h-24 bg-gray-200 rounded-lg"
             >
               <Image
-                src={`${img.url}original.png`}
+                src={img.url}
                 alt="업로드 이미지"
                 className="object-cover rounded-lg"
                 fill
