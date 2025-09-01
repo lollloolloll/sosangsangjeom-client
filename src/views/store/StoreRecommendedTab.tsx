@@ -8,6 +8,7 @@ import {
 } from "@/entities/store";
 import { useRouter } from "next/navigation";
 import { getShortAddress } from "@/shared";
+import Default_Thumb from "@images/collaboration_thumb.png";
 
 export default function StoreRecommendedTab() {
   const router = useRouter();
@@ -35,9 +36,9 @@ export default function StoreRecommendedTab() {
           {recommendedStores.map((store) => (
             <StoreRecommendedCard
               key={store.id}
-              thumbnail={"https://placehold.co/300x200/png"}
+              thumbnail={store.thumbnail || Default_Thumb.src}
               name={store.name}
-              category={"카테고리"}
+              category={store.infoStoreCategory[0]?.value || "카테고리"}
               address={getShortAddress(store.address)}
               onClick={() => router.push(`/store/${store.id}`)}
             />

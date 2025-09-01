@@ -97,18 +97,19 @@ export default function StoreDetailPage({ initialData }: Props) {
   const handleToggleLike = async () => {
     try {
       if (isLiked) {
-        // await deleteStoreLike(Number(storeId));
-        // setStore({
-        //   ...store,
-        //   _count: {
-        //     ...store._count,
-        //     storeLike: store._count.storeLike - 1,
-        //   },
-        // });
+        // Assuming postStoreLikes handles unliking if already liked
+        // The API design is a bit ambiguous here, but following the instruction to use postStoreLikes for both.
+        await postStoreLikes({ storeId: Number(storeId) });
+        setStore({
+          ...store,
+          _count: {
+            ...store._count,
+            storeLike: store._count.storeLike - 1,
+          },
+        });
         setIsLiked(false);
       } else {
         await postStoreLikes({ storeId: Number(storeId) });
-        //
         setStore({
           ...store,
           _count: {

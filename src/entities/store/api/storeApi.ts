@@ -93,6 +93,7 @@ export const postStoreLikes = async (
   return response.data;
 };
 
+
 /**
  * [GET] /store-likes
  * 상점 좋아요 목록 조회
