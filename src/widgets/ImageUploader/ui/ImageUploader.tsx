@@ -5,12 +5,14 @@ import Close from "@icons/imageUploader_close.svg";
 import CameraIcon from "@icons/imageUploader_camera.svg";
 import { ImageUploaderStore, PostUploadImages, IconButton } from "@/shared";
 import Image from "next/image";
+import { createCollaborationStore } from "@/entities/collaboration";
 
 export default function ImageUploader() {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const images = ImageUploaderStore((s) => s.images);
   const addImage = ImageUploaderStore((s) => s.addImage);
   const removeImage = ImageUploaderStore((s) => s.removeImage);
+  const updateCollaborationStoreField = createCollaborationStore((s) => s.updateField);
 
   // 이미지 업로드
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -30,12 +32,23 @@ export default function ImageUploader() {
       });
     });
 
+    // Update the collaboration store with the new image URLs
+    updateCollaborationStoreField(
+      "imageUrl",
+      [...images.map((img) => img.url), ...urls]
+    );
+
     e.target.value = "";
   };
 
   // 이미지 삭제
   const handleRemove = (id: string) => {
     removeImage(id);
+    // Update the collaboration store after removing an image
+    updateCollaborationStoreField(
+      "imageUrl",
+      images.filter((img) => img.id !== id).map((img) => img.url)
+    );
   };
 
   const triggerFileInput = () => {

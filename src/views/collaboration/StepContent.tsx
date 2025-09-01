@@ -22,7 +22,7 @@ export default function StepContent() {
   const description = createCollaborationStore((s) => s.description);
   const startDate = createCollaborationStore((s) => s.startDate);
   const endDate = createCollaborationStore((s) => s.endDate);
-  // const imageUrl = createCollaborationStore((s) => s.imageUrl);
+  const imageUrl = createCollaborationStore((s) => s.imageUrl); // Uncommented
   const updateField = createCollaborationStore((s) => s.updateField);
 
   const [pickerOpen, setPickerOpen] = useState(false);
@@ -47,10 +47,11 @@ export default function StepContent() {
       goals.length > 0 &&
       description.trim() !== "" &&
       startDate !== undefined &&
-      endDate !== undefined;
+      endDate !== undefined &&
+      imageUrl.length > 0; // Add image check
 
     updateField("isNextDisabled", !allFilled);
-  }, [title, description, startDate, endDate, updateField, goals.length]);
+  }, [title, description, startDate, endDate, updateField, goals.length, imageUrl.length]);
 
   return (
     <div className="flex-1 min-h-0 flex flex-col">

@@ -9,6 +9,7 @@ import {
   PostAgreementsRequest,
 } from "@/entities/collaboration";
 import { BottomCTA, Button } from "@/shared";
+import { useUserStore } from "@/entities/user";
 
 export default function StepAgreeTerms() {
   const router = useRouter();
@@ -24,6 +25,7 @@ export default function StepAgreeTerms() {
   const startDate = createCollaborationStore((s) => s.startDate);
   const endDate = createCollaborationStore((s) => s.endDate);
   const imageUrl = createCollaborationStore((s) => s.imageUrl);
+  const user = useUserStore((s) => s.user); // Get user data from user store
 
   const handleCheckButtonClick = () => {
     updateField("terms", !terms);
@@ -46,6 +48,7 @@ export default function StepAgreeTerms() {
       images: imageUrl,
       isAgreedService: true,
       infoAgreementsCategoryId: detailCategory ?? null,
+      requestStoreId: user?.store?.[0]?.id ?? null, // Use user's store[0].id if available
     };
 
     try {

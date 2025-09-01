@@ -195,6 +195,7 @@ export interface PostAgreementsRequest {
   images?: string[]; // 이미지
   isAgreedService: boolean; // 이용 동의 유무
   infoAgreementsCategoryId: number | null; // 협업 카테고리 아이디
+  requestStoreId: number | null; // 협업 요청 상점 아이디
 }
 export interface PostAgreementsData {
   id: number; // 협약 요청 아이디
