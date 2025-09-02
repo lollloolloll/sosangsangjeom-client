@@ -21,7 +21,7 @@ export default function StoreProfileCard({
   return (
     <button
       onClick={onClick}
-      className="w-full max-h-[5.125rem] flex items-center gap-4 p-4 rounded-lg bg-gray-200"
+      className="w-full min-w-[12.5rem] flex items-center gap-4 p-4 rounded-lg bg-gray-200"
     >
       {thumbnailUrl ? (
         <ProfileAvatar url={thumbnailUrl} size="m" />
@@ -34,10 +34,8 @@ export default function StoreProfileCard({
         </div>
       )}
       <div className="flex flex-col gap-1 text-left">
-        <p className="text-headline text-gray-900 font-bold whitespace-nowrap">
-          {storeName}
-        </p>
-        <p className="text-body text-gray-700 whitespace-nowrap">
+        <p className="text-headline text-gray-900 font-bold">{storeName}</p>
+        <p className="text-body text-gray-700">
           {isHost && address && <span>{address} </span>}
           <span>{category}</span>
         </p>
