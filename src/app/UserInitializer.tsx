@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { useUserStore } from "@/entities/user/model/userStore";
+import { useUserStore } from "@/entities/user";
 import { useAuthStore } from "@/entities/auth";
 
 export default function UserInitializer({
@@ -24,10 +24,8 @@ export default function UserInitializer({
       if (state.accessToken !== prevState.accessToken) {
         // 로그인 시 (null -> 토큰) 에만 지연 적용
         if (state.accessToken) {
-          console.log("Logged in. Fetching user after 100ms delay.");
-          setTimeout(() => {
-            useUserStore.getState().fetchUser();
-          }, 100);
+          console.log("Logged in. Fetching user immediately.");
+          useUserStore.getState().fetchUser();
         } else {
           // 로그아웃 시 (토큰 -> null) 에는 즉시 실행
           console.log("Logged out. Clearing user immediately.");
