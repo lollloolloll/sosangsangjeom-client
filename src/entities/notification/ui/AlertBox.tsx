@@ -51,7 +51,7 @@ export default function AlertBox({
 
   return (
     <div
-      className={`p-4 w-full border rounded-lg flex flex-col gap-2 ${alertBoxStyle}`}
+      className={`p-4 w-full border rounded-lg flex flex-col gap-2 cursor-pointer ${alertBoxStyle}`}
       onClick={onItemClick}
     >
       <div className="flex justify-between items-center">
