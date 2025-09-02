@@ -113,7 +113,7 @@ export default function OnBoardingPage() {
 
         <div className="mt-14 md:mt-20 mb-6 flex justify-center">
           <Image
-            src={`${currentOnboarding.iconUrl}original.png`}
+            src={`${currentOnboarding.iconUrl}`}
             alt="Onboarding Icon"
             width={0}
             height={0}
