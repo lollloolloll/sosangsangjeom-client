@@ -14,6 +14,7 @@ export * from "./lib/useDraggableScroll";
 export * from "./store/imageUploaderStore";
 
 export * from "./ui/button/BottomCTA";
+export { default as DraggableContainer } from "./ui/DraggableContainer";
 export { default as BottomCTA } from "./ui/button/BottomCTA";
 export { default as Button } from "./ui/button/Button";
 export { default as FabButton } from "./ui/button/FabButton";

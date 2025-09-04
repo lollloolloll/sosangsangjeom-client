@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { BannerItem, Pagination } from "@/shared";
+import { BannerItem, Pagination, useDraggableScroll } from "@/shared";
 import { IBannerItemProps } from "@/shared/ui/BannerItem";
 
 interface IBannerListProps {
@@ -56,16 +56,23 @@ export default function BannerList({ banners }: IBannerListProps) {
     setCurrentIndex(index);
   };
 
+  const { scrollRef, preventClick } = useDraggableScroll();
+
   return (
     <div className="relative">
       <div
-        ref={containerRef}
+        ref={scrollRef}
         onScroll={handleScroll}
-        className="flex overflow-x-auto px-4 gap-[0.63rem] scroll-snap-x snap-mandatory no-scrollbar scrollbar-hidden"
+        className="flex overflow-x-auto px-4 gap-[0.63rem] scroll-snap-x snap-mandatory no-scrollbar scrollbar-hidden cursor-grab"
+        style={{ touchAction: "none" }}
       >
         {banners.map((banner, idx) => (
-          <div key={idx} className="shrink-0 w-[100%]">
-            <BannerItem {...banner} />
+          <div
+            key={idx}
+            className="shrink-0 w-[100%]"
+            onDragStart={(e) => e.preventDefault()}
+          >
+            <BannerItem {...banner} onClick={preventClick(banner.onClick)} />
           </div>
         ))}
       </div>

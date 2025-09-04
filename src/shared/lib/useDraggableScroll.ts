@@ -54,30 +54,33 @@ export const useDraggableScroll = () => {
       currentRef.addEventListener("mousedown", onMouseDown);
       currentRef.addEventListener("mouseleave", onMouseLeave);
       // Attach mouseup and mousemove to document for better drag experience
-      document.addEventListener("mouseup", onMouseUp);
-      document.addEventListener("mousemove", onMouseMove);
+      window.addEventListener("mouseup", onMouseUp);
+      window.addEventListener("mousemove", onMouseMove);
 
       return () => {
         currentRef.removeEventListener("mousedown", onMouseDown);
         currentRef.removeEventListener("mouseleave", onMouseLeave);
-        document.removeEventListener("mouseup", onMouseUp);
-        document.removeEventListener("mousemove", onMouseMove);
+        window.removeEventListener("mouseup", onMouseUp);
+        window.removeEventListener("mousemove", onMouseMove);
       };
     }
   }, [onMouseDown, onMouseLeave, onMouseUp, onMouseMove]);
 
   // New function to prevent click if a drag occurred
-  const preventClick = useCallback((originalOnClick: React.MouseEventHandler<HTMLDivElement>) => {
-    return (e: React.MouseEvent<HTMLDivElement>) => {
-      if (hasDragged.current) {
-        e.preventDefault(); // Prevent default click behavior
-        e.stopPropagation(); // Stop event propagation
-      } else {
-        originalOnClick(e);
-      }
-      hasDragged.current = false; // Reset for next interaction
-    };
-  }, []);
+  const preventClick = useCallback(
+    (originalOnClick: React.MouseEventHandler<HTMLDivElement>) => {
+      return (e: React.MouseEvent<HTMLDivElement>) => {
+        if (hasDragged.current) {
+          e.preventDefault(); // Prevent default click behavior
+          e.stopPropagation(); // Stop event propagation
+        } else {
+          originalOnClick(e);
+        }
+        hasDragged.current = false; // Reset for next interaction
+      };
+    },
+    []
+  );
 
   return { scrollRef, preventClick }; // Return both scrollRef and preventClick
 };
