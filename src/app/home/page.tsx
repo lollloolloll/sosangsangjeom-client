@@ -21,8 +21,7 @@ import {
 } from "@/entities/home";
 import BannerList from "@/widgets/banner/ui/BannerList";
 import Header from "@/widgets/header/ui/Header";
-import { Button, FabButton } from "@/shared";
-
+import { Button, FabButton, DraggableContainer } from "@/shared";
 export default function Home() {
   const router = useRouter();
 
@@ -172,20 +171,19 @@ export default function Home() {
         {/* 상단(메인) 배너 */}
         {mainBanners.length > 0 && (
           <div className="pl-4">
-            <div className="flex pr-4 overflow-x-auto gap-2 snap-x snap-mandatory no-scrollbar scrollbar-hidden">
+            <DraggableContainer className="pr-4 gap-2">
               {mainBanners.map((b, idx) => (
-                <div key={b.id ?? idx}>
-                  <CollaborationStoryCard
-                    thumbnailUrl={b.imageUrl}
-                    title={b.title}
-                    subtitle={b.content}
-                    onClick={() => {
-                      router.push(`${b.linkUrl}`);
-                    }}
-                  />
-                </div>
+                <CollaborationStoryCard
+                  key={b.id ?? idx}
+                  thumbnailUrl={b.imageUrl}
+                  title={b.title}
+                  subtitle={b.content}
+                  onClick={() => {
+                    router.push(`${b.linkUrl}`);
+                  }}
+                />
               ))}
-            </div>
+            </DraggableContainer>
           </div>
         )}
 
@@ -240,7 +238,7 @@ export default function Home() {
                   rightText={rightText}
                   onClick={() => router.push("/collaborations")}
                 />
-                <div className="w-full flex pl-4 gap-3 overflow-y-scroll scrollbar-hidden">
+                <DraggableContainer className="w-full pl-4 gap-3 cursor-pointer">
                   {matchedCollaborations.map((item) => (
                     <CollaborationGalleryItem
                       key={item.id}
@@ -252,14 +250,14 @@ export default function Home() {
                       onClick={() => router.push(`/collaborations/${item.id}`)}
                     />
                   ))}
-                </div>
+                </DraggableContainer>
               </div>
             );
           })}
 
         {/* 기획전 배너 */}
         {bottomBanners.length > 0 && (
-          <div className="flex flex-col py-2">
+          <div className="flex flex-col py-2 " style={{ touchAction: "none" }}>
             <BannerList banners={bottomBanners} />
           </div>
         )}
@@ -296,7 +294,7 @@ export default function Home() {
                   rightText={rightText}
                   onClick={() => router.push("/collaborations")}
                 />
-                <div className="w-full flex pl-4 gap-3 overflow-y-scroll scrollbar-hidden">
+                <DraggableContainer className="w-full pl-4 gap-3 cursor-pointer">
                   {matchedCollaborations.map((item) => (
                     <CollaborationGalleryItem
                       key={item.id}
@@ -308,7 +306,7 @@ export default function Home() {
                       onClick={() => router.push(`/collaborations/${item.id}`)}
                     />
                   ))}
-                </div>
+                </DraggableContainer>
               </div>
             );
           })}

@@ -5,7 +5,7 @@ interface ICollaborationStoryCardProps {
   thumbnailUrl?: string | null;
   subtitle: string;
   title: string;
-  onClick: () => void;
+  onClick: React.MouseEventHandler<HTMLDivElement>;
 }
 
 export default function CollaborationStoryCard({
@@ -16,8 +16,9 @@ export default function CollaborationStoryCard({
 }: ICollaborationStoryCardProps) {
   return (
     <div
-      className="relative w-60 h-72 rounded-lg overflow-hidden cursor-pointer"
+      className="relative w-60 h-72 rounded-lg overflow-hidden cursor-pointer flex-shrink-0"
       onClick={onClick}
+      onDragStart={(e) => e.preventDefault()}
     >
       {/* 배경 이미지 */}
       <Image
@@ -29,7 +30,7 @@ export default function CollaborationStoryCard({
       />
 
       {/* 오버레이 */}
-      <div className="absolute inset-0 flex flex-col justify-end p-4 bg-gradient-to-t from-black/70 via-black/30 to-transparent">
+      <div className="absolute inset-0 flex flex-col justify-end p-4 bg-gradient-to-t from-black/70 via-black/30 to-transparent overflow-y-auto scrollbar-hidden">
         <p className="text-body text-gray-100 mb-1">{subtitle}</p>
         <p className="text-headline font-bold text-gray-100 leading-snug">
           {title}

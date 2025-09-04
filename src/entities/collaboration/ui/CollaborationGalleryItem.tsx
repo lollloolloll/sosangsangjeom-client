@@ -7,7 +7,7 @@ interface ICollaborationGalleryItemProps {
   category: string;
   region: string;
   storename: string;
-  onClick: () => void;
+  onClick: React.MouseEventHandler<HTMLDivElement>;
 }
 
 export default function CollaborationGalleryItem({
@@ -31,6 +31,7 @@ export default function CollaborationGalleryItem({
     <div
       className="flex flex-col gap-3 min-w-40 max-w-40 bg-white cursor-pointer"
       onClick={onClick}
+      onDragStart={(e) => e.preventDefault()}
     >
       <Thumbnail src={imageSrc} alt={title} fullWidth className="w-40 h-40" />
 

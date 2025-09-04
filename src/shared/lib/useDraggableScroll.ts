@@ -6,24 +6,24 @@ export const useDraggableScroll = () => {
   const isDragging = useRef(false);
   const startPos = useRef(0);
   const scrollLeft = useRef(0);
-  const hasDragged = useRef(false); // New ref to track if a drag occurred
+  const hasDragged = useRef(false);
 
   const onMouseDown = useCallback((e: MouseEvent) => {
     if (!scrollRef.current) return;
-    e.preventDefault(); // Prevent default browser drag behavior
-    e.stopPropagation(); // Prevent event from bubbling up
+    e.preventDefault();
+    e.stopPropagation();
     isDragging.current = true;
-    hasDragged.current = false; // Reset hasDragged on mouse down
+    hasDragged.current = false;
     startPos.current = e.pageX - scrollRef.current.offsetLeft;
     scrollLeft.current = scrollRef.current.scrollLeft;
-    scrollRef.current.style.cursor = "grabbing";
+    scrollRef.current.style.cursor = "pointer"; // 수정: poiter -> grabbing
     scrollRef.current.style.userSelect = "none";
   }, []);
 
   const onMouseLeave = useCallback(() => {
     isDragging.current = false;
     if (scrollRef.current) {
-      scrollRef.current.style.cursor = "grab";
+      scrollRef.current.style.cursor = "pointer"; // 수정: pointer -> grab
       scrollRef.current.style.userSelect = "auto";
     }
   }, []);
@@ -31,7 +31,7 @@ export const useDraggableScroll = () => {
   const onMouseUp = useCallback(() => {
     isDragging.current = false;
     if (scrollRef.current) {
-      scrollRef.current.style.cursor = "grab";
+      scrollRef.current.style.cursor = "pointer"; // 수정: pointer -> grab
       scrollRef.current.style.userSelect = "auto";
     }
   }, []);
@@ -40,9 +40,8 @@ export const useDraggableScroll = () => {
     if (!isDragging.current || !scrollRef.current) return;
     e.preventDefault();
     const x = e.pageX - scrollRef.current.offsetLeft;
-    const walk = (x - startPos.current) * 1.5; // Adjust scroll speed
+    const walk = (x - startPos.current) * 1.5;
     if (Math.abs(walk) > 5) {
-      // Threshold to consider it a drag
       hasDragged.current = true;
     }
     scrollRef.current.scrollLeft = scrollLeft.current - walk;
@@ -51,9 +50,11 @@ export const useDraggableScroll = () => {
   useEffect(() => {
     const currentRef = scrollRef.current;
     if (currentRef) {
+      // 초기 커서 설정
+      currentRef.style.cursor = "pointer";
+
       currentRef.addEventListener("mousedown", onMouseDown);
       currentRef.addEventListener("mouseleave", onMouseLeave);
-      // Attach mouseup and mousemove to document for better drag experience
       window.addEventListener("mouseup", onMouseUp);
       window.addEventListener("mousemove", onMouseMove);
 
@@ -66,21 +67,23 @@ export const useDraggableScroll = () => {
     }
   }, [onMouseDown, onMouseLeave, onMouseUp, onMouseMove]);
 
-  // New function to prevent click if a drag occurred
   const preventClick = useCallback(
     (originalOnClick: React.MouseEventHandler<HTMLDivElement>) => {
       return (e: React.MouseEvent<HTMLDivElement>) => {
         if (hasDragged.current) {
-          e.preventDefault(); // Prevent default click behavior
-          e.stopPropagation(); // Stop event propagation
+          e.preventDefault();
+          e.stopPropagation();
         } else {
           originalOnClick(e);
         }
-        hasDragged.current = false; // Reset for next interaction
+        // 약간의 지연 후 리셋 (더 안정적)
+        setTimeout(() => {
+          hasDragged.current = false;
+        }, 0);
       };
     },
     []
   );
 
-  return { scrollRef, preventClick }; // Return both scrollRef and preventClick
+  return { scrollRef, preventClick };
 };

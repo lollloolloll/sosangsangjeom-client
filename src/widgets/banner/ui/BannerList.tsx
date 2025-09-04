@@ -63,7 +63,7 @@ export default function BannerList({ banners }: IBannerListProps) {
       <div
         ref={scrollRef}
         onScroll={handleScroll}
-        className="flex overflow-x-auto px-4 gap-[0.63rem] scroll-snap-x snap-mandatory no-scrollbar scrollbar-hidden cursor-grab"
+        className="flex overflow-x-auto px-4 gap-[0.63rem] scroll-snap-x snap-mandatory no-scrollbar scrollbar-hidden cursor-pointer"
         style={{ touchAction: "none" }}
       >
         {banners.map((banner, idx) => (
