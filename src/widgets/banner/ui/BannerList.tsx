@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { BannerItem, Pagination, useDraggableScroll } from "@/shared";
+import { BannerItem, Pagination, useSwipe } from "@/shared";
 import { IBannerItemProps } from "@/shared/ui/BannerItem";
 
 interface IBannerListProps {
@@ -56,23 +56,32 @@ export default function BannerList({ banners }: IBannerListProps) {
     setCurrentIndex(index);
   };
 
-  const { scrollRef, preventClick } = useDraggableScroll();
+  const onSwipeLeft = () => {
+    const nextIndex = (currentIndex + 1) % banners.length;
+    scrollToIndex(nextIndex);
+    setCurrentIndex(nextIndex);
+  };
+
+  const onSwipeRight = () => {
+    const prevIndex = (currentIndex - 1 + banners.length) % banners.length;
+    scrollToIndex(prevIndex);
+    setCurrentIndex(prevIndex);
+  };
+
+  const swipeHandlers = useSwipe(onSwipeLeft, onSwipeRight);
 
   return (
     <div className="relative">
       <div
-        ref={scrollRef}
+        ref={containerRef}
         onScroll={handleScroll}
+        {...swipeHandlers}
         className="flex overflow-x-auto px-4 gap-[0.63rem] scroll-snap-x snap-mandatory no-scrollbar scrollbar-hidden cursor-pointer"
-        style={{ touchAction: "none" }}
+        style={{ touchAction: "pan-y" }}
       >
         {banners.map((banner, idx) => (
-          <div
-            key={idx}
-            className="shrink-0 w-[100%]"
-            onDragStart={(e) => e.preventDefault()}
-          >
-            <BannerItem {...banner} onClick={preventClick(banner.onClick)} />
+          <div key={idx} className="shrink-0 w-[100%]">
+            <BannerItem {...banner} onClick={banner.onClick} />
           </div>
         ))}
       </div>
