@@ -8,7 +8,7 @@ export * from "./lib/useDebounce";
 export * from "./lib/getRelativeDate";
 export * from "./lib/parseAddress";
 export * from "./lib/useInfiniteScroll";
-export * from "./lib/useTouchSwipe";
+export * from "./lib/useSwipe";
 export * from "./lib/useDraggableScroll";
 
 export * from "./store/imageUploaderStore";
