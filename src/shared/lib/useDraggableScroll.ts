@@ -51,6 +51,7 @@ export const useDraggableScroll = () => {
 
   useEffect(() => {
     const currentRef = scrollRef.current;
+    if (!currentRef) return;
     if (currentRef) {
       // 초기 커서 설정
       currentRef.style.cursor = "pointer";
@@ -59,6 +60,22 @@ export const useDraggableScroll = () => {
       currentRef.addEventListener("mouseleave", onMouseLeave);
       window.addEventListener("mouseup", onMouseUp);
       window.addEventListener("mousemove", onMouseMove);
+      // 터치 이벤트
+      currentRef.addEventListener("touchstart", (e) => {
+        if (!scrollRef.current) return;
+        isDragging.current = true;
+        startPos.current = e.touches[0].pageX - scrollRef.current.offsetLeft;
+        scrollLeft.current = scrollRef.current.scrollLeft;
+      });
+      currentRef.addEventListener("touchmove", (e) => {
+        if (!isDragging.current || !scrollRef.current) return;
+        const x = e.touches[0].pageX - scrollRef.current.offsetLeft;
+        const walk = (x - startPos.current) * 1.5;
+        scrollRef.current.scrollLeft = scrollLeft.current - walk;
+      });
+      window.addEventListener("touchend", () => {
+        isDragging.current = false;
+      });
 
       return () => {
         currentRef.removeEventListener("mousedown", onMouseDown);
