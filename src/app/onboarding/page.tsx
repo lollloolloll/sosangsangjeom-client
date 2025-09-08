@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { BottomCTA, Button, mobileCtaPadding, useTouchSwipe } from "@/shared";
+import { BottomCTA, Button, mobileCtaPadding, useSwipe } from "@/shared";
 import CarouselDots from "@/shared/ui/CarouselDots";
 
 import { getOnboardings, GetOnboardingsData } from "@/entities/auth";
@@ -54,7 +54,7 @@ export default function OnBoardingPage() {
   };
 
   // 모바일 터치 스와이프
-  const swipeHandlers = useTouchSwipe(goNext, goPrev);
+  const swipeHandlers = useSwipe(goNext, goPrev);
 
   if (onboarding == null || onboarding.length === 0) return;
 
