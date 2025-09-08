@@ -14,11 +14,15 @@ export default function BannerItem({
   content,
   onClick,
 }: IBannerItemProps) {
-  const backgroundStyle = {
-    backgroundImage: `url(${imageUrl || Default_Thumb.src})`,
+  const backgroundStyle: React.CSSProperties = {
     backgroundSize: "cover",
     backgroundPosition: "center",
   };
+  if (imageUrl) {
+    backgroundStyle.backgroundImage = `url("${imageUrl}")`;
+  } else if (Default_Thumb?.src) {
+    backgroundStyle.backgroundImage = `url(${Default_Thumb.src})`;
+  }
 
   return (
     <div

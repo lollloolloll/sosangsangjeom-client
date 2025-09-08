@@ -105,6 +105,7 @@ export default function Home() {
       );
     })
     .map((b) => ({
+      id: b.id,
       imageUrl: b.imageUrl ?? undefined,
       title: b.title ?? undefined,
       content: b.content ?? undefined,
