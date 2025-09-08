@@ -139,7 +139,10 @@ export default function CollaborationDetailPage({
           <p className="text-title text-gray-900 font-bold py-1">
             {collaboration.title}
           </p>
-          <p className="text-body text-gray-700">{collaboration.contentHtml}</p>
+          <div
+            className="text-body text-gray-700"
+            dangerouslySetInnerHTML={{ __html: collaboration.contentHtml }}
+          />
           <p className="text-callout text-gray-500 pt-1 flex gap-[0.125rem]">
             {[
               collaboration.requestStore.address && (

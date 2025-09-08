@@ -130,9 +130,10 @@ export default function CollaborationOverviewTab({ collaboration }: Props) {
       {collaboration.contentHtml && (
         <div className="flex flex-col px-4 pt-5 pb-7 gap-7 border-b border-gray-300">
           <p className="text-title text-gray-900 font-bold py-1">소상팩 내용</p>
-          <p className="text-body text-gray-700 break-keep whitespace-pre-line">
-            {collaboration.contentHtml}
-          </p>
+          <p
+            className="text-body text-gray-700 break-keep whitespace-pre-line"
+            dangerouslySetInnerHTML={{ __html: collaboration.contentHtml }}
+          ></p>
         </div>
       )}
 
