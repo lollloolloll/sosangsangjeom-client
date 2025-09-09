@@ -68,7 +68,13 @@ export default function BannerList({ banners }: IBannerListProps) {
     setCurrentIndex(prevIndex);
   };
 
-  const swipeHandlers = useSwipe(onSwipeLeft, onSwipeRight);
+  const { getHasSwiped, ...swipeHandlers } = useSwipe(onSwipeLeft, onSwipeRight);
+
+  const handleBannerClick = (originalOnClick: React.MouseEventHandler<HTMLDivElement>) => (event: React.MouseEvent<HTMLDivElement>) => {
+    if (!getHasSwiped()) {
+      originalOnClick(event);
+    }
+  };
 
   return (
     <div className="relative">
@@ -80,8 +86,8 @@ export default function BannerList({ banners }: IBannerListProps) {
         style={{ touchAction: "pan-y" }}
       >
         {banners.map((banner, idx) => (
-          <div key={idx} className="shrink-0 w-[100%]">
-            <BannerItem {...banner} onClick={banner.onClick} />
+          <div key={idx} className="shrink-0 w-[100%]" onClick={handleBannerClick(banner.onClick)}>
+            <BannerItem {...banner} onClick={handleBannerClick(banner.onClick)} /> {/* Pass the wrapped onClick to BannerItem */}
           </div>
         ))}
       </div>

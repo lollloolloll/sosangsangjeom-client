@@ -7,11 +7,21 @@ interface SwipeHandlers {
   onTouchStart: (e: React.TouchEvent) => void;
   onTouchEnd: (e: React.TouchEvent) => void;
   onMouseDown: (e: React.MouseEvent) => void;
+  onMouseMove: (e: React.MouseEvent) => void; // Add mouse move handler
   onMouseUp: (e: React.MouseEvent) => void;
   onMouseLeave: (e: React.MouseEvent) => void;
   onDragStart: (e: React.DragEvent) => void;
 }
 
+interface SwipeHandlers {
+  onTouchStart: (e: React.TouchEvent) => void;
+  onTouchEnd: (e: React.TouchEvent) => void;
+  onMouseDown: (e: React.MouseEvent) => void;
+  onMouseMove: (e: React.MouseEvent) => void; // Add mouse move handler
+  onMouseUp: (e: React.MouseEvent) => void;
+  onMouseLeave: (e: React.MouseEvent) => void;
+  onDragStart: (e: React.DragEvent) => void;
+}
 /**
  * useSwipe 훅
  * - 모바일 터치와 데스크탑 마우스 드래그를 감지하여 좌/우 스와이프 콜백을 실행합니다.
@@ -21,42 +31,57 @@ interface SwipeHandlers {
 export function useSwipe(
   onSwipeLeft: () => void,
   onSwipeRight: () => void
-): SwipeHandlers {
+): SwipeHandlers & { getHasSwiped: () => boolean } { // Return getHasSwiped function
   const startXRef = useRef<number | null>(null);
-  const isDraggingRef = useRef(false); // 마우스 드래그 상태를 추적
+  const isDraggingRef = useRef(false); // Tracks if mouse button is down
+  const dragOccurredRef = useRef(false); // Tracks if a drag (significant movement) occurred
 
-  // 공통 로직: 스와이프가 끝났을 때 방향을 계산하고 콜백을 실행
+  // Common logic: calculate direction and execute callback when swipe ends
   const handleSwipeEnd = (endX: number) => {
     if (startXRef.current === null) return;
 
     const diffX = endX - startXRef.current;
-    const threshold = 30; // 최소 스와이프 거리 (px)
+    const threshold = 30; // Minimum swipe distance (px)
 
     if (diffX < -threshold) {
-      onSwipeLeft(); // 왼쪽으로 스와이프
+      onSwipeLeft(); // Swipe left
+      dragOccurredRef.current = true; // Mark as dragged
     } else if (diffX > threshold) {
-      onSwipeRight(); // 오른쪽으로 스와이프
+      onSwipeRight(); // Swipe right
+      dragOccurredRef.current = true; // Mark as dragged
     }
 
-    // 초기화
+    // Reset
     startXRef.current = null;
     isDraggingRef.current = false;
   };
 
-  // --- 터치 이벤트 핸들러 ---
+  // --- Touch Event Handlers ---
   const handleTouchStart = (e: React.TouchEvent) => {
     startXRef.current = e.touches[0].clientX;
+    dragOccurredRef.current = false; // Reset drag status on new touch
   };
 
   const handleTouchEnd = (e: React.TouchEvent) => {
     handleSwipeEnd(e.changedTouches[0].clientX);
   };
 
-  // --- 마우스 이벤트 핸들러 ---
+  // --- Mouse Event Handlers ---
   const handleMouseDown = (e: React.MouseEvent) => {
-    e.preventDefault(); // 이미지 드래그 등 기본 동작 방지
+    e.preventDefault(); // Prevent default browser drag behavior (e.g., image drag)
     isDraggingRef.current = true;
     startXRef.current = e.clientX;
+    dragOccurredRef.current = false; // Reset drag status on new mouse down
+  };
+
+  const handleMouseMove = (e: React.MouseEvent) => {
+    if (!isDraggingRef.current || startXRef.current === null) return;
+
+    const diffX = e.clientX - startXRef.current;
+    const moveThreshold = 5; // Small threshold to consider it a drag, not just a click
+    if (Math.abs(diffX) > moveThreshold) {
+      dragOccurredRef.current = true;
+    }
   };
 
   const handleMouseUp = (e: React.MouseEvent) => {
@@ -64,19 +89,24 @@ export function useSwipe(
     handleSwipeEnd(e.clientX);
   };
 
-  // 마우스가 컴포넌트 밖으로 나갔을 때도 스와이프 종료로 간주
+  // Consider swipe ended if mouse leaves the component while dragging
   const handleMouseLeave = (e: React.MouseEvent) => {
     if (!isDraggingRef.current) return;
     handleSwipeEnd(e.clientX);
   };
 
+  // Function to check if a drag occurred
+  const getHasSwiped = () => dragOccurredRef.current;
+
   return {
     onTouchStart: handleTouchStart,
     onTouchEnd: handleTouchEnd,
     onMouseDown: handleMouseDown,
+    onMouseMove: handleMouseMove, // Add mouse move handler
     onMouseUp: handleMouseUp,
     onMouseLeave: handleMouseLeave,
-    // 브라우저의 기본 이미지 드래그 기능을 비활성화
+    // Disable default browser image drag functionality
     onDragStart: (e) => e.preventDefault(),
+    getHasSwiped, // Return the function
   };
 }
