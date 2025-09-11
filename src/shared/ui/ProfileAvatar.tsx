@@ -24,7 +24,7 @@ export default function ProfileAvatar({
   return (
     <div
       className={clsx(
-        "relative aspect-square overflow-hidden rounded-full bg-gray-300",
+        "relative aspect-square overflow-hidden rounded-full bg-gray-300 flex-shrink-0",
         sizeClasses[size],
         "shadow-[inset_0_0_0_1px_rgba(255,255,255,0.5)]",
         className

@@ -26,7 +26,7 @@ export default function StoreProfileCard({
       {thumbnailUrl ? (
         <ProfileAvatar url={thumbnailUrl} size="m" />
       ) : (
-        <div className="relative w-12 h-12 rounded-full border border-white overflow-hidden bg-gray-300 flex items-center justify-center">
+        <div className="relative w-12 h-12 rounded-full border border-white overflow-hidden bg-gray-300 flex items-center justify-center flex-shrink-0">
           <UserThumb
             className="w-auto h-auto"
             aria-label="기본 사용자 아바타"
