@@ -239,7 +239,7 @@ export default function Home() {
                   rightText={rightText}
                   onClick={() => router.push("/collaborations")}
                 />
-                <DraggableContainer className="w-full pl-4 gap-3 cursor-pointer">
+                <DraggableContainer className="w-full pl-4 pr-4 gap-3 cursor-pointer">
                   {matchedCollaborations.map((item) => (
                     <CollaborationGalleryItem
                       key={item.id}
@@ -295,7 +295,7 @@ export default function Home() {
                   rightText={rightText}
                   onClick={() => router.push("/collaborations")}
                 />
-                <DraggableContainer className="w-full pl-4 gap-3 cursor-pointer">
+                <DraggableContainer className="w-full pl-4 pr-4 gap-3 cursor-pointer">
                   {matchedCollaborations.map((item) => (
                     <CollaborationGalleryItem
                       key={item.id}
