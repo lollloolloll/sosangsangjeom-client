@@ -69,7 +69,7 @@ export default function CollaborationDetailPage({
     );
   };
 
-  const swipeHandlers = useSwipe(goPrev, goNext); // useSwipe(onSwipeLeft, onSwipeRight)
+  const swipeHandlers = useSwipe(goNext, goPrev); // useSwipe(onSwipeLeft, onSwipeRight)
 
   console.log("collaboration===", collaboration);
   console.log("추천데이터===", recommendedData);
