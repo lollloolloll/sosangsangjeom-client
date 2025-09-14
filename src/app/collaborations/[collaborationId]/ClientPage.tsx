@@ -3,6 +3,7 @@
 import Location from "@icons/16/location.svg";
 import User from "@icons/16/user.svg";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 import React, { useEffect, useRef, useState } from "react";
 import {
   CollaborationOverviewTab,
@@ -50,15 +51,21 @@ export default function CollaborationDetailPage({
   const [isScrolled, setIsScrolled] = useState(false); // 스크롤 상태 추가
   const nameRef = useRef<HTMLDivElement>(null);
   const [currentImageIndex, setCurrentImageIndex] = useState(0); // 현재 이미지 인덱스
+  const [isImageModalOpen, setIsImageModalOpen] = useState(false); // 이미지 모달 상태
 
-  const images = initialData.images.length > 0 ? initialData.images : [initialData.requestStore.thumbnail];
+  const images =
+    initialData.images.length > 0
+      ? initialData.images
+      : [initialData.requestStore.thumbnail];
 
   const goNext = () => {
     setCurrentImageIndex((prevIndex) => (prevIndex + 1) % images.length);
   };
 
   const goPrev = () => {
-    setCurrentImageIndex((prevIndex) => (prevIndex - 1 + images.length) % images.length);
+    setCurrentImageIndex(
+      (prevIndex) => (prevIndex - 1 + images.length) % images.length
+    );
   };
 
   const swipeHandlers = useSwipe(goPrev, goNext); // useSwipe(onSwipeLeft, onSwipeRight)
@@ -130,6 +137,11 @@ export default function CollaborationDetailPage({
         <div
           className="w-full mx-auto relative overflow-hidden"
           {...swipeHandlers}
+          onClick={() => {
+            if (!swipeHandlers.getHasSwiped()) {
+              setIsImageModalOpen(true);
+            }
+          }}
         >
           <div
             className="flex transition-transform duration-300 ease-in-out"
@@ -179,6 +191,23 @@ export default function CollaborationDetailPage({
             </>
           )}
         </div>
+
+        {/* 이미지 확대 모달 */}
+        {isImageModalOpen && (
+          <div
+            className="fixed inset-0 bg-black bg-opacity-90 flex items-center justify-center z-50"
+            onClick={() => setIsImageModalOpen(false)}
+          >
+            <Image
+              src={images[currentImageIndex] || ""}
+              alt="Enlarged Image"
+              className="max-w-full max-h-full object-contain"
+              width={800}
+              height={600}
+              style={{ width: "auto", height: "auto" }}
+            />
+          </div>
+        )}
 
         {/* 대표 정보 */}
         <div
