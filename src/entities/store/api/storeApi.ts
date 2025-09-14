@@ -93,7 +93,6 @@ export const postStoreLikes = async (
   return response.data;
 };
 
-
 /**
  * [GET] /store-likes
  * 상점 좋아요 목록 조회
@@ -106,7 +105,6 @@ export const getStoreLikes = async (
 
     {
       params,
-      requiresAuth: true,
     }
   );
   console.log(response.data);
@@ -116,8 +114,12 @@ export const getStoreLikes = async (
  *[GET] /info/store-type
  *상점 타입 메타데이터 조회
  */
-export const getInfoStoreType = async (): Promise<ApiResponse<InfoStoreType[]>> => {
-  const response = await api.get<ApiResponse<InfoStoreType[]>>("/info/store-type");
+export const getInfoStoreType = async (): Promise<
+  ApiResponse<InfoStoreType[]>
+> => {
+  const response = await api.get<ApiResponse<InfoStoreType[]>>(
+    "/info/store-type"
+  );
   console.log(response.data);
   return response.data;
 };
