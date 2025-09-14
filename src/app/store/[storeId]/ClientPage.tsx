@@ -2,6 +2,7 @@
 
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import {
   StoreOverviewTab,
   StoreCollaborationTab,
@@ -16,12 +17,12 @@ import {
   useStoreDetailStore,
 } from "@/entities/store";
 import {
-  // Button,
   FavoriteButton,
   Thumbnail,
   TabList,
   getShortAddress,
   mobileCtaPadding,
+  useSwipe,
 } from "@/shared";
 
 interface Props {
@@ -32,10 +33,13 @@ export default function StoreDetailPage({ initialData }: Props) {
   const router = useRouter();
   const { storeId } = useParams();
 
-  const [selectedTab, setSelectedTab] = useState(0); // 탭 인덱스
-  const [isScrolled, setIsScrolled] = useState(false); // 스크롤 여부 - 헤더 변경을 위함
-  const [isLiked, setIsLiked] = useState(false); // 상점 좋아요 여부
+  const [selectedTab, setSelectedTab] = useState(0);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isLiked, setIsLiked] = useState(false);
   const nameRef = useRef<HTMLDivElement>(null);
+
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [isImageModalOpen, setIsImageModalOpen] = useState(false);
 
   const {
     store,
@@ -46,7 +50,25 @@ export default function StoreDetailPage({ initialData }: Props) {
     clearRecommendedStores,
   } = useStoreDetailStore();
 
-  // store가 없거나, 다른 상점으로 이동한 경우 초기화 후 설정
+  const images = store
+    ? store.images.length > 0
+      ? store.images
+      : [store.thumbnail]
+    : [];
+
+  const goNext = () => {
+    setCurrentImageIndex((prevIndex) => (prevIndex + 1) % images.length);
+  };
+
+  const goPrev = () => {
+    setCurrentImageIndex(
+      (prevIndex) => (prevIndex - 1 + images.length) % images.length
+    );
+  };
+
+  const swipeHandlers = useSwipe(goNext, goPrev);
+  // [수정 끝]
+
   useEffect(() => {
     if (!store || store.id !== Number(storeId)) {
       clearStore();
@@ -66,56 +88,41 @@ export default function StoreDetailPage({ initialData }: Props) {
     setStore,
   ]);
 
-  // 상점 좋아요 여부 판단
   useEffect(() => {
     const fetchUserLikes = async () => {
       const res = await getStoreLikes();
       const likedStoreIds = res.data.map((item) => item.storeId);
       setIsLiked(likedStoreIds.includes(Number(storeId)));
     };
-
     fetchUserLikes();
   }, [storeId]);
 
-  // Scroll 감지
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
-        setIsScrolled(!entry.isIntersecting); // 이름이 안보이면 true
+        setIsScrolled(!entry.isIntersecting);
       },
       { threshold: 0.1 }
     );
-
     if (nameRef.current) observer.observe(nameRef.current);
-
     return () => observer.disconnect();
   }, []);
 
   if (!store) return null;
 
-  // 상점 좋아요 버튼 클릭 이벤트
   const handleToggleLike = async () => {
     try {
+      await postStoreLikes({ storeId: Number(storeId) });
       if (isLiked) {
-        // Assuming postStoreLikes handles unliking if already liked
-        // The API design is a bit ambiguous here, but following the instruction to use postStoreLikes for both.
-        await postStoreLikes({ storeId: Number(storeId) });
         setStore({
           ...store,
-          _count: {
-            ...store._count,
-            storeLike: store._count.storeLike - 1,
-          },
+          _count: { ...store._count, storeLike: store._count.storeLike - 1 },
         });
         setIsLiked(false);
       } else {
-        await postStoreLikes({ storeId: Number(storeId) });
         setStore({
           ...store,
-          _count: {
-            ...store._count,
-            storeLike: store._count.storeLike + 1,
-          },
+          _count: { ...store._count, storeLike: store._count.storeLike + 1 },
         });
         setIsLiked(true);
       }
@@ -124,14 +131,12 @@ export default function StoreDetailPage({ initialData }: Props) {
     }
   };
 
-  // 주소 정리
   const shortAddress = getShortAddress(store.address);
 
   return (
     <div
       className={`h-screen flex flex-col w-full bg-gray-100 ${mobileCtaPadding}`}
     >
-      {/* 헤더 (이미지 위로 겹치게) */}
       <div className="relative z-30">
         <Header
           variant="storeDetail"
@@ -144,31 +149,76 @@ export default function StoreDetailPage({ initialData }: Props) {
         />
       </div>
       <div className="flex-1 overflow-auto scrollbar-hidden">
-        {/* 상단 이미지 */}
-        <div className="w-full mx-auto overflow-x-auto scrollbar-hidden">
-          {store.images.length > 0 ? (
-            <div className="flex gap-2 w-full h-full">
-              {store.images.map((image, idx) => (
-                <div key={idx} className="flex-shrink-0 w-full">
-                  <Thumbnail
-                    src={image}
-                    alt={`${store.name} 이미지 ${idx + 1}`}
-                    fullWidth
-                    aspectRatio="16/9"
-                  />
-                </div>
+        <div
+          className="w-full mx-auto relative overflow-hidden cursor-pointer"
+          {...swipeHandlers}
+          onClick={(e) => {
+            if (swipeHandlers.getHasSwiped()) return;
+
+            if (images.length > 1) {
+              const target = e.currentTarget;
+              const rect = target.getBoundingClientRect();
+              const clickX = e.clientX - rect.left;
+              const width = target.offsetWidth;
+
+              if (clickX < width * 0.3) {
+                goPrev();
+                return;
+              }
+              if (clickX > width * 0.7) {
+                goNext();
+                return;
+              }
+            }
+            setIsImageModalOpen(true);
+          }}
+        >
+          <div
+            className="flex transition-transform duration-300 ease-in-out"
+            style={{ transform: `translateX(-${currentImageIndex * 100}%)` }}
+          >
+            {images.map((image, idx) => (
+              <div key={idx} className="flex-shrink-0 w-full">
+                <Thumbnail
+                  src={image}
+                  alt={`${store.name} 이미지 ${idx + 1}`}
+                  fullWidth
+                  aspectRatio="16/9"
+                />
+              </div>
+            ))}
+          </div>
+
+          {images.length > 1 && (
+            <div className="absolute bottom-4 left-0 right-0 flex justify-center gap-2 z-20">
+              {images.map((_, idx) => (
+                <span
+                  key={idx}
+                  className={`block w-2 h-2 rounded-full ${
+                    currentImageIndex === idx ? "bg-white" : "bg-gray-400"
+                  }`}
+                ></span>
               ))}
             </div>
-          ) : (
-            // 이미지가 없을 경우 공간 유지
-            <Thumbnail
-              src={store.thumbnail}
-              alt={`${store.name} 이미지`}
-              fullWidth
-              aspectRatio="16/9"
-            />
           )}
         </div>
+
+        {isImageModalOpen && (
+          <div
+            className="fixed inset-0 bg-black bg-opacity-90 flex items-center justify-center z-50"
+            onClick={() => setIsImageModalOpen(false)}
+          >
+            <Image
+              src={images[currentImageIndex] || ""}
+              alt="Enlarged Image"
+              className="max-w-full max-h-full object-contain"
+              width={800}
+              height={600}
+              style={{ width: "auto", height: "auto" }}
+            />
+          </div>
+        )}
+        {/* [수정 끝] */}
 
         {/* 대표 정보 */}
         <div
@@ -177,7 +227,6 @@ export default function StoreDetailPage({ initialData }: Props) {
         >
           <div className="flex flex-row justify-between py-1">
             <p className="text-title font-bold text-gray-900">{store.name}</p>
-            {/* 상점 좋아요 */}
             <FavoriteButton
               isSelected={isLiked}
               onToggle={handleToggleLike}
@@ -205,31 +254,17 @@ export default function StoreDetailPage({ initialData }: Props) {
           selected={selectedTab}
           onChange={(index) => setSelectedTab(index)}
         />
-
-        {/* 탭 - 홈 */}
         {selectedTab === 0 && (
           <StoreOverviewTab
             onClickAgreementMore={() => setSelectedTab(1)}
             onClickReviewMore={() => setSelectedTab(2)}
           />
         )}
-
-        {/* 탭 - 패키지 */}
         {selectedTab === 1 && <StoreCollaborationTab />}
-
-        {/* 탭 - 후기 */}
         {selectedTab === 2 && <StoreReviewTab />}
 
-        {/* 추천 상점 */}
         <StoreRecommendedTab />
       </div>
-
-      {/* 하단 고정 버튼 */}
-      {/* <div className="w-full px-4 py-2 bg-gray-100 border-t border-gray-300">
-        <Button variant="primary" size="lg" onClick={() => {}}>
-          채팅하기
-        </Button>
-      </div> */}
     </div>
   );
 }
