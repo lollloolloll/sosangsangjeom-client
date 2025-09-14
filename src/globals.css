@@ -27,3 +27,11 @@
 .rdp-selected {
   font-weight: normal !important;
 }
+
+@layer components {
+  @supports (padding-bottom: env(safe-area-inset-bottom)) {
+    .safe-area-padding-bottom {
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+  }
+}

@@ -7,7 +7,7 @@ import {
   AlertBox,
   NOTIFICATION_TAP_CATEGORY,
 } from "@/entities/notification";
-import { TabList } from "@/shared";
+import { mobileCtaPadding, TabList } from "@/shared";
 
 const TAB_CONFIG = [
   { label: "전체", category: NOTIFICATION_TAP_CATEGORY.ALL, typeId: 0 },
@@ -50,7 +50,7 @@ export default function NotificationsPage() {
       {/* 메인 컨텐츠 영역 (스크롤 가능) */}
       <div
         ref={scrollContainerRef} // 스크롤 컨테이너 ref 연결
-        className="relative flex-grow overflow-y-auto p-4 pb-20" // 남은 공간 채우고 스크롤 적용
+        className={`relative flex-grow overflow-y-auto p-4 ${mobileCtaPadding} `} // 남은 공간 채우고 스크롤 적용
       >
         {isLoading && data.length === 0 && (
           <div className="flex justify-center items-center h-full">

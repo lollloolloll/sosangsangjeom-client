@@ -4,7 +4,13 @@ import { useEffect, useState } from "react";
 import { MypageCollaborationTab, MypageOverviewTab } from "@/views/mypage";
 import Header from "@/widgets/header/ui/Header";
 import { useUserStore } from "@/entities/user";
-import { Avatar, ProfileAvatar, TabList, Tag } from "@/shared";
+import {
+  Avatar,
+  mobileCtaPadding,
+  ProfileAvatar,
+  TabList,
+  Tag,
+} from "@/shared";
 import toast from "react-hot-toast";
 
 export default function MyPage() {
@@ -53,7 +59,9 @@ export default function MyPage() {
   }
 
   return (
-    <div className="h-screen overflow-auto w-full bg-gray-100 z-10 pb-20">
+    <div
+      className={`h-screen overflow-auto w-full bg-gray-100 z-10 ${mobileCtaPadding} scrollbar-hidden`}
+    >
       {/* 헤더 */}
       <div className="pl-4 pr-2">
         <Header

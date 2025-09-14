@@ -17,7 +17,7 @@ import {
   GetAgreementsUniqueData,
   useLikeStore,
 } from "@/entities/collaboration";
-import { Button, Thumbnail, TabList, Tag } from "@/shared";
+import { Button, Thumbnail, TabList, Tag, mobileCtaPadding } from "@/shared";
 
 interface Props {
   initialData: GetAgreementsUniqueData;
@@ -77,7 +77,9 @@ export default function CollaborationDetailPage({
   };
 
   return (
-    <div className="h-screen flex flex-col w-full bg-gray-100">
+    <div
+      className={`h-screen flex flex-col w-full bg-gray-100 ${mobileCtaPadding}`}
+    >
       {/* 헤더 (이미지 위로 겹치게) */}
       <div className="relative z-30">
         <Header
@@ -196,7 +198,7 @@ export default function CollaborationDetailPage({
         )}
 
         {/* 소상팩 추천 */}
-        <div className="flex flex-col px-4 pt-5 pb-7 gap-3 border-b border-gray-300">
+        <div className="flex flex-col px-4 pt-5 pb-7 gap-3  border-gray-300">
           <p className="text-title text-gray-900 font-bold py-1">
             여긴 어때요?
           </p>
