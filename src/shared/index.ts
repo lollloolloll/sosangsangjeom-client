@@ -10,6 +10,7 @@ export * from "./lib/parseAddress";
 export * from "./lib/useInfiniteScroll";
 export * from "./lib/useSwipe";
 export * from "./lib/useDraggableScroll";
+export * from "./lib/useDraggableScrollWithInertia";
 
 export * from "./store/imageUploaderStore";
 
