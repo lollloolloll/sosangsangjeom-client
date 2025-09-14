@@ -137,10 +137,32 @@ export default function CollaborationDetailPage({
         <div
           className="w-full mx-auto relative overflow-hidden"
           {...swipeHandlers}
-          onClick={() => {
-            if (!swipeHandlers.getHasSwiped()) {
-              setIsImageModalOpen(true);
+          onClick={(e) => {
+            // 스와이프 동작 중에는 클릭 이벤트를 무시
+            if (swipeHandlers.getHasSwiped()) {
+              return;
             }
+
+            // 이미지가 여러 개일 때만 위치 계산 로직 실행
+            if (images.length > 1) {
+              const target = e.currentTarget;
+              const rect = target.getBoundingClientRect();
+              const clickX = e.clientX - rect.left; // div 내의 클릭 x좌표
+              const width = target.offsetWidth;
+
+              // 양쪽 30% 영역을 클릭하면 이미지 넘기기 (0.3은 조절 가능)
+              if (clickX < width * 0.3) {
+                goPrev();
+                return; // 모달이 열리지 않도록 여기서 함수 종료
+              }
+              if (clickX > width * 0.7) {
+                goNext();
+                return; // 모달이 열리지 않도록 여기서 함수 종료
+              }
+            }
+
+            // 위의 조건에 해당하지 않으면 (가운데 클릭이거나 이미지가 하나일 때) 모달 열기
+            setIsImageModalOpen(true);
           }}
         >
           <div
@@ -158,37 +180,19 @@ export default function CollaborationDetailPage({
               </div>
             ))}
           </div>
+
+          {/* 인디케이터는 그대로 유지, 좌/우 클릭을 위한 투명 div는 삭제 */}
           {images.length > 1 && (
-            <>
-              <div
-                className="absolute top-0 left-0 w-1/2 h-full cursor-pointer z-10"
-                onClick={(e) => {
-                  if (!swipeHandlers.getHasSwiped()) {
-                    e.stopPropagation();
-                    goPrev();
-                  }
-                }}
-              ></div>
-              <div
-                className="absolute top-0 right-0 w-1/2 h-full cursor-pointer z-10"
-                onClick={(e) => {
-                  if (!swipeHandlers.getHasSwiped()) {
-                    e.stopPropagation();
-                    goNext();
-                  }
-                }}
-              ></div>
-              <div className="absolute bottom-4 left-0 right-0 flex justify-center gap-2 z-20">
-                {images.map((_, idx) => (
-                  <span
-                    key={idx}
-                    className={`block w-2 h-2 rounded-full ${
-                      currentImageIndex === idx ? "bg-white" : "bg-gray-400"
-                    }`}
-                  ></span>
-                ))}
-              </div>
-            </>
+            <div className="absolute bottom-4 left-0 right-0 flex justify-center gap-2 z-20">
+              {images.map((_, idx) => (
+                <span
+                  key={idx}
+                  className={`block w-2 h-2 rounded-full ${
+                    currentImageIndex === idx ? "bg-white" : "bg-gray-400"
+                  }`}
+                ></span>
+              ))}
+            </div>
           )}
         </div>
 
@@ -330,10 +334,6 @@ export default function CollaborationDetailPage({
         className="fixed bottom-0 left-0 right-0 z-10"
         style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
       >
-        {/*
-          mx-auto, max-w-[420px]: PC에서 중앙 정렬을 위한 컨테이너 (Navbar와 동일하게 조정)
-          bg-gray-100, border-t, border-gray-300: 기존 스타일 유지
-        */}
         <div className="mx-auto max-w-none md:max-w-[420px] bg-gray-100 border-t border-gray-300">
           {collaboration?.progressState === "RECRUITING" && (
             <div className="flex gap-2 px-4 py-2">
