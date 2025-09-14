@@ -1,7 +1,7 @@
 // src/shared/ui/DraggableContainer.tsx
-
+"use client";
 import React, { Children, cloneElement, isValidElement } from "react";
-import { useDraggableScroll } from "@/shared/";
+import { useDraggableScrollWithInertia } from "@/shared";
 
 interface DraggableContainerProps {
   children: React.ReactNode;
@@ -12,13 +12,14 @@ export default function DraggableContainer({
   children,
   className = "",
 }: DraggableContainerProps) {
-  const { scrollRef, preventClick } = useDraggableScroll();
+  const { scrollRef, preventClick } = useDraggableScrollWithInertia();
 
   return (
     <div
       ref={scrollRef}
-      className={`flex overflow-x-auto scrollbar-hidden cursor-grab ${className}`}
-      style={{ touchAction: "pan-y" }} 
+      // user-select: none 으로 드래그 시 텍스트 선택 방지
+      className={`flex overflow-x-auto scrollbar-hidden cursor-pointer ${className}`}
+      style={{ touchAction: "pan-y" }}
       onDragStart={(e) => e.preventDefault()}
     >
       {Children.map(children, (child) => {
