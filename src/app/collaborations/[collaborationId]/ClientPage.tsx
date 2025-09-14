@@ -25,6 +25,7 @@ import {
   Tag,
   mobileCtaPadding,
   useSwipe,
+  DraggableContainer,
 } from "@/shared";
 
 interface Props {
@@ -135,7 +136,7 @@ export default function CollaborationDetailPage({
       <div className="flex-1 overflow-auto scrollbar-hidden pb-6">
         {/* 상단 이미지 */}
         <div
-          className="w-full mx-auto relative overflow-hidden"
+          className="w-full mx-auto relative overflow-hidden cursor-pointer"
           {...swipeHandlers}
           onClick={(e) => {
             // 스와이프 동작 중에는 클릭 이벤트를 무시
@@ -301,25 +302,27 @@ export default function CollaborationDetailPage({
           </p>
           <div className="flex gap-4 overflow-x-auto scrollbar-hidden pb-4">
             {recommendedData && recommendedData.length > 0 ? (
-              recommendedData.map((rec) => (
-                <CollaborationRecommendedCard
-                  key={rec.id}
-                  thumbnail={rec.images?.[0]}
-                  title={rec.title}
-                  requestStoreAddress={""} // API 응답에 주소 정보가 없으므로 임시 처리
-                  requestStoreCategory={rec.agreementsCategory?.value || ""}
-                  participantThumbnailUrls={
-                    rec.agreementsParticipant
-                      .map(
-                        (p: AgreementsParticipant) =>
-                          p.participantStore?.thumbnail
-                      )
-                      .filter(Boolean) as string[]
-                  }
-                  participantCount={rec.agreementsParticipant.length}
-                  onClick={() => router.push(`/collaborations/${rec.id}`)}
-                />
-              ))
+              <DraggableContainer className="flex gap-4">
+                {recommendedData.map((rec) => (
+                  <CollaborationRecommendedCard
+                    key={rec.id}
+                    thumbnail={rec.images?.[0]}
+                    title={rec.title}
+                    requestStoreAddress={""} // API 응답에 주소 정보가 없으므로 임시 처리
+                    requestStoreCategory={rec.agreementsCategory?.value || ""}
+                    participantThumbnailUrls={
+                      rec.agreementsParticipant
+                        .map(
+                          (p: AgreementsParticipant) =>
+                            p.participantStore?.thumbnail
+                        )
+                        .filter(Boolean) as string[]
+                    }
+                    participantCount={rec.agreementsParticipant.length}
+                    onClick={() => router.push(`/collaborations/${rec.id}`)}
+                  />
+                ))}
+              </DraggableContainer>
             ) : (
               <p className="text-gray-500 text-callout">
                 추천할 만한 다른 소상팩이 없어요.
