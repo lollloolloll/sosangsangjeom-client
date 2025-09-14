@@ -189,7 +189,8 @@ export interface PostAgreementsRequest {
   agreementsParticipantType: AGREEMENTS_PARTICIPANT_TYPE; // 협업 참여 인원 타입
   participantCount: number; // 참가 인원
   title: string; // 협업 요청 제목
-  contentHtml: string; // 콘텐츠 Html
+  contentHtml: string; // 협업 설명
+  description: string; // 콘텐츠 Html
   startDate: string; // 시작일
   endDate: string; // 종료일
   images?: string[]; // 이미지

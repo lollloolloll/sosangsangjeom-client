@@ -44,6 +44,7 @@ export default function StepAgreeTerms() {
       participantCount: participantCount ?? 0,
       title: title,
       contentHtml: description,
+      description: description,
       startDate: startDate ? startDate.toISOString() : "",
       endDate: endDate ? endDate.toISOString() : "",
       images: imageUrl,
