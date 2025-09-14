@@ -7,7 +7,7 @@ import {
   useStoreDetailStore,
 } from "@/entities/store";
 import { useRouter } from "next/navigation";
-import { getShortAddress } from "@/shared";
+import { DraggableContainer, getShortAddress } from "@/shared";
 import Default_Thumb from "@images/collaboration_thumb.png";
 
 export default function StoreRecommendedTab() {
@@ -32,7 +32,7 @@ export default function StoreRecommendedTab() {
         여긴 어때요?
       </p>
       {recommendedStores.length > 0 ? (
-        <div className="px-4 flex gap-2 overflow-x-scroll scrollbar-hidden">
+        <DraggableContainer className="px-4 flex gap-2">
           {recommendedStores.map((store) => (
             <StoreRecommendedCard
               key={store.id}
@@ -43,7 +43,7 @@ export default function StoreRecommendedTab() {
               onClick={() => router.push(`/store/${store.id}`)}
             />
           ))}
-        </div>
+        </DraggableContainer>
       ) : (
         <div className="px-4 text-gray-400 text-sm">추천 상점이 없습니다.</div>
       )}
