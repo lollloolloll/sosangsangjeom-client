@@ -4,6 +4,7 @@ import {
   FavoriteButton,
   Button,
   ParticipantAvatars,
+  DraggableContainer,
 } from "@/shared";
 import { AGREEMENTS_PROGRESS_STATE } from "../types";
 import { AGREEMENTS_PROGRESS_STATE_META } from "../constants";
@@ -90,16 +91,21 @@ export default function CollaborationCard({
         {/* 썸네일 이미지 영역 */}
         <div className="flex items-start gap-2 overflow-x-scroll scrollbar-hidden w-full min-w-0 ">
           {storeThumbnailUrls.length > 0 ? (
-            storeThumbnailUrls.map((url, index) => (
-              <div key={`${url}-${index}`} className="flex-shrink-0 w-32 h-32 ">
-                <Thumbnail
-                  src={url}
-                  alt={storename || `Store Thumbnail ${index + 1}`}
-                  fullWidth
-                  aspectRatio="1/1"
-                />
-              </div>
-            ))
+            <DraggableContainer className="w-full flex items-start gap-2 cursor-pointer">
+              {storeThumbnailUrls.map((url, index) => (
+                <div
+                  key={`${url}-${index}`}
+                  className="flex-shrink-0 w-32 h-32 "
+                >
+                  <Thumbnail
+                    src={url}
+                    alt={storename || `Store Thumbnail ${index + 1}`}
+                    fullWidth
+                    aspectRatio="1/1"
+                  />
+                </div>
+              ))}
+            </DraggableContainer>
           ) : (
             <div className="flex-shrink-0 w-32 h-32 ">
               <Image

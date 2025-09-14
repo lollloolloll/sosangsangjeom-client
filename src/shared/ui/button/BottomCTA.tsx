@@ -46,6 +46,6 @@ export default function BottomCTA({
   );
 }
 
-/** 본문에 붙여서, 모바일에서 고정 CTA 높이만큼 여백 확보 */
+/** 본문에 붙여서, 모바일에서 고정 CTA 높이만큼 여백 확보 원본 84px */
 export const mobileCtaPadding =
-  "pb-[calc(84px+env(safe-area-inset-bottom,0px)+env(keyboard-inset-bottom,0px))] md:pb-16";
+  "pb-[calc(92px+env(safe-area-inset-bottom,0px)+env(keyboard-inset-bottom,0px))] md:pb-16";
