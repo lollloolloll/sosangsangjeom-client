@@ -17,7 +17,14 @@ import {
   GetAgreementsUniqueData,
   useLikeStore,
 } from "@/entities/collaboration";
-import { Button, Thumbnail, TabList, Tag, mobileCtaPadding } from "@/shared";
+import {
+  Button,
+  Thumbnail,
+  TabList,
+  Tag,
+  mobileCtaPadding,
+  useSwipe,
+} from "@/shared";
 
 interface Props {
   initialData: GetAgreementsUniqueData;
@@ -42,6 +49,19 @@ export default function CollaborationDetailPage({
   const [selectedTab, setSelectedTab] = useState(0); // 탭 인덱스
   const [isScrolled, setIsScrolled] = useState(false); // 스크롤 상태 추가
   const nameRef = useRef<HTMLDivElement>(null);
+  const [currentImageIndex, setCurrentImageIndex] = useState(0); // 현재 이미지 인덱스
+
+  const images = initialData.images.length > 0 ? initialData.images : [initialData.requestStore.thumbnail];
+
+  const goNext = () => {
+    setCurrentImageIndex((prevIndex) => (prevIndex + 1) % images.length);
+  };
+
+  const goPrev = () => {
+    setCurrentImageIndex((prevIndex) => (prevIndex - 1 + images.length) % images.length);
+  };
+
+  const swipeHandlers = useSwipe(goPrev, goNext); // useSwipe(onSwipeLeft, onSwipeRight)
 
   console.log("collaboration===", collaboration);
   console.log("추천데이터===", recommendedData);
@@ -107,13 +127,57 @@ export default function CollaborationDetailPage({
       </div>
       <div className="flex-1 overflow-auto scrollbar-hidden pb-6">
         {/* 상단 이미지 */}
-        <div className="w-full mx-auto">
-          <Thumbnail
-            src={initialData.images[0]}
-            alt={collaboration.title}
-            fullWidth
-            aspectRatio="16/9"
-          />
+        <div
+          className="w-full mx-auto relative overflow-hidden"
+          {...swipeHandlers}
+        >
+          <div
+            className="flex transition-transform duration-300 ease-in-out"
+            style={{ transform: `translateX(-${currentImageIndex * 100}%)` }}
+          >
+            {images.map((image, idx) => (
+              <div key={idx} className="flex-shrink-0 w-full">
+                <Thumbnail
+                  src={image}
+                  alt={`${collaboration.title} 이미지 ${idx + 1}`}
+                  fullWidth
+                  aspectRatio="16/9"
+                />
+              </div>
+            ))}
+          </div>
+          {images.length > 1 && (
+            <>
+              <div
+                className="absolute top-0 left-0 w-1/2 h-full cursor-pointer z-10"
+                onClick={(e) => {
+                  if (!swipeHandlers.getHasSwiped()) {
+                    e.stopPropagation();
+                    goPrev();
+                  }
+                }}
+              ></div>
+              <div
+                className="absolute top-0 right-0 w-1/2 h-full cursor-pointer z-10"
+                onClick={(e) => {
+                  if (!swipeHandlers.getHasSwiped()) {
+                    e.stopPropagation();
+                    goNext();
+                  }
+                }}
+              ></div>
+              <div className="absolute bottom-4 left-0 right-0 flex justify-center gap-2 z-20">
+                {images.map((_, idx) => (
+                  <span
+                    key={idx}
+                    className={`block w-2 h-2 rounded-full ${
+                      currentImageIndex === idx ? "bg-white" : "bg-gray-400"
+                    }`}
+                  ></span>
+                ))}
+              </div>
+            </>
+          )}
         </div>
 
         {/* 대표 정보 */}
