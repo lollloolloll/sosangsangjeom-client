@@ -96,7 +96,7 @@ export default function CollaborationList({ filters }: CollaborationListProps) {
                     region={item.requestStore?.address || ""}
                     collaborationType={item.agreementsType.value}
                     title={item.title}
-                    description={item.contentHtml}
+                    description={item.description}
                     liked={item.isLiked}
                     participant={item.agreementsParticipant.length}
                     review={item.agreementsReview.map((review) => review.value)}

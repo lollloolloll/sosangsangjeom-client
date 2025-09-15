@@ -150,10 +150,7 @@ export default function CollaborationCard({
                   }}
                 />
               </div>
-              <div
-                className="text-callout text-gray-500"
-                dangerouslySetInnerHTML={{ __html: description }}
-              ></div>
+              <div className="text-callout text-gray-500">{description}</div>
             </div>
 
             {/* 주최 상점 정보 */}

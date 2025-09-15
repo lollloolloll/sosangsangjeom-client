@@ -40,6 +40,7 @@ export enum AgreementsParticipantState {
 export interface Agreement {
   id: number; // 협업 요청 아이디
   title: string; // 협업 요청 제목
+  description: string; // 협업 설명
   contentHtml: string; // 콘텐츠 Html
   startDate: string; // 시작일
   endDate: string; // 종료일
@@ -226,6 +227,7 @@ export type GetAgreementsData = Pick<
   | "id"
   | "title"
   | "contentHtml"
+  | "description"
   | "startDate"
   | "endDate"
   | "agreementsParticipantType"
@@ -270,6 +272,7 @@ export type GetAgreementsUniqueData = Pick<
   Agreement,
   | "id"
   | "title"
+  | "description"
   | "contentHtml"
   | "images"
   | "progressState"
