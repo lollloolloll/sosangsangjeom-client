@@ -3,7 +3,7 @@
 import Script from "next/script";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useCallback } from "react";
-import { Thumbnail, copyToClipboard } from "@/shared";
+import { DraggableContainer, Thumbnail, copyToClipboard } from "@/shared";
 import { StoreDetail } from "@/entities/store/types";
 
 type Props = {
@@ -104,21 +104,23 @@ export default function MyPageOverviewTab({ store }: Props) {
       <div className="flex flex-col pl-4 py-5 gap-6 border-b border-gray-300">
         <p className="text-title text-gray-900 font-bold py-1">매장사진</p>
         <div className="w-full flex flex-row gap-2 overflow-auto scrollbar-hidden">
-          {images.length === 0 ? (
+          {images.length > 0 ? (
+            <DraggableContainer className="flex flex-row gap-2">
+              {images.map((src, i) => (
+                <Thumbnail
+                  key={`${src}-${i}`}
+                  src={src}
+                  aspectRatio="1/1"
+                  className="w-28 h-28"
+                />
+              ))}
+            </DraggableContainer>
+          ) : (
             <Thumbnail
               src={undefined}
               aspectRatio="1/1"
               className="w-28 h-28"
             />
-          ) : (
-            images.map((src, i) => (
-              <Thumbnail
-                key={`${src}-${i}`}
-                src={src}
-                aspectRatio="1/1"
-                className="w-28 h-28"
-              />
-            ))
           )}
         </div>
       </div>
