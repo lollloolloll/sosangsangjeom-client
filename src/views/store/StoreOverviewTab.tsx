@@ -12,7 +12,7 @@ import {
   getAgreementsReviewsRequests,
   getAgreementsStoreRequests,
 } from "@/entities/collaboration";
-import { copyToClipboard, getRelativeDate } from "@/shared";
+import { copyToClipboard, DraggableContainer, getRelativeDate } from "@/shared";
 
 interface Props {
   onClickAgreementMore?: () => void;
@@ -126,23 +126,25 @@ export default function StoreOverviewTab({
       </p>
       {(agreements ?? []).length > 0 ? (
         <div className="flex flex-col gap-2">
-          {agreements?.slice(0, 3).map((agreement, index) => (
-            <CollaborationListItem
-              key={`${agreement.requestStore.id}-${index}`}
-              thumbnailUrl={agreement.images[0]}
-              title={agreement.title}
-              category={agreement.agreementsCategory?.value}
-              progressState={agreement.progressState}
-              participantThumbnailUrls={agreement.agreementsParticipant.map(
-                (p) =>
-                  p.participantStore.thumbnail || "https://placehold.co/40x40"
-              )}
-              participantCount={agreement.agreementsParticipant.length}
-              onClick={() => {
-                router.push(`/agreements/${agreement.id}`);
-              }}
-            />
-          ))}
+          <DraggableContainer className="px-4 flex gap-2">
+            {agreements?.slice(0, 3).map((agreement, index) => (
+              <CollaborationListItem
+                key={`${agreement.requestStore.id}-${index}`}
+                thumbnailUrl={agreement.images[0]}
+                title={agreement.title}
+                category={agreement.agreementsCategory?.value}
+                progressState={agreement.progressState}
+                participantThumbnailUrls={agreement.agreementsParticipant.map(
+                  (p) =>
+                    p.participantStore.thumbnail || "https://placehold.co/40x40"
+                )}
+                participantCount={agreement.agreementsParticipant.length}
+                onClick={() => {
+                  router.push(`/agreements/${agreement.id}`);
+                }}
+              />
+            ))}
+          </DraggableContainer>
         </div>
       ) : (
         <p className="px-4 py-4 text-sm text-gray-700">

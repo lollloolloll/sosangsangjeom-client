@@ -6,6 +6,7 @@ import {
   CollaborationListItem,
 } from "@/entities/collaboration";
 import { useStoreDetailStore } from "@/entities/store";
+import { DraggableContainer } from "@/shared";
 
 export default function StoreCollaborationTab() {
   const { agreements } = useStoreDetailStore();
@@ -67,15 +68,17 @@ export default function StoreCollaborationTab() {
       </div>
 
       <div className="flex flex-col gap-2 px-4 pt-3 pb-5">
-        {completedAgreements.slice(0, 3).map((agreement) => (
-          <CollaborationHistoryCard
-            key={agreement.id}
-            thumbnailUrl={agreement.images[0]}
-            title={agreement.title}
-            participantCount={agreement.participantCount}
-            onClick={() => {}}
-          />
-        ))}
+        <DraggableContainer className="flex flex-row gap-2">
+          {completedAgreements.slice(0, 3).map((agreement) => (
+            <CollaborationHistoryCard
+              key={agreement.id}
+              thumbnailUrl={agreement.images[0]}
+              title={agreement.title}
+              participantCount={agreement.participantCount}
+              onClick={() => {}}
+            />
+          ))}
+        </DraggableContainer>
         {completedAgreements.length === 0 && (
           <p className="text-sm text-gray-700">완료된 소상팩이 없습니다.</p>
         )}
