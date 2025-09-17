@@ -1,7 +1,7 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useState, useCallback } from "react";
 import AllIcon from "@icons/all.svg";
 import {
   CollaborationGalleryItem,
@@ -24,14 +24,24 @@ import Header from "@/widgets/header/ui/Header";
 import { Button, FabButton, DraggableContainer } from "@/shared";
 export default function Home() {
   const router = useRouter();
+  const searchParams = useSearchParams(); // Initialize useSearchParams
 
   const [collaborationList, setCollaborationList] =
     useState<GetAgreementsData[]>();
   const [typeList, setTypeList] = useState<GetAgreementTypesData[]>();
   const [bannerList, setBannerList] = useState<GetBannersData[]>();
   const [isLoading, setIsLoading] = useState(true);
+  const [isSearchMode, setIsSearchMode] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [submittedSearchQuery, setSubmittedSearchQuery] = useState("");
 
   useEffect(() => {
+    const initialSearchQuery = searchParams.get("search");
+    if (initialSearchQuery) {
+      setSubmittedSearchQuery(initialSearchQuery);
+      setSearchQuery(initialSearchQuery);
+    }
+
     const fetchData = async () => {
       setIsLoading(true);
       const fetchPromises = [];
@@ -53,7 +63,11 @@ export default function Home() {
 
       // 협업 목록 불러오기
       fetchPromises.push(
-        getAgreementRequests({ page: 1, take: 10 })
+        getAgreementRequests({
+          page: 1,
+          take: 10,
+          search: initialSearchQuery || submittedSearchQuery,
+        }) // Pass search query
           .then((response) => {
             setCollaborationList(
               Array.isArray(response.data) ? response.data : [response.data]
@@ -88,7 +102,19 @@ export default function Home() {
     };
 
     fetchData();
-  }, []);
+  }, [searchParams, submittedSearchQuery]); // Added searchParams and submittedSearchQuery to dependencies
+
+  // Function to update URL parameters
+  const updateUrlParams = useCallback(
+    (search: string) => {
+      const newSearchParams = new URLSearchParams();
+      if (search) {
+        newSearchParams.set("search", search);
+      }
+      router.replace(`?${newSearchParams.toString()}`);
+    },
+    [router]
+  );
 
   // 하단 배너 아이템 분리
   const bottomBanners = (bannerList ?? [])
@@ -146,6 +172,25 @@ export default function Home() {
     ];
   };
 
+  const handleSearchClick = () => {
+    setIsSearchMode(true);
+    setSearchQuery(submittedSearchQuery);
+  };
+
+  const handleSearchKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.nativeEvent.isComposing) return;
+    if (e.key === "Enter") {
+      setSubmittedSearchQuery(searchQuery);
+      setIsSearchMode(false);
+      updateUrlParams(searchQuery);
+    }
+  };
+  const handleCloseSearch = () => {
+    setIsSearchMode(false);
+    setSearchQuery("");
+    setSubmittedSearchQuery(""); // Clear submitted search query
+    updateUrlParams("");
+  };
   if (isLoading) {
     return (
       <div className="flex items-center justify-center h-screen">
@@ -159,15 +204,26 @@ export default function Home() {
       {/* 스크롤 가능한 영역 */}
       <div className="overflow-y-auto scrollbar-hidden h-full flex flex-col gap-6 pb-44">
         {/* 헤더 */}
-        <Header
-          variant="default"
-          title="소상상점"
-          onSearchClick={() => {}}
-          onChatClick={() => {
-            router.push("/chat");
-          }}
-          className="pl-4 pr-2"
-        />
+        {isSearchMode ? (
+          <Header
+            variant="search"
+            searchValue={searchQuery}
+            onChangeSearch={setSearchQuery}
+            onKeyDown={handleSearchKeyDown}
+            onCloseClick={handleCloseSearch}
+            placeholder="지역, 업종으로 검색하세요"
+          />
+        ) : (
+          <Header
+            variant="default"
+            title="소상상점"
+            onSearchClick={handleSearchClick} // Changed to handleSearchClick
+            onChatClick={() => {
+              router.push("/chat");
+            }}
+            className="pl-4 pr-2"
+          />
+        )}
 
         {/* 상단(메인) 배너 */}
         {mainBanners.length > 0 && (
