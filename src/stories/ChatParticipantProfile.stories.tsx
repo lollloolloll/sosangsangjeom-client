@@ -18,10 +18,10 @@ const meta: Meta<typeof ChatParticipantProfile> = {
 isMine
 이 true일 경우 '나' 뱃지가 표시됩니다.
 
-```tsx
+\`\`\`tsx
 <ChatParticipantProfile name="김소상" size="md" isMine />
 <ChatParticipantProfile image="/path/to/image.jpg" name="박상점" size="lg" />
-```
+\`\`\`
         `,
       },
     },
