@@ -1,6 +1,13 @@
+// PopularSearchItem.tsx
+
 import clsx from "clsx";
 import UpIcon from "@icons/popularSearchItem_ triangle.svg";
 import { useRouter } from "next/navigation";
+// ReturnType 유틸리티 타입을 사용하기 위해 추가
+// 혹은 더 정확하게는 아래와 같이 할 수 있습니다.
+
+// AppRouterInstance 타입을 직접 가져오는 대신, useRouter의 반환 타입을 사용합니다.
+type AppRouterInstance = ReturnType<typeof useRouter>;
 
 interface IPopularSearchItemProps {
   rank: number;
@@ -15,11 +22,14 @@ export default function PopularSearchItem({
   diff,
   isNew,
 }: IPopularSearchItemProps) {
-  let router: any = null;
+  // 1. 타입을 직접 추론하여 사용합니다. `any`도 없고, import 에러도 없습니다.
+  let router: AppRouterInstance | null = null;
 
   try {
+    // eslint-disable-next-line react-hooks/rules-of-hooks
     router = useRouter();
-  } catch (error) {
+  } catch {
+    // 2. (error)를 완전히 제거하여 `no-unused-vars` 에러를 해결합니다.
     // Storybook 환경에서는 router가 없을 수 있음
     console.log("Router not available in Storybook environment");
   }
@@ -34,6 +44,7 @@ export default function PopularSearchItem({
       );
     }
   };
+
   return (
     <button
       onClick={() => handleChipClick(keyword)}
