@@ -15,10 +15,24 @@ export default function PopularSearchItem({
   diff,
   isNew,
 }: IPopularSearchItemProps) {
-  const router = useRouter();
+  let router: any = null;
+
+  try {
+    router = useRouter();
+  } catch (error) {
+    // Storybook 환경에서는 router가 없을 수 있음
+    console.log("Router not available in Storybook environment");
+  }
 
   const handleChipClick = (keyword: string) => {
-    router.push(`/map/search/${encodeURIComponent(keyword)}`);
+    if (router) {
+      router.push(`/map/search/${encodeURIComponent(keyword)}`);
+    } else {
+      // Storybook 환경에서는 콘솔에 로그 출력
+      console.log(
+        `Would navigate to: /map/search/${encodeURIComponent(keyword)}`
+      );
+    }
   };
   return (
     <button

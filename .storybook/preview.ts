@@ -9,10 +9,6 @@ const preview: Preview = {
         date: /Date$/i,
       },
     },
-    nextRouter: {
-      Provider: require("next/dist/shared/lib/app-router-context")
-        .AppRouterContext.Provider,
-    },
   },
 };
 
