@@ -1,5 +1,5 @@
 import type { Preview } from "@storybook/react";
-import '../src/globals.css'
+import "../src/globals.css";
 
 const preview: Preview = {
   parameters: {
@@ -8,6 +8,10 @@ const preview: Preview = {
         color: /(background|color)$/i,
         date: /Date$/i,
       },
+    },
+    nextRouter: {
+      Provider: require("next/dist/shared/lib/app-router-context")
+        .AppRouterContext.Provider,
     },
   },
 };
