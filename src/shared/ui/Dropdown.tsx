@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import DropdownItem from "./DropdownItem";
 
-interface IDropdownProps<T extends string> {
+export interface IDropdownProps<T extends string> {
   dropdownList: T[];
   onDropdownItemClick: (dropdownItem: T) => void;
   selectedItem?: T;

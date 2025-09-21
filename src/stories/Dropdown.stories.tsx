@@ -1,13 +1,20 @@
-import { Meta, StoryObj } from "@storybook/react";
-import Dropdown from "@/shared/ui/Dropdown";
+import { Meta, StoryObj, StoryFn } from "@storybook/react";
+import Dropdown, { IDropdownProps } from "@/shared/ui/Dropdown";
 import { fn } from "@storybook/test";
+import React from "react";
 
 const meta = {
   title: "Shared/Dropdown",
   component: Dropdown,
   tags: ["autodocs"],
   parameters: {
-    layout: "centered",
+    layout: "fullscreen",
+    viewport: {
+      defaultViewport: "responsive",
+    },
+    backgrounds: {
+      default: "light",
+    },
     docs: {
       description: {
         component: `
@@ -62,7 +69,7 @@ Dropdown은 리스트형 옵션을 선택할 수 있는 컴포넌트입니다.
 } satisfies Meta<typeof Dropdown>;
 
 export default meta;
-type Story = StoryObj<typeof Dropdown>;
+type Story = StoryObj<IDropdownProps<string>>;
 
 export const Default: Story = {
   args: {
@@ -73,4 +80,11 @@ export const Default: Story = {
     onClose: fn(),
     position: { top: 0, left: 0 },
   },
+  decorators: [
+    (Story: StoryFn) => (
+      <div style={{ width: "100vw", height: "100vh", padding: "20px" }}>
+        <Story />
+      </div>
+    ),
+  ],
 };
