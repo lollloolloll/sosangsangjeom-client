@@ -10,7 +10,7 @@ interface IDropdownProps<T extends string> {
   selectedItem?: T;
   isOpen: boolean;
   onClose: () => void;
-  position: { top: number; left: number };
+  position?: { top: number; left: number };
 }
 
 export default function Dropdown<T extends string>({
@@ -19,7 +19,7 @@ export default function Dropdown<T extends string>({
   selectedItem,
   isOpen,
   onClose,
-  position,
+  position = { top: 0, left: 0 },
 }: IDropdownProps<T>) {
   const dropdownRef = useRef<HTMLDivElement>(null);
   const [isClient, setIsClient] = useState(false);
@@ -77,8 +77,17 @@ export default function Dropdown<T extends string>({
   );
 
   // 5. Portal을 사용하여 #portal-root에 렌더링합니다.
-  return createPortal(
-    dropdownContent,
-    document.getElementById("portal-root") as HTMLElement
-  );
+  // 스토리북 환경에서는 portal-root가 없을 수 있으므로 try-catch로 처리
+  try {
+    const portalRoot = document.getElementById("portal-root");
+    if (portalRoot) {
+      return createPortal(dropdownContent, portalRoot);
+    } else {
+      // portal-root가 없는 경우 (스토리북 환경) 일반 렌더링
+      return dropdownContent;
+    }
+  } catch {
+    // Storybook 환경에서는 일반 렌더링
+    return dropdownContent;
+  }
 }

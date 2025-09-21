@@ -54,6 +54,10 @@ Dropdown은 리스트형 옵션을 선택할 수 있는 컴포넌트입니다.
       action: "closed",
       description: "드롭다운 외부 클릭 등으로 닫힐 때 실행되는 콜백",
     },
+    position: {
+      control: "object",
+      description: "드롭다운의 위치 좌표 (top, left)",
+    },
   },
 } satisfies Meta<typeof Dropdown>;
 
@@ -67,5 +71,6 @@ export const Default: Story = {
     isOpen: true,
     onDropdownItemClick: fn(),
     onClose: fn(),
+    position: { top: 0, left: 0 },
   },
 };
