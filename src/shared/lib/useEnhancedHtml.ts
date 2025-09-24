@@ -90,6 +90,77 @@ const enhancedHtmlStyles = `
     width: 100%;
     height: 100%;
   }
+  /* --- Tabs --- */
+  .tab-buttons {
+    display: flex;
+    border-bottom: 2px solid #eee;
+  }
+  .tab-buttons button {
+    padding: 10px 15px;
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+    font-size: 1rem;
+    color: #888;
+    border-bottom: 2px solid transparent;
+    transform: translateY(2px);
+  }
+  .tab-buttons button.active {
+    color: #333;
+    font-weight: bold;
+    border-bottom-color: #333;
+  }
+  .tab-panels > div {
+    display: none;
+    padding: 20px 0;
+  }
+  .tab-panels > div.active {
+    display: block;
+  }
+  /* --- Accordion --- */
+  .accordion-item {
+    border-bottom: 1px solid #eee;
+  }
+  .accordion-item [data-accordion-trigger] {
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    font-size: 1.1rem;
+    padding: 15px 5px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .accordion-item [data-accordion-trigger]::after {
+    content: '+';
+    font-size: 1.5rem;
+    font-weight: lighter;
+    transition: transform 0.2s ease-in-out;
+  }
+  .accordion-item.open [data-accordion-trigger]::after {
+    transform: rotate(45deg);
+  }
+  .accordion-item [data-accordion-content] {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-in-out;
+    padding: 0 10px;
+  }
+  .accordion-item [data-accordion-content] p {
+    padding-bottom: 15px;
+  }
+  /* --- Scroll Animation --- */
+  [data-component="scroll-fade-in"] {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+  }
+  [data-component="scroll-fade-in"].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
 `;
 
 // --- 타입 정의 ---
@@ -299,6 +370,116 @@ const initializers: Initializers = {
 
     // 컴포넌트 언마운트 시 Swiper 인스턴스 파괴
     return () => swiper.destroy();
+  },
+
+  tabs: (element) => {
+    const buttons = element.querySelectorAll("[data-tab-id]");
+    const panels = element.querySelectorAll("[data-tab-panel]");
+
+    const handleClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement;
+      // data-tab-id 속성이 있는 버튼이 아니면 무시
+      if (!target || !target.dataset.tabId) return;
+
+      const targetId = target.dataset.tabId;
+
+      // 모든 버튼과 패널을 비활성화
+      buttons.forEach((btn) => btn.classList.remove("active"));
+      panels.forEach((panel) => panel.classList.remove("active"));
+
+      // 클릭된 버튼과 그에 맞는 패널을 활성화
+      target.classList.add("active");
+      const targetPanel = element.querySelector(
+        `[data-tab-panel="${targetId}"]`
+      );
+      if (targetPanel) {
+        targetPanel.classList.add("active");
+      }
+    };
+
+    element.addEventListener("click", handleClick);
+
+    // 클린업 함수: 컴포넌트가 사라질 때 이벤트 리스너 제거
+    return () => {
+      element.removeEventListener("click", handleClick);
+    };
+  },
+
+  accordion: (element) => {
+    const items = element.querySelectorAll(".accordion-item");
+
+    const handleClick = (e: MouseEvent) => {
+      const trigger = (e.target as HTMLElement).closest(
+        "[data-accordion-trigger]"
+      );
+      if (!trigger) return;
+
+      const item = trigger.closest(".accordion-item");
+      if (!item) return;
+
+      const content = item.querySelector(
+        "[data-accordion-content]"
+      ) as HTMLElement;
+      const isOpen = item.classList.contains("open");
+
+      // 옵션: 하나만 열리게 하려면 아래 주석 해제
+      items.forEach((i) => {
+        if (i !== item) {
+          // 현재 클릭된 아이템이 아닌 다른 아이템만 닫기
+          i.classList.remove("open");
+          (
+            i.querySelector("[data-accordion-content]") as HTMLElement
+          ).style.maxHeight = "";
+        }
+      });
+
+      if (isOpen) {
+        item.classList.remove("open");
+        content.style.maxHeight = ""; // Reset maxHeight to an empty string
+      } else {
+        item.classList.add("open");
+        content.style.maxHeight = content.scrollHeight + "px";
+      }
+    };
+
+    element.addEventListener("click", handleClick);
+
+    return () => {
+      element.removeEventListener("click", handleClick);
+    };
+  },
+
+  "scroll-fade-in": (element) => {
+    // IntersectionObserver 지원 여부 확인
+    if (!("IntersectionObserver" in window)) {
+      // 지원 안하는 브라우저에서는 그냥 보이게 처리
+      element.classList.add("is-visible");
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries, observerInstance) => {
+        entries.forEach((entry) => {
+          // 화면에 요소가 교차(보이기 시작)하면
+          if (entry.isIntersecting) {
+            element.classList.add("is-visible");
+            // 한 번 보인 후에는 더 이상 감시할 필요가 없으므로 관찰 중지
+            observerInstance.unobserve(element);
+          }
+        });
+      },
+      {
+        rootMargin: "0px 0px -50px 0px", // 화면 하단에서 50px 위에 있을 때 미리 로드
+      }
+    );
+
+    // 요소 관찰 시작
+    observer.observe(element);
+
+    // 클린업 함수: 컴포넌트가 사라질 때 관찰자 연결 해제
+    return () => {
+      observer.disconnect();
+    };
   },
 };
 
