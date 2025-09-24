@@ -11,6 +11,7 @@ export * from "./lib/useInfiniteScroll";
 export * from "./lib/useSwipe";
 export * from "./lib/useDraggableScroll";
 export * from "./lib/useDraggableScrollWithInertia";
+export * from "./lib/useEnhancedHtml";
 
 export * from "./store/imageUploaderStore";
 
@@ -46,4 +47,5 @@ export { default as Thumbnail } from "./ui/Thumbnail";
 export { default as ParticipantAvatars } from "./ui/ParticipantAvatars";
 export { default as ProfileAvatar } from "./ui/ProfileAvatar";
 export { default as SingleDatePicker } from "./ui/SingleDatePicker";
+export { default as EnhancedHtmlViewer } from "./ui/EnhancedHtmlViewer";
 export * from "./types";
