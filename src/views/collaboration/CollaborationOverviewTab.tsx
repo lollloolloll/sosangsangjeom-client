@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useCallback } from "react";
 import { GetAgreementsUniqueData } from "@/entities/collaboration";
 import { StoreProfileCard } from "@/entities/store";
-import { copyToClipboard } from "@/shared";
+import { copyToClipboard, EnhancedHtmlViewer } from "@/shared";
 interface Props {
   collaboration: GetAgreementsUniqueData;
 }
@@ -130,10 +130,10 @@ export default function CollaborationOverviewTab({ collaboration }: Props) {
       {collaboration.contentHtml && (
         <div className="flex flex-col px-4 pt-5 pb-7 gap-7 border-b border-gray-300">
           <p className="text-title text-gray-900 font-bold py-1">소상팩 내용</p>
-          <p
-            className="text-body text-gray-700 break-keep whitespace-pre-line"
-            dangerouslySetInnerHTML={{ __html: collaboration.contentHtml }}
-          ></p>
+          <EnhancedHtmlViewer
+            html={collaboration.contentHtml}
+            className="text-body text-gray-700 break-keep" // 기존 스타일 클래스 유지
+          />
         </div>
       )}
 
