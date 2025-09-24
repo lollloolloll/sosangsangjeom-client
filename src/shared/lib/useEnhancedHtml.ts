@@ -1,6 +1,15 @@
 import { useEffect, useRef } from "react";
 import { Swiper } from "swiper";
 
+// window.hljs 타입 보강
+declare global {
+  interface Window {
+    hljs?: {
+      highlightElement: (element: Element) => void;
+    };
+  }
+}
+
 // --- 스타일 정의 ---
 // 스타일을 문자열 리터럴로 정의합니다.
 const enhancedHtmlStyles = `
@@ -245,19 +254,20 @@ const initializers: Initializers = {
 
   "code-highlight": (element) => {
     // highlight.js가 로드되었는지 확인
-    if (typeof (window as any).hljs === "undefined") {
+    if (typeof window.hljs === "undefined") {
       console.warn("highlight.js is not loaded. Please install and import it.");
       return;
     }
-    const hljs = (window as any).hljs;
+    const hljsApi = window.hljs;
+    if (!hljsApi) return;
 
     // pre > code 구조를 찾아 하이라이팅
     const codeBlock = element.querySelector("code");
     if (codeBlock) {
-      hljs.highlightElement(codeBlock);
+      hljsApi.highlightElement(codeBlock);
     } else {
       // pre 태그 자체에 적용
-      hljs.highlightElement(element);
+      hljsApi.highlightElement(element);
     }
   },
 
@@ -276,7 +286,8 @@ const initializers: Initializers = {
       console.warn("Swiper is not loaded. Please install and import it.");
       return;
     }
-    if ((element as any).swiper) return; // 중복 초기화 방지
+    const elementWithSwiper = element as HTMLElement & { swiper?: Swiper };
+    if (elementWithSwiper.swiper) return; // 중복 초기화 방지
 
     const swiper = new Swiper(element, {
       loop: true,
