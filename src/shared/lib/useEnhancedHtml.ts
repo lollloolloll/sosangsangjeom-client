@@ -15,151 +15,227 @@ declare global {
 // --- 스타일 정의 ---
 // 스타일을 문자열 리터럴로 정의합니다.
 const enhancedHtmlStyles = `
-  .lightbox-overlay {
-    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-    z-index: 1000; display: flex; align-items: center; justify-content: center;
-  }
-  .lightbox-backdrop {
-    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-    background-color: rgba(0, 0, 0, 0.8);
-  }
-  .lightbox-container {
-    position: relative;
-    max-width: 90vw;
-    max-height: 80vh;
-  }
-  .lightbox-content {
-    display: block;
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
-  }
-  .lightbox-close {
-    position: absolute;
-    top: -2rem;
-    right: -2rem;
-    background: none;
-    border: none;
-    color: white;
-    font-size: 2.5rem;
-    cursor: pointer;
-  }
-  .lightbox-prev,
-  .lightbox-next {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    background-color: rgba(0, 0, 0, 0.5);
-    color: white;
-    border: none;
-    font-size: 2rem;
-    cursor: pointer;
-    padding: 0.5rem 1rem;
-    z-index: 1001;
-  }
-  .lightbox-prev {
-    left: -4rem;
-  }
-  .lightbox-next {
-    right: -4rem;
-  }
-  .lightbox-counter {
-    position: absolute;
-    bottom: -2rem;
-    left: 50%;
-    transform: translateX(-50%);
-    color: white;
-    font-size: 1rem;
-  }
-  .responsive-table-wrapper {
-    width: 100%;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-  }
-  .responsive-video-wrapper {
-    position: relative;
-    padding-bottom: 56.25%;
-    height: 0;
+  /* --- 전체 패키지 레이아웃 --- */
+  .collaboration-package {
+    background-color: white;
+    border-radius: 25px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+    margin: 0 auto;
+    max-width: 500px;
     overflow: hidden;
-    width: 100%;
   }
-  .responsive-video-wrapper iframe {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+  .package-header {
+    background: linear-gradient(135deg, #ff8a8a, #ff6b6b);
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
   }
-  /* --- Tabs --- */
+  .package-header h1 {
+    font-size: 28px;
+    margin: 0 0 10px;
+  }
+  .package-header .subtitle {
+    font-size: 16px;
+    opacity: 0.9;
+    margin: 0;
+  }
+  .package-header .platform-badge {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    display: inline-block;
+    font-size: 12px;
+    margin-top: 15px;
+    padding: 8px 16px;
+  }
+  .package-body {
+    padding: 35px 30px;
+  }
+  .intro-text {
+    color: #555;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 35px;
+    text-align: center;
+  }
+
+  /* --- 공용 컴포넌트 스타일 --- */
+  .highlight-box {
+    background: linear-gradient(135deg, #ff8a8a, #ff6b6b);
+    border-radius: 15px;
+    color: white;
+    margin-bottom: 35px;
+    padding: 25px;
+    text-align: center;
+  }
+  .highlight-box h2, .highlight-box h3 {
+    color: white;
+    font-size: 20px;
+    margin: 0 0 15px;
+  }
+  .highlight-box p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+    opacity: 0.95;
+  }
+  .info-box.accent {
+    background-color: #ffeaa7;
+    color: #333;
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    margin: 20px 0;
+  }
+  .panel-title {
+    display: flex;
+    align-items: center;
+    font-size: 20px;
+    color: #333;
+    margin: 20px 0;
+  }
+  .panel-title .icon {
+    font-size: 24px;
+    margin-right: 10px;
+  }
+
+  /* --- 탭 컴포넌트 --- */
+  .tabs-component {
+    margin-bottom: 35px;
+  }
   .tab-buttons {
     display: flex;
-    border-bottom: 2px solid #eee;
+    gap: 5px;
+    background-color: #f8f9fa;
+    border-radius: 15px;
+    padding: 5px;
+    margin-bottom: 20px;
   }
   .tab-buttons button {
-    padding: 10px 15px;
-    border: none;
+    flex: 1;
+    padding: 12px 8px;
+    font-size: 14px;
+    color: #666;
     background-color: transparent;
+    border: none;
+    border-radius: 10px;
     cursor: pointer;
-    font-size: 1rem;
-    color: #888;
-    border-bottom: 2px solid transparent;
-    transform: translateY(2px);
+    transition: all 0.3s ease;
   }
   .tab-buttons button.active {
-    color: #333;
+    background-color: white;
+    color: #ff6b6b;
     font-weight: bold;
-    border-bottom-color: #333;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
   }
-  .tab-panels > div {
+  .tab-panels [data-tab-panel] {
     display: none;
-    padding: 20px 0;
+    animation: fadeIn 0.5s;
   }
-  .tab-panels > div.active {
+  .tab-panels [data-tab-panel].active {
     display: block;
   }
-  /* --- Accordion --- */
-  .accordion-item {
-    border-bottom: 1px solid #eee;
+
+  /* --- 탭 패널 내부 요소들 --- */
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
   }
-  .accordion-item [data-accordion-trigger] {
-    width: 100%;
-    text-align: left;
-    background: none;
-    border: none;
-    font-size: 1.1rem;
-    padding: 15px 5px;
+  .product-item {
+    background-color: #f8f9fa;
+    border-radius: 15px;
+    padding: 20px 15px;
+    text-align: center;
     cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .product-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+  }
+  .product-item .icon.large {
+    display: block;
+    font-size: 30px;
+    margin-bottom: 10px;
+  }
+  .product-item strong {
+    display: block;
+    color: #333;
+    font-size: 14px;
+    margin-bottom: 5px;
+  }
+  .product-item small {
+    color: #888;
+    font-size: 12px;
+  }
+
+  .step-list {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0;
+    display: grid;
+    gap: 15px;
+  }
+  .step-list li {
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    background-color: #f8f9fa;
+    border-radius: 12px;
+    padding: 15px;
+    font-size: 14px;
   }
-  .accordion-item [data-accordion-trigger]::after {
-    content: '+';
-    font-size: 1.5rem;
-    font-weight: lighter;
-    transition: transform 0.2s ease-in-out;
+  .step-list li::before {
+    content: counter(step-counter);
+    counter-increment: step-counter;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #ff6b6b;
+    color: white;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    font-size: 14px;
+    font-weight: bold;
+    margin-right: 15px;
+    flex-shrink: 0;
   }
-  .accordion-item.open [data-accordion-trigger]::after {
-    transform: rotate(45deg);
+  .tabs-component {
+    counter-reset: step-counter;
   }
-  .accordion-item [data-accordion-content] {
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.3s ease-in-out;
-    padding: 0 10px;
+
+  /* --- CTA (Call To Action) --- */
+  .call-to-action {
+    text-align: center;
+    padding: 20px 0;
   }
-  .accordion-item [data-accordion-content] p {
-    padding-bottom: 15px;
+  .cta-message {
+    color: #ff6b6b;
+    font-size: 18px;
+    line-height: 1.4;
+    margin-bottom: 20px;
   }
-  /* --- Scroll Animation --- */
-  [data-component="scroll-fade-in"] {
-    opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+  .cta-button {
+    background-color: #ff6b6b;
+    color: white;
+    font-size: 16px;
+    padding: 15px 40px;
+    border: none;
+    border-radius: 50px;
+    box-shadow: 0 10px 30px rgba(255, 107, 107, 0.3);
+    cursor: pointer;
+    transition: transform 0.2s;
   }
-  [data-component="scroll-fade-in"].is-visible {
-    opacity: 1;
-    transform: translateY(0);
+  .cta-button:hover {
+    transform: scale(1.05);
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
   }
 `;
 
@@ -169,6 +245,9 @@ type Initializer = (element: HTMLElement) => (() => void) | void;
 type Initializers = {
   [key: string]: Initializer;
 };
+
+// 탭 컨테이너에 초기화 여부를 표시하기 위한 사용자 정의 타입
+type TabsInitializedElement = HTMLElement & { _tabsInitialized?: boolean };
 
 // --- 유틸리티 함수 ---
 /**
@@ -373,19 +452,40 @@ const initializers: Initializers = {
   },
 
   tabs: (element) => {
+    console.log("Tabs initializer called on element:", element);
+
     const buttons = element.querySelectorAll("[data-tab-id]");
     const panels = element.querySelectorAll("[data-tab-panel]");
 
-    const handleClick = (e: MouseEvent) => {
-      const target = e.target as HTMLElement;
-      // data-tab-id 속성이 있는 버튼이 아니면 무시
-      if (!target || !target.dataset.tabId) return;
+    console.log("Found buttons:", buttons.length, "panels:", panels.length);
 
+    // 기존 이벤트 리스너 제거 (중복 방지)
+    if ((element as TabsInitializedElement)._tabsInitialized) {
+      console.log("Tabs already initialized on this element, skipping...");
+      return;
+    }
+
+    const handleClick = (e: MouseEvent) => {
+      console.log("Tab click detected:", e.target);
+      const target = e.target as HTMLElement;
+
+      if (!target || !target.dataset.tabId) {
+        console.log("Not a tab button, ignoring");
+        return;
+      }
+
+      console.log("Processing tab click for:", target.dataset.tabId);
       const targetId = target.dataset.tabId;
 
       // 모든 버튼과 패널을 비활성화
-      buttons.forEach((btn) => btn.classList.remove("active"));
-      panels.forEach((panel) => panel.classList.remove("active"));
+      buttons.forEach((btn) => {
+        btn.classList.remove("active");
+        console.log("Removed active from button:", btn);
+      });
+      panels.forEach((panel) => {
+        panel.classList.remove("active");
+        console.log("Removed active from panel:", panel);
+      });
 
       // 클릭된 버튼과 그에 맞는 패널을 활성화
       target.classList.add("active");
@@ -394,14 +494,21 @@ const initializers: Initializers = {
       );
       if (targetPanel) {
         targetPanel.classList.add("active");
+        console.log("Activated panel:", targetPanel);
+      } else {
+        console.error("Panel not found for tab:", targetId);
       }
     };
 
     element.addEventListener("click", handleClick);
+    (element as TabsInitializedElement)._tabsInitialized = true;
 
-    // 클린업 함수: 컴포넌트가 사라질 때 이벤트 리스너 제거
+    console.log("Tab event listener attached to:", element);
+
     return () => {
       element.removeEventListener("click", handleClick);
+      (element as TabsInitializedElement)._tabsInitialized = false;
+      console.log("Tab cleanup completed");
     };
   },
 
@@ -517,27 +624,98 @@ export const useEnhancedHtml = (htmlContent: string | null | undefined) => {
     const container = contentRef.current;
     if (!container || !htmlContent) return;
 
-    const elements =
-      container.querySelectorAll<HTMLElement>("[data-component]");
+    // ✨ 1. 클린업 함수를 담을 변수를 외부 스코프에 선언합니다.
+    let cleanup = () => {};
 
-    const cleanupTasks = Array.from(elements).map((element) => {
-      const componentType = element.dataset.component;
-      if (componentType && initializers[componentType]) {
-        try {
-          return initializers[componentType](element);
-        } catch (error) {
-          console.error(
-            `Failed to initialize component: ${componentType}`,
-            error
-          );
-        }
+    const timerId = setTimeout(() => {
+      // 이미 초기화된 경우 스킵
+      if (container.hasAttribute("data-enhanced-initialized")) {
+        return;
       }
-    });
 
-    const cleanup = combineCleanups(cleanupTasks);
+      const cleanupTasks: ((() => void) | void)[] = [];
 
+      // --- 기존의 초기화 로직 (elements.forEach, autoDetectors.forEach)은 그대로 여기에 둡니다 ---
+      const elements =
+        container.querySelectorAll<HTMLElement>("[data-component]");
+      const autoDetectors = [
+        // ... (autoDetectors 배열 정의)
+        {
+          selector: "[data-tab-id]",
+          component: "tabs",
+          getContainer: (firstElement: Element) => {
+            return (
+              firstElement.closest(".tab-buttons")?.parentElement ||
+              firstElement.parentElement ||
+              container
+            );
+          },
+        },
+        // ... (다른 autoDetectors)
+      ];
+
+      elements.forEach((element) => {
+        const componentType = element.dataset.component;
+        if (componentType && initializers[componentType]) {
+          try {
+            const cleanupTask = initializers[componentType](element);
+            cleanupTasks.push(cleanupTask);
+          } catch (error) {
+            console.error(
+              `Failed to initialize component: ${componentType}`,
+              error
+            );
+          }
+        }
+      });
+
+      autoDetectors.forEach(({ selector, component, getContainer }) => {
+        const foundElements = container.querySelectorAll(selector);
+        if (foundElements.length > 0 && initializers[component]) {
+          const targetContainer = getContainer(foundElements[0]);
+          if (
+            !targetContainer.hasAttribute("data-component") &&
+            !targetContainer.hasAttribute("data-auto-component")
+          ) {
+            console.log(`Auto-initializing ${component} component`);
+            try {
+              const cleanupTask = initializers[component](
+                targetContainer as HTMLElement
+              );
+              cleanupTasks.push(cleanupTask);
+              targetContainer.setAttribute("data-auto-component", component);
+            } catch (error) {
+              console.error(
+                `Failed to auto-initialize component: ${component}`,
+                error
+              );
+            }
+          }
+        }
+      });
+      // --- 여기까지 초기화 로직 ---
+
+      // ✨ 2. 모든 초기화가 끝난 후, 생성된 클린업 함수들을 하나로 합쳐서 외부 변수에 할당합니다.
+      cleanup = combineCleanups(cleanupTasks);
+
+      // 초기화 완료 마킹
+      container.setAttribute("data-enhanced-initialized", "true");
+    }, 0); // DOM 렌더링이 완료될 시간을 벌어줍니다.
+
+    // ✨ 3. useEffect의 클린업 함수입니다.
     return () => {
-      cleanup();
+      // 컴포넌트가 사라질 때 예약된 setTimeout을 취소하고 (만약 아직 실행되지 않았다면),
+      // 생성된 클린업 함수를 실행합니다.
+      clearTimeout(timerId);
+      console.log("Cleaning up enhanced HTML features...");
+      cleanup(); // 여기서 올바르게 채워진 클린업 함수가 실행됩니다.
+
+      if (container) {
+        container.removeAttribute("data-enhanced-initialized");
+        container.querySelectorAll("[data-auto-component]").forEach((el) => {
+          el.removeAttribute("data-auto-component");
+        });
+      }
     };
   }, [htmlContent]);
 

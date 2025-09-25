@@ -1,3 +1,4 @@
+"use client";
 import { useEnhancedHtml } from "@/shared";
 import clsx from "clsx";
 
@@ -16,8 +17,10 @@ interface Props {
  **/
 
 export default function EnhancedHtmlViewer({ html, className }: Props) {
+  // 복잡한 로직은 모두 useEnhancedHtml 훅에 위임합니다.
   const contentRef = useEnhancedHtml(html);
 
+  // 컴포넌트는 오직 렌더링에만 집중합니다.
   return (
     <div
       ref={contentRef}
