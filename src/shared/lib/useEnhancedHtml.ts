@@ -452,63 +452,79 @@ const initializers: Initializers = {
   },
 
   tabs: (element) => {
-    console.log("Tabs initializer called on element:", element);
-
+    console.log(
+      "[DEBUG] 4. `initializers.tabs` function CALLED with element:",
+      element
+    );
     const buttons = element.querySelectorAll("[data-tab-id]");
     const panels = element.querySelectorAll("[data-tab-panel]");
 
-    console.log("Found buttons:", buttons.length, "panels:", panels.length);
+    console.log(
+      `[DEBUG] 5. Found ${buttons.length} buttons and ${panels.length} panels.`
+    );
 
-    // 기존 이벤트 리스너 제거 (중복 방지)
-    if ((element as TabsInitializedElement)._tabsInitialized) {
-      console.log("Tabs already initialized on this element, skipping...");
+    if (buttons.length === 0 || panels.length === 0) {
+      console.warn("Tab elements not found inside:", element);
       return;
     }
 
     const handleClick = (e: MouseEvent) => {
-      console.log("Tab click detected:", e.target);
+      console.log("[DEBUG] 6. handleClick TRIGGERED!", {
+        eventTarget: e.target,
+      });
       const target = e.target as HTMLElement;
+      // ✨ 핵심: 클릭된 요소 또는 그 부모 중에서 [data-tab-id]를 가진 버튼을 찾습니다.
+      const tabButton = target.closest<HTMLElement>("[data-tab-id]");
 
-      if (!target || !target.dataset.tabId) {
-        console.log("Not a tab button, ignoring");
+      // 버튼을 찾지 못했다면 아무것도 하지 않습니다.
+      if (!tabButton) {
+        console.log("[DEBUG] 7. Click was not on a tab button. Ignoring.");
         return;
       }
-
-      console.log("Processing tab click for:", target.dataset.tabId);
-      const targetId = target.dataset.tabId;
+      console.log("[DEBUG] 7. Found tabButton:", tabButton);
+      const targetId = tabButton.dataset.tabId;
+      console.log(`[DEBUG] 8. Target tab ID is: "${targetId}"`);
 
       // 모든 버튼과 패널을 비활성화
       buttons.forEach((btn) => {
         btn.classList.remove("active");
-        console.log("Removed active from button:", btn);
       });
       panels.forEach((panel) => {
         panel.classList.remove("active");
-        console.log("Removed active from panel:", panel);
       });
 
       // 클릭된 버튼과 그에 맞는 패널을 활성화
-      target.classList.add("active");
+      tabButton.classList.add("active"); // 'target' 대신 'tabButton'을 사용합니다.
       const targetPanel = element.querySelector(
         `[data-tab-panel="${targetId}"]`
       );
       if (targetPanel) {
         targetPanel.classList.add("active");
-        console.log("Activated panel:", targetPanel);
+        console.log("[DEBUG] 9. Successfully activated panel:", targetPanel);
       } else {
-        console.error("Panel not found for tab:", targetId);
+        console.error(`Tab panel with id "${targetId}" not found.`);
+        console.error(`[DEBUG] ERROR: Panel for ID "${targetId}" not found!`);
       }
     };
 
     element.addEventListener("click", handleClick);
+    console.log(
+      "[DEBUG] Event listener for 'click' ADDED to element:",
+      element
+    );
+
+    // 중복 초기화 방지를 위한 마킹 (선택적이지만 좋은 습관입니다)
+    if ((element as TabsInitializedElement)._tabsInitialized) return;
     (element as TabsInitializedElement)._tabsInitialized = true;
 
-    console.log("Tab event listener attached to:", element);
-
+    // 클린업 함수: 컴포넌트가 사라질 때 이벤트 리스너를 제거합니다.
     return () => {
       element.removeEventListener("click", handleClick);
+      console.log(
+        "[DEBUG] Event listener for 'click' REMOVED from element:",
+        element
+      );
       (element as TabsInitializedElement)._tabsInitialized = false;
-      console.log("Tab cleanup completed");
     };
   },
 
@@ -621,100 +637,71 @@ export const useEnhancedHtml = (htmlContent: string | null | undefined) => {
   }, []); // 이 useEffect는 한 번만 실행되면 됩니다.
 
   useEffect(() => {
+    console.log("[DEBUG] 1. Main useEffect TRIGGERED.");
     const container = contentRef.current;
-    if (!container || !htmlContent) return;
+    if (!container || !htmlContent) {
+      console.log("[DEBUG] Exit: container or htmlContent is missing.");
+      return;
+    }
 
-    // ✨ 1. 클린업 함수를 담을 변수를 외부 스코프에 선언합니다.
+    // ✨ 1. 이 코드가 유일하게 DOM을 그리는 책임자가 됩니다.
+    container.innerHTML = htmlContent;
+    console.log("[DEBUG] 1a. Container's innerHTML is SET.");
+
     let cleanup = () => {};
 
     const timerId = setTimeout(() => {
-      // 이미 초기화된 경우 스킵
-      if (container.hasAttribute("data-enhanced-initialized")) {
-        return;
+      console.log("[DEBUG] 2. setTimeout CALLBACK executed.");
+
+      const elementsToInitialize =
+        container.querySelectorAll<HTMLElement>("[data-component]");
+      console.log(
+        `[DEBUG] 3. Found ${elementsToInitialize.length} elements with [data-component].`,
+        elementsToInitialize
+      );
+
+      if (elementsToInitialize.length === 0) {
+        console.warn(
+          "[DEBUG] No elements with [data-component] found. Initialization skipped."
+        );
+        // 🚨 여기서 return하면 안됩니다. 초기화 마킹을 해야 다음 StrictMode 실행을 막을 수 있습니다.
       }
 
       const cleanupTasks: ((() => void) | void)[] = [];
-
-      // --- 기존의 초기화 로직 (elements.forEach, autoDetectors.forEach)은 그대로 여기에 둡니다 ---
-      const elements =
-        container.querySelectorAll<HTMLElement>("[data-component]");
-      const autoDetectors = [
-        // ... (autoDetectors 배열 정의)
-        {
-          selector: "[data-tab-id]",
-          component: "tabs",
-          getContainer: (firstElement: Element) => {
-            return (
-              firstElement.closest(".tab-buttons")?.parentElement ||
-              firstElement.parentElement ||
-              container
-            );
-          },
-        },
-        // ... (다른 autoDetectors)
-      ];
-
-      elements.forEach((element) => {
+      elementsToInitialize.forEach((element) => {
         const componentType = element.dataset.component;
         if (componentType && initializers[componentType]) {
+          console.log(
+            `[DEBUG] 4. Initializing component: "${componentType}"`,
+            element
+          );
           try {
             const cleanupTask = initializers[componentType](element);
             cleanupTasks.push(cleanupTask);
           } catch (error) {
             console.error(
-              `Failed to initialize component: ${componentType}`,
+              `[DEBUG] ERROR initializing component: ${componentType}`,
               error
             );
           }
         }
       });
 
-      autoDetectors.forEach(({ selector, component, getContainer }) => {
-        const foundElements = container.querySelectorAll(selector);
-        if (foundElements.length > 0 && initializers[component]) {
-          const targetContainer = getContainer(foundElements[0]);
-          if (
-            !targetContainer.hasAttribute("data-component") &&
-            !targetContainer.hasAttribute("data-auto-component")
-          ) {
-            console.log(`Auto-initializing ${component} component`);
-            try {
-              const cleanupTask = initializers[component](
-                targetContainer as HTMLElement
-              );
-              cleanupTasks.push(cleanupTask);
-              targetContainer.setAttribute("data-auto-component", component);
-            } catch (error) {
-              console.error(
-                `Failed to auto-initialize component: ${component}`,
-                error
-              );
-            }
-          }
-        }
-      });
-      // --- 여기까지 초기화 로직 ---
-
-      // ✨ 2. 모든 초기화가 끝난 후, 생성된 클린업 함수들을 하나로 합쳐서 외부 변수에 할당합니다.
       cleanup = combineCleanups(cleanupTasks);
-
-      // 초기화 완료 마킹
       container.setAttribute("data-enhanced-initialized", "true");
-    }, 0); // DOM 렌더링이 완료될 시간을 벌어줍니다.
+      console.log(
+        "[DEBUG] 5. Initialization complete. `data-enhanced-initialized` set to true."
+      );
+    }, 0);
 
-    // ✨ 3. useEffect의 클린업 함수입니다.
     return () => {
-      // 컴포넌트가 사라질 때 예약된 setTimeout을 취소하고 (만약 아직 실행되지 않았다면),
-      // 생성된 클린업 함수를 실행합니다.
       clearTimeout(timerId);
-      console.log("Cleaning up enhanced HTML features...");
-      cleanup(); // 여기서 올바르게 채워진 클린업 함수가 실행됩니다.
-
+      console.log("[DEBUG] Main useEffect CLEANUP function called.");
+      cleanup();
       if (container) {
+        // ✨ 2. 클린업 시 initialized 속성만 제거하고, DOM은 그대로 둡니다.
+        // 이렇게 해야 StrictMode 재실행 시 DOM이 남아있습니다.
         container.removeAttribute("data-enhanced-initialized");
-        container.querySelectorAll("[data-auto-component]").forEach((el) => {
-          el.removeAttribute("data-auto-component");
-        });
       }
     };
   }, [htmlContent]);

@@ -25,7 +25,6 @@ export default function EnhancedHtmlViewer({ html, className }: Props) {
     <div
       ref={contentRef}
       className={clsx("enhanced-html-content", className)}
-      dangerouslySetInnerHTML={{ __html: html }}
     />
   );
 }
