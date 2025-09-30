@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/nextjs";
 import PopularSearchItem from "@/entities/search/ui/PopularSearchItem";
 
 const meta: Meta<typeof PopularSearchItem> = {

@@ -1,5 +1,5 @@
-import type { Meta, StoryObj } from "@storybook/react";
-import { fn } from "@storybook/test";
+import type { Meta, StoryObj } from "@storybook/nextjs";
+import { fn } from "storybook/test";
 import ChatRoomSidebar from "@/entities/chat/ui/ChatRoomSidebar";
 
 const meta: Meta<typeof ChatRoomSidebar> = {

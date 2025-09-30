@@ -1,5 +1,5 @@
-import type { Meta, StoryObj } from "@storybook/react";
-import { fn } from "@storybook/test";
+import type { Meta, StoryObj } from "@storybook/nextjs";
+import { fn } from "storybook/test";
 import SignupInputField from "@/entities/auth/ui/SignupInputField";
 import { stepOwnerFields } from "@/entities/auth";
 

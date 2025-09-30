@@ -1,4 +1,4 @@
-import { Meta, StoryObj } from "@storybook/react";
+import { Meta, StoryObj } from "@storybook/nextjs";
 import ImageUploader from "@/widgets/ImageUploader/ui/ImageUploader";
 
 const meta: Meta<typeof ImageUploader> = {

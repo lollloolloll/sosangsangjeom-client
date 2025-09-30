@@ -1,5 +1,5 @@
 import Checkbox from "@/shared/ui/Checkbox";
-import { Meta, StoryObj } from "@storybook/react";
+import { Meta, StoryObj } from "@storybook/nextjs";
 
 const meta: Meta<typeof Checkbox> = {
   title: "Shared/Checkbox",

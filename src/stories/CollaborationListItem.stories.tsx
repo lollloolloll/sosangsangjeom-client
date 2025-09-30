@@ -1,5 +1,5 @@
-import type { Meta, StoryObj } from "@storybook/react";
-import { fn } from "@storybook/test";
+import type { Meta, StoryObj } from "@storybook/nextjs";
+import { fn } from "storybook/test";
 import CollaborationListItem from "@/entities/collaboration/ui/CollaborationListItem";
 import { AGREEMENTS_PROGRESS_STATE } from "@/entities/collaboration";
 

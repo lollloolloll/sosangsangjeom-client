@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/nextjs";
 import LinkListItem from "@/shared/ui/LinkListItem";
 
 const meta: Meta<typeof LinkListItem> = {

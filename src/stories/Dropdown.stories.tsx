@@ -1,6 +1,6 @@
-import { Meta, StoryObj, StoryFn } from "@storybook/react";
+import { Meta, StoryObj, StoryFn } from "@storybook/nextjs";
 import Dropdown, { IDropdownProps } from "@/shared/ui/Dropdown";
-import { fn } from "@storybook/test";
+import { fn } from "storybook/test";
 import React from "react";
 
 const meta = {

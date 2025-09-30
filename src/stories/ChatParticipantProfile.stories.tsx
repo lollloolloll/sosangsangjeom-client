@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/nextjs";
 import ChatParticipantProfile from "@/entities/chat/ui/ChatParticipantProfile";
 
 const meta: Meta<typeof ChatParticipantProfile> = {

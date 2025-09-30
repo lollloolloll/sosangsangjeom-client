@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/nextjs";
 import Thumbnail from "@/shared/ui/Thumbnail";
 
 const meta: Meta<typeof Thumbnail> = {

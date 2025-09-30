@@ -1,7 +1,7 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/nextjs";
 import BottomCTA, { mobileCtaPadding } from "@/shared/ui/button/BottomCTA";
 import Button from "@/shared/ui/button/Button";
-import { fn } from "@storybook/test";
+import { fn } from "storybook/test";
 
 const meta: Meta<typeof BottomCTA> = {
   title: "Button/BottomCTA",

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/nextjs";
 import CarouselDots from "@/shared/ui/CarouselDots";
 
 const meta: Meta<typeof CarouselDots> = {

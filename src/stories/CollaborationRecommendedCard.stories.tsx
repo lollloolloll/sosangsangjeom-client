@@ -1,5 +1,5 @@
-import type { Meta, StoryObj } from "@storybook/react";
-import { fn } from "@storybook/test";
+import type { Meta, StoryObj } from "@storybook/nextjs";
+import { fn } from "storybook/test";
 import CollaborationRecommendedCard from "@/entities/collaboration/ui/CollaborationRecommendedCard";
 
 const meta: Meta<typeof CollaborationRecommendedCard> = {

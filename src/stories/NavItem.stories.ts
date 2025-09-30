@@ -1,5 +1,5 @@
-import { fn } from "@storybook/test";
-import { Meta, StoryObj } from "@storybook/react";
+import { fn } from "storybook/test";
+import { Meta, StoryObj } from "@storybook/nextjs";
 import NavItem from "@/shared/ui/NavItem";
 
 const meta = {

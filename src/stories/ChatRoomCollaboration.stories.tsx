@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/nextjs";
 import ChatRoomCollaboration from "../entities/chat/ui/ChatRoomCollaboration";
 import { AGREEMENTS_PROGRESS_STATE } from "../entities/collaboration";
 

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/nextjs";
 import BannerList from "@/widgets/banner/ui/BannerList";
 
 const meta: Meta<typeof BannerList> = {

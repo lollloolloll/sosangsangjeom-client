@@ -1,5 +1,5 @@
-import { fn } from '@storybook/test';
-import { Meta, StoryObj } from "@storybook/react";
+import { fn } from 'storybook/test';
+import { Meta, StoryObj } from "@storybook/nextjs";
 import IconButton from "@/shared/ui/button/IconButton";
 import Home from "@icons/gnb/home.svg";
 

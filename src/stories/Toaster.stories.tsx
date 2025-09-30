@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/nextjs";
 import AppToaster from "@/shared/ui/Toaster";
 import toast from "react-hot-toast";
 import Button from "@/shared/ui/button/Button";

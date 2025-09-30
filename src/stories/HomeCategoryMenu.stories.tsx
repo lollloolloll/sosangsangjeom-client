@@ -1,5 +1,5 @@
-import type { Meta, StoryObj } from "@storybook/react";
-import { fn } from "@storybook/test";
+import type { Meta, StoryObj } from "@storybook/nextjs";
+import { fn } from "storybook/test";
 import HomeCategoryMenu from "@/entities/home/ui/HomeCategoryMenu";
 import TestIcon from "@/assets/icons/24/userThumb.svg";
 

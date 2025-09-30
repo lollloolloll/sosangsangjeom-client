@@ -1,6 +1,6 @@
 import Button from "@/shared/ui/button/Button";
-import type { Meta, StoryObj } from "@storybook/react";
-import { fn } from "@storybook/test";
+import type { Meta, StoryObj } from "@storybook/nextjs";
+import { fn } from "storybook/test";
 import TestIcon from "@icons/gnb/home.svg";
 
 const meta: Meta<typeof Button> = {

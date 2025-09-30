@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/nextjs";
 import CollaborationNoticeItem from "@/entities/collaboration/ui/new/CollaborationNoticeItem";
 
 const meta = {
