@@ -8,10 +8,10 @@ import {
   BottomCTA,
   Button,
   DateInputField,
-  DateRangePicker,
   InputField,
   SelectBox,
   TextAreaField,
+  SingleDatePicker,
 } from "@/shared";
 
 export default function StepContent() {
@@ -25,7 +25,8 @@ export default function StepContent() {
   const imageUrl = createCollaborationStore((s) => s.imageUrl); // Uncommented
   const updateField = createCollaborationStore((s) => s.updateField);
 
-  const [pickerOpen, setPickerOpen] = useState(false);
+  const [startPickerOpen, setStartPickerOpen] = useState(false);
+  const [endPickerOpen, setEndPickerOpen] = useState(false);
   const [goalOptions, setGoalOptions] = useState<string[]>([]);
 
   useEffect(() => {
@@ -94,37 +95,45 @@ export default function StepContent() {
             type="start"
             label="시작일"
             placeholder="시작일 선택"
-            value={{ from: startDate, to: endDate }}
-            onOpen={() => setPickerOpen(true)}
+            value={
+              startDate
+                ? { from: startDate, to: startDate }
+                : { from: undefined, to: undefined }
+            }
+            onOpen={() => setStartPickerOpen(true)}
           />
+          {startPickerOpen && (
+            <div className="absolute bottom-56 left-0 z-50">
+              <SingleDatePicker
+                value={startDate ? new Date(startDate) : undefined}
+                onChange={(date) => {
+                  updateField("startDate", date);
+                  setStartPickerOpen(false);
+                }}
+                onCancel={() => setStartPickerOpen(false)}
+              />
+            </div>
+          )}
           <DateInputField
             type="end"
             label="종료일"
             placeholder="종료일 선택"
-            value={{ from: startDate, to: endDate }}
-            onOpen={() => setPickerOpen(true)}
+            value={
+              endDate
+                ? { from: endDate, to: endDate }
+                : { from: undefined, to: undefined }
+            }
+            onOpen={() => setEndPickerOpen(true)}
           />
-
-          {pickerOpen && (
+          {endPickerOpen && (
             <div className="absolute bottom-56 left-0 z-50">
-              <DateRangePicker
-                value={{
-                  from: startDate ? new Date(startDate) : undefined,
-                  to: endDate ? new Date(endDate) : undefined,
+              <SingleDatePicker
+                value={endDate ? new Date(endDate) : undefined}
+                onChange={(date) => {
+                  updateField("endDate", date);
+                  setEndPickerOpen(false);
                 }}
-                onChange={(range) => {
-                  if (range.from) {
-                    updateField("startDate", range.from);
-                  }
-                  if (!range.to) {
-                    updateField("endDate", undefined);
-                  } else {
-                    updateField("endDate", range.to);
-                  }
-                }}
-                onCancel={() => {
-                  setPickerOpen(false);
-                }}
+                onCancel={() => setEndPickerOpen(false)}
               />
             </div>
           )}
