@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import {
   // AdditionalInfoTab,
   EssentialInfoTab,
-  OperatingHoursTab,
+  // OperatingHoursTab,
 } from "@/views/mypage";
 import Header from "@/widgets/header/ui/Header";
 import { TabList } from "@/shared";
@@ -18,7 +18,7 @@ export default function EditPage() {
   const [selectedTab, setSelectedTab] = useState(0);
   const [isSaving, setIsSaving] = useState(false);
 
-  const { user, isLoading } = useUserStore();
+  const { user, isLoading, fetchUser } = useUserStore();
   const {
     initializeStore,
     reset,
@@ -68,6 +68,7 @@ export default function EditPage() {
     try {
       const payload = getUpdatePayload();
       await updateStore(storeId, payload);
+      await fetchUser(); // Re-fetch user data to update the store information
       toast.success("상점 정보가 성공적으로 수정되었습니다.");
       router.back();
     } catch (error) {
@@ -95,13 +96,13 @@ export default function EditPage() {
       />
 
       <TabList
-        tabs={["필수정보", "영업시간/휴무일"]}
+        tabs={["필수정보"]}
         selected={selectedTab}
         onChange={(index) => setSelectedTab(index)}
       />
 
       {selectedTab === 0 && <EssentialInfoTab />}
-      {selectedTab === 1 && <OperatingHoursTab />}
+      {/* {selectedTab === 1 && <OperatingHoursTab />} */}
       {/* {selectedTab === 2 && <AdditionalInfoTab />} */}
     </div>
   );
