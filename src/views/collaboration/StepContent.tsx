@@ -103,7 +103,7 @@ export default function StepContent() {
             onOpen={() => setStartPickerOpen(true)}
           />
           {startPickerOpen && (
-            <div className="absolute bottom-56 left-0 z-50">
+            <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50">
               <SingleDatePicker
                 value={startDate ? new Date(startDate) : undefined}
                 onChange={(date) => {
@@ -126,7 +126,7 @@ export default function StepContent() {
             onOpen={() => setEndPickerOpen(true)}
           />
           {endPickerOpen && (
-            <div className="absolute bottom-56 left-0 z-50">
+            <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50">
               <SingleDatePicker
                 value={endDate ? new Date(endDate) : undefined}
                 onChange={(date) => {
