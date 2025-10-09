@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import clsx from "clsx";
 import Delete from "@icons/20/delete.svg";
 
@@ -31,6 +31,14 @@ export default function InputField({
   className, // Destructure className
 }: InputFieldProps) {
   const [isFocused, setIsFocused] = useState(false);
+  const inputRef = useRef<HTMLDivElement>(null);
+
+  const handleFocus = () => {
+    setIsFocused(true);
+    if (inputRef.current) {
+      inputRef.current.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  };
 
   const borderStyles = clsx("border-b", {
     "border-Wild-Watermelon-500 focus-within-:border-Wild-Watermelon-600":
@@ -40,7 +48,7 @@ export default function InputField({
   });
 
   return (
-    <div className={clsx("w-full", className)}> {/* Apply className here */}
+    <div className={clsx("w-full", className)} ref={inputRef}>
       {label && <label className="text-body text-gray-500">{label}</label>}
       <div className={`w-full flex gap-2 items-center ${borderStyles}`}>
         <input
@@ -48,7 +56,8 @@ export default function InputField({
           type={type}
           value={value !== null && value !== undefined ? String(value) : ""}
           placeholder={placeholder}
-          onFocus={() => setIsFocused(true)}
+          onFocus={handleFocus}
+          onBlur={() => setIsFocused(false)}
           onChange={(e) => onChange?.(e.target.value)}
           onKeyDown={(e) => {
             if (e.key === "Enter") {

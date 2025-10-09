@@ -1,7 +1,7 @@
 "use client";
 
 import ArrowIcon from "@icons/16/arrow-right.svg";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 interface ISelectBoxProps {
   options: string[];
@@ -17,6 +17,7 @@ export default function SelectBox({
   onChange,
 }: ISelectBoxProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const selectBoxRef = useRef<HTMLDivElement>(null);
 
   const handleToggleOption = (option: string) => {
     if (selectedOptions.includes(option)) {
@@ -26,14 +27,21 @@ export default function SelectBox({
     }
   };
 
+  const handleOpen = () => {
+    setIsOpen((prev) => !prev);
+    if (selectBoxRef.current) {
+      selectBoxRef.current.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  };
+
   const displayText =
     selectedOptions.length > 0 ? selectedOptions.join(", ") : placeholder;
 
   return (
-    <div className="w-full">
+    <div className="w-full" ref={selectBoxRef}>
       <button
         type="button"
-        onClick={() => setIsOpen((prev) => !prev)}
+        onClick={handleOpen}
         className="w-full flex items-center justify-between p-4 gap-2 border border-gray-400 rounded-[0.375rem] bg-white text-gray-800"
       >
         <span
