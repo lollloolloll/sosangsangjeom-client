@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useState, useRef } from "react";
+import { useCallback, useState, useRef, useEffect } from "react";
 import { Chip, Dropdown } from "@/shared";
 
 interface IChipListProps<T extends string> {
@@ -7,6 +7,7 @@ interface IChipListProps<T extends string> {
   chipList: T[];
   onChipClick: (chip: T | undefined, e?: React.MouseEvent) => void;
   onDropdownItemClick?: (dropdownItem: T) => void;
+  selected?: T; // Add selected prop
 }
 
 export default function ChipList<T extends string>({
@@ -14,8 +15,14 @@ export default function ChipList<T extends string>({
   chipList,
   onChipClick,
   onDropdownItemClick,
+  selected, // Destructure selected prop
 }: IChipListProps<T>) {
-  const [selectedChip, setSelectedChip] = useState<T | undefined>(undefined);
+  const [selectedChip, setSelectedChip] = useState<T | undefined>(selected); // Initialize with selected prop
+
+  // Update selectedChip when selected prop changes
+  useEffect(() => {
+    setSelectedChip(selected);
+  }, [selected]);
   const [isDropdownOpen, setDropdownOpen] = useState<boolean>(false);
   const [selectedDropdownItem, setSelectedDropdownItem] = useState<
     T | undefined

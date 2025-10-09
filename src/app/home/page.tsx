@@ -293,7 +293,9 @@ export default function Home() {
                   leftText={leftText}
                   highlightText={highlightText}
                   rightText={rightText}
-                  onClick={() => router.push("/collaborations")}
+                  onClick={() =>
+                    router.push(`/collaborations?agreementsTypeId=${type.id}`)
+                  }
                 />
                 <DraggableContainer className="w-full pl-4 pr-4 gap-3 cursor-pointer">
                   {matchedCollaborations.map((item) => (
@@ -349,7 +351,9 @@ export default function Home() {
                   leftText={leftText}
                   highlightText={highlightText}
                   rightText={rightText}
-                  onClick={() => router.push("/collaborations")}
+                  onClick={() =>
+                    router.push(`/collaborations?agreementsTypeId=${type.id}`)
+                  }
                 />
                 <DraggableContainer className="w-full pl-4 pr-4 gap-3 cursor-pointer">
                   {matchedCollaborations.map((item) => (

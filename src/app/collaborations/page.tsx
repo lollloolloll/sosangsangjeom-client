@@ -48,6 +48,7 @@ export default function CollaborationPage() {
     number | undefined
   >(undefined);
   const [selectedSort, setSelectedSort] = useState("최신순");
+  const [selectedChipValue, setSelectedChipValue] = useState<string | undefined>(undefined); // New state for selected chip value
 
   const [isSearchMode, setIsSearchMode] = useState(false);
   const searchParams = useSearchParams(); // Initialize useSearchParams
@@ -59,8 +60,11 @@ export default function CollaborationPage() {
 
   useEffect(() => {
     const initialAgreementsTypeId = searchParams.get("agreementsTypeId");
+    let initialTypeId: number | undefined = undefined;
+
     if (initialAgreementsTypeId) {
-      setSelectedAgreementTypeId(parseInt(initialAgreementsTypeId, 10));
+      initialTypeId = parseInt(initialAgreementsTypeId, 10);
+      setSelectedAgreementTypeId(initialTypeId);
     }
 
     getAgreementTypesRequests({
@@ -68,6 +72,14 @@ export default function CollaborationPage() {
       take: 10,
     }).then((res) => {
       setAgreementTypes(res.data);
+      if (initialTypeId !== undefined) {
+        const selectedType = res.data.find(
+          (type) => type.id === initialTypeId
+        );
+        if (selectedType) {
+          setSelectedChipValue(selectedType.value);
+        }
+      }
     });
   }, [searchParams]); // Added searchParams to dependencies
 
@@ -102,6 +114,7 @@ export default function CollaborationPage() {
         : agreementTypes.find((type) => type.value === chipValue)?.id
       : undefined;
     setSelectedAgreementTypeId(newTypeId);
+    setSelectedChipValue(chipValue); // Update selected chip value
     updateUrlParams(selectedTab, newTypeId, selectedSort, submittedSearchQuery);
   };
 
@@ -237,6 +250,7 @@ export default function CollaborationPage() {
                 <ChipList
                   chipList={agreementTypes.map((item) => item.value)}
                   onChipClick={handleAgreementTypeClick}
+                  selected={selectedChipValue} // Pass selected chip value
                 />
               </div>
               <div className=" flex-shrink-0">
