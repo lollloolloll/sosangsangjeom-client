@@ -83,7 +83,7 @@ export default function EditPage() {
   }
 
   return (
-    <div className="h-screen overflow-auto w-full bg-gray-100 pb-24">
+    <div className="h-screen overflow-auto scrollbar-hidden w-full bg-gray-100 pb-24">
       <Header
         variant="editMyPage"
         actionText={isSaving ? "저장 중..." : "저장"}
