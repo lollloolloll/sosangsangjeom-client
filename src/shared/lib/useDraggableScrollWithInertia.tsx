@@ -14,8 +14,11 @@ export function useDraggableScrollWithInertia() {
   // 상태를 위한 Ref들
   const isDragging = useRef(false);
   const startX = useRef(0);
+  const startY = useRef(0); // Add startY to track initial Y position
   const scrollLeftStart = useRef(0);
   const hasDragged = useRef(false);
+  const isVerticalScroll = useRef(false); // Add to detect vertical scroll intent
+  const initialScrollTop = useRef(0); // Add to store initial window scroll position
 
   // 관성을 위한 Ref들
   const velocity = useRef(0);
@@ -37,7 +40,7 @@ export function useDraggableScrollWithInertia() {
   }, []);
 
   // 드래그 시작 (마우스/터치 공통 로직)
-  const handleDragStart = useCallback((x: number) => {
+  const handleDragStart = useCallback((x: number, y: number) => {
     const element = scrollRef.current;
     if (!element) return;
 
@@ -48,21 +51,45 @@ export function useDraggableScrollWithInertia() {
 
     isDragging.current = true;
     hasDragged.current = false;
-    startX.current = x - element.offsetLeft;
+    isVerticalScroll.current = false; // Reset vertical scroll intent
+    startX.current = x; // Store raw x
+    startY.current = y; // Store raw y
     scrollLeftStart.current = element.scrollLeft;
+    initialScrollTop.current = window.scrollY; // Store initial window scroll
     velocity.current = 0;
     lastMoveX.current = x;
     lastMoveTime.current = performance.now();
   }, []);
 
   // [수정] 드래그 중 (마우스/터치 공통 로직) - 속도 계산 개선
-  const handleDragMove = useCallback((x: number) => {
+  const handleDragMove = useCallback((x: number, y: number) => {
     const element = scrollRef.current;
     if (!isDragging.current || !element) return;
 
-    hasDragged.current = true;
+    // Determine drag direction on first significant move
+    if (!hasDragged.current) {
+      const deltaX = Math.abs(x - startX.current);
+      const deltaY = Math.abs(y - startY.current);
+      const DRAG_THRESHOLD = 5; // Minimum movement to determine direction
 
-    const walk = (x - startX.current - element.offsetLeft) * DRAG_MULTIPLIER;
+      if (deltaY > deltaX && deltaY > DRAG_THRESHOLD) {
+        isVerticalScroll.current = true;
+        return; // Allow native vertical scroll
+      } else if (deltaX > DRAG_THRESHOLD) {
+        hasDragged.current = true; // Mark as dragged horizontally
+      } else {
+        // Not enough movement to determine direction yet, do nothing
+        return;
+      }
+    }
+
+    if (isVerticalScroll.current) {
+      return; // If determined as vertical scroll, do not handle horizontal drag
+    }
+
+    hasDragged.current = true; // Ensure hasDragged is true for horizontal drags
+
+    const walk = (x - startX.current) * DRAG_MULTIPLIER; // Use raw startX
     element.scrollLeft = scrollLeftStart.current - walk;
 
     // 실시간으로 속도 계산 - 더 부드럽게 조정
@@ -87,6 +114,7 @@ export function useDraggableScrollWithInertia() {
   const handleDragEnd = useCallback(() => {
     if (!isDragging.current) return;
     isDragging.current = false;
+    isVerticalScroll.current = false; // Reset vertical scroll intent
 
     // [수정] 관성 애니메이션 시작 - 속도 한 번 더 제한
     velocity.current *= 0.7; // 드래그 종료 시 속도 감소
@@ -102,20 +130,25 @@ export function useDraggableScrollWithInertia() {
   }, [momentumLoop]);
 
   // 마우스 이벤트 핸들러
-  const onMouseDown = (e: MouseEvent) => handleDragStart(e.pageX);
+  const onMouseDown = (e: MouseEvent) => handleDragStart(e.pageX, e.pageY);
   const onMouseMove = (e: MouseEvent) => {
     if (isDragging.current) {
-      e.preventDefault(); // 드래그 중 텍스트 선택 등 방지
-      handleDragMove(e.pageX);
+      if (!isVerticalScroll.current) {
+        e.preventDefault(); // Prevent text selection and vertical scroll if horizontal drag
+      }
+      handleDragMove(e.pageX, e.pageY);
     }
   };
 
   // 터치 이벤트 핸들러
-  const onTouchStart = (e: TouchEvent) => handleDragStart(e.touches[0].pageX);
+  const onTouchStart = (e: TouchEvent) =>
+    handleDragStart(e.touches[0].pageX, e.touches[0].pageY);
   const onTouchMove = (e: TouchEvent) => {
     if (isDragging.current) {
-      // e.preventDefault(); // 주석 처리: 기본 세로 스크롤을 막지 않기 위함. 필요시 활성화.
-      handleDragMove(e.touches[0].pageX);
+      if (!isVerticalScroll.current) {
+        e.preventDefault(); // Prevent vertical page scroll if horizontal drag
+      }
+      handleDragMove(e.touches[0].pageX, e.touches[0].pageY);
     }
   };
 
