@@ -1,3 +1,4 @@
+"use client";
 import { useRef } from "react";
 
 interface ITextAreaFieldProps {
@@ -23,7 +24,10 @@ export default function TextAreaField({
 
   const handleFocus = () => {
     if (textAreaRef.current) {
-      textAreaRef.current.scrollIntoView({ behavior: "smooth", block: "center" });
+      textAreaRef.current.scrollIntoView({
+        behavior: "smooth",
+        block: "center",
+      });
     }
   };
 
