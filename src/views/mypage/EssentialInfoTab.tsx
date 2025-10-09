@@ -4,7 +4,11 @@ import Script from "next/script";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { InputField, SelectBox, TextAreaField } from "@/shared";
 
-import { InfoStoreType, getInfoStoreType, useStoreEditStore } from "@/entities/store";
+import {
+  InfoStoreType,
+  getInfoStoreType,
+  useStoreEditStore,
+} from "@/entities/store";
 
 type StoreTypeOption = {
   label: string;
@@ -152,8 +156,8 @@ export default function EssentialInfoTab() {
         <TextAreaField
           label="상점 설명"
           value={content}
-          maxLength={60}
-          placeholder="60자 이내의 내용을 입력하세요"
+          maxLength={1000}
+          placeholder="1000자 이내의 내용을 입력하세요"
           onChange={setContent}
         />
       </div>

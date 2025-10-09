@@ -2,7 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { AdditionalInfoTab, EssentialInfoTab, OperatingHoursTab } from "@/views/mypage";
+import {
+  // AdditionalInfoTab,
+  EssentialInfoTab,
+  OperatingHoursTab,
+} from "@/views/mypage";
 import Header from "@/widgets/header/ui/Header";
 import { TabList } from "@/shared";
 import { useUserStore } from "@/entities/user";
@@ -91,14 +95,14 @@ export default function EditPage() {
       />
 
       <TabList
-        tabs={["필수정보", "영업시간/휴무일", "부가정보"]}
+        tabs={["필수정보", "영업시간/휴무일"]}
         selected={selectedTab}
         onChange={(index) => setSelectedTab(index)}
       />
 
       {selectedTab === 0 && <EssentialInfoTab />}
       {selectedTab === 1 && <OperatingHoursTab />}
-      {selectedTab === 2 && <AdditionalInfoTab />}
+      {/* {selectedTab === 2 && <AdditionalInfoTab />} */}
     </div>
   );
 }
