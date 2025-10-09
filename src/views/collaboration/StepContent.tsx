@@ -51,7 +51,15 @@ export default function StepContent() {
       imageUrl.length > 0; // Add image check
 
     updateField("isNextDisabled", !allFilled);
-  }, [title, description, startDate, endDate, updateField, goals.length, imageUrl.length]);
+  }, [
+    title,
+    description,
+    startDate,
+    endDate,
+    updateField,
+    goals.length,
+    imageUrl.length,
+  ]);
 
   return (
     <div className="flex-1 min-h-0 flex flex-col">
@@ -98,7 +106,7 @@ export default function StepContent() {
           />
 
           {pickerOpen && (
-            <div className="absolute top-48 left-0 z-50">
+            <div className="absolute bottom-56 left-0 z-50">
               <DateRangePicker
                 value={{
                   from: startDate ? new Date(startDate) : undefined,

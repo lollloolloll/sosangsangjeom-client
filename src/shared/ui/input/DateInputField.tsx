@@ -58,7 +58,15 @@ export default function DateInputField({
           placeholder={placeholder}
           className="w-full bg-transparent outline-none font-pretendard text-body cursor-pointer text-gray-800 placeholder:text-gray-700"
         />
-        <CalendarIcon />
+        <CalendarIcon
+          onClick={() => {
+            if (onClick) {
+              onClick();
+            }
+            onOpen();
+          }}
+          className="cursor-pointer"
+        />
       </div>
       {isError && errorMessage && (
         <p className="mt-1 px-1 text-footnote text-Wild-Watermelon-500">
