@@ -614,7 +614,6 @@ export const useEnhancedHtml = (htmlContent: string | null | undefined) => {
   const contentRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // 이미 스타일 태그가 있는지 확인하여 중복 주입 방지
     const existingStyleTag = document.getElementById("enhanced-html-styles");
     if (existingStyleTag) return;
 
@@ -623,58 +622,99 @@ export const useEnhancedHtml = (htmlContent: string | null | undefined) => {
     styleTag.innerHTML = enhancedHtmlStyles;
     document.head.appendChild(styleTag);
 
-    // 컴포넌트가 언마운트될 때 스타일 태그 제거
-    // 주의: 애플리케이션에 이 훅을 사용하는 컴포넌트가 여러 개 있을 경우,
-    // 마지막 컴포넌트가 언마운트될 때만 제거하도록 참조 카운팅이 필요할 수 있습니다.
-    // 하지만 대부분의 SPA에서는 한 번 주입하고 제거하지 않아도 큰 문제가 없습니다.
     return () => {
-      // 만약 엄격하게 관리하고 싶다면 아래 주석을 해제하세요.
-      // const tagToRemove = document.getElementById("enhanced-html-styles");
-      // if (tagToRemove) {
-      //   document.head.removeChild(tagToRemove);
-      // }
+      // 필요시 스타일 제거
     };
-  }, []); // 이 useEffect는 한 번만 실행되면 됩니다.
+  }, []);
 
   useEffect(() => {
-    console.log("[DEBUG] 1. Main useEffect TRIGGERED.");
     const container = contentRef.current;
     if (!container || !htmlContent) {
-      console.log("[DEBUG] Exit: container or htmlContent is missing.");
+      console.error("[DEBUG] Exit: container or htmlContent is missing.");
       return;
     }
 
-    // ✨ 1. 이 코드가 유일하게 DOM을 그리는 책임자가 됩니다.
+    // 1) DOM 삽입
     container.innerHTML = htmlContent;
-    console.log("[DEBUG] 1a. Container's innerHTML is SET.");
 
-    let cleanup = () => {};
+    // 2) 이벤트 리스너 추적 스토어
+    const recordedListeners: Array<{
+      target: EventTarget;
+      type: string;
+      listener: EventListenerOrEventListenerObject;
+      options?: boolean | AddEventListenerOptions | undefined;
+    }> = [];
 
-    const timerId = setTimeout(() => {
-      console.log("[DEBUG] 2. setTimeout CALLBACK executed.");
-
-      const elementsToInitialize =
-        container.querySelectorAll<HTMLElement>("[data-component]");
-      console.log(
-        `[DEBUG] 3. Found ${elementsToInitialize.length} elements with [data-component].`,
-        elementsToInitialize
-      );
-
-      if (elementsToInitialize.length === 0) {
-        console.warn(
-          "[DEBUG] No elements with [data-component] found. Initialization skipped."
-        );
-        // 🚨 여기서 return하면 안됩니다. 초기화 마킹을 해야 다음 StrictMode 실행을 막을 수 있습니다.
+    // 3) addEventListener 패치 (container 내부에 바인딩된 리스너만 기록)
+    const origAdd = EventTarget.prototype.addEventListener;
+    const patchedAdd = function (
+      this: EventTarget,
+      type: string,
+      listener: EventListenerOrEventListenerObject,
+      options?: boolean | AddEventListenerOptions
+    ) {
+      try {
+        if (this instanceof Node && container.contains(this as Node)) {
+          recordedListeners.push({ target: this, type, listener, options });
+        }
+      } catch {
+        // 안전하게 무시
       }
+      return origAdd.call(this, type, listener, options);
+    };
+    (EventTarget.prototype as any).addEventListener = patchedAdd;
+
+    // 4) 인라인 스크립트만 찾아 실행 (외부 src는 없음 가정)
+    const scriptNodes = Array.from(container.querySelectorAll("script"));
+    scriptNodes.forEach((oldScript) => {
+      // 외부 스크립트가 있다면 경고하고 건너뜀(당신의 경우 외부는 없다고 했으므로 대부분 인라인)
+      if (oldScript.src) {
+        console.warn("[DEBUG] 외부 스크립트 발견(무시):", oldScript.src);
+        oldScript.parentNode?.removeChild(oldScript);
+        return;
+      }
+      const newScript = document.createElement("script");
+      // type/module 등 속성 복사
+      if (oldScript.type) newScript.type = oldScript.type;
+      if (oldScript.hasAttribute("nomodule")) newScript.setAttribute("nomodule", "");
+      if (oldScript.async) newScript.async = true;
+      if (oldScript.defer) newScript.defer = true;
+
+      newScript.text = oldScript.textContent ?? "";
+      oldScript.parentNode?.replaceChild(newScript, oldScript);
+      // 브라우저가 새 스크립트를 파싱/실행합니다.
+    });
+
+    // 5) 복구 + cleanup 함수
+    const restoreAddListener = () =>
+      ((EventTarget.prototype as any).addEventListener = origAdd);
+
+    const cleanup = () => {
+      // addEventListener 원복
+      restoreAddListener();
+      // 기록된 리스너 제거
+      for (const rec of recordedListeners) {
+        try {
+          (rec.target as EventTarget).removeEventListener(
+            rec.type,
+            rec.listener as EventListener,
+            rec.options as any
+          );
+        } catch {
+          // 무시
+        }
+      }
+    };
+
+    // 기존 setTimeout 기반 초기화(원래 로직 유지)
+    const timerId = setTimeout(() => {
+
+      const elementsToInitialize = container.querySelectorAll<HTMLElement>("[data-component]");
 
       const cleanupTasks: ((() => void) | void)[] = [];
       elementsToInitialize.forEach((element) => {
         const componentType = element.dataset.component;
         if (componentType && initializers[componentType]) {
-          console.log(
-            `[DEBUG] 4. Initializing component: "${componentType}"`,
-            element
-          );
           try {
             const cleanupTask = initializers[componentType](element);
             cleanupTasks.push(cleanupTask);
@@ -687,20 +727,33 @@ export const useEnhancedHtml = (htmlContent: string | null | undefined) => {
         }
       });
 
-      cleanup = combineCleanups(cleanupTasks);
+      const initializersCleanup = combineCleanups(cleanupTasks);
+      // merge cleanup
+      (globalThis as any).__useEnhancedHtml_combinedCleanup = () => {
+        initializersCleanup();
+        cleanup();
+      };
+
       container.setAttribute("data-enhanced-initialized", "true");
-      console.log(
-        "[DEBUG] 5. Initialization complete. `data-enhanced-initialized` set to true."
-      );
     }, 0);
 
+    // Effect cleanup
     return () => {
       clearTimeout(timerId);
-      console.log("[DEBUG] Main useEffect CLEANUP function called.");
-      cleanup();
+      try {
+        // call merged cleanup if set, otherwise just cleanup
+        const merged = (globalThis as any).__useEnhancedHtml_combinedCleanup;
+        if (typeof merged === "function") {
+          merged();
+          delete (globalThis as any).__useEnhancedHtml_combinedCleanup;
+        } else {
+          cleanup();
+        }
+      } catch (err) {
+        console.error("[DEBUG] Error in cleanup:", err);
+      }
+
       if (container) {
-        // ✨ 2. 클린업 시 initialized 속성만 제거하고, DOM은 그대로 둡니다.
-        // 이렇게 해야 StrictMode 재실행 시 DOM이 남아있습니다.
         container.removeAttribute("data-enhanced-initialized");
       }
     };
