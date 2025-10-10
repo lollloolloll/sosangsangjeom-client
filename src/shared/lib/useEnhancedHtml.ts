@@ -642,12 +642,12 @@ export const useEnhancedHtml = (htmlContent: string | null | undefined) => {
       target: EventTarget;
       type: string;
       listener: EventListenerOrEventListenerObject;
-      options?: boolean | AddEventListenerOptions | undefined;
+      options?: boolean | AddEventListenerOptions;
     }> = [];
 
-    // 3) addEventListener 패치 (container 내부에 바인딩된 리스너만 기록)
+    // 3) addEventListener 패치
     const origAdd = EventTarget.prototype.addEventListener;
-    const patchedAdd = function (
+    const patchedAdd: typeof origAdd = function (
       this: EventTarget,
       type: string,
       listener: EventListenerOrEventListenerObject,
@@ -662,19 +662,21 @@ export const useEnhancedHtml = (htmlContent: string | null | undefined) => {
       }
       return origAdd.call(this, type, listener, options);
     };
-    (EventTarget.prototype as any).addEventListener = patchedAdd;
 
-    // 4) 인라인 스크립트만 찾아 실행 (외부 src는 없음 가정)
+    // 타입 단언 제거
+    (EventTarget.prototype as unknown as {
+      addEventListener: typeof patchedAdd;
+    }).addEventListener = patchedAdd;
+
+    // 4) 인라인 스크립트 실행
     const scriptNodes = Array.from(container.querySelectorAll("script"));
     scriptNodes.forEach((oldScript) => {
-      // 외부 스크립트가 있다면 경고하고 건너뜀(당신의 경우 외부는 없다고 했으므로 대부분 인라인)
       if (oldScript.src) {
         console.warn("[DEBUG] 외부 스크립트 발견(무시):", oldScript.src);
         oldScript.parentNode?.removeChild(oldScript);
         return;
       }
       const newScript = document.createElement("script");
-      // type/module 등 속성 복사
       if (oldScript.type) newScript.type = oldScript.type;
       if (oldScript.hasAttribute("nomodule")) newScript.setAttribute("nomodule", "");
       if (oldScript.async) newScript.async = true;
@@ -682,36 +684,30 @@ export const useEnhancedHtml = (htmlContent: string | null | undefined) => {
 
       newScript.text = oldScript.textContent ?? "";
       oldScript.parentNode?.replaceChild(newScript, oldScript);
-      // 브라우저가 새 스크립트를 파싱/실행합니다.
     });
 
     // 5) 복구 + cleanup 함수
-    const restoreAddListener = () =>
-      ((EventTarget.prototype as any).addEventListener = origAdd);
+    const restoreAddListener = () => {
+      (EventTarget.prototype as unknown as {
+        addEventListener: typeof origAdd;
+      }).addEventListener = origAdd;
+    };
 
     const cleanup = () => {
-      // addEventListener 원복
       restoreAddListener();
-      // 기록된 리스너 제거
       for (const rec of recordedListeners) {
         try {
-          (rec.target as EventTarget).removeEventListener(
-            rec.type,
-            rec.listener as EventListener,
-            rec.options as any
-          );
+          rec.target.removeEventListener(rec.type, rec.listener, rec.options);
         } catch {
           // 무시
         }
       }
     };
 
-    // 기존 setTimeout 기반 초기화(원래 로직 유지)
     const timerId = setTimeout(() => {
-
       const elementsToInitialize = container.querySelectorAll<HTMLElement>("[data-component]");
+      const cleanupTasks: Array<(() => void) | void> = [];
 
-      const cleanupTasks: ((() => void) | void)[] = [];
       elementsToInitialize.forEach((element) => {
         const componentType = element.dataset.component;
         if (componentType && initializers[componentType]) {
@@ -719,17 +715,20 @@ export const useEnhancedHtml = (htmlContent: string | null | undefined) => {
             const cleanupTask = initializers[componentType](element);
             cleanupTasks.push(cleanupTask);
           } catch (error) {
-            console.error(
-              `[DEBUG] ERROR initializing component: ${componentType}`,
-              error
-            );
+            console.error(`[DEBUG] ERROR initializing component: ${componentType}`, error);
           }
         }
       });
 
       const initializersCleanup = combineCleanups(cleanupTasks);
-      // merge cleanup
-      (globalThis as any).__useEnhancedHtml_combinedCleanup = () => {
+
+      // ✅ 타입 안전하게 globalThis 확장
+      interface GlobalWithCleanup {
+        __useEnhancedHtml_combinedCleanup?: () => void;
+      }
+      const g = globalThis as GlobalWithCleanup;
+
+      g.__useEnhancedHtml_combinedCleanup = () => {
         initializersCleanup();
         cleanup();
       };
@@ -740,12 +739,17 @@ export const useEnhancedHtml = (htmlContent: string | null | undefined) => {
     // Effect cleanup
     return () => {
       clearTimeout(timerId);
+
+      interface GlobalWithCleanup {
+        __useEnhancedHtml_combinedCleanup?: () => void;
+      }
+      const g = globalThis as GlobalWithCleanup;
+
       try {
-        // call merged cleanup if set, otherwise just cleanup
-        const merged = (globalThis as any).__useEnhancedHtml_combinedCleanup;
+        const merged = g.__useEnhancedHtml_combinedCleanup;
         if (typeof merged === "function") {
           merged();
-          delete (globalThis as any).__useEnhancedHtml_combinedCleanup;
+          delete g.__useEnhancedHtml_combinedCleanup;
         } else {
           cleanup();
         }
