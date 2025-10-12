@@ -19,7 +19,6 @@ export default function DraggableContainer({
       ref={scrollRef}
       // user-select: none 으로 드래그 시 텍스트 선택 방지
       className={`flex overflow-x-auto scrollbar-hidden cursor-pointer ${className}`}
-      style={{ touchAction: "pan-y" }}
       onDragStart={(e) => e.preventDefault()}
     >
       {Children.map(children, (child) => {

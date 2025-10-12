@@ -8,6 +8,14 @@ const MIN_VELOCITY = 0.5; // 애니메이션을 멈출 최소 속도 증가
 const DRAG_MULTIPLIER = 1.5; // 드래그 감도 감소 (더 부드럽게)
 const MAX_VELOCITY = 50; // 최대 속도 제한 추가
 
+// iOS 감지 함수
+const isIOS = () => {
+  return (
+    /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)
+  );
+};
+
 export function useDraggableScrollWithInertia() {
   const scrollRef = useRef<HTMLDivElement>(null);
 
@@ -62,29 +70,45 @@ export function useDraggableScrollWithInertia() {
   }, []);
 
   // [수정] 드래그 중 (마우스/터치 공통 로직) - 속도 계산 개선
-  const handleDragMove = useCallback((x: number, y: number) => {
+  const handleDragMove = useCallback((x: number, y: number): boolean => {
+    // Return boolean
     const element = scrollRef.current;
-    if (!isDragging.current || !element) return;
+    if (!isDragging.current || !element) return false; // Return false if not dragging or no element
 
     // Determine drag direction on first significant move
     if (!hasDragged.current) {
       const deltaX = Math.abs(x - startX.current);
       const deltaY = Math.abs(y - startY.current);
-      const DRAG_THRESHOLD = 5; // Minimum movement to determine direction
+      const DRAG_THRESHOLD = 10; // iOS에서 더 명확한 방향 감지를 위해 임계값 증가
 
-      if (deltaY > deltaX && deltaY > DRAG_THRESHOLD) {
-        isVerticalScroll.current = true;
-        return; // Allow native vertical scroll
-      } else if (deltaX > DRAG_THRESHOLD) {
-        hasDragged.current = true; // Mark as dragged horizontally
+      // iOS에서는 더 엄격한 방향 감지
+      if (isIOS()) {
+        // iOS에서는 세로 방향이 더 우세할 때 세로 스크롤로 판단
+        if (deltaY > deltaX * 1.5 && deltaY > DRAG_THRESHOLD) {
+          isVerticalScroll.current = true;
+          return false; // Allow native vertical scroll, no horizontal drag handled
+        } else if (deltaX > deltaY * 1.5 && deltaX > DRAG_THRESHOLD) {
+          hasDragged.current = true; // Mark as dragged horizontally
+        } else {
+          // 아직 방향이 명확하지 않으면 대기
+          return false;
+        }
       } else {
-        // Not enough movement to determine direction yet, do nothing
-        return;
+        // 안드로이드에서는 기존 로직 유지
+        if (deltaY > deltaX && deltaY > DRAG_THRESHOLD) {
+          isVerticalScroll.current = true;
+          return false; // Allow native vertical scroll, no horizontal drag handled
+        } else if (deltaX > DRAG_THRESHOLD) {
+          hasDragged.current = true; // Mark as dragged horizontally
+        } else {
+          // Not enough movement to determine direction yet, do nothing
+          return false;
+        }
       }
     }
 
     if (isVerticalScroll.current) {
-      return; // If determined as vertical scroll, do not handle horizontal drag
+      return false; // If determined as vertical scroll, do not handle horizontal drag
     }
 
     hasDragged.current = true; // Ensure hasDragged is true for horizontal drags
@@ -108,6 +132,8 @@ export function useDraggableScrollWithInertia() {
     }
     lastMoveX.current = x;
     lastMoveTime.current = now;
+
+    return true; // Horizontal drag was handled
   }, []);
 
   // 드래그 종료 (마우스/터치 공통 로직)
@@ -130,42 +156,92 @@ export function useDraggableScrollWithInertia() {
   }, [momentumLoop]);
 
   // 마우스 이벤트 핸들러
-  const onMouseDown = (e: MouseEvent) => handleDragStart(e.pageX, e.pageY);
-  const onMouseMove = (e: MouseEvent) => {
-    if (isDragging.current) {
-      if (!isVerticalScroll.current) {
-        e.preventDefault(); // Prevent text selection and vertical scroll if horizontal drag
+  const onMouseDown = useCallback(
+    (e: MouseEvent) => handleDragStart(e.pageX, e.pageY),
+    [handleDragStart]
+  );
+
+  const onMouseMove = useCallback(
+    (e: MouseEvent) => {
+      if (isDragging.current) {
+        // For mouse events, preventDefault is generally safe for horizontal drags
+        if (!isVerticalScroll.current) {
+          e.preventDefault(); // Prevent text selection and vertical scroll if horizontal drag
+        }
+        handleDragMove(e.pageX, e.pageY);
       }
-      handleDragMove(e.pageX, e.pageY);
-    }
-  };
+    },
+    [handleDragMove]
+  );
 
   // 터치 이벤트 핸들러
-  const onTouchStart = (e: TouchEvent) =>
-    handleDragStart(e.touches[0].pageX, e.touches[0].pageY);
-  const onTouchMove = (e: TouchEvent) => {
-    if (isDragging.current) {
-      if (!isVerticalScroll.current) {
-        e.preventDefault(); // Prevent vertical page scroll if horizontal drag
+  const onTouchStart = useCallback(
+    (e: TouchEvent) => {
+      handleDragStart(e.touches[0].pageX, e.touches[0].pageY);
+
+      // iOS에서는 초기 터치 시점에서 스크롤 위치 저장
+      if (isIOS()) {
+        const element = scrollRef.current;
+        if (element) {
+          initialScrollTop.current = element.scrollTop;
+        }
       }
-      handleDragMove(e.touches[0].pageX, e.touches[0].pageY);
-    }
-  };
+    },
+    [handleDragStart]
+  );
+
+  const onTouchMove = useCallback(
+    (e: TouchEvent) => {
+      if (isDragging.current) {
+        const didHandleHorizontalDrag = handleDragMove(
+          e.touches[0].pageX,
+          e.touches[0].pageY
+        );
+
+        // iOS에서는 수평 드래그가 처리되었을 때만 preventDefault 호출
+        if (didHandleHorizontalDrag && e.cancelable) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+
+        // iOS에서 세로 스크롤이 감지된 경우, 원래 위치로 복원
+        if (isIOS() && isVerticalScroll.current) {
+          const element = scrollRef.current;
+          if (element && element.scrollTop !== initialScrollTop.current) {
+            element.scrollTop = initialScrollTop.current;
+          }
+        }
+      }
+    },
+    [handleDragMove]
+  );
 
   useEffect(() => {
     const element = scrollRef.current;
     if (!element) return;
 
     // 네이티브 이벤트 리스너 등록
-    element.addEventListener("mousedown", onMouseDown);
-    window.addEventListener("mousemove", onMouseMove);
-    window.addEventListener("mouseup", handleDragEnd);
-    element.addEventListener("mouseleave", handleDragEnd); // 컨테이너 밖으로 나가도 드래그 종료
+    element.addEventListener("mousedown", onMouseDown, { passive: false });
+    window.addEventListener("mousemove", onMouseMove, { passive: false });
+    window.addEventListener("mouseup", handleDragEnd, { passive: false });
+    element.addEventListener("mouseleave", handleDragEnd, { passive: false }); // 컨테이너 밖으로 나가도 드래그 종료
 
-    element.addEventListener("touchstart", onTouchStart, { passive: true });
-    window.addEventListener("touchmove", onTouchMove, { passive: false }); // 가로 스크롤 시 페이지 세로 스크롤 방지
-    window.addEventListener("touchend", handleDragEnd);
-    window.addEventListener("touchcancel", handleDragEnd);
+    // iOS에서는 passive: false로 설정하여 preventDefault가 작동하도록 함
+    const isIOSDevice = isIOS();
+    const touchPassive = isIOSDevice ? false : true;
+
+    element.addEventListener("touchstart", onTouchStart, {
+      passive: touchPassive,
+    });
+    window.addEventListener("touchmove", onTouchMove, {
+      passive: touchPassive,
+    });
+    window.addEventListener("touchend", handleDragEnd, {
+      passive: touchPassive,
+    });
+    window.addEventListener("touchcancel", handleDragEnd, {
+      passive: touchPassive,
+    });
 
     return () => {
       element.removeEventListener("mousedown", onMouseDown);
@@ -182,7 +258,15 @@ export function useDraggableScrollWithInertia() {
         cancelAnimationFrame(animationFrameId.current);
       }
     };
-  }, [handleDragStart, handleDragMove, handleDragEnd]);
+  }, [
+    handleDragStart,
+    handleDragMove,
+    handleDragEnd,
+    onMouseDown,
+    onMouseMove,
+    onTouchStart,
+    onTouchMove,
+  ]);
 
   // 클릭 방지 로직
   const preventClick = useCallback(
