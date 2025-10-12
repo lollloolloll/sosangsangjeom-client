@@ -36,7 +36,7 @@ export default function Button({
     variants: {
       variant: {
         primary:
-          "w-full justify-center rounded-lg bg-Chateau-Green-400 text-gray-100 hover:bg-Chateau-Green-300",
+          "w-full justify-center rounded-lg bg-Chateau-Green-400 text-gray-100 hover:bg-Chateau-Green-500",
         secondary:
           "w-full justify-center rounded-lg bg-Chateau-Green-200 text-Chateau-Green-400 hover:bg-Chateau-Green-300 hover:text-gray-100",
         default:
