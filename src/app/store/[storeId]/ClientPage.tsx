@@ -21,7 +21,6 @@ import {
   Thumbnail,
   TabList,
   getShortAddress,
-  mobileCtaPadding,
   useSwipe,
 } from "@/shared";
 
@@ -134,9 +133,7 @@ export default function StoreDetailPage({ initialData }: Props) {
   const shortAddress = getShortAddress(store.address);
 
   return (
-    <div
-      className={`h-screen flex flex-col w-full bg-gray-100 ${mobileCtaPadding}`}
-    >
+    <div className={`h-screen flex flex-col w-full bg-gray-100`}>
       <div className="relative z-30">
         <Header
           variant="storeDetail"
