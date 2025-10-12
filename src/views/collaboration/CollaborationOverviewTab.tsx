@@ -148,7 +148,15 @@ export default function CollaborationOverviewTab({ collaboration }: Props) {
               </p>
               {collaboration.agreementsType.description && (
                 <p className="text-callout text-gray-700">
-                  {collaboration.agreementsType.description}
+                  {collaboration.agreementsType.description
+                    ?.replace(/\\n/g, "\n")
+                    ?.split("\n")
+                    ?.map((line, idx) => (
+                      <span key={idx}>
+                        {line}
+                        <br />
+                      </span>
+                    ))}
                 </p>
               )}
             </div>
