@@ -41,10 +41,20 @@ function MyApp({ Component, pageProps }) {
       <div>
         <Story />
         <div className="mt-4 flex flex-col gap-2 w-64">
-          <Button variant="primary" size="md" onClick={() => toast.success("성공적으로 저장되었습니다.")}>
+          <Button
+            variant="primary"
+            size="md"
+            onClick={() => toast.success("성공적으로 저장되었습니다.")}
+          >
             Show Success Toast
           </Button>
-          <Button variant="secondary" size="md" onClick={() => toast.error("오류가 발생했습니다. 다시 시도해주세요.")}>
+          <Button
+            variant="default"
+            size="md"
+            onClick={() =>
+              toast.error("오류가 발생했습니다. 다시 시도해주세요.")
+            }
+          >
             Show Error Toast
           </Button>
         </div>

@@ -9,8 +9,8 @@ interface IButtonProps {
 
   className?: string;
   isDisabled?: boolean;
-  size?: "sm" | "md" | "lg"; // primary, secondary variant에서만 사용
-  isRounded?: boolean; // primary, secondary variant에서만 사용
+  size?: "sm" | "md" | "lg"; // primary, secondary, default variant에서만 사용
+  isRounded?: boolean; // primary, secondary, default variant에서만 사용
   icon?: React.ElementType; // icon variant에서만 사용
   iconPosition?: "left" | "right"; // icon variant에서만 사용
   isSelected?: boolean; // icon variant에서만 사용
@@ -38,9 +38,9 @@ export default function Button({
         primary:
           "w-full justify-center rounded-lg bg-Chateau-Green-400 text-gray-100 hover:bg-Chateau-Green-300",
         secondary:
-          "w-full justify-center rounded-lg bg-Chateau-Green-200 text-Chateau-Green-400 hover:bg-Chateau-Green-500",
+          "w-full justify-center rounded-lg bg-Chateau-Green-200 text-Chateau-Green-400 hover:bg-Chateau-Green-300 hover:text-gray-100",
         default:
-          "w-full justify-center bg-gray-100 rounded-lg border border-Chateau-Green-400 text-Chateau-Green-400 ",
+          "w-full justify-center bg-gray-100 rounded-lg border border-Chateau-Green-400 text-Chateau-Green-400 hover:bg-gray-200",
         icon: "h-12 justify-center gap-2 px-3 py-2 rounded-lg text-button-m bg-gray-300 text-gray-900",
         check:
           "w-full h-12 min-h-[3.5rem] gap-3 p-4 rounded-lg text-button-m bg-gray-100 text-gray-700 border border-Chateau-Green-400",
@@ -87,6 +87,16 @@ export default function Button({
       },
       {
         variant: "secondary",
+        isRounded: true,
+        className: "!rounded-full",
+      },
+      {
+        variant: "default",
+        isDisabled: true,
+        className: "!bg-gray-200 !text-gray-500 !border-gray-300",
+      },
+      {
+        variant: "default",
         isRounded: true,
         className: "!rounded-full",
       },

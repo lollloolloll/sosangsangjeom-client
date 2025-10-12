@@ -32,7 +32,7 @@ export default function ApplyStepComplete() {
           </Button> */}
       <BottomCTA desktopVariant="sticky" maxWidthClassName="max-w-screen-sm">
         <Button
-          variant="secondary"
+          variant="default"
           size="lg"
           className="w-full"
           onClick={() => router.push("/collaborations")}

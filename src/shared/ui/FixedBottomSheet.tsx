@@ -36,7 +36,7 @@ export default function FixedBottomSheet({
           "supports-keyboard-inset-bottom:pb-[calc(env(keyboard-inset-bottom)+12px)]",
         ].join(" ")}
       >
-        <Button variant="secondary" size="lg" isRounded onClick={onLeftClick}>
+        <Button variant="default" size="lg" isRounded onClick={onLeftClick}>
           {leftButtonLabel}
         </Button>
         <Button variant="primary" size="lg" isRounded onClick={onRightClick}>
