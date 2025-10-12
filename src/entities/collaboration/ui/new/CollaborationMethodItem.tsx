@@ -68,7 +68,17 @@ export default function CollaborationMethodItem({
           />
           <div className="w-full flex flex-col gap-1">
             <p className="text-headline font-bold">{typeValue}</p>
-            <p className="text-callout text-gray-700">{description}</p>
+            <p className="text-callout text-gray-700">
+              {description
+                ?.replace(/\\n/g, "\n")
+                ?.split("\n")
+                ?.map((line, idx) => (
+                  <span key={idx}>
+                    {line}
+                    <br />
+                  </span>
+                )) ?? description}
+            </p>
           </div>
         </div>
       )}
