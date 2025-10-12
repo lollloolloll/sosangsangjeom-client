@@ -11,6 +11,7 @@ import UserInitializer from "@/app/UserInitializer";
 export const metadata: Metadata = {
   title: "소상상점",
   description: "소상공인 협업 플랫폼",
+  keywords: ['소상공인 협업 플랫폼','소상공인', '협업', '상권활성화'],
   openGraph: {
     title: "소상상점",
     description: "소상공인 협업 플랫폼",
