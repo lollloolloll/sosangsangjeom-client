@@ -80,6 +80,10 @@ export default function StepAgreeTerms() {
           number={3}
           message="팀 프로젝트의 목표와 방향성을 모든 팀원이 이해하고 있어야합니다."
         />
+        <CollaborationNoticeItem
+          number={4}
+          message="관리자 승인 후에 글이 올라오는 것을 확인해주세요."
+        />
 
         <Button
           variant="check"

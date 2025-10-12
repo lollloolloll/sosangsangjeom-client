@@ -16,7 +16,7 @@ export default function TextAreaField({
   value,
   placeholder,
   onChange,
-  maxLength = 100,
+  maxLength = 1000,
   isError = false,
   errorMessage,
 }: ITextAreaFieldProps) {

@@ -48,8 +48,8 @@ export default function StepContent() {
       goals.length > 0 &&
       description.trim() !== "" &&
       startDate !== undefined &&
-      endDate !== undefined &&
-      imageUrl.length > 0; // Add image check
+      endDate !== undefined;
+    // imageUrl.length > 0; // Add image check
 
     updateField("isNextDisabled", !allFilled);
   }, [
