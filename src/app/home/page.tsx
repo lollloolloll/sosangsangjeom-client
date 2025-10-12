@@ -374,7 +374,7 @@ export default function Home() {
 
         {/* 소상팩 만들기 */}
         <div className="flex flex-col px-4 gap-2">
-          <p className="text-title text-gray-900 font-bold p-4">
+          <p className="text-title text-gray-900 font-bold">
             원하는 패키지를 찾지 못했나요?
           </p>
           <div className="flex justify-between items-center p-4 bg-gray-200 rounded-lg">
