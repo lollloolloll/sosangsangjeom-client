@@ -4,7 +4,7 @@ import Checkbox from "../Checkbox";
 
 interface IButtonProps {
   children: string;
-  variant: "primary" | "secondary" | "icon" | "check";
+  variant: "primary" | "secondary" | "icon" | "check" | "default";
   onClick: React.MouseEventHandler<HTMLButtonElement>;
 
   className?: string;
@@ -36,8 +36,10 @@ export default function Button({
     variants: {
       variant: {
         primary:
-          "w-full justify-center rounded-lg bg-Chateau-Green-400 text-gray-100 hover:bg-Chateau-Green-500",
+          "w-full justify-center rounded-lg bg-Chateau-Green-400 text-gray-100 hover:bg-Chateau-Green-300",
         secondary:
+          "w-full justify-center rounded-lg bg-Chateau-Green-200 text-Chateau-Green-400 hover:bg-Chateau-Green-500",
+        default:
           "w-full justify-center bg-gray-100 rounded-lg border border-Chateau-Green-400 text-Chateau-Green-400 ",
         icon: "h-12 justify-center gap-2 px-3 py-2 rounded-lg text-button-m bg-gray-300 text-gray-900",
         check:

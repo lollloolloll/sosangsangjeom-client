@@ -239,11 +239,9 @@ export default function CollaborationDetailPage({
           <p className="text-title text-gray-900 font-bold py-1">
             {collaboration.title}
           </p>
-          <div
-            className="text-body text-gray-700"
-          >
+          <div className="text-body text-gray-700">
             {collaboration.description}
-            </div>
+          </div>
           <p className="text-callout text-gray-500 pt-1 flex gap-[0.125rem]">
             {[
               collaboration.requestStore.address && (
@@ -361,12 +359,7 @@ export default function CollaborationDetailPage({
           )}
           {collaboration?.progressState === "COMPLETED" && (
             <div className="px-4 py-2">
-              <Button
-                variant="secondary"
-                size="lg"
-                isDisabled
-                onClick={() => {}}
-              >
+              <Button variant="default" size="lg" isDisabled onClick={() => {}}>
                 재진행 요청하기
               </Button>
             </div>

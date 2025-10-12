@@ -47,7 +47,7 @@ export default function ChatTestPage() {
               </p>
             </div>
             <Button
-              variant="secondary"
+              variant="default"
               size="lg"
               onClick={() => {
                 const path =

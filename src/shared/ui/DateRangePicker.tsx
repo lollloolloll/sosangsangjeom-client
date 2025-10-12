@@ -88,7 +88,7 @@ export default function DateRangePicker({
       {/* 하단 버튼 영역 */}
       <div className="w-full flex justify-end mt-4 gap-2">
         <Button
-          variant="secondary"
+          variant="default"
           size="md"
           isRounded
           onClick={handleCancel}

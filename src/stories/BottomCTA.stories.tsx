@@ -73,7 +73,7 @@ export const TwoButtons: Story = {
   args: {
     children: (
       <div className="flex gap-2">
-        <Button variant="secondary" size="lg" onClick={fn()}>
+        <Button variant="default" size="lg" onClick={fn()}>
           이전
         </Button>
         <Button variant="primary" size="lg" onClick={fn()}>

@@ -46,7 +46,8 @@ export default function CollaborationCard({
   onButtonClick,
   onCardClick,
 }: ICollaborationCardProps) {
-  let buttonVariant: "primary" | "secondary" | "outline" = "primary";
+  let buttonVariant: "primary" | "secondary" | "default" | "outline" =
+    "primary";
   let buttonText = "신청하기";
   let isButtonDisabled: boolean = false;
   let showReviewSection: boolean = false;
@@ -71,13 +72,13 @@ export default function CollaborationCard({
       break;
 
     case "COMPLETED":
-      buttonVariant = "secondary";
+      buttonVariant = "default";
       buttonText = "다시 오픈하길 원해요";
       showReviewSection = true;
       break;
 
     default:
-      buttonVariant = "secondary";
+      buttonVariant = "default";
       buttonText = "상태 확인 불가";
       break;
   }

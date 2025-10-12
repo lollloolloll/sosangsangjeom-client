@@ -130,7 +130,7 @@ export default function OnBoardingPage() {
         <div className="w-full flex flex-col items-center gap-2 py-3">
           <div className="w-full flex gap-2">
             <Button
-              variant="secondary"
+              variant="default"
               size="lg"
               isRounded
               className="w-1/2 border-gray-500 text-gray-700"

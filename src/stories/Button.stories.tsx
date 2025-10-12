@@ -15,14 +15,17 @@ const meta: Meta<typeof Button> = {
 공통 Button 컴포넌트입니다. variant, 아이콘 여부, 상태 값에 따라 다양한 스타일을 지원합니다.
 
 ### variant 종류
-- \`primary\`: 기본 CTA
-- \`secondary\`: 서브 CTA
+- \`primary\`: 기본 CTA (녹색 배경)
+- \`secondary\`: 서브 CTA (연한 녹색 배경)
+- \`default\`: 기본 스타일 (흰 배경, 녹색 테두리)
 - \`check\`: 체크박스 포함 버튼
 - \`icon\`: 아이콘 포함 버튼
 
 ### 예시
 \`\`\`tsx
 <Button variant="primary">등록</Button>
+<Button variant="secondary">서브 액션</Button>
+<Button variant="default">기본 버튼</Button>
 <Button variant="icon" icon={Home} iconPosition="left">홈</Button>
 <Button variant="check" isChecked>동의</Button>
 \`\`\`
@@ -34,7 +37,7 @@ const meta: Meta<typeof Button> = {
     children: { control: "text", description: "버튼 내부 텍스트" },
     variant: {
       control: "radio",
-      options: ["primary", "secondary", "icon", "check"],
+      options: ["primary", "secondary", "default", "icon", "check"],
       description: "버튼 스타일 종류",
     },
     onClick: { action: "clicked", description: "버튼 클릭 핸들러" },
@@ -111,7 +114,7 @@ export const PrimaryRoundedIsDisabled: Story = {
 // ────────────────────── Secondary
 export const Secondary: Story = {
   args: {
-    children: "이전 단계",
+    children: "서브 액션",
     variant: "secondary",
     onClick: fn(),
     isDisabled: false,
@@ -125,6 +128,42 @@ export const SecondaryRounded: Story = {
     ...Secondary.args,
     size: "lg",
     isRounded: true,
+  },
+};
+
+export const SecondaryDisabled: Story = {
+  args: {
+    ...Secondary.args,
+    size: "lg",
+    isDisabled: true,
+  },
+};
+
+// ────────────────────── Default
+export const Default: Story = {
+  args: {
+    children: "기본 버튼",
+    variant: "default",
+    onClick: fn(),
+    isDisabled: false,
+    size: "lg",
+    isRounded: false,
+  },
+};
+
+export const DefaultRounded: Story = {
+  args: {
+    ...Default.args,
+    size: "lg",
+    isRounded: true,
+  },
+};
+
+export const DefaultDisabled: Story = {
+  args: {
+    ...Default.args,
+    size: "lg",
+    isDisabled: true,
   },
 };
 
