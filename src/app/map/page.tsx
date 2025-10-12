@@ -338,7 +338,7 @@ export default function MapPage() {
         ) : (
           <div className="flex flex-col items-center justify-center gap-1 py-8">
             <p className="text-body font-bold text-Chateau-Green-400">
-              결과가 없어요!
+              등록 된 상점이 없어요!
             </p>
             <p className="text-subheadline text-gray-500">
               지도를 이동하여 다른 상점을 찾아보세요.
