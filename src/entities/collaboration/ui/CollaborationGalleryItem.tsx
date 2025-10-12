@@ -40,7 +40,9 @@ export default function CollaborationGalleryItem({
           {category}
         </Tag>
         <div className="flex flex-col gap-1">
-          <p className="text-callout font-bold text-gray-900">{title}</p>
+          <p className="text-callout font-bold text-gray-900 line-clamp-2">
+            {title}
+          </p>
           <p className="text-subheadline text-gray-700">
             {extractDistrict(region)} · {storename}
           </p>
