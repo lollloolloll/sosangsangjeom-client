@@ -15,5 +15,6 @@ export const getNotificationsList = async (
       params,
     }
   );
+  console.log("/alrams 데이터===", response.data);
   return response.data;
 };
