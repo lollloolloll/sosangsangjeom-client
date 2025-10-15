@@ -75,7 +75,7 @@ export default function MyPageCollaborationTab({ storeId }: Props) {
         <div className="w-full flex flex-row py-3 mb-3">
           <div className="w-full flex flex-col p-4 text-center">
             <p className="text-body text-gray-700">소상팩</p>
-            <p className="text-headline text-gray-900">12</p>
+            <p className="text-headline text-gray-900">{stats.total}</p>
           </div>
           <div className="w-full flex flex-col p-4 text-center">
             <p className="text-body text-gray-700">리뷰</p>
