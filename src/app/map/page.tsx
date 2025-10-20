@@ -199,11 +199,15 @@ export default function MapPage() {
         longitude,
       });
 
-      // agreements가 존재하고 1개 이상인 상점만 필터링
+      /**
+       * agreements가 존재하고 1개 이상인 상점만 필터링
+       *  -> 현재는 agreements 체크 제외
+       * @author 동근
+       */
       const storesWithAgreements = res.data.filter(
         (store) =>
-          Array.isArray(store.agreements) &&
-          store.agreements.length > 0 &&
+          // Array.isArray(store.agreements) &&
+          // store.agreements.length > 0 &&
           store.latitude !== null &&
           store.longitude !== null
       );
@@ -330,7 +334,7 @@ export default function MapPage() {
               key={store.id}
               thumbnail={store.thumbnail}
               name={store.name}
-              category={store.infoStoreType[0].value}
+              category={store.infoStoreType[0]?.value}
               address={getShortAddress(store.address)}
               onClick={() => router.push(`/store/${store.id}`)}
             />
