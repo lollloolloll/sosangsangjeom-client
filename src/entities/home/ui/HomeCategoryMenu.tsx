@@ -18,17 +18,21 @@ export default function HomeCategoryMenu({
       className="flex flex-col w-full items-center justify-center gap-3 py-4 px-1 text-callout font-bold text-gray-700"
       onClick={onClick}
     >
-      <div className="w-16 h-16 flex items-center justify-center">
+      <div className="w-20 h-20 relative">
         {Icon && (
-          <Icon className="w-12 h-12 text-gray-600" width={64} height={64} />
+          <Icon
+            className="absolute top-[70%] left-[70%] -translate-x-1/2 -translate-y-1/2 w-full h-full text-gray-600"
+            width={80}
+            height={80}
+          />
         )}
         {iconUrl && !Icon && (
           <Image
             src={iconUrl}
             alt={label}
-            width={64}
-            height={64}
-            className="w-16 h-16 object-contain"
+            width={80}
+            height={80}
+            className="w-20 h-20 object-contain"
           />
         )}
       </div>

@@ -247,7 +247,7 @@ export default function Home() {
         {/* 카테고리 바로가기 메뉴 */}
         <div className="flex gap-1 px-4">
           <HomeCategoryMenu
-            label="전체"
+            label="모든 패키지"
             icon={AllIcon}
             onClick={() => router.push("/collaborations")}
           />
