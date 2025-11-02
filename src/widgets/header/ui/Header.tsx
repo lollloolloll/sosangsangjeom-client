@@ -251,7 +251,7 @@ export default function Header(props: IHeaderProps) {
             <IconButton icon={BackIcon} onClick={props.onBackClick} />
           </div>
           <div className="flex-1 text-center">
-            <p className="text-headline text-gray-700 truncate">
+            <p className="text-headline font-bold text-gray-700 truncate">
               {props.title}
             </p>
           </div>

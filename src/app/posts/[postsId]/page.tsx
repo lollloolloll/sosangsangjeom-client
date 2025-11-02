@@ -6,6 +6,7 @@ import { useState, useEffect } from "react";
 import Header from "@/widgets/header/ui/Header";
 import { getPostsUniqueRequest, GetPostsUniqueData } from "@/entities/post";
 import { POST_CATEGORY_META } from "@/entities/post/constants";
+import PostTitle from "@/entities/post/ui/PostTitle";
 
 // URL 유효성 검사 함수
 function isValidUrl(url: string): boolean {
@@ -82,9 +83,13 @@ export default function PostDetailPage() {
           }}
         />
       </div>
-      
+      <div className="px-4">
+
+      <PostTitle title={post.title} createdAt={post.createdAt} />
+      </div>
 
       <main className="px-4 pt-4 pb-40">
+        
         <article className="bg-white rounded-lg overflow-hidden">
           {/* Post Header */}
           <header className="px-4 pt-4 pb-3">
