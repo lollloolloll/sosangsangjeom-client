@@ -5,6 +5,7 @@ import { notFound, useRouter, useParams } from "next/navigation";
 import { useState, useEffect } from "react";
 import Header from "@/widgets/header/ui/Header";
 import { getPostsUniqueRequest, GetPostsUniqueData } from "@/entities/post";
+import { POST_CATEGORY_META } from "@/entities/post/constants";
 
 // URL 유효성 검사 함수
 function isValidUrl(url: string): boolean {
@@ -64,13 +65,18 @@ export default function PostDetailPage() {
     );
   }
 
+  const categoryLabel =
+    post.category && POST_CATEGORY_META[post.category.id]
+      ? POST_CATEGORY_META[post.category.id].label
+      : "게시글";
+
   return (
     <div className="w-full md:max-w-[420px] mx-auto h-safe-screen font-pretendard bg-gray-100 overflow-auto scrollbar-hidden">
       {/* Header with breadcrumb */}
       <div className="sticky top-0 z-10">
         <Header
           variant="postDetail"
-          title={post.title}
+          title={categoryLabel}
           onBackClick={() => {
             router.back();
           }}
