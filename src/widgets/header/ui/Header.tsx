@@ -20,6 +20,7 @@ interface BaseHeaderProps {
     | "back"
     | "search"
     | "storeDetail"
+    | "postDetail"
     | "chat"
     | "my"
     | "chatDetail"
@@ -69,6 +70,13 @@ interface StoreDetailHeaderProps extends BaseHeaderProps {
   onBackClick: () => void;
   onHeartClick: () => void;
   onShareClick: () => void;
+}
+
+interface PostDetailHeaderProps extends BaseHeaderProps {
+  variant: "postDetail";
+  className?: string;
+  title: string;
+  onBackClick: () => void;
 }
 
 interface ChatHeaderProps extends BaseHeaderProps {
@@ -123,6 +131,7 @@ type IHeaderProps =
   | BackHeaderProps
   | SearchHeaderProps
   | StoreDetailHeaderProps
+  | PostDetailHeaderProps
   | ChatHeaderProps
   | MyHeaderProps
   | ChatDetailHeaderProps
@@ -230,6 +239,23 @@ export default function Header(props: IHeaderProps) {
           >
             닫기
           </button>
+        </div>
+      );
+
+    case "postDetail":
+      return (
+        <div
+          className={`w-full min-h-14 flex items-center bg-white/70 backdrop-blur-sm px-4 ${props.className}`}
+        >
+          <div className="flex-1">
+            <IconButton icon={BackIcon} onClick={props.onBackClick} />
+          </div>
+          <div className="flex-1 text-center">
+            <p className="text-headline text-gray-700 truncate">
+              {props.title}
+            </p>
+          </div>
+          <div className="flex-1" />
         </div>
       );
 

@@ -1,7 +1,9 @@
-import Image from "next/image";
-import { notFound } from "next/navigation";
-import type { Metadata, Viewport } from "next";
+"use client";
 
+import Image from "next/image";
+import { notFound, useRouter, useParams } from "next/navigation";
+import { useState, useEffect } from "react";
+import Header from "@/widgets/header/ui/Header";
 import { getPostsUniqueRequest, GetPostsUniqueData } from "@/entities/post";
 
 // URL 유효성 검사 함수
@@ -14,79 +16,67 @@ function isValidUrl(url: string): boolean {
   }
 }
 
-// 페이지 props 타입을 정의합니다. (Promise로 래핑)
-interface PostDetailPageProps {
-  params: Promise<{
-    postsId: string;
-  }>;
-}
 
-// 동적 메타데이터 생성 (SEO 및 공유용)
-export async function generateMetadata({
-  params,
-}: PostDetailPageProps): Promise<Metadata> {
-  const { postsId } = await params; // await 추가
-  const postsIdNum = Number(postsId);
-  if (isNaN(postsIdNum)) return { title: "잘못된 요청" };
 
-  try {
-    const response = await getPostsUniqueRequest({ id: postsIdNum });
-    if (!response.data) return { title: "게시글 없음" };
-
-    const post = response.data;
-
-    return {
-      title: post.title,
-      description: post.content.replace(/<[^>]*>?/gm, "").substring(0, 150),
-      openGraph: {
-        title: post.title,
-        images:
-          post.thumbnail && isValidUrl(post.thumbnail)
-            ? [post.thumbnail]
-            : post.images?.length > 0 && isValidUrl(post.images[0])
-            ? [post.images[0]]
-            : ["/default-og-image.png"],
-      },
-    };
-  } catch {
-    return { title: "오류", description: "게시글을 불러오는 중 오류 발생" };
-  }
-}
-
-// viewport 설정 (Next.js 권장사항)
-export const viewport: Viewport = {
-  width: "device-width",
-  initialScale: 1,
-};
 
 // 페이지 컴포넌트
-export default async function PostDetailPage({ params }: PostDetailPageProps) {
-  const { postsId } = await params; // await 추가
-  const postsIdNum = Number(postsId);
+export default function PostDetailPage() {
+  const router = useRouter();
+  const params = useParams();
+  const postsId = params.postsId as string;
 
-  if (isNaN(postsIdNum)) {
-    notFound();
-  }
+  const [post, setPost] = useState<GetPostsUniqueData | null>(null);
 
-  let post: GetPostsUniqueData;
+  useEffect(() => {
+    if (!postsId) return;
 
-  try {
-    const response = await getPostsUniqueRequest({ id: postsIdNum });
+    const postsIdNum = Number(postsId);
 
-    if (!response.data) {
+    if (isNaN(postsIdNum)) {
       notFound();
+      return;
     }
 
-    post = response.data;
-  } catch (error) {
-    console.error("Failed to fetch post:", error);
-    notFound();
+    const fetchPost = async () => {
+      try {
+        const response = await getPostsUniqueRequest({ id: postsIdNum });
+
+        if (!response.data) {
+          notFound();
+          return;
+        }
+
+        setPost(response.data);
+      } catch (error) {
+        console.error("Failed to fetch post:", error);
+        notFound();
+      }
+    };
+
+    fetchPost();
+  }, [postsId]);
+
+  if (!post) {
+    return (
+      <div className="w-full md:max-w-[420px] mx-auto h-safe-screen font-pretendard bg-gray-100 flex items-center justify-center">
+        <p>Loading...</p>
+      </div>
+    );
   }
 
   return (
     <div className="w-full md:max-w-[420px] mx-auto h-safe-screen font-pretendard bg-gray-100 overflow-auto scrollbar-hidden">
       {/* Header with breadcrumb */}
-      <div className="bg-white border-b border-gray-200 sticky top-0 z-10">
+      <div className="sticky top-0 z-10">
+        <Header
+          variant="postDetail"
+          title={post.title}
+          onBackClick={() => {
+            router.back();
+          }}
+        />
+      </div>
+      <div className="bg-white border-b border-gray-200 ">
         <div className="px-4">
           <div className="flex items-center justify-between h-12">
             <div className="flex items-center space-x-1 text-xs text-gray-600">
