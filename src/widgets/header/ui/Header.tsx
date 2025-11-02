@@ -11,6 +11,8 @@ import ChipList from "@/widgets/chipList/ui/ChipList";
 import { IconButton, SearchInput } from "@/shared";
 import { useRouter } from "next/navigation";
 
+type AppRouterInstance = ReturnType<typeof useRouter>;
+
 interface BaseHeaderProps {
   variant:
     | "default"
@@ -129,9 +131,23 @@ type IHeaderProps =
   | EditMyPageHeaderProps;
 
 export default function Header(props: IHeaderProps) {
-  const router = useRouter();
+  let router: AppRouterInstance | null = null;
+
+  try {
+    // eslint-disable-next-line react-hooks/rules-of-hooks
+    router = useRouter();
+  } catch {
+    // Storybook 환경에서는 router가 없을 수 있음
+    console.log("Router not available in Storybook environment");
+  }
+
   const handleClickLogo = () => {
-    router.push("/");
+    if (router) {
+      router.push("/");
+    } else {
+      // Storybook 환경에서는 콘솔에 로그 출력
+      console.log("Would navigate to: /");
+    }
   };
   switch (props.variant) {
     case "default":
