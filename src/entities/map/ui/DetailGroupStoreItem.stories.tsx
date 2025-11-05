@@ -14,8 +14,6 @@ const meta: Meta<typeof DetailGroupStoreItem> = {
     region: { control: "text" },
     storeGroupCount: { control: "number" },
     collaboCount: { control: "number" },
-    onStoreGroupClick: { action: "onStoreGroupClick" },
-    onCollaboClick: { action: "onCollaboClick" },
   },
 };
 
@@ -29,8 +27,6 @@ export const Default: Story = {
     region: "서울시 강남구",
     storeGroupCount: 12,
     collaboCount: 5,
-    onStoreGroupClick: () => alert("스토어 그룹 클릭!"),
-    onCollaboClick: () => alert("콜라보 클릭!"),
   },
 };
 

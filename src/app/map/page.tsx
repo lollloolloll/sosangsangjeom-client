@@ -324,8 +324,8 @@ export default function MapPage() {
 
       <div
         className={clsx(
-          "absolute bottom-0 left-0 right-0 z-20 bg-white p-4 shadow-[0_-2px_10px_rgba(0,0,0,0.1)] transition-transform duration-300 ease-in-out",
-          isDetailVisible ? "translate-y-0" : "translate-y-full",
+          "absolute bottom-16 left-0 right-0 z-20 p-4  transition-transform duration-300 ease-in-out",
+          isDetailVisible ? "translate-y-[3rem]" : "translate-y-full",
           "pb-[5rem]" // Navbar height + padding
         )}
       >
@@ -335,8 +335,9 @@ export default function MapPage() {
           region="서울시 강남구"
           storeGroupCount={5}
           collaboCount={3}
-          onStoreGroupClick={() => alert("상점 그룹 클릭!")}
-          onCollaboClick={() => alert("콜라보 클릭!")}
+          onClick={() => {
+            router.push(`/group-store/1`);
+          }}
         />
       </div>
 

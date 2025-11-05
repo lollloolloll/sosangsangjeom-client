@@ -7,17 +7,21 @@ interface IDetailGroupStoreItem {
   region: string | null;
   storeGroupCount: number;
   collaboCount: number;
-  onStoreGroupClick: () => void;
-  onCollaboClick: () => void;
+
+  onClick: () => void;
 }
 
 export default function DetailGroupStoreItem({
   thumbnailUrl,
   title,
   region,
+  onClick,
 }: IDetailGroupStoreItem) {
   return (
-    <div className="w-[24rem] rounded-2xl border border-gray-300 bg-white p-4">
+    <div
+      className="w-[24rem] rounded-2xl border-gray-300 bg-white p-4"
+      onClick={onClick}
+    >
       <div className="w-full flex items-center gap-4">
         <Thumbnail
           src={thumbnailUrl || DefaultThumb.src}
@@ -26,11 +30,11 @@ export default function DetailGroupStoreItem({
           className="w-[4.5rem] h-[4.5rem] rounded-[4.8px]"
         />
 
-        <div className="w-full flex flex-col gap-1">
+        <div className="w-full flex flex-col gap-1 py-2">
           <p className="text-body font-bold text-gray-900">{title}</p>
           {region && (
             <div className="flex items-center gap-1">
-              <p className="text-subheadline text-gray-700">{region}</p>
+              <p className="text-callout text-gray-700">{region}</p>
               <span
                 className="text-callout text-gray-500 underline cursor-pointer"
                 onClick={(e) => {
