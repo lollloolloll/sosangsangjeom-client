@@ -67,28 +67,34 @@ export default function GroupStoreDetailPage({ initialData }: Props) {
         />
       </div>
       <div className="flex-1 overflow-auto scrollbar-hidden">
-        {/* 상단 이미지 */}
-        <div className="w-full mx-auto relative overflow-hidden h-96">
-          {images.map((image: string | null, idx: number) => (
-            <div key={idx} className="w-full h-full">
-              <Thumbnail
-                src={image || ""}
-                alt={`${groupStore.name} 이미지 ${idx + 1}`}
-                fullWidth
-                aspectRatio="16/9"
-              />
-            </div>
-          ))}
+        {/* 상단 이미지 영역 */}
+        <div className="w-full mx-auto relative overflow-hidden h-96 bg-black">
+          {/* 1. 배경 이미지: 컨테이너를 꽉 채우도록 수정 */}
+          {images.length > 0 && (
+            <Thumbnail
+              src={images[0] || ""}
+              alt={`${groupStore.name} 대표 이미지`}
+              // aspectRatio 제거, className으로 직접 스타일링
+              className="w-full h-full object-cover"
+            />
+          )}
 
-          {/* Figma Frame 1000005486 */}
+          {/* 2. 그라데이션 오버레이: 이미지 위에 겹쳐질 별도 레이어 */}
           <div
-            ref={nameRef}
-            className="absolute bottom-6 left-0 right-0 flex flex-col gap-4 p-6 w-full"
+            className="absolute inset-0 z-10" // inset-0은 top, bottom, left, right를 0으로 설정
             style={{
               background:
-                "linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 100%)",
-              backdropFilter: "blur(5px)",
+                // 위에서 20%까지는 투명(0), 아래로 갈수록 검은색(0.55)으로 변하는 그라데이션
+                "linear-gradient(180deg, rgba(0, 0, 0, 0) 20%, rgba(0, 0, 0, 0.55) 100%)",
             }}
+          />
+
+          {/* 3. 텍스트 컨텐츠: 그라데이션 위, z-index로 순서 지정 */}
+          <div
+            ref={nameRef}
+            // z-20으로 그라데이션(z-10)보다 위에 오도록 설정
+            // 배경 스타일은 모두 제거
+            className="absolute bottom-0 left-0 right-0 z-20 flex flex-col gap-4 p-6 w-full"
           >
             <div className="flex flex-col gap-2">
               <div className="flex items-center gap-1">
@@ -107,7 +113,6 @@ export default function GroupStoreDetailPage({ initialData }: Props) {
               도봉산옛길골목형성가입니다. 다양한 협업 소식을 전해드릴게요!
             </p>
             <div className="flex items-center gap-2">
-              {/* Placeholder for SVG image */}
               <div className="w-6 h-6 bg-gray-400 rounded-full"></div>
               <p className="text-xs font-medium text-white opacity-80">
                 + {groupStore.memberStores?.length || 0}명의 상인분들이 함께하고
