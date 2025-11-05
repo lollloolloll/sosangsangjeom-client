@@ -16,7 +16,6 @@ const meta: Meta<typeof DetailGroupStoreItem> = {
     collaboCount: { control: "number" },
     onStoreGroupClick: { action: "onStoreGroupClick" },
     onCollaboClick: { action: "onCollaboClick" },
-    onClick: { action: "onClick" },
   },
 };
 
@@ -32,6 +31,5 @@ export const Default: Story = {
     collaboCount: 5,
     onStoreGroupClick: () => alert("스토어 그룹 클릭!"),
     onCollaboClick: () => alert("콜라보 클릭!"),
-    onClick: () => alert("아이템 클릭!"),
   },
 };
