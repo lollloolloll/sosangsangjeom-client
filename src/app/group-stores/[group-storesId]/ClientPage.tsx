@@ -68,9 +68,9 @@ export default function GroupStoreDetailPage({ initialData }: Props) {
       </div>
       <div className="flex-1 overflow-auto scrollbar-hidden">
         {/* 상단 이미지 */}
-        <div className="w-full mx-auto relative overflow-hidden">
+        <div className="w-full mx-auto relative overflow-hidden h-96">
           {images.map((image: string | null, idx: number) => (
-            <div key={idx} className="w-full">
+            <div key={idx} className="w-full h-full">
               <Thumbnail
                 src={image || ""}
                 alt={`${groupStore.name} 이미지 ${idx + 1}`}
@@ -83,7 +83,7 @@ export default function GroupStoreDetailPage({ initialData }: Props) {
           {/* Figma Frame 1000005486 */}
           <div
             ref={nameRef}
-            className="absolute bottom-0 left-0 right-0 flex flex-col gap-4 p-6 w-full"
+            className="absolute bottom-6 left-0 right-0 flex flex-col gap-4 p-6 w-full"
             style={{
               background:
                 "linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 100%)",
@@ -116,7 +116,6 @@ export default function GroupStoreDetailPage({ initialData }: Props) {
             </div>
           </div>
         </div>
-
         {/* 탭 */}
         <TabList
           tabs={["소속상점", "협업", "정보"]}
