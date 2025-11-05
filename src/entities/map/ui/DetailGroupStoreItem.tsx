@@ -19,7 +19,7 @@ export default function DetailGroupStoreItem({
 }: IDetailGroupStoreItem) {
   return (
     <div
-      className="w-[24rem] rounded-2xl border-gray-300 bg-white p-4 cursor-pointer"
+      className="w-[24rem] rounded-2xl border-gray-300 bg-white p-4"
       onClick={onClick}
     >
       <div className="w-full flex items-center gap-4">
