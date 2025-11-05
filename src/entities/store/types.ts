@@ -118,6 +118,7 @@ export interface GetStoreParams {
     | "RECOMMEND:DESC"
     | "POPULARITY:DESC"; // 정렬
   storeTypeId?: number; // 상점 타입 ID
+  groupStoreId?: number; //상점가 ID
 }
 export type GetStoreData = Omit<
   Pick<

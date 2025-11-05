@@ -221,6 +221,7 @@ export interface GetAgreementsParams {
   sort?: "CREATED_AT:DESC" | "CREATED_AT:ASC"; // 정렬 기준
   requestStoreId?: number; // 협업 요청 상점 아이디
   search?: string; // 검색어
+  groupStoreId?: number;
 }
 export type GetAgreementsData = Pick<
   Agreement,
