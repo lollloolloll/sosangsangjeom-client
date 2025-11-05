@@ -1,14 +1,20 @@
+import ChipList from "@/widgets/chipList/ui/ChipList";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { GetGroupStoreUniqueData } from "@/entities/group-stores";
-import { getAgreementRequests, GetAgreementsData } from "@/entities/collaboration";
+import {
+  getAgreementRequests,
+  GetAgreementsData,
+} from "@/entities/collaboration";
 import GroupCollaborationListItem from "@/entities/group-stores/ui/GroupCollaborationListItem";
 
 interface GroupStoreCollaborationTabProps {
   groupStore: GetGroupStoreUniqueData;
 }
 
-export function GroupStoreCollaborationTab({ groupStore }: GroupStoreCollaborationTabProps) {
+export function GroupStoreCollaborationTab({
+  groupStore,
+}: GroupStoreCollaborationTabProps) {
   const router = useRouter();
   const [agreements, setAgreements] = useState<GetAgreementsData[]>([]);
 
@@ -35,6 +41,11 @@ export function GroupStoreCollaborationTab({ groupStore }: GroupStoreCollaborati
 
   return (
     <div className="flex flex-col gap-4 p-4 bg-white mt-2">
+      <ChipList
+        chipList={["전체", "진행중", "완료", "모집중"]}
+        onChipClick={() => {}}
+        selected="전체"
+      />
       <p className="text-subTitle font-bold text-gray-900">협업 목록</p>
       {agreements && agreements.length > 0 ? (
         <div className="flex flex-col">
