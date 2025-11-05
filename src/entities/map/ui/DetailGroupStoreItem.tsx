@@ -1,4 +1,5 @@
 import { Thumbnail, copyToClipboard } from "@/shared";
+import DefaultThumb from "@images/store_group_thumb.png";
 
 interface IDetailGroupStoreItem {
   thumbnailUrl: string | null;
@@ -19,10 +20,10 @@ export default function DetailGroupStoreItem({
     <div className="w-[24rem] rounded-2xl border border-gray-300 bg-white p-4">
       <div className="w-full flex items-center gap-4">
         <Thumbnail
-          src={thumbnailUrl}
+          src={thumbnailUrl || DefaultThumb.src}
           alt={title}
           aspectRatio="1/1"
-          className="w-[4.5rem] h-[4.5rem]"
+          className="w-[4.5rem] h-[4.5rem] rounded-[4.8px]"
         />
 
         <div className="w-full flex flex-col gap-1">
