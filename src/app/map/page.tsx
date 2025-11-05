@@ -143,7 +143,8 @@ export default function MapPage() {
 
   // 스크립트 로딩 후 지도 초기화
   useEffect(() => {
-    const isReady = typeof window !== "undefined" && window.naver && mapRef.current && !map;
+    const isReady =
+      typeof window !== "undefined" && window.naver && mapRef.current && !map;
     if (isReady) {
       initializeMap();
     }
@@ -331,7 +332,7 @@ export default function MapPage() {
       >
         <DetailGroupStoreItem
           thumbnailUrl="https://placehold.co/60x60/png"
-          title="하드코딩된 상점 이름"
+          title="도봉산 옛길 골목형 상점가"
           region="서울시 강남구"
           storeGroupCount={5}
           collaboCount={3}

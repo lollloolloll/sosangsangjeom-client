@@ -12,11 +12,11 @@ export function GroupStoreOverviewTab({
   return (
     <div className="flex flex-col gap-4 p-4 bg-white mt-2">
       <div className="flex flex-col gap-2">
-        <p className="text-subTitle font-bold text-gray-900">기본 정보</p>
+        <p className="text-subTitle font-bold text-gray-900">상점가 정보</p>
         <div className="flex flex-col gap-1 text-body text-gray-700">
-          <p>주소: {groupStore.address}</p>
-          <p>전화번호: {groupStore.phone || "정보 없음"}</p>
-          <p>웹사이트: {groupStore.homepageLink || "정보 없음"}</p>
+          <p>📍 {groupStore.address}</p>
+          <p>📞 {groupStore.phone || "정보 없음"}</p>
+          <p>🌐 {groupStore.homepageLink || "정보 없음"}</p>
         </div>
       </div>
       <div className="flex flex-col gap-2">
