@@ -4,11 +4,11 @@ import { useRouter } from "next/navigation";
 import Script from "next/script";
 import { useEffect, useRef, useState } from "react";
 // import ChipList from "@/widgets/chipList/ui/ChipList";
-import FloatingSheet from "@/widgets/floatingSheet/ui/FloatingSheet";
 import { searchStore } from "@/entities/search";
 import { SearchHereButton } from "@/entities/map";
-import { GetStoreData, getStores, StoreListItem } from "@/entities/store";
-import { Button, getShortAddress } from "@/shared";
+import { getStores } from "@/entities/store";
+import { Button } from "@/shared";
+import DetailGroupStoreItem from "@/entities/map/ui/DetailGroupStoreItem";
 
 // 사용자의 현재 위치를 지도에 설정
 function LocationSetter({
@@ -78,10 +78,7 @@ export default function MapPage() {
   ); // 지도 중심 마커
   const [isInitialPositioned, setIsInitialPositioned] = useState(false); // 최초 위치 지정 여부
   const [isMapMoved, setIsMapMoved] = useState(false); // 지도가 이동되었는지 여부
-  const [sheetPosition, setSheetPosition] = useState<
-    "hidden" | "partial" | "full"
-  >("partial"); // 하단 시트 높이
-  const [storeData, setStoreData] = useState<GetStoreData[] | null>(null); // 사용자 주변 상점 정보
+  const [isDetailVisible, setIsDetailVisible] = useState(false);
 
   const searchTerm = searchStore((s) => s.searchTerm); // 검색어 상태
 
@@ -212,8 +209,6 @@ export default function MapPage() {
           store.longitude !== null
       );
 
-      setStoreData(storesWithAgreements);
-
       const newMarkers = storesWithAgreements.map((store) => {
         const position = new window.naver.maps.LatLng(
           store.latitude as number,
@@ -276,12 +271,7 @@ export default function MapPage() {
           top: 0,
           left: 0,
           right: 0,
-          height:
-            sheetPosition === "hidden"
-              ? "85%"
-              : sheetPosition === "partial"
-              ? "60%"
-              : "85%",
+          height: "100%",
         }}
       />
 
@@ -316,40 +306,30 @@ export default function MapPage() {
         />
       )}
 
-      {/* 하단 시트 - 소상팩 상점 목록 */}
-      <FloatingSheet
-        location={"사용자 위치"}
-        onHeaderSortClick={(chip) => {
-          console.log(chip);
-        }}
-        onPositionChange={(pos) => setSheetPosition(pos)}
-      >
-        {storeData === null ? (
-          <div className="py-8 text-center text-subheadline text-gray-400">
-            불러오는 중...
-          </div>
-        ) : storeData.length > 0 ? (
-          storeData.map((store) => (
-            <StoreListItem
-              key={store.id}
-              thumbnail={store.thumbnail}
-              name={store.name}
-              category={store.infoStoreType[0]?.value}
-              address={getShortAddress(store.address)}
-              onClick={() => router.push(`/store/${store.id}`)}
-            />
-          ))
-        ) : (
-          <div className="flex flex-col items-center justify-center gap-1 py-8">
-            <p className="text-body font-bold text-Chateau-Green-400">
-              등록 된 상점이 없어요!
-            </p>
-            <p className="text-subheadline text-gray-500">
-              지도를 이동하여 다른 상점을 찾아보세요.
-            </p>
-          </div>
-        )}
-      </FloatingSheet>
+      <div className="fixed bottom-10 left-1/2 -translate-x-1/2 z-30">
+        <Button
+          variant="primary"
+          size="md"
+          isRounded
+          onClick={() => setIsDetailVisible((prev) => !prev)}
+        >
+          {isDetailVisible ? "상세 정보 숨기기" : "상세 정보 보기"}
+        </Button>
+      </div>
+
+      {isDetailVisible && (
+        <div className="fixed bottom-0 left-0 right-0 z-20 bg-white p-4 shadow-[0_-2px_10px_rgba(0,0,0,0.1)]">
+          <DetailGroupStoreItem
+            thumbnailUrl="https://via.placeholder.com/150"
+            title="하드코딩된 상점 이름"
+            region="서울시 강남구"
+            storeGroupCount={5}
+            collaboCount={3}
+            onStoreGroupClick={() => alert("상점 그룹 클릭!")}
+            onCollaboClick={() => alert("콜라보 클릭!")}
+          />
+        </div>
+      )}
 
       {/* 하단 고정 목록보기 버튼 */}
       {searchTerm && (
