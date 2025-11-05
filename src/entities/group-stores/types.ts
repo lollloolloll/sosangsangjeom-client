@@ -57,10 +57,35 @@ export interface GetGroupStoreParmas {
   sort?: "CREATED_AT:DESC" | "CREATED_AT:ASC"; //정렬 기준
   search?: string;
 }
-export interface GetGroupStoreData{
-    
+export interface GetGroupStoreData {
+  id: number;
+  name: string;
+  description: string | null;
+  paths: number[];
+  markerLatitude: number;
+  markerLongitude: number;
+  phone: string | null;
+  email: string | null;
+  address: string | null;
+  thumbnail: string | null;
+  images: string[];
+  homepageLink: string | null;
+  instagramLink: string | null;
+  naverBlogLink: string | null;
+  naverPlaceLink: string | null;
+  scale: number | null;
+  storeCount: number | null;
+  state: GROUP_BLOG_STATE;
+  adminId: number | null;
+  createdAt: string;
+  updatedAt: string;
+  deletedAt: string | null;
 }
 /**
  * [GET] /group-stores/{id}
  * 골목형 상점가 단일 조회
  */
+export interface GetGroupStoreUniqueParams {
+  id: number;
+}
+export type GetGroupStoreUniqueData = GetGroupStoreData;
