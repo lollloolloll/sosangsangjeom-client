@@ -5,7 +5,7 @@ const meta: Meta<typeof DetailGroupStoreItem> = {
   title: "map/DetailGroupStoreItem",
   component: DetailGroupStoreItem,
   parameters: {
-    layout: "fullscreen",
+    layout: "centered",
   },
   tags: ["autodocs"],
   argTypes: {
@@ -31,5 +31,12 @@ export const Default: Story = {
     collaboCount: 5,
     onStoreGroupClick: () => alert("스토어 그룹 클릭!"),
     onCollaboClick: () => alert("콜라보 클릭!"),
+  },
+};
+
+export const NoRegion: Story = {
+  args: {
+    ...Default.args,
+    region: null,
   },
 };
