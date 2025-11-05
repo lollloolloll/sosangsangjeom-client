@@ -65,7 +65,7 @@ function LocationSetter({
         timeout: 10000, // 10초 내 미수신 시 실패
       }
     );
-  }, [map, isInitialPositioned]);
+  }, [map, isInitialPositioned, setIsInitialPositioned, userMarkerRef]);
 
   return null;
 }
@@ -143,11 +143,11 @@ export default function MapPage() {
 
   // 스크립트 로딩 후 지도 초기화
   useEffect(() => {
-    if (typeof window === "undefined") return;
-    if (window.naver && mapRef.current && !map) {
+    const isReady = typeof window !== "undefined" && window.naver && mapRef.current && !map;
+    if (isReady) {
       initializeMap();
     }
-  }, [typeof window !== "undefined" && window.naver, mapRef.current, map]);
+  }, [map, initializeMap]);
 
   // 지도 상태 저장 (종료 시점에)
   useEffect(() => {
@@ -236,7 +236,7 @@ export default function MapPage() {
     if (map && isInitialPositioned) {
       handleSearchStores(map);
     }
-  }, [map, isInitialPositioned]);
+  }, [map, isInitialPositioned, handleSearchStores]);
 
   return (
     <div className="w-full relative h-[100dvh]">

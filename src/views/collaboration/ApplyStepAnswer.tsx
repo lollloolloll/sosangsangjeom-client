@@ -38,7 +38,7 @@ export default function ApplyStepAnswer() {
       setAgreement(res.data);
     };
     fetchAgreement();
-  }, []);
+  }, [collaborationId]);
 
   useEffect(() => {
     const isEmpty = answerValue.trim() === "";

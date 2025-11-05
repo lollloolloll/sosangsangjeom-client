@@ -38,17 +38,17 @@ export function GroupStoreCollaborationTab({ groupStore }: GroupStoreCollaborati
       <p className="text-subTitle font-bold text-gray-900">협업 목록</p>
       {agreements && agreements.length > 0 ? (
         <div className="flex flex-col">
-          {agreements.map((agreement: any) => (
+          {agreements.map((agreement) => (
             <GroupCollaborationListItem
               key={agreement.id}
-              thumbnailUrl={agreement.thumbnail}
-              title={agreement.name}
-              category={agreement.collaborationType?.value || null}
+              thumbnailUrl={agreement.images[0]}
+              title={agreement.title}
+              category={agreement.agreementsCategory?.value || null}
               progressState={agreement.progressState}
-              participantThumbnailUrls={agreement.infoAgreementUser?.map(
-                (u: any) => u.user.thumbnail
-              )}
-              participantCount={agreement.infoAgreementUser?.length || 0}
+              participantThumbnailUrls={agreement.agreementsParticipant
+                .map((p) => p.participantStore.thumbnail)
+                .filter((thumbnail): thumbnail is string => !!thumbnail)}
+              participantCount={agreement.participantCount}
               onClick={() => router.push(`/collaborations/${agreement.id}`)}
             />
           ))}
