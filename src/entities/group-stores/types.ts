@@ -80,6 +80,7 @@ export interface GetGroupStoreData {
   createdAt: string;
   updatedAt: string;
   deletedAt: string | null;
+  memberStores?: string[]; // memberStores 속성 추가
 }
 /**
  * [GET] /group-stores/{id}
