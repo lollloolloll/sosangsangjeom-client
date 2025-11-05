@@ -4,6 +4,7 @@ import {
   AgreementsReview,
   GetStoreAgreementsData,
 } from "../collaboration";
+import { GroupStore } from "../group-stores";
 import { User, UserData } from "../user/types";
 
 /* ============================================================================
@@ -54,6 +55,8 @@ export interface Store {
   createdAt: string; // 생성일
   updatedAt: string; // 수정일
   deletedAt: string | null; // 삭제일
+  groupStoreId: number | null;
+  groupStore?: GroupStore | null; // 골목형상점가
 
   user: UserData[]; // 유저
 
@@ -130,6 +133,7 @@ export type GetStoreData = Omit<
     | "infoStoreCategory"
     | "infoStoreType"
     | "agreements"
+    | "groupStore"
   >,
   "agreements"
 > & {
@@ -162,6 +166,7 @@ export type StoreDetail = Pick<
   | "infoStoreType"
   | "latitude"
   | "longitude"
+  | "groupStore"
 >;
 export interface GetStoreUniqueData extends StoreDetail {
   _count: {
