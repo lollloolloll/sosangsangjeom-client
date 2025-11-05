@@ -42,25 +42,27 @@ export default function DetailGroupStoreItem({
           </div>
         </div>
       </div>
-      <div className="flex flex-1 gap-4">
-        <div>
+      <div className="flex w-full gap-4 pt-4">
+        <div className="flex-1">
           <Button
             onClick={onStoreGroupClick}
             size="lg"
             variant="icon"
             icon={StoreIcon}
             iconPosition="left"
+            className="w-full justify-center"
           >
             {storeGroupCount.toString()}
           </Button>
         </div>
-        <div>
+        <div className="flex-1">
           <Button
             onClick={onCollaboClick}
             size="lg"
             variant="icon"
             icon={CollaboRibbon}
             iconPosition="left"
+            className="w-full justify-center"
           >
             {collaboCount.toString()}
           </Button>

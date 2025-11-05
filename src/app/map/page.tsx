@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import Script from "next/script";
 import { useEffect, useRef, useState } from "react";
+import clsx from "clsx";
 // import ChipList from "@/widgets/chipList/ui/ChipList";
 import { searchStore } from "@/entities/search";
 import { SearchHereButton } from "@/entities/map";
@@ -205,8 +206,7 @@ export default function MapPage() {
         (store) =>
           // Array.isArray(store.agreements) &&
           // store.agreements.length > 0 &&
-          store.latitude !== null &&
-          store.longitude !== null
+          store.latitude !== null && store.longitude !== null
       );
 
       const newMarkers = storesWithAgreements.map((store) => {
@@ -306,7 +306,12 @@ export default function MapPage() {
         />
       )}
 
-      <div className="fixed bottom-10 left-1/2 -translate-x-1/2 z-30">
+      <div
+        className={clsx(
+          "absolute left-1/2 -translate-x-1/2 z-30 transition-all duration-300 ease-in-out",
+          isDetailVisible ? "bottom-[14rem]" : "bottom-20"
+        )}
+      >
         <Button
           variant="primary"
           size="md"
@@ -317,19 +322,23 @@ export default function MapPage() {
         </Button>
       </div>
 
-      {isDetailVisible && (
-        <div className="fixed bottom-0 left-0 right-0 z-20 bg-white p-4 shadow-[0_-2px_10px_rgba(0,0,0,0.1)]">
-          <DetailGroupStoreItem
-            thumbnailUrl="https://via.placeholder.com/150"
-            title="하드코딩된 상점 이름"
-            region="서울시 강남구"
-            storeGroupCount={5}
-            collaboCount={3}
-            onStoreGroupClick={() => alert("상점 그룹 클릭!")}
-            onCollaboClick={() => alert("콜라보 클릭!")}
-          />
-        </div>
-      )}
+      <div
+        className={clsx(
+          "absolute bottom-0 left-0 right-0 z-20 bg-white p-4 shadow-[0_-2px_10px_rgba(0,0,0,0.1)] transition-transform duration-300 ease-in-out",
+          isDetailVisible ? "translate-y-0" : "translate-y-full",
+          "pb-[5rem]" // Navbar height + padding
+        )}
+      >
+        <DetailGroupStoreItem
+          thumbnailUrl="https://placehold.co/60x60/png"
+          title="하드코딩된 상점 이름"
+          region="서울시 강남구"
+          storeGroupCount={5}
+          collaboCount={3}
+          onStoreGroupClick={() => alert("상점 그룹 클릭!")}
+          onCollaboClick={() => alert("콜라보 클릭!")}
+        />
+      </div>
 
       {/* 하단 고정 목록보기 버튼 */}
       {searchTerm && (
