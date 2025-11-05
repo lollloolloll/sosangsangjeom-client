@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { GetGroupStoreUniqueData } from "@/entities/group-stores";
-import { StoreCard } from "@/shared";
 import { getStores, GetStoreData } from "@/entities/store";
+import GroupStoreListItem from "@/entities/group-stores/ui/GroupStoreListItem";
 
 interface GroupStoreMemberStoresTabProps {
   groupStore: GetGroupStoreUniqueData;
@@ -35,9 +35,9 @@ export function GroupStoreMemberStoresTab({ groupStore }: GroupStoreMemberStores
     <div className="flex flex-col gap-4 p-4 bg-white mt-2">
       <p className="text-subTitle font-bold text-gray-900">소속 상점 목록</p>
       {memberStores && memberStores.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+        <div className="flex flex-col">
           {memberStores.map((store) => (
-            <StoreCard key={store.id} store={store} />
+            <GroupStoreListItem key={store.id} store={store} />
           ))}
         </div>
       ) : (

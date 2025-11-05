@@ -96,6 +96,7 @@ export default function GroupStoreDetailPage({ initialData }: Props) {
           className="px-2 absolute top-0 inset-x-0"
           onBackClick={() => router.back()}
           onShareClick={() => {}}
+          onHeartClick={() => {}}
         />
       </div>
       <div className="flex-1 overflow-auto scrollbar-hidden">
@@ -127,10 +128,10 @@ export default function GroupStoreDetailPage({ initialData }: Props) {
             className="flex transition-transform duration-300 ease-in-out"
             style={{ transform: `translateX(-${currentImageIndex * 100}%)` }}
           >
-            {images.map((image, idx) => (
+            {images.map((image: string | null, idx: number) => (
               <div key={idx} className="flex-shrink-0 w-full">
                 <Thumbnail
-                  src={image}
+                  src={image || ""}
                   alt={`${groupStore.name} 이미지 ${idx + 1}`}
                   fullWidth
                   aspectRatio="16/9"
@@ -141,7 +142,7 @@ export default function GroupStoreDetailPage({ initialData }: Props) {
 
           {images.length > 1 && (
             <div className="absolute bottom-4 left-0 right-0 flex justify-center gap-2 z-20">
-              {images.map((_, idx) => (
+              {images.map((_: string | null, idx: number) => (
                 <span
                   key={idx}
                   className={`block w-2 h-2 rounded-full ${
@@ -160,11 +161,10 @@ export default function GroupStoreDetailPage({ initialData }: Props) {
           >
             <Image
               src={images[currentImageIndex] || ""}
-              alt="Enlarged Image"
-              className="max-w-full max-h-full object-contain"
+              alt={`${groupStore.name} 이미지 ${currentImageIndex + 1}`}
+              className="max-w-full max-h-full object-contain w-auto h-auto"
               width={800}
               height={600}
-              style={{ width: "auto", height: "auto" }} 
             />
           </div>
         )}

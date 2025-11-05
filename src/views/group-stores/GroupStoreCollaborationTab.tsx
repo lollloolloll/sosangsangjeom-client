@@ -1,13 +1,15 @@
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { GetGroupStoreUniqueData } from "@/entities/group-stores";
-import { CollaborationListItem } from "@/shared";
 import { getAgreementRequests, GetAgreementsData } from "@/entities/collaboration";
+import GroupCollaborationListItem from "@/entities/group-stores/ui/GroupCollaborationListItem";
 
 interface GroupStoreCollaborationTabProps {
   groupStore: GetGroupStoreUniqueData;
 }
 
 export function GroupStoreCollaborationTab({ groupStore }: GroupStoreCollaborationTabProps) {
+  const router = useRouter();
   const [agreements, setAgreements] = useState<GetAgreementsData[]>([]);
 
   useEffect(() => {
@@ -35,9 +37,20 @@ export function GroupStoreCollaborationTab({ groupStore }: GroupStoreCollaborati
     <div className="flex flex-col gap-4 p-4 bg-white mt-2">
       <p className="text-subTitle font-bold text-gray-900">협업 목록</p>
       {agreements && agreements.length > 0 ? (
-        <div className="flex flex-col gap-3">
-          {agreements.map((agreement) => (
-            <CollaborationListItem key={agreement.id} agreement={agreement} />
+        <div className="flex flex-col">
+          {agreements.map((agreement: any) => (
+            <GroupCollaborationListItem
+              key={agreement.id}
+              thumbnailUrl={agreement.thumbnail}
+              title={agreement.name}
+              category={agreement.collaborationType?.value || null}
+              progressState={agreement.progressState}
+              participantThumbnailUrls={agreement.infoAgreementUser?.map(
+                (u: any) => u.user.thumbnail
+              )}
+              participantCount={agreement.infoAgreementUser?.length || 0}
+              onClick={() => router.push(`/collaborations/${agreement.id}`)}
+            />
           ))}
         </div>
       ) : (
