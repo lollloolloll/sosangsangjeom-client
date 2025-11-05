@@ -336,7 +336,7 @@ export default function MapPage() {
           storeGroupCount={5}
           collaboCount={3}
           onClick={() => {
-            router.push(`/group-store/1`);
+            router.push(`/group-stores/1`);
           }}
         />
       </div>
