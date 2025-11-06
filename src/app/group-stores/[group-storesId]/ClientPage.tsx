@@ -55,7 +55,7 @@ export default function GroupStoreDetailPage({ initialData }: Props) {
   if (!groupStore) return null;
 
   return (
-    <div className={`h-screen flex flex-col w-full bg-gray-100`}>
+    <div className={`h-screen flex flex-col w-full bg-gray-100 pb-32`}>
       <div className="relative z-30">
         <Header
           variant="storeDetail"
@@ -74,7 +74,6 @@ export default function GroupStoreDetailPage({ initialData }: Props) {
             <Thumbnail
               src={images[0] || ""}
               alt={`${groupStore.name} 대표 이미지`}
-              // aspectRatio 제거, className으로 직접 스타일링
               className="w-full h-full object-cover"
             />
           )}
