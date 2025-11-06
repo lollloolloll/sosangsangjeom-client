@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs";
-import DetailGroupStoreItem from "./DetailGroupStoreItem";
+import { DetailGroupStoreItem } from "@/entities/map";
 
 const meta: Meta<typeof DetailGroupStoreItem> = {
   title: "map/DetailGroupStoreItem",

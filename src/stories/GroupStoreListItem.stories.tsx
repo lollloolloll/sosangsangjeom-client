@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs";
-import GroupStoreListItem from "../entities/group-stores/ui/GroupStoreListItem";
+import { GroupStoreListItem } from "../entities/group-stores";
 import { Store } from "../entities/store/types";
 
 const meta: Meta<typeof GroupStoreListItem> = {

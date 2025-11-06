@@ -6,10 +6,9 @@ import { useEffect, useRef, useState } from "react";
 import clsx from "clsx";
 // import ChipList from "@/widgets/chipList/ui/ChipList";
 import { searchStore } from "@/entities/search";
-import { SearchHereButton } from "@/entities/map";
+import { SearchHereButton, DetailGroupStoreItem } from "@/entities/map";
 import { getStores } from "@/entities/store";
 import { Button } from "@/shared";
-import DetailGroupStoreItem from "@/entities/map/ui/DetailGroupStoreItem";
 
 // 사용자의 현재 위치를 지도에 설정
 function LocationSetter({

@@ -1,8 +1,10 @@
 import ChipList from "@/widgets/chipList/ui/ChipList";
 import { useEffect, useState } from "react";
-import { GetGroupStoreUniqueData } from "@/entities/group-stores";
+import {
+  GetGroupStoreUniqueData,
+  GroupStoreListItem,
+} from "@/entities/group-stores";
 import { getStores, GetStoreData } from "@/entities/store";
-import GroupStoreListItem from "@/entities/group-stores/ui/GroupStoreListItem";
 
 interface GroupStoreMemberStoresTabProps {
   groupStore: GetGroupStoreUniqueData;
