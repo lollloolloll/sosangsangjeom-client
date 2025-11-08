@@ -236,7 +236,7 @@ export default function MapPage() {
         const marker = new window.naver.maps.Marker({
           position,
           map: activeMap,
-          title: store.name,
+          // title: store.name,
           icon: {
             url: "/icons/map_store.svg",
           },
@@ -254,7 +254,10 @@ export default function MapPage() {
 
         const showInfoWindow = () => {
           // setContent 부분 수정
-          const content = `<div class="custom-info-window">${store.name}</div>`;
+          const content = `  <div class="custom-info-window">
+      <img src="/icons/shop.svg" alt="상점 아이콘" width="16" height="16" />
+      <span>${store.name}</span>
+    </div>`;
           infoWindow.setContent(content);
           infoWindow.open(activeMap, marker);
         };

@@ -37,6 +37,8 @@
   line-height: 1.25rem; /* 20px */
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
   white-space: nowrap; /* 상점 이름이 길 경우 줄바꿈 방지 */
+  display: flex;
+  gap: 4px;
 }
 /* 꼬리(triangle)를 만드는 부분 */
 .custom-info-window::after {
