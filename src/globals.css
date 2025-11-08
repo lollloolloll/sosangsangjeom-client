@@ -27,7 +27,30 @@
 .rdp-selected {
   font-weight: normal !important;
 }
-
+.custom-info-window {
+  position: relative;
+  background-color: #3cb371; /* << 이 색상 코드를 프로젝트의 Chateau-Green-400 색상으로 변경하세요 */
+  color: white;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.5rem; /* 8px */
+  font-size: 0.875rem; /* 14px */
+  line-height: 1.25rem; /* 20px */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  white-space: nowrap; /* 상점 이름이 길 경우 줄바꿈 방지 */
+}
+/* 꼬리(triangle)를 만드는 부분 */
+.custom-info-window::after {
+  content: "";
+  position: absolute;
+  bottom: -5px; /* 꼬리의 높이만큼 아래로 */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent; /* 꼬리 너비의 절반 */
+  border-right: 6px solid transparent; /* 꼬리 너비의 절반 */
+  border-top: 6px solid #3cb371; /* 꼬리의 높이와 색상. 위 background-color와 동일하게! */
+}
 @layer components {
   @supports (padding-bottom: env(safe-area-inset-bottom)) {
     .safe-area-padding-bottom {

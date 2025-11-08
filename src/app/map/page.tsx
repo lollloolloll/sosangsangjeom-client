@@ -211,23 +211,22 @@ export default function MapPage() {
        * @author 동근
        */
       const storesWithAgreements = res.data.filter(
-        (store) =>
-          // Array.isArray(store.agreements) &&
-          // store.agreements.length > 0 &&
-          store.latitude !== null && store.longitude !== null
+        (store) => store.latitude !== null && store.longitude !== null
       );
 
+      // InfoWindow 초기화 부분 수정
       if (!infoWindowRef.current) {
         infoWindowRef.current = new window.naver.maps.InfoWindow({
           content: "",
           backgroundColor: "transparent",
-          borderColor: "transparent",
+          borderColor: "transparent", // 테두리 없음
           borderWidth: 0,
-          anchorSize: new window.naver.maps.Size(10, 5),
-          anchorSkew: true,
-          pixelOffset: new window.naver.maps.Point(0, -10),
+          anchorSize: new window.naver.maps.Size(0, 0), // 기본 꼬리 제거
+          anchorSkew: false,
+          pixelOffset: new window.naver.maps.Point(0, -15), // 위치 미세 조정 (상황에 맞게 조절)
         });
       }
+
       const infoWindow = infoWindowRef.current;
       const newMarkers = storesWithAgreements.map((store) => {
         const position = new window.naver.maps.LatLng(
@@ -244,19 +243,26 @@ export default function MapPage() {
         });
 
         let isClickOpen = false;
+        // 이 부분은 루프 밖으로 빼는 것이 더 좋습니다만, 일단 기능 구현을 위해 그대로 둡니다.
         window.naver.maps.Event.addListener(activeMap, "click", () => {
           currentClickedMarker = null;
+          isClickOpen = false; // 다른 곳 클릭 시 isClickOpen 상태도 초기화
           if (infoWindow.getMap()) {
             infoWindow.close();
           }
         });
 
+        const showInfoWindow = () => {
+          // setContent 부분 수정
+          const content = `<div class="custom-info-window">${store.name}</div>`;
+          infoWindow.setContent(content);
+          infoWindow.open(activeMap, marker);
+        };
+
         // PC: 호버 시 표시
         window.naver.maps.Event.addListener(marker, "mouseover", () => {
           if (currentClickedMarker !== marker) {
-            const content = `<div class="bg-Chateau-Green-400 text-white text-callout rounded-lg p-4">${store.name}</div>`;
-            infoWindow.setContent(content);
-            infoWindow.open(activeMap, marker);
+            showInfoWindow();
           }
         });
 
@@ -269,11 +275,16 @@ export default function MapPage() {
 
         // PC/Mobile: 클릭 시 고정
         window.naver.maps.Event.addListener(marker, "click", () => {
-          currentClickedMarker = marker;
-          isClickOpen = true;
-          const content = `<div class="bg-Chateau-Green-400 text-white text-callout rounded-lg p-4">${store.name}</div>`;
-          infoWindow.setContent(content);
-          infoWindow.open(activeMap, marker);
+          // 이미 열려있는 정보창이 현재 마커의 것이면 닫고, 아니면 새로 연다.
+          if (currentClickedMarker === marker && infoWindow.getMap()) {
+            infoWindow.close();
+            currentClickedMarker = null;
+            isClickOpen = false;
+          } else {
+            currentClickedMarker = marker;
+            isClickOpen = true;
+            showInfoWindow();
+          }
         });
 
         return marker;
