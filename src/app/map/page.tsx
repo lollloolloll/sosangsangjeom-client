@@ -141,6 +141,7 @@ export default function MapPage() {
 
   const infoWindowRef = useRef<naver.maps.InfoWindow | null>(null);
   const zoomDebounceTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const polygonRef = useRef<naver.maps.Polygon | null>(null);
 
   const clearMarkers = () => {
     storeMarkersRef.current.forEach((marker) => marker.setMap(null));
@@ -198,8 +199,31 @@ export default function MapPage() {
 
         window.naver.maps.Event.addListener(marker, "click", () => {
           setSelectedStore(group);
-          activeMap.setZoom(CLUSTER_ZOOM_THRESHOLD, true);
-          activeMap.panTo(position);
+
+          if (polygonRef.current) {
+            polygonRef.current.setMap(null);
+          }
+
+          if (group.name === "도봉산 옛길 골목형 상점가") {
+            const polygonPath = [
+              new window.naver.maps.LatLng(37.688, 127.042),
+              new window.naver.maps.LatLng(37.688, 127.046),
+              new window.naver.maps.LatLng(37.684, 127.046),
+              new window.naver.maps.LatLng(37.684, 127.042),
+            ];
+
+            const newPolygon = new window.naver.maps.Polygon({
+              map: activeMap,
+              paths: [polygonPath],
+              fillColor: "#ff0000",
+              fillOpacity: 0.3,
+              strokeColor: "#ff0000",
+              strokeOpacity: 0.6,
+              strokeWeight: 3,
+            });
+
+            polygonRef.current = newPolygon;
+          }
         });
 
         window.naver.maps.Event.addListener(marker, "mouseover", () => {
@@ -352,6 +376,9 @@ export default function MapPage() {
       setSelectedStore(null);
       if (infoWindowRef.current) {
         infoWindowRef.current.close();
+      }
+      if (polygonRef.current) {
+        polygonRef.current.setMap(null);
       }
     });
 
