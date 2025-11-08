@@ -63,73 +63,11 @@ interface GroupStoreDataType {
   collaboCount: number;
 }
 
-/*
-// 사용자의 현재 위치를 지도에 설정
-function LocationSetter({
-  map, // 현재 네이버 지도 객체
-  isInitialPositioned, // 위치가 이미 설정되었는지 여부
-  setIsInitialPositioned, // 위치 설정 여부 갱신 함수
-  userMarkerRef, // 사용자 위치를 표시할 마커 ref
-}: {
-  map: naver.maps.Map;
-  isInitialPositioned: boolean;
-  setIsInitialPositioned: (value: boolean) => void;
-  userMarkerRef: React.MutableRefObject<naver.maps.Marker | null>;
-}) {
-  useEffect(() => {
-    if (!map || isInitialPositioned) return; // 지도 객체 없거나 이미 위치 설정됨
-
-    const handlePosition = async (latitude: number, longitude: number) => {
-      const userLatLng = new window.naver.maps.LatLng(latitude, longitude);
-
-      // 지도 중심을 현재 위치로 설정
-      map.setCenter(userLatLng);
-
-      // 기존 사용자 마커 제거
-      if (userMarkerRef.current) {
-        userMarkerRef.current.setMap(null);
-      }
-
-      // 새 사용자 위치 마커 생성
-      const marker = new window.naver.maps.Marker({
-        position: userLatLng,
-        map,
-        title: "현재 위치",
-      });
-
-      userMarkerRef.current = marker;
-
-      setIsInitialPositioned(true); // 위치 설정 완료로 표시
-    };
-
-    // 브라우저 위치 정보 요청
-    navigator.geolocation.getCurrentPosition(
-      (position) => {
-        const { latitude, longitude } = position.coords;
-        handlePosition(latitude, longitude); // 현재 위치 사용
-      },
-      (err) => {
-        console.error("위치 정보 조회 실패:", err);
-        // 실패 시 기본 좌표 사용
-        handlePosition(37.5660748, 126.9784292);
-      },
-      {
-        enableHighAccuracy: true, // 고정밀도 사용
-        timeout: 10000, // 10초 내 미수신 시 실패
-      }
-    );
-  }, [map, isInitialPositioned, setIsInitialPositioned, userMarkerRef]);
-
-  return null;
-}
-*/
-
 export default function MapPage() {
   const router = useRouter();
 
   const [map, setMap] = useState<naver.maps.Map | null>(null);
   const [isMapMoved, setIsMapMoved] = useState(false);
-
   const [selectedStore, setSelectedStore] = useState<
     StoreDataType | GroupStoreDataType | null
   >(null);
@@ -138,21 +76,18 @@ export default function MapPage() {
 
   const mapRef = useRef<HTMLDivElement>(null);
   const storeMarkersRef = useRef<naver.maps.Marker[]>([]);
-
   const infoWindowRef = useRef<naver.maps.InfoWindow | null>(null);
   const zoomDebounceTimerRef = useRef<NodeJS.Timeout | null>(null);
   const polygonRef = useRef<naver.maps.Polygon | null>(null);
 
-  const clearMarkers = () => {
+  const clearMarkers = useCallback(() => {
     storeMarkersRef.current.forEach((marker) => marker.setMap(null));
     storeMarkersRef.current = [];
-  };
+  }, []);
 
+  // ✅ map 의존성 제거 - targetMap 파라미터만 사용
   const fetchAndDisplayGroupStores = useCallback(
     async (targetMap: naver.maps.Map) => {
-      const activeMap = targetMap ?? map;
-      if (!activeMap) return;
-
       if (!infoWindowRef.current) {
         infoWindowRef.current = new window.naver.maps.InfoWindow({
           content: "",
@@ -173,7 +108,7 @@ export default function MapPage() {
         );
         const marker = new window.naver.maps.Marker({
           position,
-          map: activeMap,
+          map: targetMap,
           icon: {
             content: `
               <div style="
@@ -199,7 +134,6 @@ export default function MapPage() {
 
         window.naver.maps.Event.addListener(marker, "click", () => {
           setSelectedStore(group);
-
           if (polygonRef.current) {
             polygonRef.current.setMap(null);
           }
@@ -213,7 +147,7 @@ export default function MapPage() {
             ];
 
             const newPolygon = new window.naver.maps.Polygon({
-              map: activeMap,
+              map: targetMap,
               paths: [polygonPath],
               fillColor: "#ff0000",
               fillOpacity: 0.3,
@@ -229,7 +163,7 @@ export default function MapPage() {
         window.naver.maps.Event.addListener(marker, "mouseover", () => {
           const content = `<div class="custom-info-window"><img src="/icons/shop.svg" alt="상점 아이콘" width="16" height="16" /><span>${group.name} (${group.storeCount}개)</span></div>`;
           infoWindow.setContent(content);
-          infoWindow.open(activeMap, marker);
+          infoWindow.open(targetMap, marker);
         });
 
         window.naver.maps.Event.addListener(marker, "mouseout", () => {
@@ -241,26 +175,18 @@ export default function MapPage() {
 
       storeMarkersRef.current = newMarkers;
     },
-    [map]
+    []
   );
 
+  // ✅ map 의존성 제거
   const fetchAndDisplayIndividualStores = useCallback(
     async (targetMap: naver.maps.Map) => {
-      const activeMap = targetMap ?? map;
-      if (!activeMap) return;
-
-      const center = activeMap.getCenter() as naver.maps.LatLng;
+      const center = targetMap.getCenter() as naver.maps.LatLng;
       const latitude = center.lat();
       const longitude = center.lng();
 
       try {
-        const res = await getStores({
-          page: 1,
-          take: 20,
-          latitude,
-          longitude,
-        });
-
+        const res = await getStores({ page: 1, take: 20, latitude, longitude });
         const storesWithCoords = res.data.filter(
           (store) => store.latitude !== null && store.longitude !== null
         );
@@ -285,26 +211,20 @@ export default function MapPage() {
           );
           const marker = new window.naver.maps.Marker({
             position,
-            map: activeMap,
-            icon: {
-              url: "/icons/map_store.svg",
-            },
+            map: targetMap,
+            icon: { url: "/icons/map_store.svg" },
           });
 
-          const showInfoWindow = () => {
+          window.naver.maps.Event.addListener(marker, "mouseover", () => {
             const content = `<div class="custom-info-window"><img src="/icons/shop.svg" alt="상점 아이콘" width="16" height="16" /><span>${store.name}</span></div>`;
             infoWindow.setContent(content);
-            infoWindow.open(activeMap, marker);
-          };
+            infoWindow.open(targetMap, marker);
+          });
 
-          window.naver.maps.Event.addListener(
-            marker,
-            "mouseover",
-            showInfoWindow
-          );
           window.naver.maps.Event.addListener(marker, "mouseout", () => {
             infoWindow.close();
           });
+
           window.naver.maps.Event.addListener(marker, "click", () => {
             setSelectedStore(store as StoreDataType);
           });
@@ -317,7 +237,7 @@ export default function MapPage() {
         console.error("상점 검색 실패:", error);
       }
     },
-    [map]
+    []
   );
 
   const updateMapMarkers = useCallback(
@@ -331,10 +251,11 @@ export default function MapPage() {
         fetchAndDisplayIndividualStores(targetMap);
       }
     },
-    [fetchAndDisplayGroupStores, fetchAndDisplayIndividualStores]
+    [clearMarkers, fetchAndDisplayGroupStores, fetchAndDisplayIndividualStores]
   );
 
-  const initializeMap = useCallback(() => {
+  // ✅ useEffect로 지도 초기화 및 cleanup 처리
+  useEffect(() => {
     if (!window.naver || !mapRef.current || map) return;
 
     const saved = sessionStorage.getItem("mapState");
@@ -384,21 +305,31 @@ export default function MapPage() {
 
     setMap(mapInstance);
     updateMapMarkers(mapInstance);
-  }, [map, updateMapMarkers]);
 
-  useEffect(() => {
-    if (
-      typeof window !== "undefined" &&
-      window.naver &&
-      mapRef.current &&
-      !map
-    ) {
-      initializeMap();
-    }
-  }, [map, initializeMap]);
+    // ✅ cleanup 함수가 제대로 실행됨
+    return () => {
+      if (zoomDebounceTimerRef.current) {
+        clearTimeout(zoomDebounceTimerRef.current);
+      }
+      clearMarkers();
+      if (polygonRef.current) {
+        polygonRef.current.setMap(null);
+        polygonRef.current = null;
+      }
+      if (infoWindowRef.current) {
+        infoWindowRef.current.close();
+        infoWindowRef.current = null;
+      }
+      if (mapInstance) {
+        mapInstance.destroy();
+      }
+    };
+  }, [updateMapMarkers, clearMarkers]);
 
+  // 지도 상태 저장
   useEffect(() => {
     if (!map) return;
+
     const saveMapState = () => {
       const center = map.getCenter() as naver.maps.LatLng;
       const zoom = map.getZoom();
@@ -413,6 +344,7 @@ export default function MapPage() {
         })
       );
     };
+
     window.addEventListener("beforeunload", saveMapState);
     return () => {
       saveMapState();
@@ -422,29 +354,7 @@ export default function MapPage() {
 
   return (
     <div className="w-full relative h-[100dvh]">
-      {/* <div className="w-full flex flex-col pt-2 gap-[0.625rem] z-10">
-        <div className="relative px-4 z-10">
-          <SearchInput
-            value=""
-            onChange={() => {}}
-            placeholder="상점명, 지역으로 검색하세요"
-          /> */}
-      {/* 클릭 오버레이 */}
-      {/* <div
-            onClick={() => {
-              router.push("/map/search");
-            }}
-            className="absolute inset-0 z-10"
-          />
-        </div>
-        <div className="pl-4 z-10">
-          <ChipList
-            chipList={["음식점", "카페", "베이커리", "사진관"]}
-            onChipClick={(chip) => console.log(chip)}
-          />
-        </div>
-      </div> */}
-      {/* 지도 위치 */}
+      {/* 지도 영역 */}
       <div
         ref={mapRef}
         style={{
@@ -455,27 +365,22 @@ export default function MapPage() {
           height: "100%",
         }}
       />
+
+      {/* 네이버 지도 스크립트 */}
       <Script
         src={`https://openapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=${process.env.NEXT_PUBLIC_NAVER_MAP_CLIENT_ID}`}
         strategy="afterInteractive"
-        onLoad={() => initializeMap()}
       />
-      {/* 사용자 위치 마커 */}
-      {/* {map && (
-        <LocationSetter
-          map={map}
-          isInitialPositioned={isInitialPositioned}
-          setIsInitialPositioned={setIsInitialPositioned}
-          userMarkerRef={userMarkerRef}
-        />
-      )} */}
-      {/* 지도 이동 시 버튼 표시 */}
+
+      {/* 이 지역 재검색 버튼 */}
       {isMapMoved && (
         <SearchHereButton
           onClick={() => map && updateMapMarkers(map)}
           setIsMapMoved={setIsMapMoved}
         />
       )}
+
+      {/* 상세 정보 숨기기 버튼 */}
       {selectedStore && (
         <div
           className={clsx(
@@ -493,6 +398,8 @@ export default function MapPage() {
           </Button>
         </div>
       )}
+
+      {/* 상세 정보 카드 */}
       <div
         className={clsx(
           "absolute bottom-0 left-0 right-0 z-20 p-4 transition-transform duration-300 ease-in-out",
@@ -524,6 +431,8 @@ export default function MapPage() {
           />
         )}
       </div>
+
+      {/* 검색어가 있을 때 지도 보기 버튼 */}
       {searchTerm && (
         <div className="fixed bottom-24 left-1/2 -translate-x-1/2 z-30">
           <Button
