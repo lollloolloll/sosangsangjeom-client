@@ -85,6 +85,7 @@ export default function MapPage() {
   const mapRef = useRef<HTMLDivElement>(null);
   const storeMarkersRef = useRef<naver.maps.Marker[]>([]); // 상점 마커 리스트
   const userMarkerRef = useRef<naver.maps.Marker | null>(null); // 사용자 위치 마커
+  const infoWindowRef = useRef<naver.maps.InfoWindow | null>(null);
 
   // 지도 초기화 함수
   const initializeMap = () => {
@@ -134,6 +135,12 @@ export default function MapPage() {
       setIsMapMoved(true);
     });
 
+    window.naver.maps.Event.addListener(mapInstance, "click", () => {
+      if (infoWindowRef.current) {
+        infoWindowRef.current.close();
+      }
+    });
+
     setMap(mapInstance);
 
     // 최초 상점 검색
@@ -179,6 +186,7 @@ export default function MapPage() {
 
   // 현재 중심 위치 기반으로 상점 검색
   const handleSearchStores = async (targetMap?: naver.maps.Map) => {
+    let currentClickedMarker: naver.maps.Marker | null = null;
     const activeMap = targetMap ?? map;
     if (!activeMap) return;
 
@@ -209,6 +217,18 @@ export default function MapPage() {
           store.latitude !== null && store.longitude !== null
       );
 
+      if (!infoWindowRef.current) {
+        infoWindowRef.current = new window.naver.maps.InfoWindow({
+          content: "",
+          backgroundColor: "transparent",
+          borderColor: "transparent",
+          borderWidth: 0,
+          anchorSize: new window.naver.maps.Size(10, 5),
+          anchorSkew: true,
+          pixelOffset: new window.naver.maps.Point(0, -10),
+        });
+      }
+      const infoWindow = infoWindowRef.current;
       const newMarkers = storesWithAgreements.map((store) => {
         const position = new window.naver.maps.LatLng(
           store.latitude as number,
@@ -221,6 +241,39 @@ export default function MapPage() {
           icon: {
             url: "/icons/map_store.svg",
           },
+        });
+
+        let isClickOpen = false;
+        window.naver.maps.Event.addListener(activeMap, "click", () => {
+          currentClickedMarker = null;
+          if (infoWindow.getMap()) {
+            infoWindow.close();
+          }
+        });
+
+        // PC: 호버 시 표시
+        window.naver.maps.Event.addListener(marker, "mouseover", () => {
+          if (currentClickedMarker !== marker) {
+            const content = `<div class="bg-Chateau-Green-400 text-white text-callout rounded-lg p-4">${store.name}</div>`;
+            infoWindow.setContent(content);
+            infoWindow.open(activeMap, marker);
+          }
+        });
+
+        // PC: 호버 해제 시 닫기
+        window.naver.maps.Event.addListener(marker, "mouseout", () => {
+          if (!isClickOpen) {
+            infoWindow.close();
+          }
+        });
+
+        // PC/Mobile: 클릭 시 고정
+        window.naver.maps.Event.addListener(marker, "click", () => {
+          currentClickedMarker = marker;
+          isClickOpen = true;
+          const content = `<div class="bg-Chateau-Green-400 text-white text-callout rounded-lg p-4">${store.name}</div>`;
+          infoWindow.setContent(content);
+          infoWindow.open(activeMap, marker);
         });
 
         return marker;
