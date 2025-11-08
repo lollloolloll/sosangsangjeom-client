@@ -255,9 +255,9 @@ export default function MapPage() {
   );
 
   // ✅ useEffect로 지도 초기화 및 cleanup 처리
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!window.naver || !mapRef.current || map) return;
-
     const saved = sessionStorage.getItem("mapState");
     let center = new window.naver.maps.LatLng(37.5665, 126.978);
     let zoom = 14;
