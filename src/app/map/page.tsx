@@ -10,6 +10,7 @@ import { SearchHereButton, DetailGroupStoreItem } from "@/entities/map";
 import { getStores } from "@/entities/store";
 import { Button } from "@/shared";
 
+/*
 // 사용자의 현재 위치를 지도에 설정
 function LocationSetter({
   map, // 현재 네이버 지도 객체
@@ -68,6 +69,7 @@ function LocationSetter({
 
   return null;
 }
+*/
 
 export default function MapPage() {
   const router = useRouter();
@@ -352,14 +354,14 @@ export default function MapPage() {
       />
 
       {/* 사용자 위치 마커 */}
-      {map && (
+      {/* {map && (
         <LocationSetter
           map={map}
           isInitialPositioned={isInitialPositioned}
           setIsInitialPositioned={setIsInitialPositioned}
           userMarkerRef={userMarkerRef}
         />
-      )}
+      )} */}
 
       {/* 지도 이동 시 버튼 표시 */}
       {isMapMoved && (
