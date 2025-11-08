@@ -137,7 +137,7 @@ export default function MapPage() {
               ">
                 ${group.storeCount}
               </div>`,
-            anchor: new window.naver.maps.Point(18, 18),
+            anchor: new window.naver.maps.Point(40, 40),
           },
         });
 
