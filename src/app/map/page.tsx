@@ -73,7 +73,6 @@ export default function MapPage() {
   >(null);
   const [isLoading, setIsLoading] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
-  const [isScriptLoaded, setIsScriptLoaded] = useState(false);
 
   const searchTerm = searchStore((s) => s.searchTerm);
 
@@ -92,7 +91,7 @@ export default function MapPage() {
   }, []);
 
   const fetchAndDisplayGroupStores = useCallback(
-    async (targetMap: naver.maps.Map, requestId: number) => {
+    (targetMap: naver.maps.Map, requestId: number) => {
       if (!infoWindowRef.current) {
         infoWindowRef.current = new window.naver.maps.InfoWindow({
           content: "",
@@ -299,7 +298,7 @@ export default function MapPage() {
 
         // 새로운 마커 표시
         if (zoom < CLUSTER_ZOOM_THRESHOLD) {
-          await fetchAndDisplayGroupStores(targetMap, requestId);
+          fetchAndDisplayGroupStores(targetMap, requestId);
         } else {
           await fetchAndDisplayIndividualStores(targetMap, requestId);
         }
@@ -308,7 +307,7 @@ export default function MapPage() {
         if (requestId === currentRequestIdRef.current) {
           setIsLoading(false);
         }
-      } catch (error) {
+      } catch (error: unknown) {
         console.error("마커 업데이트 실패:", error);
         if (requestId === currentRequestIdRef.current) {
           setIsLoading(false);
@@ -318,68 +317,93 @@ export default function MapPage() {
     [clearMarkers, fetchAndDisplayGroupStores, fetchAndDisplayIndividualStores]
   );
 
-  // 스크립트 로딩 완료 핸들러
-  const handleScriptLoad = useCallback(() => {
-    setIsScriptLoaded(true);
-  }, []);
-
-  // 지도 초기화 (스크립트 로딩 완료 후에만 실행)
+  // 지도 초기화
   useEffect(() => {
-    if (!isScriptLoaded || !window.naver || !mapRef.current || map) return;
+    // 스크립트 로딩 대기
+    const initMap = () => {
+      // 이미 지도가 생성되었거나, window.naver가 없거나, mapRef가 없으면 실행하지 않음
+      if (map || !window.naver || !mapRef.current) return;
 
-    const saved = sessionStorage.getItem("mapState");
-    let center = new window.naver.maps.LatLng(37.5665, 126.978);
-    let zoom = 14;
+      const saved = sessionStorage.getItem("mapState");
+      let center = new window.naver.maps.LatLng(37.5665, 126.978);
+      let zoom = 14;
 
-    if (saved) {
-      const parsed = JSON.parse(saved);
-      const now = Date.now();
-      const delta = now - parsed.timestamp;
-      if (delta < 1 * 60 * 1000) {
-        center = new window.naver.maps.LatLng(parsed.lat, parsed.lng);
-        zoom = parsed.zoom;
-      } else {
-        sessionStorage.removeItem("mapState");
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          const now = Date.now();
+          const delta = now - parsed.timestamp;
+          if (delta < 1 * 60 * 1000) {
+            center = new window.naver.maps.LatLng(parsed.lat, parsed.lng);
+            zoom = parsed.zoom;
+          } else {
+            sessionStorage.removeItem("mapState");
+          }
+        } catch (_e) {
+          void _e; // ESLint: '_e' is defined but never used. 오류 해결
+          sessionStorage.removeItem("mapState");
+        }
       }
+
+      const mapInstance = new window.naver.maps.Map(mapRef.current, {
+        center,
+        zoom,
+      });
+
+      // 드래그 종료 이벤트에 디바운스 적용
+      window.naver.maps.Event.addListener(mapInstance, "dragend", () => {
+        setIsMapMoved(true);
+        if (dragDebounceTimerRef.current) {
+          clearTimeout(dragDebounceTimerRef.current);
+        }
+        dragDebounceTimerRef.current = setTimeout(() => {
+          updateMapMarkers(mapInstance);
+        }, 300);
+      });
+
+      window.naver.maps.Event.addListener(mapInstance, "zoom_changed", () => {
+        if (zoomDebounceTimerRef.current) {
+          clearTimeout(zoomDebounceTimerRef.current);
+        }
+        zoomDebounceTimerRef.current = setTimeout(() => {
+          updateMapMarkers(mapInstance);
+        }, 300);
+      });
+
+      window.naver.maps.Event.addListener(mapInstance, "click", () => {
+        setSelectedStore(null);
+        if (infoWindowRef.current) {
+          infoWindowRef.current.close();
+        }
+        if (polygonRef.current) {
+          polygonRef.current.setMap(null);
+        }
+      });
+
+      setMap(mapInstance);
+      updateMapMarkers(mapInstance);
+    };
+
+    // window.naver가 있으면 바로 초기화, 없으면 대기
+    if (window.naver && window.naver.maps) {
+      initMap();
+    } else {
+      // 스크립트 로딩 대기 (최대 5초)
+      let attempts = 0;
+      const checkInterval = setInterval(() => {
+        attempts++;
+        if (window.naver && window.naver.maps) {
+          clearInterval(checkInterval);
+          initMap();
+        } else if (attempts > 50) {
+          // 5초 후에도 로드 안되면 포기
+          clearInterval(checkInterval);
+          console.error("네이버 지도 스크립트 로딩 실패");
+        }
+      }, 100);
+
+      return () => clearInterval(checkInterval);
     }
-
-    const mapInstance = new window.naver.maps.Map(mapRef.current, {
-      center,
-      zoom,
-    });
-
-    // 드래그 종료 이벤트에 디바운스 적용
-    window.naver.maps.Event.addListener(mapInstance, "dragend", () => {
-      setIsMapMoved(true);
-      if (dragDebounceTimerRef.current) {
-        clearTimeout(dragDebounceTimerRef.current);
-      }
-      dragDebounceTimerRef.current = setTimeout(() => {
-        updateMapMarkers(mapInstance);
-      }, 300);
-    });
-
-    window.naver.maps.Event.addListener(mapInstance, "zoom_changed", () => {
-      if (zoomDebounceTimerRef.current) {
-        clearTimeout(zoomDebounceTimerRef.current);
-      }
-      zoomDebounceTimerRef.current = setTimeout(() => {
-        updateMapMarkers(mapInstance);
-      }, 300);
-    });
-
-    window.naver.maps.Event.addListener(mapInstance, "click", () => {
-      setSelectedStore(null);
-      if (infoWindowRef.current) {
-        infoWindowRef.current.close();
-      }
-      if (polygonRef.current) {
-        polygonRef.current.setMap(null);
-      }
-    });
-
-    setMap(mapInstance);
-    updateMapMarkers(mapInstance);
 
     return () => {
       if (zoomDebounceTimerRef.current) {
@@ -400,11 +424,11 @@ export default function MapPage() {
         infoWindowRef.current.close();
         infoWindowRef.current = null;
       }
-      if (mapInstance) {
-        mapInstance.destroy();
+      if (map) {
+        map.destroy();
       }
     };
-  }, [isScriptLoaded, map, updateMapMarkers, clearMarkers]);
+  }, [map, updateMapMarkers, clearMarkers]);
 
   // 지도 상태 저장
   useEffect(() => {
@@ -450,7 +474,6 @@ export default function MapPage() {
       <Script
         src={`https://openapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=${process.env.NEXT_PUBLIC_NAVER_MAP_CLIENT_ID}`}
         strategy="afterInteractive"
-        onLoad={handleScriptLoad}
       />
 
       {/* 로딩 인디케이터 */}
