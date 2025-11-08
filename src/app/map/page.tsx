@@ -18,8 +18,8 @@ const MOCK_GROUP_STORES = [
     id: 1,
     name: "도봉산 옛길 골목형 상점가",
     storeCount: 15,
-    latitude: 37.58,
-    longitude: 126.978,
+    latitude: 37.6861614,
+    longitude: 127.0439926,
     address: "서울시 도봉구",
     thumbnailUrl: "https://placehold.co/60x60/png",
     storeGroupCount: 5,
@@ -149,7 +149,6 @@ export default function MapPage() {
 
   const fetchAndDisplayGroupStores = useCallback(
     async (targetMap: naver.maps.Map) => {
-      clearMarkers();
       const activeMap = targetMap ?? map;
       if (!activeMap) return;
 
@@ -175,7 +174,25 @@ export default function MapPage() {
           position,
           map: activeMap,
           icon: {
-            url: "/icons/map_store.svg", // TODO: change to map_group_store.svg when available
+            content: `
+              <div style="
+                background-image: url('/icons/cluster.svg');
+                background-size: contain;
+                background-repeat: no-repeat;
+                width: 80px;
+                height: 80px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 30px;
+                font-weight: bold;
+                color: white;
+                padding-right: 4px;
+                padding-bottom: 2px;
+              ">
+                ${group.storeCount}
+              </div>`,
+            anchor: new window.naver.maps.Point(18, 18),
           },
         });
 
@@ -186,7 +203,7 @@ export default function MapPage() {
         });
 
         window.naver.maps.Event.addListener(marker, "mouseover", () => {
-          const content = `<div class="custom-info-window"><span>${group.name} (${group.storeCount}개)</span></div>`;
+          const content = `<div class="custom-info-window"><img src="/icons/shop.svg" alt="상점 아이콘" width="16" height="16" /><span>${group.name} (${group.storeCount}개)</span></div>`;
           infoWindow.setContent(content);
           infoWindow.open(activeMap, marker);
         });
@@ -208,7 +225,6 @@ export default function MapPage() {
       const activeMap = targetMap ?? map;
       if (!activeMap) return;
 
-      clearMarkers();
       const center = activeMap.getCenter() as naver.maps.LatLng;
       const latitude = center.lat();
       const longitude = center.lng();
@@ -282,6 +298,7 @@ export default function MapPage() {
 
   const updateMapMarkers = useCallback(
     (targetMap: naver.maps.Map) => {
+      clearMarkers();
       const zoom = targetMap.getZoom();
 
       if (zoom < CLUSTER_ZOOM_THRESHOLD) {
