@@ -1,12 +1,13 @@
 import type { Meta, StoryObj } from "@storybook/nextjs";
-import { GroupStoreImageOverlay } from "../entities/group-stores";
+import { GroupStoreImageOverlay } from "../entities/group-stores/";
 
 const meta: Meta<typeof GroupStoreImageOverlay> = {
-  title: "entities/GroupStoreImageOverlay",
+  title: "group-stores/GroupStoreImageOverlay",
   component: GroupStoreImageOverlay,
   tags: ["autodocs"],
   argTypes: {
     images: {
+      control: "object",
       description: "배경 이미지 URL 배열",
     },
     name: {
@@ -29,7 +30,7 @@ type Story = StoryObj<typeof GroupStoreImageOverlay>;
 
 export const Default: Story = {
   args: {
-    images: ["https://via.placeholder.com/600x400"],
+    images: ["https://placehold.co/600x400/png"],
     name: "도봉구 골목형상점가",
     description:
       "안녕하세요, 많은 상인분들과 함께하고 있는 도봉산옛길골목형성가입니다. 다양한 협업 소식을 전해드릴게요!",

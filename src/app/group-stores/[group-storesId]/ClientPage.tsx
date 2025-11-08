@@ -32,8 +32,8 @@ export default function GroupStoreDetailPage({ initialData }: Props) {
     useGroupStoreDetailStore();
   const images = groupStore
     ? groupStore.images.length > 0
-      ? groupStore.images
-      : [groupStore.thumbnail]
+      ? groupStore.images.filter((image): image is string => image !== null)
+      : [groupStore.thumbnail].filter((image): image is string => image !== null)
     : [];
 
   useEffect(() => {
