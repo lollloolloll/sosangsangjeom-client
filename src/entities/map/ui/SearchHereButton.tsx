@@ -4,51 +4,17 @@ import { Dispatch, SetStateAction } from "react";
 import ResetIcon from "@icons/map_reset.svg";
 
 interface ISearchHereButtonProps {
-  map: naver.maps.Map | null;
-  centerMarker: naver.maps.Marker | null;
-  setCenterMarker: Dispatch<SetStateAction<naver.maps.Marker | null>>;
+  onClick: () => void;
   setIsMapMoved: Dispatch<SetStateAction<boolean>>;
-  onSearch: (map: naver.maps.Map) => void;
-  userMarkerRef: React.MutableRefObject<naver.maps.Marker | null>;
 }
 
 export default function SearchHereButton({
-  map,
-  centerMarker,
-  setCenterMarker,
+  onClick,
   setIsMapMoved,
-  onSearch,
-  userMarkerRef,
 }: ISearchHereButtonProps) {
-  if (!map) return null;
-
-  const handleClick = async () => {
-    const center = map.getCenter() as naver.maps.LatLng;
-    if (!center) return;
-
-    console.log("지도 중심 좌표:", center.lat(), center.lng());
-
-    // 기존 마커 제거
-    if (userMarkerRef.current) {
-      userMarkerRef.current.setMap(null);
-    }
-
-    // 지도 중심에 마커 표시
-    if (centerMarker) {
-      centerMarker.setPosition(center);
-    } else {
-      const newMarker = new window.naver.maps.Marker({
-        position: center,
-        map,
-        title: "지도 중심 위치",
-      });
-      userMarkerRef.current = newMarker;
-      setCenterMarker(newMarker);
-    }
-
+  const handleClick = () => {
+    onClick();
     setIsMapMoved(false);
-
-    onSearch(map);
   };
 
   return (

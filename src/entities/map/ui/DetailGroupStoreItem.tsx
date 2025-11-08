@@ -15,6 +15,8 @@ export default function DetailGroupStoreItem({
   thumbnailUrl,
   title,
   region,
+  storeGroupCount,
+  collaboCount,
   onClick,
 }: IDetailGroupStoreItem) {
   return (
@@ -46,6 +48,11 @@ export default function DetailGroupStoreItem({
               </span>
             </div>
           )}
+          <div className="flex items-center gap-2 text-footnote text-gray-500">
+            <span>상점 {storeGroupCount}개</span>
+            <span>·</span>
+            <span>콜라보 {collaboCount}개</span>
+          </div>
         </div>
       </div>
     </div>
