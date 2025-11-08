@@ -1,4 +1,4 @@
-import { Thumbnail } from "@/shared";
+import { Thumbnail, ParticipantAvatars } from "@/shared";
 import { ForwardedRef, forwardRef } from "react";
 import collaboration_thumb from "@/assets/images/collaboration_thumb.png";
 
@@ -14,7 +14,8 @@ const GroupStoreImageOverlay = forwardRef(
     { images, name, description, memberCount }: Props,
     ref: ForwardedRef<HTMLDivElement>
   ) => {
-    const imageUrl = images.length > 0 && images[0] ? images[0] : collaboration_thumb.src;
+    const imageUrl =
+      images.length > 0 && images[0] ? images[0] : collaboration_thumb.src;
 
     return (
       <div className="w-full mx-auto relative overflow-hidden h-96 bg-black">
@@ -47,12 +48,7 @@ const GroupStoreImageOverlay = forwardRef(
             </div>
           </div>
           <p className="text-sm text-white">{description}</p>
-          <div className="flex items-center gap-2">
-            <div className="w-6 h-6 bg-gray-400 rounded-full"></div>
-            <p className="text-xs font-medium text-white opacity-80">
-              + {memberCount}명의 상인분들이 함께하고 있어요
-            </p>
-          </div>
+          <ParticipantAvatars thumbnailUrls={[]} totalCount={memberCount} />
         </div>
       </div>
     );
