@@ -267,10 +267,10 @@ export default function MapPage() {
 
         storeMarkersRef.current = newMarkers;
         setLoadError(null);
-      } catch (error: any) {
+      } catch (error: unknown) {
         // 요청이 취소된 경우 에러 처리 안함
         if (
-          error?.name === "AbortError" ||
+          (error instanceof Error && error.name === "AbortError") ||
           requestId !== currentRequestIdRef.current
         ) {
           return;
