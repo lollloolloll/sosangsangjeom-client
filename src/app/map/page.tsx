@@ -477,11 +477,11 @@ export default function MapPage() {
       />
 
       {/* 로딩 인디케이터 */}
-      {isLoading && (
+      {/* {isLoading && (
         <div className="absolute top-4 left-1/2 -translate-x-1/2 z-40 bg-white px-4 py-2 rounded-full shadow-lg">
           <span className="text-sm text-gray-600">지도 로딩 중...</span>
         </div>
-      )}
+      )} */}
 
       {/* 에러 메시지 */}
       {loadError && (
@@ -497,12 +497,12 @@ export default function MapPage() {
       )}
 
       {/* 이 지역 재검색 버튼 */}
-      {isMapMoved && (
+      {/* {isMapMoved && (
         <SearchHereButton
           onClick={() => map && updateMapMarkers(map)}
           setIsMapMoved={setIsMapMoved}
         />
-      )}
+      )} */}
 
       {/* 상세 정보 숨기기 버튼 */}
       {selectedStore && (
