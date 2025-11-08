@@ -293,22 +293,26 @@ export default function MapPage() {
 
       const zoom = targetMap.getZoom();
 
-      // 마커 갱신 로직 수행
-      if (zoom < CLUSTER_ZOOM_THRESHOLD) {
-        await fetchAndDisplayGroupStores(targetMap, requestId);
-      } else {
-        await fetchAndDisplayIndividualStores(targetMap, requestId);
-      }
-
-      // 요청이 여전히 유효한 경우에만 마커 클리어 및 로딩 상태 업데이트
-      if (requestId === currentRequestIdRef.current) {
+      try {
+        // 기존 마커 지우기
         clearMarkers();
+
+        // 새로운 마커 표시
         if (zoom < CLUSTER_ZOOM_THRESHOLD) {
           await fetchAndDisplayGroupStores(targetMap, requestId);
         } else {
           await fetchAndDisplayIndividualStores(targetMap, requestId);
         }
-        setIsLoading(false);
+
+        // 요청이 여전히 유효한 경우에만 로딩 상태 업데이트
+        if (requestId === currentRequestIdRef.current) {
+          setIsLoading(false);
+        }
+      } catch (error) {
+        console.error("마커 업데이트 실패:", error);
+        if (requestId === currentRequestIdRef.current) {
+          setIsLoading(false);
+        }
       }
     },
     [clearMarkers, fetchAndDisplayGroupStores, fetchAndDisplayIndividualStores]
