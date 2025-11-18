@@ -11,7 +11,12 @@ import UserInitializer from "@/app/UserInitializer";
 export const metadata: Metadata = {
   title: "소상상점",
   description: "소상공인 협업 플랫폼",
-  keywords: ['소상공인 협업 플랫폼','소상공인', '협업', '상권활성화'],
+  keywords: ["소상공인 협업 플랫폼", "소상공인", "협업", "상권활성화"],
+  verification: {
+    other: {
+      "naver-site-verification": "86ccc03b6020bbb31234b8cf4aa236afbfd367b2",
+    },
+  },
   openGraph: {
     title: "소상상점",
     description: "소상공인 협업 플랫폼",
@@ -22,7 +27,7 @@ export const metadata: Metadata = {
         url: "https://file.sosangsangjeom.com/images/1760253345283_Group%201000005053/original.png",
         width: 104,
         height: 81,
-        alt: "소상상점"
+        alt: "소상상점",
       },
     ],
     locale: "ko_KR",
