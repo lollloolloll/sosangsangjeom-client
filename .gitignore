@@ -50,3 +50,5 @@ next-env.d.ts
 
 storybook-static/
 vercel.json
+
+private-templete.txt

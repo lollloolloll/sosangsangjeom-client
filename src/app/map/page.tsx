@@ -348,6 +348,24 @@ export default function MapPage() {
       const mapInstance = new window.naver.maps.Map(mapRef.current, {
         center,
         zoom,
+        // 1. 네이버 로고 (삭제 불가, 이동만 가능)
+        logoControl: true,
+        logoControlOptions: {
+          position: window.naver.maps.Position.TOP_RIGHT,
+        },
+
+        // 2. 저작권 표시 (@ NAVER Corp) - (삭제 불가, 이동만 가능)
+        mapDataControl: true,
+        mapDataControlOptions: {
+          position: window.naver.maps.Position.TOP_LEFT,
+          // 스타일 조정이 필요하면 css로도 가능하지만 API로는 위치만 지정 가능
+        },
+
+        // 3. 축척 바 (250m) - (삭제 가능, 이동 가능)
+        scaleControl: false, // 아예 없애려면 false, 켜려면 true
+        scaleControlOptions: {
+          position: window.naver.maps.Position.TOP_RIGHT,
+        },
       });
 
       // 드래그 종료 이벤트에 디바운스 적용
