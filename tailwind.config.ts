@@ -61,7 +61,7 @@ const config: Config = {
       fontSize: {
         "title-l": [
           "28px",
-          { lineHeight: "32px", fontWeight: "500", letterSpacing: "-0.3px" },
+          { lineHeight: "42px", fontWeight: "500", letterSpacing: "-0.3px" },
         ],
         "title-l-2": [
           "24px",
@@ -81,7 +81,7 @@ const config: Config = {
         ],
         callout: [
           "14px",
-          { lineHeight: "19px", fontWeight: "400", letterSpacing: "-0.3px" },
+          { lineHeight: "21px", fontWeight: "400", letterSpacing: "-0.3px" },
         ],
         subheadline: [
           "12px",
