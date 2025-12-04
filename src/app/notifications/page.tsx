@@ -102,8 +102,14 @@ export default function NotificationsPage() {
           {isLoading && data.length > 0 && <p>불러오는 중...</p>}
         </div>
       </div>
-      <div className="fixed bottom-24 right-4 z-30 md:right-[calc(50vw-180px+1rem)]">
-        <FabButton onClick={() => router.push("/collaborations/new")} />
+
+      <div className="fixed bottom-24 left-0 right-0 z-30 flex justify-center pointer-events-none">
+        <div className="w-full max-w-none md:max-w-[360px] relative pointer-events-auto">
+          {/* 360px 컨테이너 안에서 오른쪽 끝 배치 */}
+          <div className="absolute right-4 bottom-0">
+            <FabButton onClick={() => router.push("/collaborations/new")} />
+          </div>
+        </div>
       </div>
     </div>
   );
