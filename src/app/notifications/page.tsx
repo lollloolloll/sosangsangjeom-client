@@ -7,7 +7,7 @@ import {
   AlertBox,
   NOTIFICATION_TAP_CATEGORY,
 } from "@/entities/notification";
-import { mobileCtaPadding, TabList } from "@/shared";
+import { FabButton, mobileCtaPadding, TabList } from "@/shared";
 
 const TAB_CONFIG = [
   { label: "전체", category: NOTIFICATION_TAP_CATEGORY.ALL, typeId: 0 },
@@ -101,6 +101,9 @@ export default function NotificationsPage() {
         <div ref={triggerRef} className="h-10 flex justify-center items-center">
           {isLoading && data.length > 0 && <p>불러오는 중...</p>}
         </div>
+      </div>
+      <div className="fixed bottom-24 right-4 z-30 md:right-[calc(50vw-180px+1rem)]">
+        <FabButton onClick={() => router.push("/collaborations/new")} />
       </div>
     </div>
   );

@@ -6,6 +6,7 @@ import Header from "@/widgets/header/ui/Header";
 import { useUserStore } from "@/entities/user";
 import {
   Avatar,
+  FabButton,
   mobileCtaPadding,
   ProfileAvatar,
   TabList,
@@ -124,6 +125,9 @@ export default function MyPage() {
       {selectedTab === 1 && store?.id && (
         <MypageCollaborationTab storeId={store.id} />
       )}
+      <div className="fixed bottom-24 right-4 z-30 md:right-[calc(50vw-180px+1rem)]">
+        <FabButton onClick={() => router.push("/collaborations/new")} />
+      </div>
     </div>
   );
 }
