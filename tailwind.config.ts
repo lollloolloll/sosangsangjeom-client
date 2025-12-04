@@ -57,6 +57,7 @@ const config: Config = {
       fontFamily: {
         pretendard: ["var(--font-pretendard)", "sans-serif"],
         nps: ["var(--font-nps)", "sans-serif"],
+        suit: ["var(--font-suit)", "sans-serif"],
       },
       fontSize: {
         "title-l": [

@@ -4,7 +4,7 @@ import Script from "next/script";
 import GTMPageViewTracker from "@/app/providers";
 import LayoutWithNav from "@/widgets/navbar";
 import SplashProvider from "@/widgets/splashScreen/SplashProvider";
-import { nps, pretendard } from "@/shared/font";
+import { nps, pretendard, suit } from "@/shared/font";
 import AppToaster from "@/shared/ui/Toaster";
 import UserInitializer from "@/app/UserInitializer";
 
@@ -78,7 +78,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="ko" className={`${pretendard.variable} ${nps.variable}`}>
+    <html
+      lang="ko"
+      className={`${pretendard.variable} ${nps.variable} ${suit.variable}`}
+    >
       <head>
         {/* dataLayer 사전 정의 (필수는 아니지만 권장) */}
         <Script id="gtm-datalayer" strategy="afterInteractive">

@@ -13,3 +13,9 @@ export const nps = localFont({
   variable: "--font-nps",
   display: "swap",
 });
+
+export const suit = localFont({
+  src: "./fonts/SUIT-Variable.woff2",
+  variable: "--font-suit",
+  display: "swap",
+});
