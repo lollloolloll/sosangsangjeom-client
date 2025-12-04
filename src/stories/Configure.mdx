@@ -1,30 +1,56 @@
-import {Meta, Unstyled} from "@storybook/addon-docs/blocks";
+import { Meta, Unstyled } from "@storybook/addon-docs/blocks";
 
-export const ColorBox = ({className}) =>
-	<div className={'flex flex-col gap-4 items-center w-48'}
-			 onClick={() => window.navigator.clipboard.writeText(className.replace('bg-', ''))}>
-		<div className={`${className} w-24 h-24 rounded-full shadow-md`}></div>
-		<span className={'text-center text-body p-1 border border-black rounded-xl w-full'}>{className.replace('bg-', '')}</span>
-	</div>
+export const ColorBox = ({ className }) => (
+  <div
+    className={"flex flex-col gap-4 items-center w-48"}
+    onClick={() =>
+      window.navigator.clipboard.writeText(className.replace("bg-", ""))
+    }
+  >
+    <div className={`${className} w-24 h-24 rounded-full shadow-md`}></div>
+    <span
+      className={
+        "text-center text-body p-1 border border-black rounded-xl w-full"
+      }
+    >
+      {className.replace("bg-", "")}
+    </span>
+  </div>
+);
 
-export const TypoBox = ({className, name}) =>
-	<div className={'flex gap-2 items-center'}
-			 onClick={() => window.navigator.clipboard.writeText(className.replace('text-', ''))}>
-		<div
-			className={`${className} p-1 border border-black rounded-xl w-24 text-center`}>{className.replace('text-', '')}</div>
-		<div className={`${className}`}>{name} | 다람쥐 헌 쳇바퀴에 타고파</div>
-
+export const TypoBox = ({ className, name }) => (
+  <div
+    className={"flex gap-2 items-center"}
+    onClick={() =>
+      window.navigator.clipboard.writeText(className.replace("text-", ""))
+    }
+  >
+    <div
+      className={`${className} p-1 border border-black rounded-xl w-24 text-center`}
+    >
+      {className.replace("text-", "")}
     </div>
+    <div className={`${className}`}>
+      {name} | The quick brown fox jumps over the lazy dog
+    </div>
+  </div>
+);
 
 <Meta title="Style Setting"/>
 <Unstyled>
 	<div className={'py-3'}>각 요소 클릭시 클래스명이 복사됩니다.</div>
-	<div className={'font-pretendard'}>
-	<h2 className={' text-3xl w-full mt-10 mb-3'}>Color System</h2>
-		<div className={'flex flex-col justify-center gap-12'}>
-			<div className={'flex gap-12'}>
+	
+    {/* Color System */}
+    <div className={'font-pretendard'}>
+        <h2 className={'text-3xl w-full mt-10 mb-3'}>Color System</h2>
+        
+        {/* Gray */}
+        <h3 className={'text-xl my-4 font-bold'}>Gray</h3>
+		<div className={'flex flex-col justify-center gap-12 mb-10'}>
+			<div className={'flex gap-4 flex-wrap'}>
 				<ColorBox className={'bg-gray-900'}/>
 				<ColorBox className={'bg-gray-800'}/>
+				<ColorBox className={'bg-gray-700'}/>
 				<ColorBox className={'bg-gray-600'}/>
 				<ColorBox className={'bg-gray-500'}/>
 				<ColorBox className={'bg-gray-400'}/>
@@ -34,9 +60,69 @@ export const TypoBox = ({className, name}) =>
 			</div>
 		</div>
 
+        {/* Wild Watermelon */}
+        <h3 className={'text-xl my-4 font-bold text-Wild-Watermelon-500'}>Wild Watermelon</h3>
+        <div className={'flex flex-col justify-center gap-12 mb-10'}>
+    		<div className={'flex gap-4 flex-wrap'}>
+    			<ColorBox className={'bg-Wild-Watermelon-950'}/>
+    			<ColorBox className={'bg-Wild-Watermelon-900'}/>
+    			<ColorBox className={'bg-Wild-Watermelon-800'}/>
+    			<ColorBox className={'bg-Wild-Watermelon-700'}/>
+    			<ColorBox className={'bg-Wild-Watermelon-600'}/>
+    			<ColorBox className={'bg-Wild-Watermelon-500'}/>
+    			<ColorBox className={'bg-Wild-Watermelon-400'}/>
+    			<ColorBox className={'bg-Wild-Watermelon-300'}/>
+    			<ColorBox className={'bg-Wild-Watermelon-200'}/>
+    			<ColorBox className={'bg-Wild-Watermelon-100'}/>
+                <ColorBox className={'bg-Wild-Watermelon-50'}/>
+    		</div>
+    	</div>
+
+        {/* Chateau Green */}
+        <h3 className={'text-xl my-4 font-bold text-Chateau-Green-500'}>Chateau Green</h3>
+        <div className={'flex flex-col justify-center gap-12 mb-10'}>
+    		<div className={'flex gap-4 flex-wrap'}>
+    			<ColorBox className={'bg-Chateau-Green-950'}/>
+    			<ColorBox className={'bg-Chateau-Green-900'}/>
+    			<ColorBox className={'bg-Chateau-Green-800'}/>
+    			<ColorBox className={'bg-Chateau-Green-700'}/>
+    			<ColorBox className={'bg-Chateau-Green-600'}/>
+    			<ColorBox className={'bg-Chateau-Green-500'}/>
+    			<ColorBox className={'bg-Chateau-Green-400'}/>
+    			<ColorBox className={'bg-Chateau-Green-300'}/>
+    			<ColorBox className={'bg-Chateau-Green-200'}/>
+    			<ColorBox className={'bg-Chateau-Green-100'}/>
+                <ColorBox className={'bg-Chateau-Green-50'}/>
+    		</div>
+    	</div>
+
+        {/* Typo System */}
     	<h2 className={' text-3xl w-full mt-10 mb-3'}>Typo System</h2>
-    	<h3 className={'font-pretendard text-xl my-4'}>Pretendard</h3>
-    		<div className={'font-pretendard flex flex-col gap-4'}>
+
+        {/* 1. Pretendard (Korean Default) - 전체 표시 */}
+        <h3 className={'font-pretendard text-2xl my-4 font-bold border-b pb-2'}>Pretendard (KO/Default)</h3>
+    		<div className={'font-pretendard flex flex-col gap-4 mb-10'}>
+    			<TypoBox className={'text-title-l'} name={'Title Large'}/>
+                <TypoBox className={'text-title-l-2'} name={'Title Large 2'}/>
+    			<TypoBox className={'text-title'} name={'Title'}/>
+    			<TypoBox className={'text-headline'} name={'Headline'}/>
+    			<TypoBox className={'text-body'} name={'Body'}/>
+    			<TypoBox className={'text-callout'} name={'Callout'}/>
+    			<TypoBox className={'text-subheadline'} name={'SubHeadLine'}/>
+    			<TypoBox className={'text-footnote'} name={'Footnote'}/>
+    			<TypoBox className={'text-caption-1'} name={'Caption 1'}/>
+                <div className="h-px bg-gray-200 my-2"></div>
+                <TypoBox className={'text-button-l'} name={'Button Large'}/>
+                <TypoBox className={'text-button-m'} name={'Button Medium'}/>
+                <TypoBox className={'text-button-s'} name={'Button Small'}/>
+    		</div>
+
+        {/* 2. Suit (English) - 오버라이드한 항목만 표시 */}
+        <h3 className={'font-suit text-2xl my-4 font-bold border-b pb-2'}>Suit (EN)</h3>
+        <p className="text-gray-600 mb-4 text-sm">
+            * 영문(lang="en") 환경에서 오버라이드된 스타일입니다.
+        </p>
+            <div className={'font-suit flex flex-col gap-4'}>
     			<TypoBox className={'text-title-l'} name={'Title Large'}/>
     			<TypoBox className={'text-title'} name={'Title'}/>
     			<TypoBox className={'text-headline'} name={'Headline'}/>
@@ -47,18 +133,24 @@ export const TypoBox = ({className, name}) =>
     			<TypoBox className={'text-caption-1'} name={'Caption 1'}/>
     		</div>
     </div>
-    <style>{`
-    			/*Story Book 참조용*/
-    			@font-face {
-    			    font-family: "Pretendard";
-    			    src: url("./fonts/PretendardVariable.woff2") format("woff2");
-    			    font-weight: 300 700;
-    			    font-display: swap;
-    			}
-        :root {
-      		--font-pretendard: Pretendard, sans-serif;
-        }
 
-`}</style>
+    <style>{`
+        @font-face {
+            font-family: "Pretendard";
+            src: url("./fonts/PretendardVariable.woff2") format("woff2");
+            font-weight: 300 700;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: "SUIT";
+            src: url("./fonts/SUIT-Variable.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: swap;
+        }
+        :root {
+            --font-pretendard: Pretendard, sans-serif;
+            --font-suit: SUIT, sans-serif;
+        }
+    `}</style>
 
 </Unstyled>
