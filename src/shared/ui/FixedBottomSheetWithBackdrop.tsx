@@ -20,7 +20,7 @@ export default function FixedBottomSheetWithBackdrop({
 }: IFixedBottomSheetWithBackdropProps) {
   return (
     <div className="fixed inset-0 z-50 flex justify-center">
-      <div className="relative w-full h-full md:max-w-[420px]">
+      <div className="relative w-full h-full md:max-w-[360px]">
         <div className="absolute inset-0 bg-black/50" onClick={onClose} />
         <FixedBottomSheet
           title={title}

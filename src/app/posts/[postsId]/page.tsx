@@ -47,7 +47,7 @@ export default function PostDetailPage() {
 
   if (!post) {
     return (
-      <div className="w-full md:max-w-[420px] mx-auto h-safe-screen font-pretendard bg-gray-100 flex items-center justify-center">
+      <div className="w-full md:max-w-[360px] mx-auto h-safe-screen font-pretendard bg-gray-100 flex items-center justify-center">
         <p>Loading...</p>
       </div>
     );
@@ -59,7 +59,7 @@ export default function PostDetailPage() {
       : "게시글";
 
   return (
-    <div className="w-full md:max-w-[420px] mx-auto h-safe-screen font-pretendard bg-gray-100 overflow-auto scrollbar-hidden">
+    <div className="w-full md:max-w-[360px] mx-auto h-safe-screen font-pretendard bg-gray-100 overflow-auto scrollbar-hidden">
       {/* Header with breadcrumb */}
       <div className="sticky top-0 z-10">
         <Header

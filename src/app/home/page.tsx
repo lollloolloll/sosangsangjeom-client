@@ -395,7 +395,7 @@ export default function Home() {
       </div>
 
       {/* FAB 버튼 */}
-      <div className="fixed bottom-24 right-4 z-30 md:right-[calc(50vw-210px+1rem)]">
+      <div className="fixed bottom-24 right-4 z-30 md:right-[calc(50vw-180px+1rem)]">
         <FabButton onClick={() => router.push("/collaborations/new")} />
       </div>
     </div>

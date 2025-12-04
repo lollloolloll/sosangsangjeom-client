@@ -336,7 +336,7 @@ export default function CollaborationDetailPage({
         className="fixed bottom-0 left-0 right-0 z-10"
         style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
       >
-        <div className="mx-auto max-w-none md:max-w-[420px] bg-gray-100 border-t border-gray-300">
+        <div className="mx-auto max-w-none md:max-w-[360px] bg-gray-100 border-t border-gray-300">
           {collaboration?.progressState === "RECRUITING" && (
             <div className="flex gap-2 px-4 py-2">
               <Button

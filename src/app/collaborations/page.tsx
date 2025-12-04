@@ -48,7 +48,9 @@ export default function CollaborationPage() {
     number | undefined
   >(undefined);
   const [selectedSort, setSelectedSort] = useState("최신순");
-  const [selectedChipValue, setSelectedChipValue] = useState<string | undefined>(undefined); // New state for selected chip value
+  const [selectedChipValue, setSelectedChipValue] = useState<
+    string | undefined
+  >(undefined); // New state for selected chip value
 
   const [isSearchMode, setIsSearchMode] = useState(false);
   const searchParams = useSearchParams(); // Initialize useSearchParams
@@ -73,9 +75,7 @@ export default function CollaborationPage() {
     }).then((res) => {
       setAgreementTypes(res.data);
       if (initialTypeId !== undefined) {
-        const selectedType = res.data.find(
-          (type) => type.id === initialTypeId
-        );
+        const selectedType = res.data.find((type) => type.id === initialTypeId);
         if (selectedType) {
           setSelectedChipValue(selectedType.value);
         }
@@ -298,7 +298,7 @@ export default function CollaborationPage() {
       </div>
 
       {/* 3. FAB 버튼 */}
-      <div className="fixed bottom-24 right-4 z-30 md:right-[calc(50vw-210px+1rem)]">
+      <div className="fixed bottom-24 right-4 z-30 md:right-[calc(50vw-180px+1rem)]">
         <FabButton onClick={() => router.push("/collaborations/new")} />
       </div>
     </div>
