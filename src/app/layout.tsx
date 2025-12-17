@@ -7,7 +7,6 @@ import SplashProvider from "@/widgets/splashScreen/SplashProvider";
 import { nps, pretendard, suit } from "@/shared/font";
 import AppToaster from "@/shared/ui/Toaster";
 import UserInitializer from "@/app/UserInitializer";
-import ViewScaleWrapper from "./ViewScaleWrapper";
 
 export const metadata: Metadata = {
   title: "소상상점",
@@ -103,7 +102,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className="w-full h-[100dvh] font-pretendard bg-gray-100 overflow-hidden"
+        className="w-full md:max-w-[360px] mx-auto h-[100dvh] font-pretendard bg-gray-100 md:shadow-[0_0_12px_rgba(0,0,0,0.2)]"
         style={{
           paddingTop: "env(safe-area-inset-top)",
           paddingBottom: "env(safe-area-inset-bottom)",
@@ -121,11 +120,9 @@ export default function RootLayout({
 
         <SplashProvider>
           <UserInitializer>
-            <ViewScaleWrapper>
-              <GTMPageViewTracker />
-              <AppToaster />
-              <LayoutWithNav>{children}</LayoutWithNav>
-            </ViewScaleWrapper>
+            <GTMPageViewTracker />
+            <AppToaster />
+            <LayoutWithNav>{children}</LayoutWithNav>
           </UserInitializer>
         </SplashProvider>
       </body>
