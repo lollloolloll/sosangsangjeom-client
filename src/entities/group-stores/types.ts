@@ -35,9 +35,9 @@ export interface GroupStore {
   storeCount?: number | null; //상점가 점포 수
   state: GROUP_BLOG_STATE; //상점가 블로그 상태
   adminId?: number | null; //상점가 관리지 아이디
-  createdAt: Date; // 생성일
-  updatedAt: Date; // 수정일
-  deletedAt?: Date | null; //삭제일
+  createdAt: string; // 생성일
+  updatedAt: string; // 수정일
+  deletedAt?: string | null; //삭제일
 }
 
 /* ============================================================================
