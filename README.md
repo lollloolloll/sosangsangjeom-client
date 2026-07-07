@@ -86,6 +86,91 @@ src/
 
 ---
 
+## 시스템 구조
+
+```mermaid
+flowchart TB
+    subgraph Client["클라이언트 (브라우저)"]
+        Onboard["온보딩 /onboarding"]
+        Home["홈 /home"]
+        Collab["협업 /collaborations"]
+        Map["지도 /map"]
+        Store["상점 /store"]
+        Chat["채팅 /chat"]
+        MyPage["마이페이지 /mypage"]
+        Auth["인증 /login · /signup"]
+    end
+
+    subgraph Frontend["Next.js Client (FSD)"]
+        App["app/ · views/ · widgets/"]
+        Entity["entities/*/api"]
+        State["Zustand Store<br/>(auth · signup · collaboration)"]
+        Shared["shared/api (Axios)"]
+    end
+
+    subgraph NextServer["Next.js Server"]
+        MW["Middleware<br/>(온보딩 리다이렉트)"]
+        OnboardAPI["API Route<br/>/api/onboarding"]
+    end
+
+    subgraph External["외부 서비스"]
+        Backend["Backend REST API"]
+        OAuth["OAuth<br/>Kakao · Google · Naver"]
+        DB[("PostgreSQL<br/>(Backend)")]
+        Upload["이미지 저장소<br/>/uploads/images"]
+    end
+
+    Onboard --> MW
+    MW --> Home
+    Home --> App
+    Collab --> App
+    Map --> App
+    Store --> App
+    Chat --> App
+    MyPage --> App
+    Auth --> OAuth
+
+    App --> Entity
+    App --> State
+    Entity --> Shared
+    OAuth --> Shared
+    OnboardAPI --> MW
+
+    Shared -->|"JWT + /auth/refresh"| Backend
+    Backend --> DB
+    Backend --> Upload
+```
+
+### 데이터 흐름 (요청 경로)
+
+| 단계 | 계층 | 역할 |
+|------|------|------|
+| 1 | `app/` · `views/` | 페이지 렌더링, 사용자 인터랙션 |
+| 2 | `entities/*/model` | Zustand로 폼·세션 상태 관리 |
+| 3 | `entities/*/api` | REST API 호출 함수 정의 |
+| 4 | `shared/api` | Axios 인스턴스, JWT 자동 첨부·갱신 |
+| 5 | Backend API | 비즈니스 로직, DB CRUD, 파일 업로드 |
+
+### 데이터 모델 (핵심 테이블)
+
+> 백엔드 Prisma 스키마 기반. 클라이언트 `entities/*/types.ts`에서 타입으로 정의합니다.
+
+| 테이블 | 설명 |
+|--------|------|
+| `users` | 사장님 계정 (소셜 OAuth, 역할, 가입 상태) |
+| `stores` | 상점 (주소·좌표, 운영정보, 카테고리) |
+| `agreements` | 소상팩/협업 요청 (제목, 기간, 진행 상태) |
+| `agreements_participant` | 협업 참여 신청 (질문 답변, 수락/대기) |
+| `agreements_review` | 협업 리뷰 (별점, 후기, 이미지) |
+| `info_agreements_type` | 협업 유형 (동네팩, 신제품팩, 기념일팩) |
+| `info_agreements_category` | 협업 세부 카테고리 |
+| `chat_rooms` | 협업 연결 채팅방 (개인/그룹) |
+| `chat_messages` | 채팅 메시지 (텍스트·이미지) |
+| `posts` | 공지·게시물 |
+| `notifications` | 알림 (협업·채팅·시스템) |
+
+---
+
 ## 시작하기
 
 ### 사전 요구사항
