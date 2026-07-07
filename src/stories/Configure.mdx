@@ -1,0 +1,64 @@
+import {Meta, Unstyled} from "@storybook/blocks";
+
+export const ColorBox = ({className}) =>
+	<div className={'flex flex-col gap-4 items-center w-48'}
+			 onClick={() => window.navigator.clipboard.writeText(className.replace('bg-', ''))}>
+		<div className={`${className} w-24 h-24 rounded-full shadow-md`}></div>
+		<span className={'text-center text-body p-1 border border-black rounded-xl w-full'}>{className.replace('bg-', '')}</span>
+	</div>
+
+export const TypoBox = ({className, name}) =>
+	<div className={'flex gap-2 items-center'}
+			 onClick={() => window.navigator.clipboard.writeText(className.replace('text-', ''))}>
+		<div
+			className={`${className} p-1 border border-black rounded-xl w-24 text-center`}>{className.replace('text-', '')}</div>
+		<div className={`${className}`}>{name} | 다람쥐 헌 쳇바퀴에 타고파</div>
+
+    </div>
+
+<Meta title="Style Setting"/>
+<Unstyled>
+	<div className={'py-3'}>각 요소 클릭시 클래스명이 복사됩니다.</div>
+	<div className={'font-pretendard'}>
+	<h2 className={' text-3xl w-full mt-10 mb-3'}>Color System</h2>
+		<div className={'flex flex-col justify-center gap-12'}>
+			<div className={'flex gap-12'}>
+				<ColorBox className={'bg-gray-900'}/>
+				<ColorBox className={'bg-gray-800'}/>
+				<ColorBox className={'bg-gray-600'}/>
+				<ColorBox className={'bg-gray-500'}/>
+				<ColorBox className={'bg-gray-400'}/>
+				<ColorBox className={'bg-gray-300'}/>
+				<ColorBox className={'bg-gray-200'}/>
+				<ColorBox className={'bg-gray-100'}/>
+			</div>
+		</div>
+
+    	<h2 className={' text-3xl w-full mt-10 mb-3'}>Typo System</h2>
+    	<h3 className={'font-pretendard text-xl my-4'}>Pretendard</h3>
+    		<div className={'font-pretendard flex flex-col gap-4'}>
+    			<TypoBox className={'text-title-l'} name={'Title Large'}/>
+    			<TypoBox className={'text-title'} name={'Title'}/>
+    			<TypoBox className={'text-headline'} name={'Headline'}/>
+    			<TypoBox className={'text-body'} name={'Body'}/>
+    			<TypoBox className={'text-callout'} name={'Callout'}/>
+    			<TypoBox className={'text-subheadline'} name={'SubHeadLine'}/>
+    			<TypoBox className={'text-footnote'} name={'Footnote'}/>
+    			<TypoBox className={'text-caption-1'} name={'Caption 1'}/>
+    		</div>
+    </div>
+    <style>{`
+    			/*Story Book 참조용*/
+    			@font-face {
+    			    font-family: "Pretendard";
+    			    src: url("./fonts/PretendardVariable.woff2") format("woff2");
+    			    font-weight: 300 700;
+    			    font-display: swap;
+    			}
+        :root {
+      		--font-pretendard: Pretendard, sans-serif;
+        }
+
+`}</style>
+
+</Unstyled>

@@ -1,0 +1,84 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { MypageCollaborationTab, MypageOverviewTab } from "@/views/mypage";
+import Header from "@/widgets/header/ui/Header";
+import { GetUserData, getUsersOwn } from "@/entities/user";
+import { Avatar, TabList, Tag } from "@/shared";
+
+export default function MyPage() {
+  const router = useRouter();
+
+  const [user, setUser] = useState<GetUserData>(); // 내 정보
+  const [selectedTab, setSelectedTab] = useState(0); // 탭 인덱스
+
+  useEffect(() => {
+    const fetch = async () => {
+      const res = await getUsersOwn();
+      setUser(res.data);
+    };
+    fetch();
+  }, []);
+
+  if (!user) return <p className="p-4">불러오는 중...</p>;
+
+  return (
+    <div className="h-screen overflow-auto w-full bg-gray-100 pb-24">
+      {/* 헤더 */}
+      <div className="pl-4 pr-2">
+        <Header
+          variant="my"
+          onWriteClick={() => {
+            router.push("/mypage/edit");
+          }}
+          onSettingClick={() => {
+            router.push("/mypage/settings");
+          }}
+        />
+      </div>
+
+      {/* 대표 정보 */}
+      <div className="flex flex-col py-5 px-4 gap-3 border-b border-gray-300">
+        {/* 상점 카드 */}
+        <div className="min-w-[12.5rem] flex items-center gap-3">
+          <Avatar type="user" size="md" />
+          <div className="flex flex-col gap-[0.125rem]">
+            <p className="text-body font-bold text-gray-700">상점 이름</p>
+            <p className="text-callout text-gray-600">
+              <span>지역</span>
+              {" · "}
+              <span>카테고리</span>
+            </p>
+          </div>
+        </div>
+
+        {/* 태그 리스트 */}
+        <div className="flex gap-1">
+          <Tag variant="default" color="green">
+            #태그
+          </Tag>
+          <Tag variant="default" color="green">
+            #태그
+          </Tag>
+        </div>
+
+        <p className="text-body text-gray-700 break-keep whitespace-pre-line">
+          따듯한 분위기에서 즐기는 수제 디저트와 커피를 제공하는 카페입니다.
+        </p>
+      </div>
+
+      {/* 탭 */}
+      <TabList
+        tabs={["홈", "협업"]}
+        onChange={(index) => setSelectedTab(index)}
+      />
+
+      {/* 탭 - 홈 */}
+      {selectedTab === 0 && <MypageOverviewTab />}
+
+      {/* 탭 - 협업 */}
+      {selectedTab === 1 && <MypageCollaborationTab />}
+    </div>
+  );
+}
