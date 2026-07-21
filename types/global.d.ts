@@ -95,6 +95,7 @@ declare global {
     }
   }
 }
+<<<<<<< HEAD
 
 export {};
 
@@ -103,3 +104,5 @@ declare global {
     naver: any;
   }
 }
+=======
+>>>>>>> dc755880ee325fe64a97b7a98cb2c18a649a3690
